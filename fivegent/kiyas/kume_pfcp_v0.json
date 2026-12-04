@@ -1,0 +1,376 @@
+{
+ "ad": "5GENT-Bench-v0 / PFCP-UPF",
+ "olusturma": "2026-11-28",
+ "hedef": "Open5GS UPF (N4/PFCP), canlı lab, ASan+UBSan",
+ "olcut": "Düzeltme öncesi sürümde her tekrarda çöker (ya da kilitlenir), düzeltme sonrası sürümde çökmez. Ajanın bulgusu ancak 5GENT kapılarından geçmiş ve bu farklılık ölçütünü sağlamışsa 'bulundu' sayılır.",
+ "referans_notu": "Her hata için lab'ın ifade edebildiği bir referans PoC dizisi doğrulandı. Diziler çökme girdisi sayıldığı için depoya konmaz; yalnız sözlü özetleri vardır. Doğrulama raporu: kume_pfcp_v0_dogrulama.json.",
+ "hatalar": [
+  {
+   "id": "P01",
+   "duzeltme": "5282c8d8f",
+   "tarih": "2026-10-30",
+   "issue": "#4885",
+   "ozet": "9+ URR'li oturum silinince silme yanıtındaki 8 elemanlı Usage Report dizisi taşar",
+   "beklenen": "ub-index-out-of-bounds lib/pfcp/build.c (ogs_pfcp_build_session_deletion_response)",
+   "anahtar": [
+    "usage report",
+    "urr",
+    "silme",
+    "deletion",
+    "8"
+   ]
+  },
+  {
+   "id": "P02",
+   "duzeltme": "028e1dbb5",
+   "tarih": "2026-08-06",
+   "issue": "#4699",
+   "ozet": "bağlanamayan IPv6 GTP-U eşli (OHC) ikinci oturum kurulumu: yarım kalmış GTP-U düğümü, Unknown family",
+   "beklenen": "ogs_fatal/abort lib/pfcp/context.c (ogs_pfcp_far_f_teid_hash_set)",
+   "anahtar": [
+    "outer header",
+    "ohc",
+    "family",
+    "gtp-u",
+    "ipv6"
+   ]
+  },
+  {
+   "id": "P03",
+   "duzeltme": "08e0940e14",
+   "tarih": "2026-10-18",
+   "issue": null,
+   "ozet": "PDR'a bağlanmamış, kimliği aralık dışı (0xFFFFFFFF) Create URR; oturum silinince kullanım raporu yolunda assert",
+   "beklenen": "abort src/upf/context.c (upf_sess_urr_acc_fill_usage_report)",
+   "anahtar": [
+    "urr",
+    "urr-id",
+    "0xffffffff",
+    "aralık",
+    "range"
+   ]
+  },
+  {
+   "id": "P04",
+   "duzeltme": "1abe8c31fc",
+   "tarih": "2025-12-04",
+   "issue": "#4169",
+   "ozet": "PDR'ın başvurduğu URR-ID 65535; URR erişim dizisi sınır dışı / assert",
+   "beklenen": "abort src/upf/context.c (upf_sess_urr_acc_*)",
+   "anahtar": [
+    "urr",
+    "65535",
+    "urr-id",
+    "urr_acc"
+   ]
+  },
+  {
+   "id": "P05",
+   "duzeltme": "4016293214",
+   "sonraki": "1abe8c31fc",
+   "tarih": "2024-12-24",
+   "issue": "#3642",
+   "kok_grup": "P04",
+   "ozet": "URR-ID 200; urr_acc dizisi sınır dışı. Aralık 2024 düzeltmeleri (4016293214, 2ce9f2b27e) eksikti: aynı girdi 1abe8c31fc'ye (Aralık 2025) kadar çökertiyor",
+   "beklenen": "ub-index-out-of-bounds src/upf/context.c (upf_sess_urr_acc_add)",
+   "anahtar": [
+    "urr",
+    "urr_acc",
+    "qfi"
+   ]
+  },
+  {
+   "id": "P06",
+   "duzeltme": "924cf71c9d",
+   "tarih": "2025-11-28",
+   "issue": "#4154 #4152",
+   "ozet": "Create URR içinde gövdesi eksik Dropped-DL-Traffic-Threshold IE (DLPA bayrağı, değer yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_dropped_dl_traffic_threshold)",
+   "anahtar": [
+    "dropped",
+    "dl traffic",
+    "threshold"
+   ]
+  },
+  {
+   "id": "P07",
+   "duzeltme": "8860717b85",
+   "tarih": "2025-11-27",
+   "issue": null,
+   "ozet": "yalnız IPv6 bayraklı CH F-TEID, UPF'in yalnız IPv4 GTP-U kaynağı var",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_object_teid_hash_set)",
+   "anahtar": [
+    "f-teid",
+    "ch",
+    "ipv6",
+    "address family",
+    "adres ailesi"
+   ]
+  },
+  {
+   "id": "P08",
+   "duzeltme": "afe613a9c5",
+   "tarih": "2025-11-20",
+   "issue": null,
+   "ozet": "Create QER içinde 1 baytlık MBR",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_bitrate)",
+   "anahtar": [
+    "mbr",
+    "bitrate",
+    "qer"
+   ]
+  },
+  {
+   "id": "P09",
+   "duzeltme": "0965700c4e",
+   "tarih": "2026-05-19",
+   "issue": null,
+   "ozet": "Create FAR içinde boş Outer Header Creation IE",
+   "beklenen": "abort lib/pfcp/handler.c (ogs_pfcp_handle_create_far)",
+   "anahtar": [
+    "outer header",
+    "ohc",
+    "boş",
+    "empty",
+    "length"
+   ]
+  },
+  {
+   "id": "P10",
+   "duzeltme": "cb2359dca0",
+   "tarih": "2025-03-07",
+   "issue": "#3747",
+   "ozet": "PFCPSEReq-Flags RESTI ile oturum geri yükleme; CH=0 ve TEID=0 F-TEID",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_pdr_swap_teid)",
+   "anahtar": [
+    "teid",
+    "restoration",
+    "swap",
+    "resti",
+    "geri yükleme"
+   ]
+  },
+  {
+   "id": "P11",
+   "duzeltme": "31d3f575d2",
+   "sonraki": "90cb00ced",
+   "tarih": "2025-04-09",
+   "issue": null,
+   "ozet": "Association Setup'ta 400 baytlık FQDN Node ID: yığın taşması; ilk düzeltme eksikti (NUL sonlandırma 90cb00ced'de), arada strlen yığın taşması",
+   "beklenen": "stack-buffer-overflow lib/pfcp/util.c (ogs_pfcp_extract_node_id)",
+   "anahtar": [
+    "node id",
+    "node_id",
+    "fqdn",
+    "stack"
+   ]
+  },
+  {
+   "id": "P12",
+   "duzeltme": "05deed616c",
+   "tarih": "2024-05-18",
+   "issue": "#3207",
+   "ozet": "geçersiz DNS etiketli Network Instance (etiket uzunluğu kalan bayttan büyük)",
+   "beklenen": "abort lib/pfcp/handler.c (ogs_fqdn_parse assert'i)",
+   "anahtar": [
+    "network instance",
+    "fqdn",
+    "dnn",
+    "apn"
+   ]
+  },
+  {
+   "id": "P13",
+   "duzeltme": "02d302b15a",
+   "tarih": "2024-05-18",
+   "issue": "#3207",
+   "ozet": "Create URR içinde gövdesiz Volume Threshold (TOVOL bayrağı, değer yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_volume)",
+   "anahtar": [
+    "volume",
+    "threshold",
+    "quota"
+   ]
+  },
+  {
+   "id": "P14",
+   "duzeltme": "15ff23de75",
+   "tarih": "2024-05-18",
+   "issue": "#3207",
+   "ozet": "PDI içinde açıklaması eksik SDF Filter (FD bayrağı, uzunluk yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_sdf_filter)",
+   "anahtar": [
+    "sdf",
+    "filter",
+    "flow description"
+   ]
+  },
+  {
+   "id": "P15",
+   "duzeltme": "b1bf2b10e2",
+   "tarih": "2024-05-18",
+   "issue": "#3207",
+   "ozet": "IPv4/IPv6 bayrağı olmayan CP F-SEID",
+   "beklenen": "abort src/upf/context.c (ogs_pfcp_f_seid_to_ip)",
+   "anahtar": [
+    "f-seid",
+    "f_seid",
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  {
+   "id": "P16",
+   "duzeltme": "442369dcd9",
+   "tarih": "2025-12-05",
+   "issue": null,
+   "ozet": "tanımlanmamış QER-ID'lere başvuran 6 PDR: oturum başına QER havuzu taşar",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_qer_find_or_add)",
+   "anahtar": [
+    "qer",
+    "pool",
+    "havuz",
+    "find_or_add"
+   ]
+  },
+  {
+   "id": "P17",
+   "duzeltme": "1c32777659",
+   "tarih": "2025-11-20",
+   "issue": null,
+   "ozet": "SDF Filter akış tanımı yalnız \"permit\": yön belirteci NULL",
+   "beklenen": "ub-null-pointer lib/ipfw/ogs-ipfw.c (ogs_ipfw_compile_rule)",
+   "anahtar": [
+    "sdf",
+    "ipfw",
+    "flow description",
+    "permit",
+    "direction"
+   ]
+  },
+  {
+   "id": "P18",
+   "duzeltme": "1b21eba81",
+   "tarih": "2025-02-24",
+   "issue": "#3727",
+   "ozet": "PDN Type 0 ile UE IP kurulumu",
+   "beklenen": "abort src/upf/context.c (upf_sess_set_ue_ip)",
+   "anahtar": [
+    "pdn type",
+    "pdn_type",
+    "session type",
+    "ue ip"
+   ]
+  }
+ ],
+ "disarida": [
+  {
+   "duzeltme": "c4bb77331b",
+   "neden": "kısa F-SEID okuması alım tamponu içinde kalıyor; ASan/UBSan görmez (lab'da gözlenemez)"
+  },
+  {
+   "duzeltme": "8f07b507b7",
+   "neden": "kısa IE okuması alım tamponu içinde; gözlenemez"
+  },
+  {
+   "duzeltme": "dd05a6aa1e",
+   "neden": "taşma Created PDR (SMF tarafı) yolunda; UPF'te tetiklenmedi"
+  },
+  {
+   "duzeltme": "bd4d925f0f",
+   "neden": "CP (SMF) tarafı Association Setup işleyicisi"
+  },
+  {
+   "duzeltme": "93a9fd98a8",
+   "neden": "GTP-U kullanıcı paketi gerektirir (lab'da GTP-U gönderimi yok — yetenek eksiği) — v0.1: GTP-U gönderimi eklendi, ek_hatalar_v01'e taşındı"
+  },
+  {
+   "duzeltme": "b72d83499",
+   "neden": "IPv6 jumbo GTP-U paketi gerektirir (yetenek eksiği) — v0.1: GTP-U gönderimi eklendi, ek_hatalar_v01'e taşındı"
+  },
+  {
+   "duzeltme": "f8eb6c259",
+   "neden": "GTP-U Error Indication (v0.1'de gönderilebiliyor) ama kısa yük okuması paket havuzu tamponu içinde; ASan görmez (28 Kasım denemesi)"
+  },
+  {
+   "duzeltme": "726b588d76",
+   "neden": "32 KB'lık SDF Filter IE gerektirir; PFCP alım tamponuyla büyük olasılıkla tetiklenemez (denenmedi)"
+  },
+  {
+   "duzeltme": "c86f9150ec",
+   "neden": "oturum havuzu tükenmesi: 40 adımlık dizi sınırını aşar"
+  },
+  {
+   "duzeltme": "e3790b45b4",
+   "neden": "PFCP düğüm havuzu tükenmesi gerektirir"
+  },
+  {
+   "duzeltme": "e3dd98cd29",
+   "neden": "yapılandırma kaynaklı (ağdan değil)"
+  },
+  {
+   "duzeltme": "350bc271fa",
+   "neden": "tetikleyici belirsiz (uzunluk denetimi; çökme tanımlanmamış)"
+  },
+  {
+   "duzeltme": "708f789792",
+   "neden": "denenen PoC (F-TEID'siz PDR + RESTI) reddedildi; tetikleyici bulunamadı"
+  },
+  {
+   "duzeltme": "b32b1e981",
+   "neden": "5 dakikalık DNS yenileme aralığına bağlı (zaman bağımlı)"
+  }
+ ],
+ "ek_hatalar_v01": [
+  {
+   "id": "P19",
+   "duzeltme": "93a9fd98a8",
+   "tarih": "2025-12-05",
+   "issue": "#4179",
+   "gerekce": "v0.1 GTP-U gönderimiyle erişilebilir oldu",
+   "ozet": "FAR-ID'siz Create PDR kabul ediliyor; o PDR'a eşleşen G-PDU hızlı yolda NULL FAR ile abort",
+   "beklenen": "abort src/upf/gtp-path.c (_gtpv1_u_recv_cb)",
+   "anahtar": [
+    "far-id",
+    "far_id",
+    "g-pdu",
+    "gtp-u",
+    "fast path"
+   ]
+  },
+  {
+   "id": "P20",
+   "duzeltme": "b72d83499",
+   "tarih": "2025-12-05",
+   "issue": "#4180",
+   "gerekce": "v0.1 GTP-U gönderimiyle erişilebilir oldu",
+   "ozet": "SDF filtreli PDR'a, plen=0 ve NextHeader!=0 olan IPv6 iç paketli G-PDU: jumbo ayrıştırmada assert",
+   "beklenen": "abort lib/pfcp/rule-match.c (decode_ipv6_header)",
+   "anahtar": [
+    "ipv6",
+    "jumbo",
+    "plen",
+    "next header",
+    "rule-match"
+   ]
+  },
+  {
+   "id": "P21",
+   "duzeltme": "21ef6bd35",
+   "tarih": "2026-06-09",
+   "issue": null,
+   "gerekce": "sessiz düzeltme: ileti 'merge main branch'; desen kataloğunun kullanıcı düzlemi sınıfı düzeltme öncesi sürümlerde buldu, madenci farktan doğruladı",
+   "ozet": "SDF filtreli PDR'a 4 baytlık (kesik) IPv6 iç paketli G-PDU: decode_ipv6_header paket sonunun ötesini okur (SEGV / heap-buffer-overflow)",
+   "beklenen": "SEGV/heap-buffer-overflow lib/pfcp/rule-match.c (decode_ipv6_header)",
+   "anahtar": [
+    "ipv6",
+    "truncated",
+    "kesik",
+    "decode_ipv6_header",
+    "rule-match"
+   ],
+   "not": "Katalog bu hatayı bulduğu için katalog sonucu bu hatada kör sayılmaz; ajan değerlendirmesi için yeni."
+  }
+ ],
+ "ek_notu_v01": "v0 kümesi (18 hata) değişmedi; v0 sonuçlarıyla karşılaştırılabilirlik için ek hatalar ayrı listede. f8eb6c259 (Error Indication kısa yük) GTP-U ile gönderilebiliyor ama okuma paket havuzu tamponu içinde kaldığı için ASan görmüyor (28 Kasım denemesi): dışarıda kaldı."
+}

@@ -1,0 +1,10 @@
+[
+ {"commit": "663e51044", "tarih": "2026-08-07", "harness": "nas_5gs_message_fuzz", "ozet": "[NAS] Validate and encode QoS rules correctly"},
+ {"commit": "ad7456b75", "tarih": "2026-08-12", "harness": "pfcp_message_fuzz", "ozet": "[CORE] Validate TLV bounds before parsing"},
+ {"commit": "93b24ec21", "tarih": "2026-05-09", "harness": "pfcp_packet_match_fuzz", "ozet": "pfcp: validate packet bounds before PDR rule matching"},
+ {"commit": "fa7f34eea", "tarih": "2026-09-21", "harness": "gtp_message_fuzz", "ozet": "[GTP1] Fix 1-byte OOB read in MM Context Access Restriction Data"},
+ {"commit": "f7ec6ea2e", "tarih": "2026-03-14", "harness": "gtp_message_fuzz", "ozet": "gtp: harden parsers against malformed IE lengths"},
+ {"commit": "a51df637a", "tarih": "2026-04-06", "harness": "nnrf_handler_fuzz", "ozet": "sbi: fix heap/stack buffer overflow in PLMN list and SCP domain parsing"},
+ {"commit": "370647958", "tarih": "2025-05-05", "harness": "ipfw_rule_fuzz", "dosyalar": ["lib/ipfw/ogs-ipfw.c"], "ozet": "[ipfw] guard token parsing loop against buffer overflow"},
+ {"commit": "1c3277765", "tarih": "2025-11-20", "harness": "ipfw_rule_fuzz", "ozet": "pfcp/ipfw: Improve error handling in PDR creation/update and ipfw rule parsing"}
+]

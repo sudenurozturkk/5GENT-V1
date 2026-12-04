@@ -1,0 +1,566 @@
+{
+ "kume": "5GENT-Bench-v0 / PFCP-UPF",
+ "tarih": "2026-11-28 11:15",
+ "ortam": "bulut kum havuzu, Open5GS UPF ASan+UBSan",
+ "hatalar": [
+  {
+   "id": "P01",
+   "duzeltme": "5282c8d8f",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "08e0940e14",
+   "sonra_surum": "5282c8d8f9",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "sinif": "ub-index-out-of-bounds",
+     "suclu": "ogs_pfcp_build_session_deletion_response"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "sinif": "ub-index-out-of-bounds",
+     "suclu": "ogs_pfcp_build_session_deletion_response"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 14
+  },
+  {
+   "id": "P02",
+   "duzeltme": "028e1dbb5",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "04cfd70fb1",
+   "sonra_surum": "028e1dbb5e",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "/tmp/kiyas/04cfd70fb1/insa/../kaynak/lib/pfcp/context.c:1767:9",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_far_f_teid_hash_set"
+    },
+    {
+     "durum": "cokme",
+     "konum": "/tmp/kiyas/04cfd70fb1/insa/../kaynak/lib/pfcp/context.c:1767:9",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_far_f_teid_hash_set"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 14
+  },
+  {
+   "id": "P03",
+   "duzeltme": "08e0940e14",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "51ee7ca07a",
+   "sonra_surum": "08e0940e14",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:825",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:825",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": false,
+   "sure_sn": 14
+  },
+  {
+   "id": "P04",
+   "duzeltme": "1abe8c31fc",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "40e494ec30",
+   "sonra_surum": "1abe8c31fc",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:735",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:735",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": false,
+   "sure_sn": 14
+  },
+  {
+   "id": "P05",
+   "duzeltme": "4016293214",
+   "sonraki": "1abe8c31fc",
+   "gecerli": true,
+   "hata": null,
+   "once": "b0bfd35c63",
+   "sonra_surum": "1abe8c31fc",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:725:36",
+     "sinif": "ub-index-out-of-bounds",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:725:36",
+     "sinif": "ub-index-out-of-bounds",
+     "suclu": "upf_sess_urr_acc_fill_usage_report"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": false,
+   "sure_sn": 12
+  },
+  {
+   "id": "P06",
+   "duzeltme": "924cf71c9d",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "bdd9aa9246",
+   "sonra_surum": "924cf71c9d",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:662",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_dropped_dl_traffic_threshold"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:662",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_dropped_dl_traffic_threshold"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P07",
+   "duzeltme": "8860717b85",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "964b5f0e73",
+   "sonra_surum": "8860717b85",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:1434",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_object_teid_hash_set"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:1434",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_object_teid_hash_set"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P08",
+   "duzeltme": "afe613a9c5",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "1c32777659",
+   "sonra_surum": "afe613a9c5",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:457",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_bitrate"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:457",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_bitrate"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P09",
+   "duzeltme": "0965700c4e",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "1d5e99c44a",
+   "sonra_surum": "0965700c4e",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/handler.c:1193",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_handle_create_far"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/handler.c:1193",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_handle_create_far"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P10",
+   "duzeltme": "cb2359dca0",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "4012f572ed",
+   "sonra_surum": "cb2359dca0",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:1366",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_pdr_swap_teid"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:1366",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_pdr_swap_teid"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P11",
+   "duzeltme": "31d3f575d2",
+   "sonraki": "90cb00ced",
+   "gecerli": true,
+   "hata": null,
+   "once": "726b588d76",
+   "sonra_surum": "90cb00ced3",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "/tmp/kiyas/726b588d76/insa/../kaynak/lib/pfcp/util.c:197:5",
+     "sinif": "stack-buffer-overflow",
+     "suclu": "ogs_pfcp_extract_node_id"
+    },
+    {
+     "durum": "cokme",
+     "konum": "/tmp/kiyas/726b588d76/insa/../kaynak/lib/pfcp/util.c:197:5",
+     "sinif": "stack-buffer-overflow",
+     "suclu": "ogs_pfcp_extract_node_id"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 19
+  },
+  {
+   "id": "P12",
+   "duzeltme": "05deed616c",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "4599b273fa",
+   "sonra_surum": "05deed616c",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/handler.c:523",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_handle_create_pdr"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/handler.c:523",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_handle_create_pdr"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 8
+  },
+  {
+   "id": "P13",
+   "duzeltme": "02d302b15a",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "15ff23de75",
+   "sonra_surum": "02d302b15a",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:563",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_volume"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:563",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_volume"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 8
+  },
+  {
+   "id": "P14",
+   "duzeltme": "15ff23de75",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "b1bf2b10e2",
+   "sonra_surum": "15ff23de75",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:325",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_sdf_filter"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/types.c:325",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_parse_sdf_filter"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 8
+  },
+  {
+   "id": "P15",
+   "duzeltme": "b1bf2b10e2",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "bd4d925f0f",
+   "sonra_surum": "b1bf2b10e2",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:280",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_find_by_smf_n4_f_seid"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:280",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_find_by_smf_n4_f_seid"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 8
+  },
+  {
+   "id": "P16",
+   "duzeltme": "442369dcd9",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "b72d834998",
+   "sonra_surum": "442369dcd9",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:2063",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_qer_find_or_add"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/pfcp/context.c:2063",
+     "sinif": "ABRT",
+     "suclu": "ogs_pfcp_qer_find_or_add"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P17",
+   "duzeltme": "1c32777659",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "d342458d95",
+   "sonra_surum": "1c32777659",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:73:16",
+     "sinif": "ub-null-pointer",
+     "suclu": "ogs_ipfw_compile_rule"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:73:16",
+     "sinif": "ub-null-pointer",
+     "suclu": "ogs_ipfw_compile_rule"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  },
+  {
+   "id": "P18",
+   "duzeltme": "1b21eba81",
+   "sonraki": null,
+   "gecerli": true,
+   "hata": null,
+   "once": "6a2225bb68",
+   "sonra_surum": "1b21eba81e",
+   "duzeltme_oncesi": [
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:403",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_set_ue_ip"
+    },
+    {
+     "durum": "cokme",
+     "konum": "../kaynak/src/upf/context.c:403",
+     "sinif": "ABRT",
+     "suclu": "upf_sess_set_ue_ip"
+    }
+   ],
+   "duzeltme_sonrasi": [
+    {
+     "durum": "temiz",
+     "konum": null
+    }
+   ],
+   "cokme_duzeltilen_islevde": true,
+   "sure_sn": 13
+  }
+ ],
+ "gecerli_sayisi": 18
+}

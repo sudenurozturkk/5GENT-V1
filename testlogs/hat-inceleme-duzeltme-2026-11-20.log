@@ -1,0 +1,21 @@
+5GENT hat — A1/D1 + B1/D3 (+C2) düzeltme sonrası koşum (20 Kasım 2026, gözetimli)
+clang+ASan runtime yok (izin reddi) -> derleme-bağımlı adımlar ATLANDI; saf-mantık koşuldu.
+======================================================================
+
+### test_hat.py
+  [GECTI] kutuphane cercevesi -> yukari-bildir (gercek-aday DEGIL)
+  [GECTI] libFuzzer deadly signal (abort) -> cokme (A1 duzeltmesi)
+==> GECEN: 27  KALAN: 0
+
+### test_open5gs_fuzz.py
+==> GECEN: 7  KALAN: 0
+
+### test_durumlu.py
+  [GECTI] mutasyon_kampanyasi deterministik (ayni tohumla=ayni sonuc)
+==== SONUÇ: 15 geçti, 0 kaldı, 1 atlandı ====
+
+### test_harness_ajani.py
+==== SONUÇ: 9 geçti, 0 kaldı ====
+
+### test_model_saglayici.py
+==== SONUC: 19 gecti, 0 kaldi ====

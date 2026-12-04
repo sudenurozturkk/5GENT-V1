@@ -1,0 +1,28 @@
+[
+ {
+  "commit": "663e51044",
+  "tarih": "2026-08-07",
+  "harness": "nas_5gs_message_fuzz",
+  "ozet": "[NAS] Validate and encode QoS rules correctly",
+  "durum": "bulundu",
+  "sure_sn": 40,
+  "hata_sinifi": "use-after-poison",
+  "kategori": "bellek-guvenligi",
+  "suclu_cerceve": "parse_qos_rules_packet_filter_list",
+  "kaynak_konum": "lib/nas/5gs/types.c:878:9",
+  "degisen": [
+   "lib/nas/5gs/types.c"
+  ]
+ },
+ {
+  "commit": "fa7f34eea",
+  "tarih": "2026-09-21",
+  "harness": "gtp_message_fuzz",
+  "ozet": "[GTP1] Fix 1-byte OOB read in MM Context Access Restriction Data",
+  "durum": "bulunamadi",
+  "sure_sn": 480,
+  "degisen": [
+   "lib/gtp/v1/types.c"
+  ]
+ }
+]

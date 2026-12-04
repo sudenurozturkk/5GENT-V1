@@ -1,0 +1,11 @@
+logger:
+  file:
+    path: /work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/nrf.log
+  level: debug
+nrf:
+  serving:
+    - plmn_id: { mcc: 999, mnc: 70 }
+  sbi:
+    server:
+      - address: 127.0.0.10
+        port: 7777

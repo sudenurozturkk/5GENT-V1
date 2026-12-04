@@ -1,0 +1,218 @@
+diff --git a/lib/core/ogs-socket.c b/lib/core/ogs-socket.c
+index c0d5c1af8..aa8cfec56 100644
+--- a/lib/core/ogs-socket.c
++++ b/lib/core/ogs-socket.c
+@@ -87,10 +87,9 @@ ogs_sock_t *ogs_sock_socket(int family, int type, int protocol)
+     sock->family = family;
+     sock->fd = socket(sock->family, type, protocol);
+     if (sock->fd < 0) {
+-        ogs_sock_destroy(sock);
+-        
+         ogs_log_message(OGS_LOG_ERROR, ogs_socket_errno,
+-            "socket create(%d:%d:%d) failed", sock->family, type, protocol);
++            "socket create(%d:%d:%d) failed", family, type, protocol);
++        ogs_sock_destroy(sock);
+         return NULL;
+     }
+ 
+diff --git a/lib/pfcp/context.c b/lib/pfcp/context.c
+index f2d75ba57..0c99b2b5f 100644
+--- a/lib/pfcp/context.c
++++ b/lib/pfcp/context.c
+@@ -2146,10 +2146,27 @@ ogs_pfcp_far_t *ogs_pfcp_far_find_by_pfcp_session_report(
+     remote_f_teid = error_indication_report->remote_f_teid.data;
+     ogs_assert(remote_f_teid);
+ 
++    /* Flags (1) + TEID (4) must be present before reading them */
++    if (error_indication_report->remote_f_teid.len < 5) {
++        ogs_error("Invalid Remote F-TEID length [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
++    }
++
+     teid = be32toh(remote_f_teid->teid);
+     if (remote_f_teid->ipv4 && remote_f_teid->ipv6) {
+         ogs_error("User plane should not set both IPv4 and IPv6");
+         return NULL;
++    } else if (remote_f_teid->ipv4 &&
++            error_indication_report->remote_f_teid.len < 5 + OGS_IPV4_LEN) {
++        ogs_error("Remote F-TEID too short for IPv4 [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
++    } else if (remote_f_teid->ipv6 &&
++            error_indication_report->remote_f_teid.len < 5 + OGS_IPV6_LEN) {
++        ogs_error("Remote F-TEID too short for IPv6 [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
+     } else if (remote_f_teid->ipv4) {
+         len = OGS_IPV4_LEN;
+         memcpy(addr, &remote_f_teid->addr, len);
+diff --git a/lib/proto/types.c b/lib/proto/types.c
+index e5807c36e..0ad90a368 100644
+--- a/lib/proto/types.c
++++ b/lib/proto/types.c
+@@ -719,9 +719,14 @@ int ogs_fqdn_parse(char *dst, const char *src, int length)
+ 
+     while (i+1 <= length) {
+         len = src[i++];
+-        if ((j + len + 1) > length) {
+-            ogs_error("Invalid FQDN encoding[j:%d+len:%d] + 1 > length[%d]",
+-                    j, len, length);
++        /*
++         * Check the INPUT offset as well: near the end of the input the '.'
++         * separator is not written, so j can lag behind i and j + len + 1
++         * alone does not bound the read of src[i..i+len).
++         */
++        if ((j + len + 1) > length || (i + len) > length) {
++            ogs_error("Invalid FQDN encoding[i:%d j:%d+len:%d] > length[%d]",
++                    i, j, len, length);
+             ogs_log_hexdump(OGS_LOG_ERROR, (unsigned char *)src, length);
+             return -EINVAL;
+         }
+diff --git a/src/nssf/nssf-sm.c b/src/nssf/nssf-sm.c
+index e0a3a3f3e..8bd348512 100644
+--- a/src/nssf/nssf-sm.c
++++ b/src/nssf/nssf-sm.c
+@@ -51,6 +51,7 @@ void nssf_state_operational(ogs_fsm_t *s, nssf_event_t *e)
+ 
+     ogs_pool_id_t sbi_object_id = OGS_INVALID_POOL_ID;
+     ogs_sbi_xact_t *sbi_xact = NULL;
++    ogs_pool_id_t assoc_stream_id = 0;
+     ogs_pool_id_t sbi_xact_id = OGS_INVALID_POOL_ID;
+ 
+     ogs_sbi_nf_instance_t *nf_instance = NULL;
+@@ -444,7 +445,8 @@ void nssf_state_operational(ogs_fsm_t *s, nssf_event_t *e)
+ 
+             ogs_assert(sbi_xact->assoc_stream_id >= OGS_MIN_POOL_ID &&
+                     sbi_xact->assoc_stream_id <= OGS_MAX_POOL_ID);
+-            stream = ogs_sbi_stream_find_by_id(sbi_xact->assoc_stream_id);
++            assoc_stream_id = sbi_xact->assoc_stream_id;
++            stream = ogs_sbi_stream_find_by_id(assoc_stream_id);
+ 
+             ogs_sbi_xact_remove(sbi_xact);
+ 
+@@ -452,7 +454,7 @@ void nssf_state_operational(ogs_fsm_t *s, nssf_event_t *e)
+ 
+             if (!stream) {
+                 ogs_error("STREAM has alreadt been removed [%d]",
+-                        sbi_xact->assoc_stream_id);
++                        assoc_stream_id);
+                 break;
+             }
+             ogs_assert(true ==
+diff --git a/src/pcf/pcf-sm.c b/src/pcf/pcf-sm.c
+index 2510d5d27..067c3ab84 100644
+--- a/src/pcf/pcf-sm.c
++++ b/src/pcf/pcf-sm.c
+@@ -50,6 +50,7 @@ void pcf_state_operational(ogs_fsm_t *s, pcf_event_t *e)
+ 
+     ogs_sbi_object_t *sbi_object = NULL;
+     ogs_sbi_xact_t *sbi_xact = NULL;
++    ogs_pool_id_t assoc_stream_id = 0, sbi_object_id = 0;
+     ogs_pool_id_t sbi_xact_id = OGS_INVALID_POOL_ID;
+ 
+     int service_name_id = OpenAPI_service_name_NULL;
+@@ -829,6 +830,8 @@ void pcf_state_operational(ogs_fsm_t *s, pcf_event_t *e)
+             stream = ogs_sbi_stream_find_by_id(sbi_xact->assoc_stream_id);
+ 
+             service_name = sbi_xact->service_name;
++            sbi_object_id = sbi_xact->sbi_object_id;
++            assoc_stream_id = sbi_xact->assoc_stream_id;
+ 
+             ogs_sbi_xact_remove(sbi_xact);
+ 
+@@ -837,7 +840,7 @@ void pcf_state_operational(ogs_fsm_t *s, pcf_event_t *e)
+ 
+             switch(sbi_object->type) {
+             case OGS_SBI_OBJ_UE_TYPE:
+-                pcf_ue_am_id = sbi_xact->sbi_object_id;
++                pcf_ue_am_id = sbi_object_id;
+                 ogs_assert(pcf_ue_am_id >= OGS_MIN_POOL_ID &&
+                         pcf_ue_am_id <= OGS_MAX_POOL_ID);
+ 
+@@ -850,7 +853,7 @@ void pcf_state_operational(ogs_fsm_t *s, pcf_event_t *e)
+                 break;
+ 
+             case OGS_SBI_OBJ_SESS_TYPE:
+-                sess_id = sbi_xact->sbi_object_id;
++                sess_id = sbi_object_id;
+                 ogs_assert(sess_id >= OGS_MIN_POOL_ID &&
+                         sess_id <= OGS_MAX_POOL_ID);
+ 
+@@ -873,7 +876,7 @@ void pcf_state_operational(ogs_fsm_t *s, pcf_event_t *e)
+ 
+             if (!stream) {
+                 ogs_error("STREAM has already been removed [%d]",
+-                        sbi_xact->assoc_stream_id);
++                        assoc_stream_id);
+                 break;
+             }
+             ogs_assert(true ==
+diff --git a/src/udm/udm-sm.c b/src/udm/udm-sm.c
+index 39c385862..95bad1f5e 100644
+--- a/src/udm/udm-sm.c
++++ b/src/udm/udm-sm.c
+@@ -52,6 +52,7 @@ void udm_state_operational(ogs_fsm_t *s, udm_event_t *e)
+     ogs_sbi_response_t *response = NULL;
+     ogs_sbi_message_t message;
+     ogs_sbi_xact_t *sbi_xact = NULL;
++    ogs_pool_id_t assoc_stream_id = 0;
+     ogs_pool_id_t sbi_xact_id = OGS_INVALID_POOL_ID;
+ 
+     udm_ue_t *udm_ue = NULL;
+@@ -708,7 +709,8 @@ void udm_state_operational(ogs_fsm_t *s, udm_event_t *e)
+ 
+             ogs_assert(sbi_xact->assoc_stream_id >= OGS_MIN_POOL_ID &&
+                     sbi_xact->assoc_stream_id <= OGS_MAX_POOL_ID);
+-            stream = ogs_sbi_stream_find_by_id(sbi_xact->assoc_stream_id);
++            assoc_stream_id = sbi_xact->assoc_stream_id;
++            stream = ogs_sbi_stream_find_by_id(assoc_stream_id);
+ 
+             ogs_sbi_xact_remove(sbi_xact);
+ 
+@@ -716,7 +718,7 @@ void udm_state_operational(ogs_fsm_t *s, udm_event_t *e)
+ 
+             if (!stream) {
+                 ogs_error("STREAM has already been removed [%d]",
+-                        sbi_xact->assoc_stream_id);
++                        assoc_stream_id);
+                 break;
+             }
+             ogs_assert(true ==
+diff --git a/src/upf/context.c b/src/upf/context.c
+index 3e61f3134..3559b6c13 100644
+--- a/src/upf/context.c
++++ b/src/upf/context.c
+@@ -595,7 +595,7 @@ static void free_framed_route_from_trie(ogs_ipsubnet_t *route)
+         to_free_tries[i] = trie;
+ 
+         if (i == nbits ||
+-            ((1 << bit) & be32toh(route->mask[part])) == 0) {
++            ((1u << bit) & be32toh(route->mask[part])) == 0) {
+             (*trie)->sess = NULL;
+             if ((*trie)->left || (*trie)->right)
+                 free_from = i + 1;
+@@ -603,7 +603,7 @@ static void free_framed_route_from_trie(ogs_ipsubnet_t *route)
+             break;
+         }
+ 
+-        if ((1 << bit) & be32toh(route->sub[part])) {
++        if ((1u << bit) & be32toh(route->sub[part])) {
+             if ((*trie)->left || (*trie)->sess)
+                 free_from = i + 1;
+             trie = &(*trie)->right;
+@@ -638,12 +638,12 @@ static void add_framed_route_to_trie(ogs_ipsubnet_t *route, upf_sess_t *sess)
+             *trie = ogs_calloc(1, sizeof(**trie));
+ 
+         if (i == nbits ||
+-            ((1 << bit) & be32toh(route->mask[part])) == 0) {
++            ((1u << bit) & be32toh(route->mask[part])) == 0) {
+             (*trie)->sess = sess;
+             break;
+         }
+ 
+-        if ((1 << bit) & be32toh(route->sub[part])) {
++        if ((1u << bit) & be32toh(route->sub[part])) {
+             trie = &(*trie)->right;
+         } else {
+             trie = &(*trie)->left;

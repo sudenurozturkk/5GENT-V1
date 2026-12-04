@@ -1,0 +1,1570 @@
+Open5GS daemon v2.8.0
+
+[32m11/23 17:21:45.941[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/nrf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/23 17:21:45.941[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/nrf.log' (../lib/app/ogs-init.c:147)
+[32m11/23 17:21:45.941[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[32m11/23 17:21:45.943[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:45.943[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nnrf-nfm] (../lib/sbi/context.c:2030)
+[32m11/23 17:21:45.943[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nnrf-disc] (../lib/sbi/context.c:2030)
+[32m11/23 17:21:45.943[0m: [[33msock[0m] [1;37mDEBUG[0m: socket create(2:1:6) (../lib/core/ogs-socket.c:97)
+[32m11/23 17:21:45.943[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on TCP_NODELAY (../lib/core/ogs-sockopt.c:139)
+[32m11/23 17:21:45.943[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on SO_REUSEADDR (../lib/core/ogs-sockopt.c:120)
+[32m11/23 17:21:45.944[0m: [[33msock[0m] [1;37mDEBUG[0m: socket bind 127.0.0.10:7777 (../lib/core/ogs-socket.c:122)
+[32m11/23 17:21:45.944[0m: [[33msock[0m] [1;37mDEBUG[0m: tcp_server() [127.0.0.10]:7777 (../lib/core/ogs-tcp.c:61)
+[32m11/23 17:21:45.944[0m: [[33msbi[0m] [1;32mINFO[0m: nghttp2_server() [http://127.0.0.10]:7777 (../lib/sbi/nghttp2-server.c:460)
+[32m11/23 17:21:45.944[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] thread started (../lib/core/ogs-thread.c:104)
+[32m11/23 17:21:45.944[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] worker signal (../lib/core/ogs-thread.c:66)
+[32m11/23 17:21:45.944[0m: [[33mapp[0m] [1;32mINFO[0m: NRF initialize...done (../src/nrf/app.c:31)
+[32m11/23 17:21:45.944[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_initial(): INIT (../src/nrf/nrf-sm.c:25)
+[32m11/23 17:21:45.944[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): ENTRY (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x0) [NO-ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: MAX_CONCURRENT_STREAMS = 16384 (../lib/sbi/nghttp2-server.c:1352)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: ENABLE_PUSH = false (../lib/sbi/nghttp2-server.c:1354)
+0000: 00000c04 00000000 00000300 00400000   .............@..
+0010: 06000100 00                           .....
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [1] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PUT] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 788 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","nfType":"AMF","nfStatus":"REGISTERED","ipv4Addresses":["127.0.0.5"],"allowedNfTypes":["SCP","SMF","AMF"],"priority":0,"capacity":100,"load":0,"amfInfo":{"amfSetId":"001","amfRegionId":"02","guamiList":[{"plmnId":{"mcc":"999","mnc":"70"},"amfId":"020040"}],"taiList":[{"plmnId":{"mcc":"999","mnc":"70"},"tac":"000001"}]},"nfServiceList":{"37c5f7fa-e749-41f1-82b6-9d608f584606":{"serviceInstanceId":"37c5f7fa-e749-41f1-82b6-9d608f584606","serviceName":"namf-comm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.5","port":7777}],"allowedNfTypes":["SMF","AMF"],"priority":0,"capacity":100,"load":0}},"nfProfileChangesSupportInd":true} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.956[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x1) [ACK] (../lib/sbi/nghttp2-server.c:1342)
+0000: 00000004 01000000 00                  .........
+[32m11/23 17:21:47.956[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NULL] NFInstance added with Ref [(null)] (../lib/sbi/context.c:1272)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_initial(): ENTRY (../src/nrf/nf-sm.c:55)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): ENTRY (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:47.957[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:80 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.957[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_instance_find_client: ogs_sbi_client_add() (../lib/sbi/context.c:2092)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;32mINFO[0m: [AMF] NFInstance associated [37c5bd12-e749-41f1-82b6-9d608f584606] (../lib/sbi/context.c:2518)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2520)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:80] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_service_associate_client: ogs_sbi_client_add() (../lib/sbi/context.c:2140)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;32mINFO[0m: [namf-comm] NFService associated [37c5f7fa-e749-41f1-82b6-9d608f584606] (../lib/sbi/context.c:2157)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2158)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 179 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","nfType":"AMF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"nfProfileChangesInd":true} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.957[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [1] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): EXIT (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): ENTRY (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:47.957[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c5bd12-e749-41f1-82b6-9d608f584606] NF registered [Heartbeat:10s] (../src/nrf/nf-sm.c:210)
+0000: 00006c01 04000000 01488210 03768bd5   ..l......H...v..
+0010: 596a6f16 e53b8977 97076196 d07abe94   Yjo..;.w..a..z..
+0020: 132a693f 75040138 a05ab820 dc69d531   .*i?u..8.Z. .i.1
+0030: 68df0f0d 03313739 0f1fad62 aaac956a   h....179...b...j
+0040: a5a58ee1 62a95635 4848ea21 50c32e91   ....b.V5HH.!P...
+0050: b8e40896 2bad3eb3 41942b3c 28dc59f9   ....+.>.A.+<(.Y.
+0060: 1c03d2b6 f34e01cf 5f8b1d75 d0620d26   .....N.._..u.b.&
+0070: 3d4c7441 ea                           =LtA.
+0000: 0000b300 01000000 017b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223337 63356264   tanceId":"37c5bd
+0020: 31322d65 3734392d 34316631 2d383262   12-e749-41f1-82b
+0030: 362d3964 36303866 35383436 3036222c   6-9d608f584606",
+0040: 226e6654 79706522 3a22414d 46222c22   "nfType":"AMF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226e66 50726f66 696c6543 68616e67   ,"nfProfileChang
+00b0: 6573496e 64223a74 7275657d            esInd":true}
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [3] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 210 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"nfType":"SEPP"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.959[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 3 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [3] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6ad12-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.959286+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 319 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"nfType":"SEPP"},"subscriptionId":"37c6ad12-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.959286+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [3] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [5] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 221 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nausf-auth"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [7] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 220 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nudm-uecm"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [9] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 219 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nudm-sdm"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [11] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 233 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"npcf-am-policy-control"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [13] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 226 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nsmf-pdusession"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [15] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 228 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nnssf-nsselection"},"reqNfType":"AMF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [17] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances (../lib/sbi/nghttp2-server.c:1301)
+0000: 00004a01 04000000 03c1c0bf 0f0d0333   ..J............3
+0010: 31390f1f bd9d29ae e30c044e ae05c0b8   19....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23839 02258aeb   ..a.I.R.e.89.%..
+0040: 4facd065 0ac30364 59c8c2f8 de79f0c9   O..e...dY....y..
+0050: 207fbe                                 ..
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.959[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 4 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [4] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6c3ec-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.959837+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 330 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nausf-auth"},"subscriptionId":"37c6c3ec-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.959837+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.959[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [5] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.959[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 5 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [5] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.959[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6c9fa-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.959982+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 329 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nudm-uecm"},"subscriptionId":"37c6c9fa-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.959982+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [7] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.960[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 6 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [6] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6cdf6-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.960083+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 328 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nudm-sdm"},"subscriptionId":"37c6cdf6-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.960083+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [9] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.960[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 7 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [7] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6d21a-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.960187+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 342 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"npcf-am-policy-control"},"subscriptionId":"37c6d21a-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.960187+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [11] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.960[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 8 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [8] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6d60c-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.960291+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 335 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nsmf-pdusession"},"subscriptionId":"37c6d60c-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.960291+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [13] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.960[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 9 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [9] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c6dbb6-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:47.960439+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 337 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","subscrCond":{"serviceName":"nnssf-nsselection"},"subscriptionId":"37c6dbb6-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:47.960439+03:00","reqNfType":"AMF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [15] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.960[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 298 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"_links":{"item":[{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606"}],"self":{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances"},"totalItemCount":2}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.960[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [17] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00013f00 01000000 037b226e 66537461   ..?......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 226e6654 79706522 3a225345 5050227d   "nfType":"SEPP"}
+00b0: 2c227375 62736372 69707469 6f6e4964   ,"subscriptionId
+00c0: 223a2233 37633661 6431322d 65373439   ":"37c6ad12-e749
+00d0: 2d343166 312d6130 35632d36 62313961   -41f1-a05c-6b19a
+00e0: 38383931 64643122 2c227661 6c696469   8891dd1","validi
+00f0: 74795469 6d65223a 22323032 362d3131   tyTime":"2026-11
+0100: 2d323454 31373a32 313a3437 2e393539   -24T17:21:47.959
+0110: 3238362b 30333a30 30222c22 7265714e   286+03:00","reqN
+0120: 66547970 65223a22 414d4622 2c226e72   fType":"AMF","nr
+0130: 66537570 706f7274 65644665 61747572   fSupportedFeatur
+0140: 6573223a 2231227d                     es":"1"}
+0000: 00004a01 04000000 05c1c0bf 0f0d0333   ..J............3
+0010: 33300f1f bd9d29ae e30c044e ae05c0b8   30....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23846 4a458aeb   ..a.I.R.e.8FJE..
+0040: 4facd065 0ac30364 59c8c2f8 de79f0c9   O..e...dY....y..
+0050: 207fbe                                 ..
+0000: 00014a00 01000000 057b226e 66537461   ..J......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 61757366 2d617574 68227d2c 22737562   ausf-auth"},"sub
+00c0: 73637269 7074696f 6e496422 3a223337   scriptionId":"37
+00d0: 63366333 65632d65 3734392d 34316631   c6c3ec-e749-41f1
+00e0: 2d613035 632d3662 31396138 38393164   -a05c-6b19a8891d
+00f0: 6431222c 2276616c 69646974 7954696d   d1","validityTim
+0100: 65223a22 32303236 2d31312d 32345431   e":"2026-11-24T1
+0110: 373a3231 3a34372e 39353938 33372b30   7:21:47.959837+0
+0120: 333a3030 222c2272 65714e66 54797065   3:00","reqNfType
+0130: 223a2241 4d46222c 226e7266 53757070   ":"AMF","nrfSupp
+0140: 6f727465 64466561 74757265 73223a22   ortedFeatures":"
+0150: 31227d                                1"}
+0000: 00004a01 04000000 07c1c0bf 0f0d0333   ..J............3
+0010: 32390f1f bd9d29ae e30c044e ae05c0b8   29....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23847 e51ac575   ..a.I.R.e.8G...u
+0040: a7d66832 856181b2 2ce4617c 6f3cf864   ..h2.a..,.a|o<.d
+0050: 903fbe                                .?.
+0000: 00014900 01000000 077b226e 66537461   ..I......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 75646d2d 7565636d 227d2c22 73756273   udm-uecm"},"subs
+00c0: 63726970 74696f6e 4964223a 22333763   criptionId":"37c
+00d0: 36633966 612d6537 34392d34 3166312d   6c9fa-e749-41f1-
+00e0: 61303563 2d366231 39613838 39316464   a05c-6b19a8891dd
+00f0: 31222c22 76616c69 64697479 54696d65   1","validityTime
+0100: 223a2232 3032362d 31312d32 34543137   ":"2026-11-24T17
+0110: 3a32313a 34372e39 35393938 322b3033   :21:47.959982+03
+0120: 3a303022 2c227265 714e6654 79706522   :00","reqNfType"
+0130: 3a22414d 46222c22 6e726653 7570706f   :"AMF","nrfSuppo
+0140: 72746564 46656174 75726573 223a2231   rtedFeatures":"1
+0150: 227d                                  "}
+0000: 00004a01 04000000 09c1c0bf 0f0d0333   ..J............3
+0010: 32380f1f bd9d29ae e30c044e ae05c0b8   28....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23849 257162ba   ..a.I.R.e.8I%qb.
+0040: d3eb3419 42b0c0d9 167230be 379e7c32   ..4.B....r0.7.|2
+0050: 481fbe                                H..
+0000: 00014800 01000000 097b226e 66537461   ..H......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 75646d2d 73646d22 7d2c2273 75627363   udm-sdm"},"subsc
+00c0: 72697074 696f6e49 64223a22 33376336   riptionId":"37c6
+00d0: 63646636 2d653734 392d3431 66312d61   cdf6-e749-41f1-a
+00e0: 3035632d 36623139 61383839 31646431   05c-6b19a8891dd1
+00f0: 222c2276 616c6964 69747954 696d6522   ","validityTime"
+0100: 3a223230 32362d31 312d3234 5431373a   :"2026-11-24T17:
+0110: 32313a34 372e3936 30303833 2b30333a   21:47.960083+03:
+0120: 3030222c 22726571 4e665479 7065223a   00","reqNfType":
+0130: 22414d46 222c226e 72665375 70706f72   "AMF","nrfSuppor
+0140: 74656446 65617475 72657322 3a223122   tedFeatures":"1"
+0150: 7d                                    }
+0000: 00004a01 04000000 0bc1c0bf 0f0d0333   ..J............3
+0010: 34320f1f bd9d29ae e30c044e ae05c0b8   42....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23920 82358aeb   ..a.I.R.e.9 .5..
+0040: 4facd065 0ac30364 59c8c2f8 de79f0c9   O..e...dY....y..
+0050: 207fbe                                 ..
+0000: 00015600 01000000 0b7b226e 66537461   ..V......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 7063662d 616d2d70 6f6c6963 792d636f   pcf-am-policy-co
+00c0: 6e74726f 6c227d2c 22737562 73637269   ntrol"},"subscri
+00d0: 7074696f 6e496422 3a223337 63366432   ptionId":"37c6d2
+00e0: 31612d65 3734392d 34316631 2d613035   1a-e749-41f1-a05
+00f0: 632d3662 31396138 38393164 6431222c   c-6b19a8891dd1",
+0100: 2276616c 69646974 7954696d 65223a22   "validityTime":"
+0110: 32303236 2d31312d 32345431 373a3231   2026-11-24T17:21
+0120: 3a34372e 39363031 38372b30 333a3030   :47.960187+03:00
+0130: 222c2272 65714e66 54797065 223a2241   ","reqNfType":"A
+0140: 4d46222c 226e7266 53757070 6f727465   MF","nrfSupporte
+0150: 64466561 74757265 73223a22 31227d     dFeatures":"1"}
+0000: 00004a01 04000000 0dc1c0bf 0f0d0333   ..J............3
+0010: 33350f1f bd9d29ae e30c044e ae05c0b8   35....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23923 8022c575   ..a.I.R.e.9#.".u
+0040: a7d66832 856181b2 2ce4617c 6f3cf864   ..h2.a..,.a|o<.d
+0050: 903fbe                                .?.
+0000: 00014f00 01000000 0d7b226e 66537461   ..O......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 736d662d 70647573 65737369 6f6e227d   smf-pdusession"}
+00c0: 2c227375 62736372 69707469 6f6e4964   ,"subscriptionId
+00d0: 223a2233 37633664 3630632d 65373439   ":"37c6d60c-e749
+00e0: 2d343166 312d6130 35632d36 62313961   -41f1-a05c-6b19a
+00f0: 38383931 64643122 2c227661 6c696469   8891dd1","validi
+0100: 74795469 6d65223a 22323032 362d3131   tyTime":"2026-11
+0110: 2d323454 31373a32 313a3437 2e393630   -24T17:21:47.960
+0120: 3239312b 30333a30 30222c22 7265714e   291+03:00","reqN
+0130: 66547970 65223a22 414d4622 2c226e72   fType":"AMF","nr
+0140: 66537570 706f7274 65644665 61747572   fSupportedFeatur
+0150: 6573223a 2231227d                     es":"1"}
+0000: 00004a01 04000000 0fc1c0bf 0f0d0333   ..J............3
+0010: 33370f1f bd9d29ae e30c044e ae05c0b8   37....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d23924 71b8b15d   ..a.I.R.e.9$q..]
+0040: 69f59a0c a158606c 8b39185f 1bcf3e19   i....X`l.9._..>.
+0050: 240fbe                                $..
+0000: 00015100 01000000 0f7b226e 66537461   ..Q......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 353a3737 37372f6e 6e72662d   0.0.5:7777/nnrf-
+0040: 6e666d2f 76312f6e 662d7374 61747573   nfm/v1/nf-status
+0050: 2d6e6f74 69667922 2c227265 714e6649   -notify","reqNfI
+0060: 6e737461 6e636549 64223a22 33376335   nstanceId":"37c5
+0070: 62643132 2d653734 392d3431 66312d38   bd12-e749-41f1-8
+0080: 3262362d 39643630 38663538 34363036   2b6-9d608f584606
+0090: 222c2273 75627363 72436f6e 64223a7b   ","subscrCond":{
+00a0: 22736572 76696365 4e616d65 223a226e   "serviceName":"n
+00b0: 6e737366 2d6e7373 656c6563 74696f6e   nssf-nsselection
+00c0: 227d2c22 73756273 63726970 74696f6e   "},"subscription
+00d0: 4964223a 22333763 36646262 362d6537   Id":"37c6dbb6-e7
+00e0: 34392d34 3166312d 61303563 2d366231   49-41f1-a05c-6b1
+00f0: 39613838 39316464 31222c22 76616c69   9a8891dd1","vali
+0100: 64697479 54696d65 223a2232 3032362d   dityTime":"2026-
+0110: 31312d32 34543137 3a32313a 34372e39   11-24T17:21:47.9
+0120: 36303433 392b3033 3a303022 2c227265   60439+03:00","re
+0130: 714e6654 79706522 3a22414d 46222c22   qNfType":"AMF","
+0140: 6e726653 7570706f 72746564 46656174   nrfSupportedFeat
+0150: 75726573 223a2231 227d                ures":"1"}
+0000: 00001d01 04000000 1188c0bf 0f0d0332   ...............2
+0010: 39385f92 1d75d062 0d263d4c 333575e3   98_..u.b.&=L35u.
+0020: 1d1fefa2 0f57                         .....W
+0000: 00012a00 01000000 117b225f 6c696e6b   ..*......{"_link
+0010: 73223a7b 22697465 6d223a5b 7b226872   s":{"item":[{"hr
+0020: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0030: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0050: 6e636573 2f333639 33316338 632d6537   nces/36931c8c-e7
+0060: 34392d34 3166312d 61303563 2d366231   49-41f1-a05c-6b1
+0070: 39613838 39316464 31227d2c 7b226872   9a8891dd1"},{"hr
+0080: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0090: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+00a0: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+00b0: 6e636573 2f333763 35626431 322d6537   nces/37c5bd12-e7
+00c0: 34392d34 3166312d 38326236 2d396436   49-41f1-82b6-9d6
+00d0: 30386635 38343630 36227d5d 2c227365   08f584606"}],"se
+00e0: 6c66223a 7b226872 6566223a 22687474   lf":{"href":"htt
+00f0: 703a2f2f 3132372e 302e302e 31303a37   p://127.0.0.10:7
+0100: 3737372f 6e6e7266 2d6e666d 2f76312f   777/nnrf-nfm/v1/
+0110: 6e662d69 6e737461 6e636573 227d2c22   nf-instances"},"
+0120: 746f7461 6c497465 6d436f75 6e74223a   totalItemCount":
+0130: 327d7d                                2}}
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [19] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:47.962[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 897 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"36931c8c-e749-41f1-a05c-6b19a8891dd1","nfType":"NRF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.10"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"369327e0-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"369327e0-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-nfm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0},"36932966-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"36932966-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-disc","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [19] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [21] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+0000: 00000a01 04000000 1388c1c0 0f0d0338   ...............8
+0010: 3937bf                                97.
+[32m11/23 17:21:47.962[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 812 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","nfType":"AMF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.5"],"allowedNfTypes":["SCP","SMF","AMF"],"priority":0,"capacity":100,"load":0,"amfInfo":{"amfSetId":"001","amfRegionId":"02","guamiList":[{"plmnId":{"mcc":"999","mnc":"70"},"amfId":"020040"}],"taiList":[{"plmnId":{"mcc":"999","mnc":"70"},"tac":"000001"}]},"nfServiceList":{"37c5f7fa-e749-41f1-82b6-9d608f584606":{"serviceInstanceId":"37c5f7fa-e749-41f1-82b6-9d608f584606","serviceName":"namf-comm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.5","port":7777}],"allowedNfTypes":["SMF","AMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:47.962[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [21] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00038100 01000000 137b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223336 39333163   tanceId":"36931c
+0020: 38632d65 3734392d 34316631 2d613035   8c-e749-41f1-a05
+0030: 632d3662 31396138 38393164 6431222c   c-6b19a8891dd1",
+0040: 226e6654 79706522 3a224e52 46222c22   "nfType":"NRF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e31 30225d2c   :["127.0.0.10"],
+00c0: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+00d0: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+00e0: 64223a30 2c226e66 53657276 6963654c   d":0,"nfServiceL
+00f0: 69737422 3a7b2233 36393332 3765302d   ist":{"369327e0-
+0100: 65373439 2d343166 312d6130 35632d36   e749-41f1-a05c-6
+0110: 62313961 38383931 64643122 3a7b2273   b19a8891dd1":{"s
+0120: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+0130: 223a2233 36393332 3765302d 65373439   ":"369327e0-e749
+0140: 2d343166 312d6130 35632d36 62313961   -41f1-a05c-6b19a
+0150: 38383931 64643122 2c227365 72766963   8891dd1","servic
+0160: 654e616d 65223a22 6e6e7266 2d6e666d   eName":"nnrf-nfm
+0170: 222c2276 65727369 6f6e7322 3a5b7b22   ","versions":[{"
+0180: 61706956 65727369 6f6e496e 55726922   apiVersionInUri"
+0190: 3a227631 222c2261 70694675 6c6c5665   :"v1","apiFullVe
+01a0: 7273696f 6e223a22 312e302e 30227d5d   rsion":"1.0.0"}]
+01b0: 2c227363 68656d65 223a2268 74747022   ,"scheme":"http"
+01c0: 2c226e66 53657276 69636553 74617475   ,"nfServiceStatu
+01d0: 73223a22 52454749 53544552 4544222c   s":"REGISTERED",
+01e0: 22697045 6e64506f 696e7473 223a5b7b   "ipEndPoints":[{
+01f0: 22697076 34416464 72657373 223a2231   "ipv4Address":"1
+0200: 32372e30 2e302e31 30222c22 706f7274   27.0.0.10","port
+0210: 223a3737 37377d5d 2c227072 696f7269   ":7777}],"priori
+0220: 7479223a 302c2263 61706163 69747922   ty":0,"capacity"
+0230: 3a313030 2c226c6f 6164223a 307d2c22   :100,"load":0},"
+0240: 33363933 32393636 2d653734 392d3431   36932966-e749-41
+0250: 66312d61 3035632d 36623139 61383839   f1-a05c-6b19a889
+0260: 31646431 223a7b22 73657276 69636549   1dd1":{"serviceI
+0270: 6e737461 6e636549 64223a22 33363933   nstanceId":"3693
+0280: 32393636 2d653734 392d3431 66312d61   2966-e749-41f1-a
+0290: 3035632d 36623139 61383839 31646431   05c-6b19a8891dd1
+02a0: 222c2273 65727669 63654e61 6d65223a   ","serviceName":
+02b0: 226e6e72 662d6469 7363222c 22766572   "nnrf-disc","ver
+02c0: 73696f6e 73223a5b 7b226170 69566572   sions":[{"apiVer
+02d0: 73696f6e 496e5572 69223a22 7631222c   sionInUri":"v1",
+02e0: 22617069 46756c6c 56657273 696f6e22   "apiFullVersion"
+02f0: 3a22312e 302e3022 7d5d2c22 73636865   :"1.0.0"}],"sche
+0300: 6d65223a 22687474 70222c22 6e665365   me":"http","nfSe
+0310: 72766963 65537461 74757322 3a225245   rviceStatus":"RE
+0320: 47495354 45524544 222c2269 70456e64   GISTERED","ipEnd
+0330: 506f696e 7473223a 5b7b2269 70763441   Points":[{"ipv4A
+0340: 64647265 7373223a 22313237 2e302e30   ddress":"127.0.0
+0350: 2e313022 2c22706f 7274223a 37373737   .10","port":7777
+0360: 7d5d2c22 7072696f 72697479 223a302c   }],"priority":0,
+0370: 22636170 61636974 79223a31 30302c22   "capacity":100,"
+0380: 6c6f6164 223a307d 7d7d                load":0}}}
+0000: 00000901 04000000 1588c1c0 0f0d8278   ...............x
+0010: 22bf                                  ".
+0000: 00032c00 01000000 157b226e 66496e73   ..,......{"nfIns
+0010: 74616e63 65496422 3a223337 63356264   tanceId":"37c5bd
+0020: 31322d65 3734392d 34316631 2d383262   12-e749-41f1-82b
+0030: 362d3964 36303866 35383436 3036222c   6-9d608f584606",
+0040: 226e6654 79706522 3a22414d 46222c22   "nfType":"AMF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e35 225d2c22   :["127.0.0.5"],"
+00c0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+00d0: 5b225343 50222c22 534d4622 2c22414d   ["SCP","SMF","AM
+00e0: 46225d2c 22707269 6f726974 79223a30   F"],"priority":0
+00f0: 2c226361 70616369 7479223a 3130302c   ,"capacity":100,
+0100: 226c6f61 64223a30 2c22616d 66496e66   "load":0,"amfInf
+0110: 6f223a7b 22616d66 53657449 64223a22   o":{"amfSetId":"
+0120: 30303122 2c22616d 66526567 696f6e49   001","amfRegionI
+0130: 64223a22 3032222c 22677561 6d694c69   d":"02","guamiLi
+0140: 7374223a 5b7b2270 6c6d6e49 64223a7b   st":[{"plmnId":{
+0150: 226d6363 223a2239 3939222c 226d6e63   "mcc":"999","mnc
+0160: 223a2237 30227d2c 22616d66 4964223a   ":"70"},"amfId":
+0170: 22303230 30343022 7d5d2c22 7461694c   "020040"}],"taiL
+0180: 69737422 3a5b7b22 706c6d6e 4964223a   ist":[{"plmnId":
+0190: 7b226d63 63223a22 39393922 2c226d6e   {"mcc":"999","mn
+01a0: 63223a22 3730227d 2c227461 63223a22   c":"70"},"tac":"
+01b0: 30303030 3031227d 5d7d2c22 6e665365   000001"}]},"nfSe
+01c0: 72766963 654c6973 74223a7b 22333763   rviceList":{"37c
+01d0: 35663766 612d6537 34392d34 3166312d   5f7fa-e749-41f1-
+01e0: 38326236 2d396436 30386635 38343630   82b6-9d608f58460
+01f0: 36223a7b 22736572 76696365 496e7374   6":{"serviceInst
+0200: 616e6365 4964223a 22333763 35663766   anceId":"37c5f7f
+0210: 612d6537 34392d34 3166312d 38326236   a-e749-41f1-82b6
+0220: 2d396436 30386635 38343630 36222c22   -9d608f584606","
+0230: 73657276 6963654e 616d6522 3a226e61   serviceName":"na
+0240: 6d662d63 6f6d6d22 2c227665 7273696f   mf-comm","versio
+0250: 6e73223a 5b7b2261 70695665 7273696f   ns":[{"apiVersio
+0260: 6e496e55 7269223a 22763122 2c226170   nInUri":"v1","ap
+0270: 6946756c 6c566572 73696f6e 223a2231   iFullVersion":"1
+0280: 2e302e30 227d5d2c 22736368 656d6522   .0.0"}],"scheme"
+0290: 3a226874 7470222c 226e6653 65727669   :"http","nfServi
+02a0: 63655374 61747573 223a2252 45474953   ceStatus":"REGIS
+02b0: 54455245 44222c22 6970456e 64506f69   TERED","ipEndPoi
+02c0: 6e747322 3a5b7b22 69707634 41646472   nts":[{"ipv4Addr
+02d0: 65737322 3a223132 372e302e 302e3522   ess":"127.0.0.5"
+02e0: 2c22706f 7274223a 37373737 7d5d2c22   ,"port":7777}],"
+02f0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+0300: 5b22534d 46222c22 414d4622 5d2c2270   ["SMF","AMF"],"p
+0310: 72696f72 69747922 3a302c22 63617061   riority":0,"capa
+0320: 63697479 223a3130 302c226c 6f616422   city":100,"load"
+0330: 3a307d7d 7d                           :0}}}
+0000: 00000c04 00000000 00000300 00400000   .............@..
+0010: 06000100 00                           .....
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x0) [NO-ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: MAX_CONCURRENT_STREAMS = 16384 (../lib/sbi/nghttp2-server.c:1352)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: ENABLE_PUSH = false (../lib/sbi/nghttp2-server.c:1354)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x1) [ACK] (../lib/sbi/nghttp2-server.c:1342)
+0000: 00000004 01000000 00                  .........
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [1] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PUT] /nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 602 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.290[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","nfType":"AUSF","nfStatus":"REGISTERED","ipv4Addresses":["127.0.0.11"],"allowedNfTypes":["SCP","AMF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37f8f33a-e749-41f1-8222-0d0500b961e9":{"serviceInstanceId":"37f8f33a-e749-41f1-8222-0d0500b961e9","serviceName":"nausf-auth","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.11","port":7777}],"allowedNfTypes":["AMF"],"priority":0,"capacity":100,"load":0}},"nfProfileChangesSupportInd":true} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.290[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NULL] NFInstance added with Ref [(null)] (../lib/sbi/context.c:1272)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_initial(): ENTRY (../src/nrf/nf-sm.c:55)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): ENTRY (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.291[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.11, port:80 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.291[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.11, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_instance_find_client: ogs_sbi_client_add() (../lib/sbi/context.c:2092)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;32mINFO[0m: [AUSF] NFInstance associated [37f8e188-e749-41f1-8222-0d0500b961e9] (../lib/sbi/context.c:2518)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.11:80] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_service_associate_client: ogs_sbi_client_add() (../lib/sbi/context.c:2140)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;32mINFO[0m: [nausf-auth] NFService associated [37f8f33a-e749-41f1-8222-0d0500b961e9] (../lib/sbi/context.c:2157)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.11:7777] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 180 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","nfType":"AUSF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"nfProfileChangesInd":true} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.291[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [1] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): EXIT (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): ENTRY (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:48.291[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f8e188-e749-41f1-8222-0d0500b961e9] NF registered [Heartbeat:10s] (../src/nrf/nf-sm.c:210)
+[32m11/23 17:21:48.292[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:21:48.292[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[767] (../lib/sbi/client.c:546)
+[32m11/23 17:21:48.292[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_REGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9","nfProfile":{"nfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","nfType":"AUSF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.11"],"allowedNfTypes":["SCP","AMF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37f8f33a-e749-41f1-8222-0d0500b961e9":{"serviceInstanceId":"37f8f33a-e749-41f1-8222-0d0500b961e9","serviceName":"nausf-auth","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.11","port":7777}],"allowedNfTypes":["AMF"],"priority":0,"capacity":100,"load":0}}}} (../lib/sbi/client.c:548)
+0000: 00006a01 04000000 01488210 03768bd5   ..j......H...v..
+0010: 596a6f16 e53b8977 97076196 d07abe94   Yjo..;.w..a..z..
+0020: 132a693f 75040138 a05ab820 dc69e531   .*i?u..8.Z. .i.1
+0030: 68df0f0d 820bc00f 1fac62aa ac956aa5   h.........b...j.
+0040: a58ee162 a9563548 48ea2150 c32ecaf1   ...b.V5HH.!P....
+0050: 42f3cb15 d69f59a0 ca159e10 84b02403   B.....Y.......$.
+0060: 60046fb8 12bf5f8b 1d75d062 0d263d4c   `.o..._..u.b.&=L
+0070: 7441ea                                tA.
+0000: 0000b400 01000000 017b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223337 66386531   tanceId":"37f8e1
+0020: 38382d65 3734392d 34316631 2d383232   88-e749-41f1-822
+0030: 322d3064 30353030 62393631 6539222c   2-0d0500b961e9",
+0040: 226e6654 79706522 3a224155 5346222c   "nfType":"AUSF",
+0050: 226e6653 74617475 73223a22 52454749   "nfStatus":"REGI
+0060: 53544552 4544222c 22686561 72744265   STERED","heartBe
+0070: 61745469 6d657222 3a31302c 22706c6d   atTimer":10,"plm
+0080: 6e4c6973 74223a5b 7b226d63 63223a22   nList":[{"mcc":"
+0090: 39393922 2c226d6e 63223a22 3730227d   999","mnc":"70"}
+00a0: 5d2c226e 6650726f 66696c65 4368616e   ],"nfProfileChan
+00b0: 67657349 6e64223a 74727565 7d         gesInd":true}
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [3] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 212 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","subscrCond":{"nfType":"SEPP"},"reqNfType":"AUSF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [5] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 222 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","subscrCond":{"serviceName":"nudm-ueau"},"reqNfType":"AUSF","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [7] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.294[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.11, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 3 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [3] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.11:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f9cbb6-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:48.294278+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 321 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","subscrCond":{"nfType":"SEPP"},"subscriptionId":"37f9cbb6-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:48.294278+03:00","reqNfType":"AUSF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [3] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.294[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.11, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 4 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [4] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.11:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f9d3b8-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:48.294469+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 331 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","subscrCond":{"serviceName":"nudm-ueau"},"subscriptionId":"37f9d3b8-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:48.294469+03:00","reqNfType":"AUSF","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [5] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.294[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 394 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"_links":{"item":[{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9"}],"self":{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances"},"totalItemCount":3}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.294[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [7] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00004901 04000000 03c1c0bf 0f0d8264   ..I............d
+0010: 410f1fbd 9d29aee3 0c044eae 05c0b841   A....)....N....A
+0020: 71d75d75 8aaab255 aa96963b 85845b1a   q.]u...U...;..[.
+0030: 0961ab49 8f521865 d95f2471 b8b15d69   .a.I.R.e._$q..]i
+0040: f59a0ca1 58606c8b 39185f1b cf3e1924   ....X`l.9._..>.$
+0050: 0fbe                                  ..
+0000: 00014100 01000000 037b226e 66537461   ..A......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 31313a37 3737372f 6e6e7266   0.0.11:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d73 74617475   -nfm/v1/nf-statu
+0050: 732d6e6f 74696679 222c2272 65714e66   s-notify","reqNf
+0060: 496e7374 616e6365 4964223a 22333766   InstanceId":"37f
+0070: 38653138 382d6537 34392d34 3166312d   8e188-e749-41f1-
+0080: 38323232 2d306430 35303062 39363165   8222-0d0500b961e
+0090: 39222c22 73756273 6372436f 6e64223a   9","subscrCond":
+00a0: 7b226e66 54797065 223a2253 45505022   {"nfType":"SEPP"
+00b0: 7d2c2273 75627363 72697074 696f6e49   },"subscriptionI
+00c0: 64223a22 33376639 63626236 2d653734   d":"37f9cbb6-e74
+00d0: 392d3431 66312d61 3035632d 36623139   9-41f1-a05c-6b19
+00e0: 61383839 31646431 222c2276 616c6964   a8891dd1","valid
+00f0: 69747954 696d6522 3a223230 32362d31   ityTime":"2026-1
+0100: 312d3234 5431373a 32313a34 382e3239   1-24T17:21:48.29
+0110: 34323738 2b30333a 3030222c 22726571   4278+03:00","req
+0120: 4e665479 7065223a 22415553 46222c22   NfType":"AUSF","
+0130: 6e726653 7570706f 72746564 46656174   nrfSupportedFeat
+0140: 75726573 223a2231 227d                ures":"1"}
+[32m11/23 17:21:48.296[0m: [[33msbi[0m] [1;37mDEBUG[0m: [204:POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:745)
+[32m11/23 17:21:48.296[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[0] (../lib/sbi/client.c:756)
+0000: 00004a01 04000000 05c1c0bf 0f0d0333   ..J............3
+0010: 33310f1f bd9d29ae e30c044e ae05c0b8   31....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d95f91 98de58ae   ..a.I.R.e._...X.
+0040: b4facd06 50ac3036 459c8c2f 8de79f0c   ....P.06E../....
+0050: 9207be                                ...
+0000: 00014b00 01000000 057b226e 66537461   ..K......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 31313a37 3737372f 6e6e7266   0.0.11:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d73 74617475   -nfm/v1/nf-statu
+0050: 732d6e6f 74696679 222c2272 65714e66   s-notify","reqNf
+0060: 496e7374 616e6365 4964223a 22333766   InstanceId":"37f
+0070: 38653138 382d6537 34392d34 3166312d   8e188-e749-41f1-
+0080: 38323232 2d306430 35303062 39363165   8222-0d0500b961e
+0090: 39222c22 73756273 6372436f 6e64223a   9","subscrCond":
+00a0: 7b227365 72766963 654e616d 65223a22   {"serviceName":"
+00b0: 6e75646d 2d756561 75227d2c 22737562   nudm-ueau"},"sub
+00c0: 73637269 7074696f 6e496422 3a223337   scriptionId":"37
+00d0: 66396433 62382d65 3734392d 34316631   f9d3b8-e749-41f1
+00e0: 2d613035 632d3662 31396138 38393164   -a05c-6b19a8891d
+00f0: 6431222c 2276616c 69646974 7954696d   d1","validityTim
+0100: 65223a22 32303236 2d31312d 32345431   e":"2026-11-24T1
+0110: 373a3231 3a34382e 32393434 36392b30   7:21:48.294469+0
+0120: 333a3030 222c2272 65714e66 54797065   3:00","reqNfType
+0130: 223a2241 55534622 2c226e72 66537570   ":"AUSF","nrfSup
+0140: 706f7274 65644665 61747572 6573223a   portedFeatures":
+0150: 2231227d                              "1"}
+0000: 00001d01 04000000 0788c0bf 0f0d0333   ...............3
+0010: 39345f92 1d75d062 0d263d4c 333575e3   94_..u.b.&=L35u.
+0020: 1d1fefa2 0f57                         .....W
+0000: 00018a00 01000000 077b225f 6c696e6b   .........{"_link
+0010: 73223a7b 22697465 6d223a5b 7b226872   s":{"item":[{"hr
+0020: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0030: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0050: 6e636573 2f333639 33316338 632d6537   nces/36931c8c-e7
+0060: 34392d34 3166312d 61303563 2d366231   49-41f1-a05c-6b1
+0070: 39613838 39316464 31227d2c 7b226872   9a8891dd1"},{"hr
+0080: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0090: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+00a0: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+00b0: 6e636573 2f333763 35626431 322d6537   nces/37c5bd12-e7
+00c0: 34392d34 3166312d 38326236 2d396436   49-41f1-82b6-9d6
+00d0: 30386635 38343630 36227d2c 7b226872   08f584606"},{"hr
+00e0: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+00f0: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0100: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0110: 6e636573 2f333766 38653138 382d6537   nces/37f8e188-e7
+0120: 34392d34 3166312d 38323232 2d306430   49-41f1-8222-0d0
+0130: 35303062 39363165 39227d5d 2c227365   500b961e9"}],"se
+0140: 6c66223a 7b226872 6566223a 22687474   lf":{"href":"htt
+0150: 703a2f2f 3132372e 302e302e 31303a37   p://127.0.0.10:7
+0160: 3737372f 6e6e7266 2d6e666d 2f76312f   777/nnrf-nfm/v1/
+0170: 6e662d69 6e737461 6e636573 227d2c22   nf-instances"},"
+0180: 746f7461 6c497465 6d436f75 6e74223a   totalItemCount":
+0190: 337d7d                                3}}
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [9] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.297[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 897 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"36931c8c-e749-41f1-a05c-6b19a8891dd1","nfType":"NRF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.10"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"369327e0-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"369327e0-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-nfm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0},"36932966-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"36932966-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-disc","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.297[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [9] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00000a01 04000000 0988c1c0 0f0d0338   ...............8
+0010: 3937bf                                97.
+0000: 00038100 01000000 097b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223336 39333163   tanceId":"36931c
+0020: 38632d65 3734392d 34316631 2d613035   8c-e749-41f1-a05
+0030: 632d3662 31396138 38393164 6431222c   c-6b19a8891dd1",
+0040: 226e6654 79706522 3a224e52 46222c22   "nfType":"NRF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e31 30225d2c   :["127.0.0.10"],
+00c0: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+00d0: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+00e0: 64223a30 2c226e66 53657276 6963654c   d":0,"nfServiceL
+00f0: 69737422 3a7b2233 36393332 3765302d   ist":{"369327e0-
+0100: 65373439 2d343166 312d6130 35632d36   e749-41f1-a05c-6
+0110: 62313961 38383931 64643122 3a7b2273   b19a8891dd1":{"s
+0120: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+0130: 223a2233 36393332 3765302d 65373439   ":"369327e0-e749
+0140: 2d343166 312d6130 35632d36 62313961   -41f1-a05c-6b19a
+0150: 38383931 64643122 2c227365 72766963   8891dd1","servic
+0160: 654e616d 65223a22 6e6e7266 2d6e666d   eName":"nnrf-nfm
+0170: 222c2276 65727369 6f6e7322 3a5b7b22   ","versions":[{"
+0180: 61706956 65727369 6f6e496e 55726922   apiVersionInUri"
+0190: 3a227631 222c2261 70694675 6c6c5665   :"v1","apiFullVe
+01a0: 7273696f 6e223a22 312e302e 30227d5d   rsion":"1.0.0"}]
+01b0: 2c227363 68656d65 223a2268 74747022   ,"scheme":"http"
+01c0: 2c226e66 53657276 69636553 74617475   ,"nfServiceStatu
+01d0: 73223a22 52454749 53544552 4544222c   s":"REGISTERED",
+01e0: 22697045 6e64506f 696e7473 223a5b7b   "ipEndPoints":[{
+01f0: 22697076 34416464 72657373 223a2231   "ipv4Address":"1
+0200: 32372e30 2e302e31 30222c22 706f7274   27.0.0.10","port
+0210: 223a3737 37377d5d 2c227072 696f7269   ":7777}],"priori
+0220: 7479223a 302c2263 61706163 69747922   ty":0,"capacity"
+0230: 3a313030 2c226c6f 6164223a 307d2c22   :100,"load":0},"
+0240: 33363933 32393636 2d653734 392d3431   36932966-e749-41
+0250: 66312d61 3035632d 36623139 61383839   f1-a05c-6b19a889
+0260: 31646431 223a7b22 73657276 69636549   1dd1":{"serviceI
+0270: 6e737461 6e636549 64223a22 33363933   nstanceId":"3693
+0280: 32393636 2d653734 392d3431 66312d61   2966-e749-41f1-a
+0290: 3035632d 36623139 61383839 31646431   05c-6b19a8891dd1
+02a0: 222c2273 65727669 63654e61 6d65223a   ","serviceName":
+02b0: 226e6e72 662d6469 7363222c 22766572   "nnrf-disc","ver
+02c0: 73696f6e 73223a5b 7b226170 69566572   sions":[{"apiVer
+02d0: 73696f6e 496e5572 69223a22 7631222c   sionInUri":"v1",
+02e0: 22617069 46756c6c 56657273 696f6e22   "apiFullVersion"
+02f0: 3a22312e 302e3022 7d5d2c22 73636865   :"1.0.0"}],"sche
+0300: 6d65223a 22687474 70222c22 6e665365   me":"http","nfSe
+0310: 72766963 65537461 74757322 3a225245   rviceStatus":"RE
+0320: 47495354 45524544 222c2269 70456e64   GISTERED","ipEnd
+0330: 506f696e 7473223a 5b7b2269 70763441   Points":[{"ipv4A
+0340: 64647265 7373223a 22313237 2e302e30   ddress":"127.0.0
+0350: 2e313022 2c22706f 7274223a 37373737   .10","port":7777
+0360: 7d5d2c22 7072696f 72697479 223a302c   }],"priority":0,
+0370: 22636170 61636974 79223a31 30302c22   "capacity":100,"
+0380: 6c6f6164 223a307d 7d7d                load":0}}}
+[32m11/23 17:21:48.298[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [11] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.298[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.298[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [13] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.298[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.298[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 812 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","nfType":"AMF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.5"],"allowedNfTypes":["SCP","SMF","AMF"],"priority":0,"capacity":100,"load":0,"amfInfo":{"amfSetId":"001","amfRegionId":"02","guamiList":[{"plmnId":{"mcc":"999","mnc":"70"},"amfId":"020040"}],"taiList":[{"plmnId":{"mcc":"999","mnc":"70"},"tac":"000001"}]},"nfServiceList":{"37c5f7fa-e749-41f1-82b6-9d608f584606":{"serviceInstanceId":"37c5f7fa-e749-41f1-82b6-9d608f584606","serviceName":"namf-comm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.5","port":7777}],"allowedNfTypes":["SMF","AMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [11] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.299[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 626 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","nfType":"AUSF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.11"],"allowedNfTypes":["SCP","AMF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37f8f33a-e749-41f1-8222-0d0500b961e9":{"serviceInstanceId":"37f8f33a-e749-41f1-8222-0d0500b961e9","serviceName":"nausf-auth","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.11","port":7777}],"allowedNfTypes":["AMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.299[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [13] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00000901 04000000 0b88c1c0 0f0d8278   ...............x
+0010: 22bf                                  ".
+0000: 00032c00 01000000 0b7b226e 66496e73   ..,......{"nfIns
+0010: 74616e63 65496422 3a223337 63356264   tanceId":"37c5bd
+0020: 31322d65 3734392d 34316631 2d383262   12-e749-41f1-82b
+0030: 362d3964 36303866 35383436 3036222c   6-9d608f584606",
+0040: 226e6654 79706522 3a22414d 46222c22   "nfType":"AMF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e35 225d2c22   :["127.0.0.5"],"
+00c0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+00d0: 5b225343 50222c22 534d4622 2c22414d   ["SCP","SMF","AM
+00e0: 46225d2c 22707269 6f726974 79223a30   F"],"priority":0
+00f0: 2c226361 70616369 7479223a 3130302c   ,"capacity":100,
+0100: 226c6f61 64223a30 2c22616d 66496e66   "load":0,"amfInf
+0110: 6f223a7b 22616d66 53657449 64223a22   o":{"amfSetId":"
+0120: 30303122 2c22616d 66526567 696f6e49   001","amfRegionI
+0130: 64223a22 3032222c 22677561 6d694c69   d":"02","guamiLi
+0140: 7374223a 5b7b2270 6c6d6e49 64223a7b   st":[{"plmnId":{
+0150: 226d6363 223a2239 3939222c 226d6e63   "mcc":"999","mnc
+0160: 223a2237 30227d2c 22616d66 4964223a   ":"70"},"amfId":
+0170: 22303230 30343022 7d5d2c22 7461694c   "020040"}],"taiL
+0180: 69737422 3a5b7b22 706c6d6e 4964223a   ist":[{"plmnId":
+0190: 7b226d63 63223a22 39393922 2c226d6e   {"mcc":"999","mn
+01a0: 63223a22 3730227d 2c227461 63223a22   c":"70"},"tac":"
+01b0: 30303030 3031227d 5d7d2c22 6e665365   000001"}]},"nfSe
+01c0: 72766963 654c6973 74223a7b 22333763   rviceList":{"37c
+01d0: 35663766 612d6537 34392d34 3166312d   5f7fa-e749-41f1-
+01e0: 38326236 2d396436 30386635 38343630   82b6-9d608f58460
+01f0: 36223a7b 22736572 76696365 496e7374   6":{"serviceInst
+0200: 616e6365 4964223a 22333763 35663766   anceId":"37c5f7f
+0210: 612d6537 34392d34 3166312d 38326236   a-e749-41f1-82b6
+0220: 2d396436 30386635 38343630 36222c22   -9d608f584606","
+0230: 73657276 6963654e 616d6522 3a226e61   serviceName":"na
+0240: 6d662d63 6f6d6d22 2c227665 7273696f   mf-comm","versio
+0250: 6e73223a 5b7b2261 70695665 7273696f   ns":[{"apiVersio
+0260: 6e496e55 7269223a 22763122 2c226170   nInUri":"v1","ap
+0270: 6946756c 6c566572 73696f6e 223a2231   iFullVersion":"1
+0280: 2e302e30 227d5d2c 22736368 656d6522   .0.0"}],"scheme"
+0290: 3a226874 7470222c 226e6653 65727669   :"http","nfServi
+02a0: 63655374 61747573 223a2252 45474953   ceStatus":"REGIS
+02b0: 54455245 44222c22 6970456e 64506f69   TERED","ipEndPoi
+02c0: 6e747322 3a5b7b22 69707634 41646472   nts":[{"ipv4Addr
+02d0: 65737322 3a223132 372e302e 302e3522   ess":"127.0.0.5"
+02e0: 2c22706f 7274223a 37373737 7d5d2c22   ,"port":7777}],"
+02f0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+0300: 5b22534d 46222c22 414d4622 5d2c2270   ["SMF","AMF"],"p
+0310: 72696f72 69747922 3a302c22 63617061   riority":0,"capa
+0320: 63697479 223a3130 302c226c 6f616422   city":100,"load"
+0330: 3a307d7d 7d                           :0}}}
+0000: 00000a01 04000000 0d88c1c0 0f0d0336   ...............6
+0010: 3236bf                                26.
+0000: 00027200 01000000 0d7b226e 66496e73   ..r......{"nfIns
+0010: 74616e63 65496422 3a223337 66386531   tanceId":"37f8e1
+0020: 38382d65 3734392d 34316631 2d383232   88-e749-41f1-822
+0030: 322d3064 30353030 62393631 6539222c   2-0d0500b961e9",
+0040: 226e6654 79706522 3a224155 5346222c   "nfType":"AUSF",
+0050: 226e6653 74617475 73223a22 52454749   "nfStatus":"REGI
+0060: 53544552 4544222c 22686561 72744265   STERED","heartBe
+0070: 61745469 6d657222 3a31302c 22706c6d   atTimer":10,"plm
+0080: 6e4c6973 74223a5b 7b226d63 63223a22   nList":[{"mcc":"
+0090: 39393922 2c226d6e 63223a22 3730227d   999","mnc":"70"}
+00a0: 5d2c2269 70763441 64647265 73736573   ],"ipv4Addresses
+00b0: 223a5b22 3132372e 302e302e 3131225d   ":["127.0.0.11"]
+00c0: 2c22616c 6c6f7765 644e6654 79706573   ,"allowedNfTypes
+00d0: 223a5b22 53435022 2c22414d 46225d2c   ":["SCP","AMF"],
+00e0: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+00f0: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+0100: 64223a30 2c226e66 53657276 6963654c   d":0,"nfServiceL
+0110: 69737422 3a7b2233 37663866 3333612d   ist":{"37f8f33a-
+0120: 65373439 2d343166 312d3832 32322d30   e749-41f1-8222-0
+0130: 64303530 30623936 31653922 3a7b2273   d0500b961e9":{"s
+0140: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+0150: 223a2233 37663866 3333612d 65373439   ":"37f8f33a-e749
+0160: 2d343166 312d3832 32322d30 64303530   -41f1-8222-0d050
+0170: 30623936 31653922 2c227365 72766963   0b961e9","servic
+0180: 654e616d 65223a22 6e617573 662d6175   eName":"nausf-au
+0190: 7468222c 22766572 73696f6e 73223a5b   th","versions":[
+01a0: 7b226170 69566572 73696f6e 496e5572   {"apiVersionInUr
+01b0: 69223a22 7631222c 22617069 46756c6c   i":"v1","apiFull
+01c0: 56657273 696f6e22 3a22312e 302e3022   Version":"1.0.0"
+01d0: 7d5d2c22 73636865 6d65223a 22687474   }],"scheme":"htt
+01e0: 70222c22 6e665365 72766963 65537461   p","nfServiceSta
+01f0: 74757322 3a225245 47495354 45524544   tus":"REGISTERED
+0200: 222c2269 70456e64 506f696e 7473223a   ","ipEndPoints":
+0210: 5b7b2269 70763441 64647265 7373223a   [{"ipv4Address":
+0220: 22313237 2e302e30 2e313122 2c22706f   "127.0.0.11","po
+0230: 7274223a 37373737 7d5d2c22 616c6c6f   rt":7777}],"allo
+0240: 7765644e 66547970 6573223a 5b22414d   wedNfTypes":["AM
+0250: 46225d2c 22707269 6f726974 79223a30   F"],"priority":0
+0260: 2c226361 70616369 7479223a 3130302c   ,"capacity":100,
+0270: 226c6f61 64223a30 7d7d7d              "load":0}}}
+0000: 00000c04 00000000 00000300 00400000   .............@..
+0010: 06000100 00                           .....
+[32m11/23 17:21:48.300[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x0) [NO-ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/23 17:21:48.300[0m: [[33msbi[0m] [1;37mDEBUG[0m: MAX_CONCURRENT_STREAMS = 16384 (../lib/sbi/nghttp2-server.c:1352)
+[32m11/23 17:21:48.300[0m: [[33msbi[0m] [1;37mDEBUG[0m: ENABLE_PUSH = false (../lib/sbi/nghttp2-server.c:1354)
+[32m11/23 17:21:48.300[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x1) [ACK] (../lib/sbi/nghttp2-server.c:1342)
+0000: 00000004 01000000 00                  .........
+[32m11/23 17:21:48.300[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [1] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PUT] /nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 1335 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37fa5c52-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5c52-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-ueau","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AUSF"],"priority":0,"capacity":100,"load":0},"37fa5dba-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5dba-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-uecm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0},"37fa5e50-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5e50-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-sdm","versions":[{"apiVersionInUri":"v2","apiFullVersion":"2.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}},"nfProfileChangesSupportInd":true} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NULL] NFInstance added with Ref [(null)] (../lib/sbi/context.c:1272)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_initial(): ENTRY (../src/nrf/nf-sm.c:55)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): ENTRY (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.301[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:80 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.301[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.301[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.301[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_instance_find_client: ogs_sbi_client_add() (../lib/sbi/context.c:2092)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: [UDM] NFInstance associated [37f9f6ea-e749-41f1-94b7-5574f20d6c24] (../lib/sbi/context.c:2518)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:80] (../lib/sbi/context.c:2520)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_service_associate_client: ogs_sbi_client_add() (../lib/sbi/context.c:2140)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: [nudm-ueau] NFService associated [37fa5c52-e749-41f1-94b7-5574f20d6c24] (../lib/sbi/context.c:2157)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:7777] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: [nudm-uecm] NFService associated [37fa5dba-e749-41f1-94b7-5574f20d6c24] (../lib/sbi/context.c:2157)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 3 (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [3] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:7777] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: [nudm-sdm] NFService associated [37fa5e50-e749-41f1-94b7-5574f20d6c24] (../lib/sbi/context.c:2157)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 4 (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [4] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:7777] (../lib/sbi/context.c:2158)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 179 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"nfProfileChangesInd":true} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [1] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_will_register(): EXIT (../src/nrf/nf-sm.c:96)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): ENTRY (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:48.301[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f9f6ea-e749-41f1-94b7-5574f20d6c24] NF registered [Heartbeat:10s] (../src/nrf/nf-sm.c:210)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[784] (../lib/sbi/client.c:546)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_REGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfProfile":{"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37fa5dba-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5dba-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-uecm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}}}} (../lib/sbi/client.c:548)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[783] (../lib/sbi/client.c:546)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_REGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfProfile":{"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37fa5e50-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5e50-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-sdm","versions":[{"apiVersionInUri":"v2","apiFullVersion":"2.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}}}} (../lib/sbi/client.c:548)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[779] (../lib/sbi/client.c:546)
+[32m11/23 17:21:48.301[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_REGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfProfile":{"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37fa5c52-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5c52-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-ueau","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AUSF"],"priority":0,"capacity":100,"load":0}}}} (../lib/sbi/client.c:548)
+0000: 00006c01 04000000 01488210 03768bd5   ..l......H...v..
+0010: 596a6f16 e53b8977 97076196 d07abe94   Yjo..;.w..a..z..
+0020: 132a693f 75040138 a05ab820 dc69e531   .*i?u..8.Z. .i.1
+0030: 68df0f0d 03313739 0f1fad62 aaac956a   h....179...b...j
+0040: a5a58ee1 62a95635 4848ea21 50c32eca   ....b.V5HH.!P...
+0050: fcae146b 15d69f59 a0ca159f 6a37566d   ...k...Y....j7Vm
+0060: b75a9440 91c209af 5f8b1d75 d0620d26   .Z.@...._..u.b.&
+0070: 3d4c7441 ea                           =LtA.
+[32m11/23 17:21:48.302[0m: [[33msbi[0m] [1;37mDEBUG[0m: [204:POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:745)
+[32m11/23 17:21:48.302[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[0] (../lib/sbi/client.c:756)
+0000: 0000b300 01000000 017b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223337 66396636   tanceId":"37f9f6
+0020: 65612d65 3734392d 34316631 2d393462   ea-e749-41f1-94b
+0030: 372d3535 37346632 30643663 3234222c   7-5574f20d6c24",
+0040: 226e6654 79706522 3a225544 4d222c22   "nfType":"UDM","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226e66 50726f66 696c6543 68616e67   ,"nfProfileChang
+00b0: 6573496e 64223a74 7275657d            esInd":true}
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [3] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 211 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","subscrCond":{"nfType":"SEPP"},"reqNfType":"UDM","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [5] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nnrf-nfm/v1/subscriptions (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 219 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","subscrCond":{"serviceName":"nudr-dr"},"reqNfType":"UDM","requesterFeatures":"1"} (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [7] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: [204:POST] http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:745)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[0] (../lib/sbi/client.c:756)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: [204:POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:745)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[0] (../lib/sbi/client.c:756)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.305[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 5 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [5] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;32mINFO[0m: [37fb8ec4-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:48.305822+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 320 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","subscrCond":{"nfType":"SEPP"},"subscriptionId":"37fb8ec4-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:48.305822+03:00","reqNfType":"UDM","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.305[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [3] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.305[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: [REF] 6 (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;37mDEBUG[0m: CLIENT Ref [6] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.12:7777] (../src/nrf/nnrf-handler.c:665)
+[32m11/23 17:21:48.305[0m: [[33mnrf[0m] [1;32mINFO[0m: [37fb94d2-e749-41f1-a05c-6b19a8891dd1] Subscription created until 2026-11-24T17:21:48.305961+03:00 [duration:86400000000,validity:86400.000000] (../src/nrf/nnrf-handler.c:700)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [201] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 328 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","subscrCond":{"serviceName":"nudr-dr"},"subscriptionId":"37fb94d2-e749-41f1-a05c-6b19a8891dd1","validityTime":"2026-11-24T17:21:48.305961+03:00","reqNfType":"UDM","nrfSupportedFeatures":"1"} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [5] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.306[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 490 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"_links":{"item":[{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24"}],"self":{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances"},"totalItemCount":4}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [7] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00004901 04000000 03c1c0bf 0f0d8264   ..I............d
+0010: 400f1fbd 9d29aee3 0c044eae 05c0b841   @....)....N....A
+0020: 71d75d75 8aaab255 aa96963b 85845b1a   q.]u...U...;..[.
+0030: 0961ab49 8f521865 d96378a4 6962bad3   .a.I.R.e.cx.ib..
+0040: eb341942 b0c0d916 7230be37 9e7c3248   .4.B....r0.7.|2H
+0050: 1fbe                                  ..
+0000: 00014000 01000000 037b226e 66537461   ..@......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 31323a37 3737372f 6e6e7266   0.0.12:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d73 74617475   -nfm/v1/nf-statu
+0050: 732d6e6f 74696679 222c2272 65714e66   s-notify","reqNf
+0060: 496e7374 616e6365 4964223a 22333766   InstanceId":"37f
+0070: 39663665 612d6537 34392d34 3166312d   9f6ea-e749-41f1-
+0080: 39346237 2d353537 34663230 64366332   94b7-5574f20d6c2
+0090: 34222c22 73756273 6372436f 6e64223a   4","subscrCond":
+00a0: 7b226e66 54797065 223a2253 45505022   {"nfType":"SEPP"
+00b0: 7d2c2273 75627363 72697074 696f6e49   },"subscriptionI
+00c0: 64223a22 33376662 38656334 2d653734   d":"37fb8ec4-e74
+00d0: 392d3431 66312d61 3035632d 36623139   9-41f1-a05c-6b19
+00e0: 61383839 31646431 222c2276 616c6964   a8891dd1","valid
+00f0: 69747954 696d6522 3a223230 32362d31   ityTime":"2026-1
+0100: 312d3234 5431373a 32313a34 382e3330   1-24T17:21:48.30
+0110: 35383232 2b30333a 3030222c 22726571   5822+03:00","req
+0120: 4e665479 7065223a 2255444d 222c226e   NfType":"UDM","n
+0130: 72665375 70706f72 74656446 65617475   rfSupportedFeatu
+0140: 72657322 3a223122 7d                  res":"1"}
+0000: 00004a01 04000000 05c1c0bf 0f0d0333   ..J............3
+0010: 32380f1f bd9d29ae e30c044e ae05c0b8   28....)....N....
+0020: 4171d75d 758aaab2 55aa9696 3b85845b   Aq.]u...U...;..[
+0030: 1a0961ab 498f5218 65d9637d a904b15d   ..a.I.R.e.c}...]
+0040: 69f59a0c a158606c 8b39185f 1bcf3e19   i....X`l.9._..>.
+0050: 240fbe                                $..
+0000: 00014800 01000000 057b226e 66537461   ..H......{"nfSta
+0010: 7475734e 6f746966 69636174 696f6e55   tusNotificationU
+0020: 7269223a 22687474 703a2f2f 3132372e   ri":"http://127.
+0030: 302e302e 31323a37 3737372f 6e6e7266   0.0.12:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d73 74617475   -nfm/v1/nf-statu
+0050: 732d6e6f 74696679 222c2272 65714e66   s-notify","reqNf
+0060: 496e7374 616e6365 4964223a 22333766   InstanceId":"37f
+0070: 39663665 612d6537 34392d34 3166312d   9f6ea-e749-41f1-
+0080: 39346237 2d353537 34663230 64366332   94b7-5574f20d6c2
+0090: 34222c22 73756273 6372436f 6e64223a   4","subscrCond":
+00a0: 7b227365 72766963 654e616d 65223a22   {"serviceName":"
+00b0: 6e756472 2d647222 7d2c2273 75627363   nudr-dr"},"subsc
+00c0: 72697074 696f6e49 64223a22 33376662   riptionId":"37fb
+00d0: 39346432 2d653734 392d3431 66312d61   94d2-e749-41f1-a
+00e0: 3035632d 36623139 61383839 31646431   05c-6b19a8891dd1
+00f0: 222c2276 616c6964 69747954 696d6522   ","validityTime"
+0100: 3a223230 32362d31 312d3234 5431373a   :"2026-11-24T17:
+0110: 32313a34 382e3330 35393631 2b30333a   21:48.305961+03:
+0120: 3030222c 22726571 4e665479 7065223a   00","reqNfType":
+0130: 2255444d 222c226e 72665375 70706f72   "UDM","nrfSuppor
+0140: 74656446 65617475 72657322 3a223122   tedFeatures":"1"
+0150: 7d                                    }
+0000: 00001d01 04000000 0788c0bf 0f0d0334   ...............4
+0010: 39305f92 1d75d062 0d263d4c 333575e3   90_..u.b.&=L35u.
+0020: 1d1fefa2 0f57                         .....W
+0000: 0001ea00 01000000 077b225f 6c696e6b   .........{"_link
+0010: 73223a7b 22697465 6d223a5b 7b226872   s":{"item":[{"hr
+0020: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0030: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0040: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0050: 6e636573 2f333639 33316338 632d6537   nces/36931c8c-e7
+0060: 34392d34 3166312d 61303563 2d366231   49-41f1-a05c-6b1
+0070: 39613838 39316464 31227d2c 7b226872   9a8891dd1"},{"hr
+0080: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0090: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+00a0: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+00b0: 6e636573 2f333763 35626431 322d6537   nces/37c5bd12-e7
+00c0: 34392d34 3166312d 38326236 2d396436   49-41f1-82b6-9d6
+00d0: 30386635 38343630 36227d2c 7b226872   08f584606"},{"hr
+00e0: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+00f0: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0100: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0110: 6e636573 2f333766 38653138 382d6537   nces/37f8e188-e7
+0120: 34392d34 3166312d 38323232 2d306430   49-41f1-8222-0d0
+0130: 35303062 39363165 39227d2c 7b226872   500b961e9"},{"hr
+0140: 6566223a 22687474 703a2f2f 3132372e   ef":"http://127.
+0150: 302e302e 31303a37 3737372f 6e6e7266   0.0.10:7777/nnrf
+0160: 2d6e666d 2f76312f 6e662d69 6e737461   -nfm/v1/nf-insta
+0170: 6e636573 2f333766 39663665 612d6537   nces/37f9f6ea-e7
+0180: 34392d34 3166312d 39346237 2d353537   49-41f1-94b7-557
+0190: 34663230 64366332 34227d5d 2c227365   4f20d6c24"}],"se
+01a0: 6c66223a 7b226872 6566223a 22687474   lf":{"href":"htt
+01b0: 703a2f2f 3132372e 302e302e 31303a37   p://127.0.0.10:7
+01c0: 3737372f 6e6e7266 2d6e666d 2f76312f   777/nnrf-nfm/v1/
+01d0: 6e662d69 6e737461 6e636573 227d2c22   nf-instances"},"
+01e0: 746f7461 6c497465 6d436f75 6e74223a   totalItemCount":
+01f0: 347d7d                                4}}
+[32m11/23 17:21:48.307[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [9] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.307[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/36931c8c-e749-41f1-a05c-6b19a8891dd1 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.307[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 897 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"36931c8c-e749-41f1-a05c-6b19a8891dd1","nfType":"NRF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.10"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"369327e0-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"369327e0-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-nfm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0},"36932966-e749-41f1-a05c-6b19a8891dd1":{"serviceInstanceId":"36932966-e749-41f1-a05c-6b19a8891dd1","serviceName":"nnrf-disc","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [9] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00000a01 04000000 0988c1c0 0f0d0338   ...............8
+0010: 3937bf                                97.
+0000: 00038100 01000000 097b226e 66496e73   .........{"nfIns
+0010: 74616e63 65496422 3a223336 39333163   tanceId":"36931c
+0020: 38632d65 3734392d 34316631 2d613035   8c-e749-41f1-a05
+0030: 632d3662 31396138 38393164 6431222c   c-6b19a8891dd1",
+0040: 226e6654 79706522 3a224e52 46222c22   "nfType":"NRF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e31 30225d2c   :["127.0.0.10"],
+00c0: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+00d0: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+00e0: 64223a30 2c226e66 53657276 6963654c   d":0,"nfServiceL
+00f0: 69737422 3a7b2233 36393332 3765302d   ist":{"369327e0-
+0100: 65373439 2d343166 312d6130 35632d36   e749-41f1-a05c-6
+0110: 62313961 38383931 64643122 3a7b2273   b19a8891dd1":{"s
+0120: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+0130: 223a2233 36393332 3765302d 65373439   ":"369327e0-e749
+0140: 2d343166 312d6130 35632d36 62313961   -41f1-a05c-6b19a
+0150: 38383931 64643122 2c227365 72766963   8891dd1","servic
+0160: 654e616d 65223a22 6e6e7266 2d6e666d   eName":"nnrf-nfm
+0170: 222c2276 65727369 6f6e7322 3a5b7b22   ","versions":[{"
+0180: 61706956 65727369 6f6e496e 55726922   apiVersionInUri"
+0190: 3a227631 222c2261 70694675 6c6c5665   :"v1","apiFullVe
+01a0: 7273696f 6e223a22 312e302e 30227d5d   rsion":"1.0.0"}]
+01b0: 2c227363 68656d65 223a2268 74747022   ,"scheme":"http"
+01c0: 2c226e66 53657276 69636553 74617475   ,"nfServiceStatu
+01d0: 73223a22 52454749 53544552 4544222c   s":"REGISTERED",
+01e0: 22697045 6e64506f 696e7473 223a5b7b   "ipEndPoints":[{
+01f0: 22697076 34416464 72657373 223a2231   "ipv4Address":"1
+0200: 32372e30 2e302e31 30222c22 706f7274   27.0.0.10","port
+0210: 223a3737 37377d5d 2c227072 696f7269   ":7777}],"priori
+0220: 7479223a 302c2263 61706163 69747922   ty":0,"capacity"
+0230: 3a313030 2c226c6f 6164223a 307d2c22   :100,"load":0},"
+0240: 33363933 32393636 2d653734 392d3431   36932966-e749-41
+0250: 66312d61 3035632d 36623139 61383839   f1-a05c-6b19a889
+0260: 31646431 223a7b22 73657276 69636549   1dd1":{"serviceI
+0270: 6e737461 6e636549 64223a22 33363933   nstanceId":"3693
+0280: 32393636 2d653734 392d3431 66312d61   2966-e749-41f1-a
+0290: 3035632d 36623139 61383839 31646431   05c-6b19a8891dd1
+02a0: 222c2273 65727669 63654e61 6d65223a   ","serviceName":
+02b0: 226e6e72 662d6469 7363222c 22766572   "nnrf-disc","ver
+02c0: 73696f6e 73223a5b 7b226170 69566572   sions":[{"apiVer
+02d0: 73696f6e 496e5572 69223a22 7631222c   sionInUri":"v1",
+02e0: 22617069 46756c6c 56657273 696f6e22   "apiFullVersion"
+02f0: 3a22312e 302e3022 7d5d2c22 73636865   :"1.0.0"}],"sche
+0300: 6d65223a 22687474 70222c22 6e665365   me":"http","nfSe
+0310: 72766963 65537461 74757322 3a225245   rviceStatus":"RE
+0320: 47495354 45524544 222c2269 70456e64   GISTERED","ipEnd
+0330: 506f696e 7473223a 5b7b2269 70763441   Points":[{"ipv4A
+0340: 64647265 7373223a 22313237 2e302e30   ddress":"127.0.0
+0350: 2e313022 2c22706f 7274223a 37373737   .10","port":7777
+0360: 7d5d2c22 7072696f 72697479 223a302c   }],"priority":0,
+0370: 22636170 61636974 79223a31 30302c22   "capacity":100,"
+0380: 6c6f6164 223a307d 7d7d                load":0}}}
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [11] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [13] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [15] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:48.308[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] /nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:48.308[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 812 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37c5bd12-e749-41f1-82b6-9d608f584606","nfType":"AMF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.5"],"allowedNfTypes":["SCP","SMF","AMF"],"priority":0,"capacity":100,"load":0,"amfInfo":{"amfSetId":"001","amfRegionId":"02","guamiList":[{"plmnId":{"mcc":"999","mnc":"70"},"amfId":"020040"}],"taiList":[{"plmnId":{"mcc":"999","mnc":"70"},"tac":"000001"}]},"nfServiceList":{"37c5f7fa-e749-41f1-82b6-9d608f584606":{"serviceInstanceId":"37c5f7fa-e749-41f1-82b6-9d608f584606","serviceName":"namf-comm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.5","port":7777}],"allowedNfTypes":["SMF","AMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [11] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.309[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 626 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f8e188-e749-41f1-8222-0d0500b961e9","nfType":"AUSF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.11"],"allowedNfTypes":["SCP","AMF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37f8f33a-e749-41f1-8222-0d0500b961e9":{"serviceInstanceId":"37f8f33a-e749-41f1-8222-0d0500b961e9","serviceName":"nausf-auth","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.11","port":7777}],"allowedNfTypes":["AMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [13] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:21:48.309[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [200] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 1359 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"37f9f6ea-e749-41f1-94b7-5574f20d6c24","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"37fa5c52-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5c52-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-ueau","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AUSF"],"priority":0,"capacity":100,"load":0},"37fa5dba-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5dba-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-uecm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0},"37fa5e50-e749-41f1-94b7-5574f20d6c24":{"serviceInstanceId":"37fa5e50-e749-41f1-94b7-5574f20d6c24","serviceName":"nudm-sdm","versions":[{"apiVersionInUri":"v2","apiFullVersion":"2.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:21:48.309[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [15] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00000901 04000000 0b88c1c0 0f0d8278   ...............x
+0010: 22bf                                  ".
+0000: 00032c00 01000000 0b7b226e 66496e73   ..,......{"nfIns
+0010: 74616e63 65496422 3a223337 63356264   tanceId":"37c5bd
+0020: 31322d65 3734392d 34316631 2d383262   12-e749-41f1-82b
+0030: 362d3964 36303866 35383436 3036222c   6-9d608f584606",
+0040: 226e6654 79706522 3a22414d 46222c22   "nfType":"AMF","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e35 225d2c22   :["127.0.0.5"],"
+00c0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+00d0: 5b225343 50222c22 534d4622 2c22414d   ["SCP","SMF","AM
+00e0: 46225d2c 22707269 6f726974 79223a30   F"],"priority":0
+00f0: 2c226361 70616369 7479223a 3130302c   ,"capacity":100,
+0100: 226c6f61 64223a30 2c22616d 66496e66   "load":0,"amfInf
+0110: 6f223a7b 22616d66 53657449 64223a22   o":{"amfSetId":"
+0120: 30303122 2c22616d 66526567 696f6e49   001","amfRegionI
+0130: 64223a22 3032222c 22677561 6d694c69   d":"02","guamiLi
+0140: 7374223a 5b7b2270 6c6d6e49 64223a7b   st":[{"plmnId":{
+0150: 226d6363 223a2239 3939222c 226d6e63   "mcc":"999","mnc
+0160: 223a2237 30227d2c 22616d66 4964223a   ":"70"},"amfId":
+0170: 22303230 30343022 7d5d2c22 7461694c   "020040"}],"taiL
+0180: 69737422 3a5b7b22 706c6d6e 4964223a   ist":[{"plmnId":
+0190: 7b226d63 63223a22 39393922 2c226d6e   {"mcc":"999","mn
+01a0: 63223a22 3730227d 2c227461 63223a22   c":"70"},"tac":"
+01b0: 30303030 3031227d 5d7d2c22 6e665365   000001"}]},"nfSe
+01c0: 72766963 654c6973 74223a7b 22333763   rviceList":{"37c
+01d0: 35663766 612d6537 34392d34 3166312d   5f7fa-e749-41f1-
+01e0: 38326236 2d396436 30386635 38343630   82b6-9d608f58460
+01f0: 36223a7b 22736572 76696365 496e7374   6":{"serviceInst
+0200: 616e6365 4964223a 22333763 35663766   anceId":"37c5f7f
+0210: 612d6537 34392d34 3166312d 38326236   a-e749-41f1-82b6
+0220: 2d396436 30386635 38343630 36222c22   -9d608f584606","
+0230: 73657276 6963654e 616d6522 3a226e61   serviceName":"na
+0240: 6d662d63 6f6d6d22 2c227665 7273696f   mf-comm","versio
+0250: 6e73223a 5b7b2261 70695665 7273696f   ns":[{"apiVersio
+0260: 6e496e55 7269223a 22763122 2c226170   nInUri":"v1","ap
+0270: 6946756c 6c566572 73696f6e 223a2231   iFullVersion":"1
+0280: 2e302e30 227d5d2c 22736368 656d6522   .0.0"}],"scheme"
+0290: 3a226874 7470222c 226e6653 65727669   :"http","nfServi
+02a0: 63655374 61747573 223a2252 45474953   ceStatus":"REGIS
+02b0: 54455245 44222c22 6970456e 64506f69   TERED","ipEndPoi
+02c0: 6e747322 3a5b7b22 69707634 41646472   nts":[{"ipv4Addr
+02d0: 65737322 3a223132 372e302e 302e3522   ess":"127.0.0.5"
+02e0: 2c22706f 7274223a 37373737 7d5d2c22   ,"port":7777}],"
+02f0: 616c6c6f 7765644e 66547970 6573223a   allowedNfTypes":
+0300: 5b22534d 46222c22 414d4622 5d2c2270   ["SMF","AMF"],"p
+0310: 72696f72 69747922 3a302c22 63617061   riority":0,"capa
+0320: 63697479 223a3130 302c226c 6f616422   city":100,"load"
+0330: 3a307d7d 7d                           :0}}}
+0000: 00000a01 04000000 0d88c1c0 0f0d0336   ...............6
+0010: 3236bf                                26.
+0000: 00027200 01000000 0d7b226e 66496e73   ..r......{"nfIns
+0010: 74616e63 65496422 3a223337 66386531   tanceId":"37f8e1
+0020: 38382d65 3734392d 34316631 2d383232   88-e749-41f1-822
+0030: 322d3064 30353030 62393631 6539222c   2-0d0500b961e9",
+0040: 226e6654 79706522 3a224155 5346222c   "nfType":"AUSF",
+0050: 226e6653 74617475 73223a22 52454749   "nfStatus":"REGI
+0060: 53544552 4544222c 22686561 72744265   STERED","heartBe
+0070: 61745469 6d657222 3a31302c 22706c6d   atTimer":10,"plm
+0080: 6e4c6973 74223a5b 7b226d63 63223a22   nList":[{"mcc":"
+0090: 39393922 2c226d6e 63223a22 3730227d   999","mnc":"70"}
+00a0: 5d2c2269 70763441 64647265 73736573   ],"ipv4Addresses
+00b0: 223a5b22 3132372e 302e302e 3131225d   ":["127.0.0.11"]
+00c0: 2c22616c 6c6f7765 644e6654 79706573   ,"allowedNfTypes
+00d0: 223a5b22 53435022 2c22414d 46225d2c   ":["SCP","AMF"],
+00e0: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+00f0: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+0100: 64223a30 2c226e66 53657276 6963654c   d":0,"nfServiceL
+0110: 69737422 3a7b2233 37663866 3333612d   ist":{"37f8f33a-
+0120: 65373439 2d343166 312d3832 32322d30   e749-41f1-8222-0
+0130: 64303530 30623936 31653922 3a7b2273   d0500b961e9":{"s
+0140: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+0150: 223a2233 37663866 3333612d 65373439   ":"37f8f33a-e749
+0160: 2d343166 312d3832 32322d30 64303530   -41f1-8222-0d050
+0170: 30623936 31653922 2c227365 72766963   0b961e9","servic
+0180: 654e616d 65223a22 6e617573 662d6175   eName":"nausf-au
+0190: 7468222c 22766572 73696f6e 73223a5b   th","versions":[
+01a0: 7b226170 69566572 73696f6e 496e5572   {"apiVersionInUr
+01b0: 69223a22 7631222c 22617069 46756c6c   i":"v1","apiFull
+01c0: 56657273 696f6e22 3a22312e 302e3022   Version":"1.0.0"
+01d0: 7d5d2c22 73636865 6d65223a 22687474   }],"scheme":"htt
+01e0: 70222c22 6e665365 72766963 65537461   p","nfServiceSta
+01f0: 74757322 3a225245 47495354 45524544   tus":"REGISTERED
+0200: 222c2269 70456e64 506f696e 7473223a   ","ipEndPoints":
+0210: 5b7b2269 70763441 64647265 7373223a   [{"ipv4Address":
+0220: 22313237 2e302e30 2e313122 2c22706f   "127.0.0.11","po
+0230: 7274223a 37373737 7d5d2c22 616c6c6f   rt":7777}],"allo
+0240: 7765644e 66547970 6573223a 5b22414d   wedNfTypes":["AM
+0250: 46225d2c 22707269 6f726974 79223a30   F"],"priority":0
+0260: 2c226361 70616369 7479223a 3130302c   ,"capacity":100,
+0270: 226c6f61 64223a30 7d7d7d              "load":0}}}
+0000: 00000a01 04000000 0f88c1c0 0f0d830b   ................
+0010: 2dbfbf                                -..
+0000: 00054f00 01000000 0f7b226e 66496e73   ..O......{"nfIns
+0010: 74616e63 65496422 3a223337 66396636   tanceId":"37f9f6
+0020: 65612d65 3734392d 34316631 2d393462   ea-e749-41f1-94b
+0030: 372d3535 37346632 30643663 3234222c   7-5574f20d6c24",
+0040: 226e6654 79706522 3a225544 4d222c22   "nfType":"UDM","
+0050: 6e665374 61747573 223a2252 45474953   nfStatus":"REGIS
+0060: 54455245 44222c22 68656172 74426561   TERED","heartBea
+0070: 7454696d 6572223a 31302c22 706c6d6e   tTimer":10,"plmn
+0080: 4c697374 223a5b7b 226d6363 223a2239   List":[{"mcc":"9
+0090: 3939222c 226d6e63 223a2237 30227d5d   99","mnc":"70"}]
+00a0: 2c226970 76344164 64726573 73657322   ,"ipv4Addresses"
+00b0: 3a5b2231 32372e30 2e302e31 32225d2c   :["127.0.0.12"],
+00c0: 22616c6c 6f776564 4e665479 70657322   "allowedNfTypes"
+00d0: 3a5b2253 4350222c 22414d46 222c2253   :["SCP","AMF","S
+00e0: 4d46222c 22415553 46225d2c 22707269   MF","AUSF"],"pri
+00f0: 6f726974 79223a30 2c226361 70616369   ority":0,"capaci
+0100: 7479223a 3130302c 226c6f61 64223a30   ty":100,"load":0
+0110: 2c226e66 53657276 6963654c 69737422   ,"nfServiceList"
+0120: 3a7b2233 37666135 6335322d 65373439   :{"37fa5c52-e749
+0130: 2d343166 312d3934 62372d35 35373466   -41f1-94b7-5574f
+0140: 32306436 63323422 3a7b2273 65727669   20d6c24":{"servi
+0150: 6365496e 7374616e 63654964 223a2233   ceInstanceId":"3
+0160: 37666135 6335322d 65373439 2d343166   7fa5c52-e749-41f
+0170: 312d3934 62372d35 35373466 32306436   1-94b7-5574f20d6
+0180: 63323422 2c227365 72766963 654e616d   c24","serviceNam
+0190: 65223a22 6e75646d 2d756561 75222c22   e":"nudm-ueau","
+01a0: 76657273 696f6e73 223a5b7b 22617069   versions":[{"api
+01b0: 56657273 696f6e49 6e557269 223a2276   VersionInUri":"v
+01c0: 31222c22 61706946 756c6c56 65727369   1","apiFullVersi
+01d0: 6f6e223a 22312e30 2e30227d 5d2c2273   on":"1.0.0"}],"s
+01e0: 6368656d 65223a22 68747470 222c226e   cheme":"http","n
+01f0: 66536572 76696365 53746174 7573223a   fServiceStatus":
+0200: 22524547 49535445 52454422 2c226970   "REGISTERED","ip
+0210: 456e6450 6f696e74 73223a5b 7b226970   EndPoints":[{"ip
+0220: 76344164 64726573 73223a22 3132372e   v4Address":"127.
+0230: 302e302e 3132222c 22706f72 74223a37   0.0.12","port":7
+0240: 3737377d 5d2c2261 6c6c6f77 65644e66   777}],"allowedNf
+0250: 54797065 73223a5b 22415553 46225d2c   Types":["AUSF"],
+0260: 22707269 6f726974 79223a30 2c226361   "priority":0,"ca
+0270: 70616369 7479223a 3130302c 226c6f61   pacity":100,"loa
+0280: 64223a30 7d2c2233 37666135 6462612d   d":0},"37fa5dba-
+0290: 65373439 2d343166 312d3934 62372d35   e749-41f1-94b7-5
+02a0: 35373466 32306436 63323422 3a7b2273   574f20d6c24":{"s
+02b0: 65727669 6365496e 7374616e 63654964   erviceInstanceId
+02c0: 223a2233 37666135 6462612d 65373439   ":"37fa5dba-e749
+02d0: 2d343166 312d3934 62372d35 35373466   -41f1-94b7-5574f
+02e0: 32306436 63323422 2c227365 72766963   20d6c24","servic
+02f0: 654e616d 65223a22 6e75646d 2d756563   eName":"nudm-uec
+0300: 6d222c22 76657273 696f6e73 223a5b7b   m","versions":[{
+0310: 22617069 56657273 696f6e49 6e557269   "apiVersionInUri
+0320: 223a2276 31222c22 61706946 756c6c56   ":"v1","apiFullV
+0330: 65727369 6f6e223a 22312e30 2e30227d   ersion":"1.0.0"}
+0340: 5d2c2273 6368656d 65223a22 68747470   ],"scheme":"http
+0350: 222c226e 66536572 76696365 53746174   ","nfServiceStat
+0360: 7573223a 22524547 49535445 52454422   us":"REGISTERED"
+0370: 2c226970 456e6450 6f696e74 73223a5b   ,"ipEndPoints":[
+0380: 7b226970 76344164 64726573 73223a22   {"ipv4Address":"
+0390: 3132372e 302e302e 3132222c 22706f72   127.0.0.12","por
+03a0: 74223a37 3737377d 5d2c2261 6c6c6f77   t":7777}],"allow
+03b0: 65644e66 54797065 73223a5b 22414d46   edNfTypes":["AMF
+03c0: 222c2253 4d46225d 2c227072 696f7269   ","SMF"],"priori
+03d0: 7479223a 302c2263 61706163 69747922   ty":0,"capacity"
+03e0: 3a313030 2c226c6f 6164223a 307d2c22   :100,"load":0},"
+03f0: 33376661 35653530 2d653734 392d3431   37fa5e50-e749-41
+0400: 66312d39 3462372d 35353734 66323064   f1-94b7-5574f20d
+0410: 36633234 223a7b22 73657276 69636549   6c24":{"serviceI
+0420: 6e737461 6e636549 64223a22 33376661   nstanceId":"37fa
+0430: 35653530 2d653734 392d3431 66312d39   5e50-e749-41f1-9
+0440: 3462372d 35353734 66323064 36633234   4b7-5574f20d6c24
+0450: 222c2273 65727669 63654e61 6d65223a   ","serviceName":
+0460: 226e7564 6d2d7364 6d222c22 76657273   "nudm-sdm","vers
+0470: 696f6e73 223a5b7b 22617069 56657273   ions":[{"apiVers
+0480: 696f6e49 6e557269 223a2276 32222c22   ionInUri":"v2","
+0490: 61706946 756c6c56 65727369 6f6e223a   apiFullVersion":
+04a0: 22322e30 2e30227d 5d2c2273 6368656d   "2.0.0"}],"schem
+04b0: 65223a22 68747470 222c226e 66536572   e":"http","nfSer
+04c0: 76696365 53746174 7573223a 22524547   viceStatus":"REG
+04d0: 49535445 52454422 2c226970 456e6450   ISTERED","ipEndP
+04e0: 6f696e74 73223a5b 7b226970 76344164   oints":[{"ipv4Ad
+04f0: 64726573 73223a22 3132372e 302e302e   dress":"127.0.0.
+0500: 3132222c 22706f72 74223a37 3737377d   12","port":7777}
+0510: 5d2c2261 6c6c6f77 65644e66 54797065   ],"allowedNfType
+0520: 73223a5b 22414d46 222c2253 4d46225d   s":["AMF","SMF"]
+0530: 2c227072 696f7269 7479223a 302c2263   ,"priority":0,"c
+0540: 61706163 69747922 3a313030 2c226c6f   apacity":100,"lo
+0550: 6164223a 307d7d7d                     ad":0}}}
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [23] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PATCH] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 100 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: [{"op":"replace","path":"/nfStatus","value":"REGISTERED"},{"op":"replace","path":"/load","value":0}] (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:57.961[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:57.961[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [204] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:57.961[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [23] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00001a01 05000000 1789c161 96d07abe   ...........a..z.
+0010: 94132a69 3f750401 38a05ab8 20dc6dd5   ..*i?u..8.Z. .m.
+0020: 3168df                                1h.
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [15] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PATCH] /nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 100 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: [{"op":"replace","path":"/nfStatus","value":"REGISTERED"},{"op":"replace","path":"/load","value":0}] (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:58.304[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:58.304[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [204] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:58.304[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [15] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00001a01 05000000 0f89c161 96d07abe   ...........a..z.
+0010: 94132a69 3f750401 38a05ab8 20dc6de5   ..*i?u..8.Z. .m.
+0020: 3168df                                1h.
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [17] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PATCH] /nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 100 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: [{"op":"replace","path":"/nfStatus","value":"REGISTERED"},{"op":"replace","path":"/load","value":0}] (../lib/sbi/nghttp2-server.c:1306)
+[32m11/23 17:21:58.314[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:21:58.314[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): OGS_EVENT_NAME_SBI_SERVER (../src/nrf/nf-sm.c:202)
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [204] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:21:58.314[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [17] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00001a01 05000000 1189c161 96d07abe   ...........a..z.
+0010: 94132a69 3f750401 38a05ab8 20dc6de5   ..*i?u..8.Z. .m.
+0020: 3168df                                1h.
+[32m11/23 17:22:07.941[0m: [[33mapp[0m] [1;32mINFO[0m: SIGTERM received (../src/main.c:55)
+[32m11/23 17:22:07.941[0m: [[33mapp[0m] [1;32mINFO[0m: Open5GS daemon terminating... (../src/main.c:231)
+[32m11/23 17:22:07.941[0m: [[33mevent[0m] [1;37mDEBUG[0m: interrupt all (../lib/core/ogs-queue.c:284)
+[32m11/23 17:22:07.941[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] thread running(1) (../lib/core/ogs-thread.c:114)
+[32m11/23 17:22:07.942[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [17] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:22:07.942[0m: [[33msbi[0m] [1;37mDEBUG[0m: [DELETE] /nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:22:07.942[0m: [[33msbi[0m] [1;36mWARNING[0m: server callback error (../lib/sbi/nghttp2-server.c:1316)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [500] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 46 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"title":"server callback error","status":500} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [17] (../lib/sbi/nghttp2-server.c:1422)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [19] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: [DELETE] /nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;36mWARNING[0m: server callback error (../lib/sbi/nghttp2-server.c:1316)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [500] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...: 46 (../lib/sbi/nghttp2-server.c:733)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"title":"server callback error","status":500} (../lib/sbi/nghttp2-server.c:734)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [19] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00003301 04000000 118ec261 96d07abe   ..3........a..z.
+0010: 94132a69 3f750401 38a05ab8 215c03aa   ..*i?u..8.Z.!\..
+0020: 62d1bf0f 0d023436 5f921d75 d0620d26   b.....46_..u.b.&
+0030: 3d4c5761 e3a0b4ff be883d5f            =LWa......=_
+0000: 00003301 04000000 138ec261 96d07abe   ..3........a..z.
+0010: 94132a69 3f750401 38a05ab8 215c03aa   ..*i?u..8.Z.!\..
+0020: 62d1bf0f 0d023436 5f921d75 d0620d26   b.....46_..u.b.&
+0030: 3d4c5761 e3a0b4ff be883d5f            =LWa......=_
+0000: 00000807 00000000 00000000 17000000   ................
+0010: 00                                    .
+0000: 00002e00 01000000 117b2274 69746c65   .........{"title
+0010: 223a2273 65727665 72206361 6c6c6261   ":"server callba
+0020: 636b2065 72726f72 222c2273 74617475   ck error","statu
+0030: 73223a35 30307d                       s":500}
+0000: 00002e00 01000000 137b2274 69746c65   .........{"title
+0010: 223a2273 65727665 72206361 6c6c6261   ":"server callba
+0020: 636b2065 72726f72 222c2273 74617475   ck error","statu
+0030: 73223a35 30307d                       s":500}
+0000: 00000807 00000000 00000000 11000000   ................
+0010: 00                                    .
+0000: 00000807 00000000 00000000 13000000   ................
+0010: 00                                    .
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: connection closed [127.0.0.1]:54630 (../lib/sbi/nghttp2-server.c:1133)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: connection closed [127.0.0.1]:54640 (../lib/sbi/nghttp2-server.c:1133)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x0) [NO-ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: MAX_CONCURRENT_STREAMS = 16384 (../lib/sbi/nghttp2-server.c:1352)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: ENABLE_PUSH = false (../lib/sbi/nghttp2-server.c:1354)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [1] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: [DELETE] /nnrf-nfm/v1/nf-instances/37c5bd12-e749-41f1-82b6-9d608f584606 (../lib/sbi/nghttp2-server.c:1301)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STATUS [503] (../lib/sbi/nghttp2-server.c:719)
+[32m11/23 17:22:07.944[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM closed [1] (../lib/sbi/nghttp2-server.c:1422)
+0000: 00000c04 00000000 00000300 00400000   .............@..
+0010: 06000100 00                           .....
+0000: 00000004 01000000 00                  .........
+0000: 00002a01 05000000 01480335 3033768b   ..*......H.503v.
+0010: d5596a6f 16e53b89 77970761 96d07abe   .Yjo..;.w..a..z.
+0020: 94132a69 3f750401 38a05ab8 215c03aa   ..*i?u..8.Z.!\..
+0030: 62d1bf                                b..
+[32m11/23 17:22:07.945[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x1) [ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/23 17:22:08.246[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_operational(): EXIT (../src/nrf/nrf-sm.c:54)
+[32m11/23 17:22:08.246[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_state_final(): INIT (../src/nrf/nrf-sm.c:34)
+[32m11/23 17:22:08.246[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] worker done (../lib/core/ogs-thread.c:72)
+[32m11/23 17:22:08.250[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] thread destroy (../lib/core/ogs-thread.c:126)
+[32m11/23 17:22:08.250[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] thread join (../lib/core/ogs-thread.c:135)
+[32m11/23 17:22:08.250[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000010e0] thread done (../lib/core/ogs-thread.c:141)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): EXIT (../src/nrf/nf-sm.c:202)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;32mINFO[0m: [37c5bd12-e749-41f1-82b6-9d608f584606] NF de-registered (../src/nrf/nf-sm.c:225)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_final(): EXIT (../src/nrf/nf-sm.c:75)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): EXIT (../src/nrf/nf-sm.c:202)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f8e188-e749-41f1-8222-0d0500b961e9] NF de-registered (../src/nrf/nf-sm.c:225)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[130] (../lib/sbi/client.c:546)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_DEREGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f8e188-e749-41f1-8222-0d0500b961e9"} (../lib/sbi/client.c:548)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_final(): EXIT (../src/nrf/nf-sm.c:75)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_registered(): EXIT (../src/nrf/nf-sm.c:202)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;32mINFO[0m: [37f9f6ea-e749-41f1-94b7-5574f20d6c24] NF de-registered (../src/nrf/nf-sm.c:225)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[130] (../lib/sbi/client.c:546)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_DEREGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24"} (../lib/sbi/client.c:548)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.5:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[130] (../lib/sbi/client.c:546)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_DEREGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24"} (../lib/sbi/client.c:548)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.11:7777/nnrf-nfm/v1/nf-status-notify (../lib/sbi/client.c:797)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[130] (../lib/sbi/client.c:546)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"event":"NF_DEREGISTERED","nfInstanceUri":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/37f9f6ea-e749-41f1-94b7-5574f20d6c24"} (../lib/sbi/client.c:548)
+[32m11/23 17:22:08.250[0m: [[33mnrf[0m] [1;37mDEBUG[0m: nrf_nf_state_final(): EXIT (../src/nrf/nf-sm.c:75)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [9] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 9 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [8] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 8 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [7] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 7 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [6] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 6 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [5] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 5 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [4] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 4 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [3] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 3 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [4] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 4 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [3] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 3 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [6] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 6 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [5] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 5 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NRF] NFInstance removed [36931c8c-e749-41f1-a05c-6b19a8891dd1] (../lib/sbi/context.c:1375)
+[32m11/23 17:22:08.250[0m: [[33msbi[0m] [1;37mDEBUG[0m: [AMF] NFInstance removed [37c5bd12-e749-41f1-82b6-9d608f584606] (../lib/sbi/context.c:1375)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [AUSF] NFInstance removed [37f8e188-e749-41f1-8222-0d0500b961e9] (../lib/sbi/context.c:1375)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UDM] NFInstance removed [37f9f6ea-e749-41f1-94b7-5574f20d6c24] (../lib/sbi/context.c:1375)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [4] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 4 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [3] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 3 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [2] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: [UNREF] 2 (../lib/sbi/client.c:200)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.5:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.11:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:80] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT UnRef [1] (../lib/sbi/client.c:186)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: - addr [127.0.0.12:7777] (../lib/sbi/client.c:193)
+[32m11/23 17:22:08.251[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT removed [1] (../lib/sbi/client.c:204)
+[32m11/23 17:22:08.253[0m: [[33mapp[0m] [1;32mINFO[0m: NRF terminate...done (../src/nrf/app.c:39)

@@ -1,0 +1,24 @@
+# 5GENT hat iskeleti — koşum logu
+# tarih: 2026-11-14 23:18 UTC  ortam: izole sandbox, clang 18.1.3, 2 cekirdek
+
+## birim testleri
+(3) Dogrulayici
+  [GECTI] hedef-ici WRITE -> gercek aday
+  [GECTI] harness-ici cokme -> yanlis alarm
+
+==> GECEN: 18  KALAN: 0
+
+## zafiyetli hedef (ozet)
+[2A] cozumleyici: ad=sbi_parca_ayristir imza=(const uint8_t*, size_t) fuzz_uygun=True
+[2C] derleme: BASARILI (bayraklar: yok)
+[3] fuzzing: COKME DUSTU
+[4] minimize: cokme girdisi 9 bayta indi
+[4] siniflandi: heap-buffer-overflow (WRITE, 8 bayt) @ /work/5gent/fivegent/hat/hedefler/sbi_parca_hedef.c:71:31  dedup=f7e785bbe0e9
+[5] dogrulama: gercek-acik-adayi (guven=orta)
+
+
+## yamali hedef (ozet)
+[2A] cozumleyici: ad=sbi_parca_ayristir imza=(const uint8_t*, size_t) fuzz_uygun=True
+[2C] derleme: BASARILI (bayraklar: -DFIVEGENT_YAMALI)
+[3] fuzzing: cokme yok (butce doldu)
+

@@ -1,0 +1,74 @@
+{
+ "gtp_xact_fuzz": {
+  "kosum": 10176373,
+  "cov": 549,
+  "ft": 1210,
+  "son_yeni_kapsam_yuzde": 66.54,
+  "cov90_yuzde": 0.58,
+  "cov99_yuzde": 5.65,
+  "cokme": 0
+ },
+ "nas_5gs_message_fuzz": {
+  "kosum": 10055154,
+  "cov": 1250,
+  "ft": 6822,
+  "son_yeni_kapsam_yuzde": 96.5,
+  "cov90_yuzde": 8.43,
+  "cov99_yuzde": 76.08,
+  "cokme": 0
+ },
+ "ngap_message_fuzz": {
+  "kosum": 6597141,
+  "cov": 1290,
+  "ft": 5156,
+  "son_yeni_kapsam_yuzde": 98.81,
+  "cov90_yuzde": 25.74,
+  "cov99_yuzde": 82.47,
+  "cokme": 1
+ },
+ "nnrf_handler_fuzz": {
+  "kosum": 13626,
+  "cov": 981,
+  "ft": 1433,
+  "son_yeni_kapsam_yuzde": 99.8,
+  "cov90_yuzde": 0.06,
+  "cov99_yuzde": 44.81,
+  "cokme": 1
+ },
+ "pfcp_message_fuzz": {
+  "kosum": 2258535,
+  "cov": 323,
+  "ft": 1056,
+  "son_yeni_kapsam_yuzde": 90.26,
+  "cov90_yuzde": 0.99,
+  "cov99_yuzde": 34.4,
+  "cokme": 0
+ },
+ "pfcp_session_fuzz": {
+  "kosum": 1056076,
+  "cov": 472,
+  "ft": 954,
+  "son_yeni_kapsam_yuzde": 91.65,
+  "cov90_yuzde": 1.39,
+  "cov99_yuzde": 31.9,
+  "cokme": 0
+ },
+ "sbi_request_fuzz": {
+  "kosum": 4902661,
+  "cov": 12301,
+  "ft": 21843,
+  "son_yeni_kapsam_yuzde": 97.9,
+  "cov90_yuzde": 1.92,
+  "cov99_yuzde": 68.42,
+  "cokme": 0
+ },
+ "sbi_sm_context_fuzz": {
+  "kosum": 6195299,
+  "cov": 953,
+  "ft": 2044,
+  "son_yeni_kapsam_yuzde": 49.58,
+  "cov90_yuzde": 0.2,
+  "cov99_yuzde": 19.94,
+  "cokme": 0
+ }
+}

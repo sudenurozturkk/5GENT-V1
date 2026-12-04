@@ -1,0 +1,2390 @@
+{
+"_access_forwarding_action_information": {
+"ad": "3GPP Access Forwarding Action Information",
+"tip": 166,
+"tur": "compound",
+"uzunluk": 0
+},
+"_interface_type": {
+"ad": "3GPP Interface Type",
+"tip": 160,
+"tur": "uint8",
+"uzunluk": 1
+},
+"access_availability_control_information": {
+"ad": "Access Availability Control Information",
+"tip": 216,
+"tur": "var_str",
+"uzunluk": 0
+},
+"access_availability_information": {
+"ad": "Access Availability Information",
+"tip": 219,
+"tur": "var_str",
+"uzunluk": 0
+},
+"access_availability_report": {
+"ad": "Access Availability Report",
+"tip": 218,
+"tur": "compound",
+"uzunluk": 0
+},
+"activate_predefined_rules": {
+"ad": "Activate Predefined Rules",
+"tip": 106,
+"tur": "var_str",
+"uzunluk": 0
+},
+"activation_time": {
+"ad": "Activation Time",
+"tip": 163,
+"tur": "var_str",
+"uzunluk": 0
+},
+"add_mbs_unicast_parameters": {
+"ad": "Add MBS Unicast Parameters",
+"tip": 302,
+"tur": "compound",
+"uzunluk": 0
+},
+"additional_monitoring_time": {
+"ad": "Additional Monitoring Time",
+"tip": 147,
+"tur": "var_str",
+"uzunluk": 0
+},
+"additional_usage_reports_information": {
+"ad": "Additional Usage Reports Information",
+"tip": 126,
+"tur": "var_str",
+"uzunluk": 0
+},
+"aggregated_urr_id": {
+"ad": "Aggregated URR ID",
+"tip": 120,
+"tur": "var_str",
+"uzunluk": 0
+},
+"aggregated_urrs": {
+"ad": "Aggregated URRs",
+"tip": 118,
+"tur": "var_str",
+"uzunluk": 0
+},
+"alternative_smf_ip_address": {
+"ad": "Alternative SMF IP Address",
+"tip": 178,
+"tur": "var_str",
+"uzunluk": 0
+},
+"apn_dnn": {
+"ad": "APN/DNN",
+"tip": 159,
+"tur": "var_str",
+"uzunluk": 0
+},
+"application_detection_information": {
+"ad": "Application Detection Information",
+"tip": 68,
+"tur": "compound",
+"uzunluk": 0
+},
+"application_id": {
+"ad": "Application ID",
+"tip": 24,
+"tur": "var_str",
+"uzunluk": 0
+},
+"application_id_s_pfds": {
+"ad": "Application ID's PFDs",
+"tip": 58,
+"tur": "compound",
+"uzunluk": 0
+},
+"application_instance_id": {
+"ad": "Application Instance ID",
+"tip": 91,
+"tur": "var_str",
+"uzunluk": 0
+},
+"apply_action": {
+"ad": "Apply Action",
+"tip": 44,
+"tur": "uint16",
+"uzunluk": 2
+},
+"area_session_id": {
+"ad": "Area Session ID",
+"tip": 314,
+"tur": "var_str",
+"uzunluk": 0
+},
+"atsss_control_parameters": {
+"ad": "ATSSS Control Parameters",
+"tip": 221,
+"tur": "compound",
+"uzunluk": 0
+},
+"atsss_ll_control_information": {
+"ad": "ATSSS-LL Control Information",
+"tip": 223,
+"tur": "var_str",
+"uzunluk": 0
+},
+"atsss_ll_information": {
+"ad": "ATSSS-LL Information",
+"tip": 231,
+"tur": "var_str",
+"uzunluk": 0
+},
+"atsss_ll_parameters": {
+"ad": "ATSSS-LL Parameters",
+"tip": 226,
+"tur": "compound",
+"uzunluk": 0
+},
+"average_packet_delay": {
+"ad": "Average Packet Delay",
+"tip": 234,
+"tur": "var_str",
+"uzunluk": 0
+},
+"averaging_window": {
+"ad": "Averaging Window",
+"tip": 157,
+"tur": "uint32",
+"uzunluk": 4
+},
+"bar_id": {
+"ad": "BAR ID",
+"tip": 88,
+"tur": "uint8",
+"uzunluk": 1
+},
+"binding_indication": {
+"ad": "Binding Indication",
+"tip": 402,
+"tur": "var_str",
+"uzunluk": 0
+},
+"c_tag": {
+"ad": "C-TAG",
+"tip": 134,
+"tur": "var_str",
+"uzunluk": 0
+},
+"called_number": {
+"ad": "Called Number",
+"tip": 283,
+"tur": "var_str",
+"uzunluk": 0
+},
+"calling_number": {
+"ad": "Calling Number",
+"tip": 282,
+"tur": "var_str",
+"uzunluk": 0
+},
+"cause": {
+"ad": "Cause",
+"tip": 19,
+"tur": "uint8",
+"uzunluk": 1
+},
+"clock_drift_control_information": {
+"ad": "Clock Drift Control Information",
+"tip": 203,
+"tur": "compound",
+"uzunluk": 0
+},
+"clock_drift_report": {
+"ad": "Clock Drift Report",
+"tip": 205,
+"tur": "compound",
+"uzunluk": 0
+},
+"configured_time_domain": {
+"ad": "Configured Time Domain",
+"tip": 321,
+"tur": "var_str",
+"uzunluk": 0
+},
+"cp_function_features": {
+"ad": "CP Function Features",
+"tip": 89,
+"tur": "uint8",
+"uzunluk": 1
+},
+"cp_ip_address": {
+"ad": "CP IP Address",
+"tip": 292,
+"tur": "var_str",
+"uzunluk": 0
+},
+"cp_pfcp_entity_ip_address": {
+"ad": "CP PFCP Entity IP Address",
+"tip": 185,
+"tur": "var_str",
+"uzunluk": 0
+},
+"create_bar": {
+"ad": "Create BAR",
+"tip": 85,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_bridge_router_info": {
+"ad": "Create Bridge/Router Info",
+"tip": 194,
+"tur": "var_str",
+"uzunluk": 0
+},
+"create_far": {
+"ad": "Create FAR",
+"tip": 3,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_mar": {
+"ad": "Create MAR",
+"tip": 165,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_pdr": {
+"ad": "Create PDR",
+"tip": 1,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_qer": {
+"ad": "Create QER",
+"tip": 7,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_srr": {
+"ad": "Create SRR",
+"tip": 212,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_traffic_endpoint": {
+"ad": "Create Traffic Endpoint",
+"tip": 127,
+"tur": "compound",
+"uzunluk": 0
+},
+"create_urr": {
+"ad": "Create URR",
+"tip": 6,
+"tur": "compound",
+"uzunluk": 0
+},
+"created_bridge_router_info": {
+"ad": "Created Bridge/Router Info",
+"tip": 195,
+"tur": "compound",
+"uzunluk": 0
+},
+"created_l2tp_session": {
+"ad": "Created L2TP Session",
+"tip": 279,
+"tur": "compound",
+"uzunluk": 0
+},
+"created_pdr": {
+"ad": "Created PDR",
+"tip": 8,
+"tur": "compound",
+"uzunluk": 0
+},
+"created_traffic_endpoint": {
+"ad": "Created Traffic Endpoint",
+"tip": 128,
+"tur": "compound",
+"uzunluk": 0
+},
+"cumulative_rateratio_measurement": {
+"ad": "Cumulative rateRatio Measurement",
+"tip": 210,
+"tur": "var_str",
+"uzunluk": 0
+},
+"cumulative_rateratio_threshold": {
+"ad": "Cumulative rateRatio Threshold",
+"tip": 208,
+"tur": "var_str",
+"uzunluk": 0
+},
+"data_network_access_identifier": {
+"ad": "Data Network Access Identifier",
+"tip": 232,
+"tur": "var_str",
+"uzunluk": 0
+},
+"data_status": {
+"ad": "Data Status",
+"tip": 260,
+"tur": "uint8",
+"uzunluk": 1
+},
+"deactivate_predefined_rules": {
+"ad": "Deactivate Predefined Rules",
+"tip": 107,
+"tur": "var_str",
+"uzunluk": 0
+},
+"deactivation_time": {
+"ad": "Deactivation Time",
+"tip": 164,
+"tur": "var_str",
+"uzunluk": 0
+},
+"destination_interface": {
+"ad": "Destination Interface",
+"tip": 42,
+"tur": "uint8",
+"uzunluk": 1
+},
+"direct_reporting_information": {
+"ad": "Direct Reporting Information",
+"tip": 295,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dl_buffering_duration": {
+"ad": "DL Buffering Duration",
+"tip": 47,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dl_buffering_suggested_packet_count": {
+"ad": "DL Buffering Suggested Packet Count",
+"tip": 48,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dl_data_packets_size": {
+"ad": "DL Data Packets Size",
+"tip": 250,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dl_flow_level_marking": {
+"ad": "DL Flow Level Marking",
+"tip": 97,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dl_periodicity": {
+"ad": "DL Periodicity",
+"tip": 326,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dns_query_response_filter": {
+"ad": "DNS Query/Response Filter",
+"tip": 294,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dns_server_address": {
+"ad": "DNS Server Address",
+"tip": 285,
+"tur": "var_str",
+"uzunluk": 0
+},
+"downlink_data_notification_delay": {
+"ad": "Downlink Data Notification Delay",
+"tip": 46,
+"tur": "var_str",
+"uzunluk": 0
+},
+"downlink_data_report": {
+"ad": "Downlink Data Report",
+"tip": 83,
+"tur": "compound",
+"uzunluk": 0
+},
+"downlink_data_service_information": {
+"ad": "Downlink Data Service Information",
+"tip": 45,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dropped_dl_traffic_threshold": {
+"ad": "Dropped DL Traffic Threshold",
+"tip": 72,
+"tur": "var_str",
+"uzunluk": 0
+},
+"dscp_to_ppi_control_information": {
+"ad": "DSCP to PPI Control Information",
+"tip": 316,
+"tur": "compound",
+"uzunluk": 0
+},
+"dscp_to_ppi_mapping_information": {
+"ad": "DSCP to PPI Mapping Information",
+"tip": 317,
+"tur": "var_str",
+"uzunluk": 0
+},
+"duplicating_parameters": {
+"ad": "Duplicating Parameters",
+"tip": 5,
+"tur": "compound",
+"uzunluk": 0
+},
+"duration_measurement": {
+"ad": "Duration Measurement",
+"tip": 67,
+"tur": "uint32",
+"uzunluk": 4
+},
+"end_time": {
+"ad": "End Time",
+"tip": 76,
+"tur": "uint32",
+"uzunluk": 4
+},
+"error_indication_report": {
+"ad": "Error Indication Report",
+"tip": 99,
+"tur": "compound",
+"uzunluk": 0
+},
+"ethernet_context_information": {
+"ad": "Ethernet Context Information",
+"tip": 254,
+"tur": "compound",
+"uzunluk": 0
+},
+"ethernet_filter_id": {
+"ad": "Ethernet Filter ID",
+"tip": 138,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ethernet_filter_properties": {
+"ad": "Ethernet Filter Properties",
+"tip": 139,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ethernet_inactivity_timer": {
+"ad": "Ethernet Inactivity Timer",
+"tip": 146,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ethernet_packet_filter": {
+"ad": "Ethernet Packet Filter",
+"tip": 132,
+"tur": "compound",
+"uzunluk": 0
+},
+"ethernet_pdu_session_information": {
+"ad": "Ethernet PDU Session Information",
+"tip": 142,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ethernet_traffic_information": {
+"ad": "Ethernet Traffic Information",
+"tip": 143,
+"tur": "compound",
+"uzunluk": 0
+},
+"ethertype": {
+"ad": "Ethertype",
+"tip": 136,
+"tur": "var_str",
+"uzunluk": 0
+},
+"event_notification_uri": {
+"ad": "Event Notification URI",
+"tip": 296,
+"tur": "var_str",
+"uzunluk": 0
+},
+"event_quota": {
+"ad": "Event Quota",
+"tip": 148,
+"tur": "uint32",
+"uzunluk": 4
+},
+"event_threshold": {
+"ad": "Event Threshold",
+"tip": 149,
+"tur": "uint32",
+"uzunluk": 4
+},
+"expedited_transfer_indication": {
+"ad": "Expedited Transfer Indication",
+"tip": 395,
+"tur": "var_str",
+"uzunluk": 0
+},
+"extended_dl_buffering_notification_policy": {
+"ad": "Extended DL Buffering Notification Policy",
+"tip": 346,
+"tur": "var_str",
+"uzunluk": 0
+},
+"extended_transport_level_marking": {
+"ad": "Extended Transport Level Marking",
+"tip": 383,
+"tur": "var_str",
+"uzunluk": 0
+},
+"f_seid": {
+"ad": "F-SEID",
+"tip": 57,
+"tur": "var_str",
+"uzunluk": 0
+},
+"f_teid": {
+"ad": "F-TEID",
+"tip": 21,
+"tur": "var_str",
+"uzunluk": 0
+},
+"failed_rule_id": {
+"ad": "Failed Rule ID",
+"tip": 114,
+"tur": "var_str",
+"uzunluk": 0
+},
+"far_id": {
+"ad": "FAR ID",
+"tip": 108,
+"tur": "uint32",
+"uzunluk": 4
+},
+"flow_information": {
+"ad": "Flow Information",
+"tip": 92,
+"tur": "var_str",
+"uzunluk": 0
+},
+"forwarding_parameters": {
+"ad": "Forwarding Parameters",
+"tip": 4,
+"tur": "compound",
+"uzunluk": 0
+},
+"forwarding_policy": {
+"ad": "Forwarding Policy",
+"tip": 41,
+"tur": "var_str",
+"uzunluk": 0
+},
+"fq_csid": {
+"ad": "FQ-CSID",
+"tip": 65,
+"tur": "var_str",
+"uzunluk": 0
+},
+"framed_ipv6_route": {
+"ad": "Framed-IPv6-Route",
+"tip": 155,
+"tur": "var_str",
+"uzunluk": 0
+},
+"framed_route": {
+"ad": "Framed-Route",
+"tip": 153,
+"tur": "var_str",
+"uzunluk": 0
+},
+"framed_routing": {
+"ad": "Framed-Routing",
+"tip": 154,
+"tur": "var_str",
+"uzunluk": 0
+},
+"gate_status": {
+"ad": "Gate Status",
+"tip": 25,
+"tur": "uint8",
+"uzunluk": 1
+},
+"gbr": {
+"ad": "GBR",
+"tip": 27,
+"tur": "var_str",
+"uzunluk": 0
+},
+"graceful_release_period": {
+"ad": "Graceful Release Period",
+"tip": 112,
+"tur": "var_str",
+"uzunluk": 0
+},
+"group_id": {
+"ad": "Group ID",
+"tip": 291,
+"tur": "var_str",
+"uzunluk": 0
+},
+"gtp_u_path_interface_type": {
+"ad": "GTP-U Path Interface Type",
+"tip": 241,
+"tur": "var_str",
+"uzunluk": 0
+},
+"gtp_u_path_qos_control_information": {
+"ad": "GTP-U Path QoS Control Information",
+"tip": 238,
+"tur": "compound",
+"uzunluk": 0
+},
+"gtp_u_path_qos_report_pfcp_node_report_request": {
+"ad": "GTP-U Path QoS Report PFCP Node Report Request",
+"tip": 239,
+"tur": "compound",
+"uzunluk": 0
+},
+"header_detection_reference": {
+"ad": "Header Detection Reference",
+"tip": 364,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_detection_support_information": {
+"ad": "Header Detection Support Information",
+"tip": 365,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_enrichment": {
+"ad": "Header Enrichment",
+"tip": 98,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_action": {
+"ad": "Header Handling Action",
+"tip": 368,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_condition": {
+"ad": "Header Handling Condition",
+"tip": 371,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_control_id": {
+"ad": "Header Handling Control ID",
+"tip": 372,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_control_information": {
+"ad": "Header Handling Control information",
+"tip": 363,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_control_reference": {
+"ad": "Header Handling Control Reference",
+"tip": 367,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_control_rule": {
+"ad": "Header Handling Control Rule",
+"tip": 361,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_control_rule_id": {
+"ad": "Header Handling Control Rule ID",
+"tip": 373,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_reporting_control_info": {
+"ad": "Header Handling Reporting Control Info",
+"tip": 362,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_handling_reporting_indication": {
+"ad": "Header Handling Reporting Indication",
+"tip": 380,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_information": {
+"ad": "Header Information",
+"tip": 369,
+"tur": "var_str",
+"uzunluk": 0
+},
+"header_value": {
+"ad": "Header Value",
+"tip": 370,
+"tur": "var_str",
+"uzunluk": 0
+},
+"hmac_key": {
+"ad": "HMAC Key",
+"tip": 391,
+"tur": "var_str",
+"uzunluk": 0
+},
+"hplmn_s_nssai": {
+"ad": "HPLMN S-NSSAI",
+"tip": 338,
+"tur": "var_str",
+"uzunluk": 0
+},
+"inactivity_detection_time": {
+"ad": "Inactivity Detection Time",
+"tip": 36,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ip_address_and_port_number_replacement": {
+"ad": "IP Address and Port number Replacement",
+"tip": 293,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ip_multicast_address": {
+"ad": "IP Multicast Address",
+"tip": 191,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ip_multicast_addressing_info_within_pfcp_session_establishment_request": {
+"ad": "IP Multicast Addressing Info within PFCP Session Establishment Request",
+"tip": 188,
+"tur": "compound",
+"uzunluk": 0
+},
+"ip_version": {
+"ad": "IP version",
+"tip": 258,
+"tur": "var_str",
+"uzunluk": 0
+},
+"join_ip_multicast_information_ie_within_usage_report": {
+"ad": "Join IP Multicast Information IE within Usage Report",
+"tip": 189,
+"tur": "compound",
+"uzunluk": 0
+},
+"key_id_and_shared_secret": {
+"ad": "Key ID and Shared Secret",
+"tip": 393,
+"tur": "var_str",
+"uzunluk": 0
+},
+"l2tp_session_indications": {
+"ad": "L2TP Session Indications",
+"tip": 284,
+"tur": "var_str",
+"uzunluk": 0
+},
+"l2tp_session_information": {
+"ad": "L2TP Session Information",
+"tip": 277,
+"tur": "compound",
+"uzunluk": 0
+},
+"l2tp_tunnel_information": {
+"ad": "L2TP Tunnel Information",
+"tip": 276,
+"tur": "compound",
+"uzunluk": 0
+},
+"l2tp_user_authentication": {
+"ad": "L2TP User Authentication",
+"tip": 278,
+"tur": "var_str",
+"uzunluk": 0
+},
+"leave_ip_multicast_information_ie_within_usage_report": {
+"ad": "Leave IP Multicast Information IE within Usage Report",
+"tip": 190,
+"tur": "compound",
+"uzunluk": 0
+},
+"link_specific_multipath_ip_address": {
+"ad": "Link-Specific Multipath IP Address",
+"tip": 229,
+"tur": "var_str",
+"uzunluk": 0
+},
+"linked_urr_id": {
+"ad": "Linked URR ID",
+"tip": 82,
+"tur": "var_str",
+"uzunluk": 0
+},
+"lns_address": {
+"ad": "LNS Address",
+"tip": 280,
+"tur": "var_str",
+"uzunluk": 0
+},
+"load_control_information": {
+"ad": "Load Control Information",
+"tip": 51,
+"tur": "compound",
+"uzunluk": 0
+},
+"local_ingress_tunnel": {
+"ad": "Local Ingress Tunnel",
+"tip": 308,
+"tur": "var_str",
+"uzunluk": 0
+},
+"local_n3_n9_tunnel_information": {
+"ad": "Local N3/N9 Tunnel Information",
+"tip": 400,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mac_address": {
+"ad": "MAC address",
+"tip": 133,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mac_addresses_detected": {
+"ad": "MAC Addresses Detected",
+"tip": 144,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mac_addresses_removed": {
+"ad": "MAC Addresses Removed",
+"tip": 145,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mapped_n6_ip_address": {
+"ad": "Mapped N6 IP Address",
+"tip": 350,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mar_id": {
+"ad": "MAR ID",
+"tip": 170,
+"tur": "var_str",
+"uzunluk": 0
+},
+"maximum_packet_delay": {
+"ad": "Maximum Packet Delay",
+"tip": 236,
+"tur": "var_str",
+"uzunluk": 0
+},
+"maximum_receive_unit": {
+"ad": "Maximum Receive Unit",
+"tip": 287,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mbr": {
+"ad": "MBR",
+"tip": 26,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mbs_multicast_parameters": {
+"ad": "MBS Multicast Parameters",
+"tip": 301,
+"tur": "compound",
+"uzunluk": 0
+},
+"mbs_session_identifier": {
+"ad": "MBS Session Identifier",
+"tip": 305,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mbs_session_n4_control_information": {
+"ad": "MBS Session N4 Control Information",
+"tip": 310,
+"tur": "compound",
+"uzunluk": 0
+},
+"mbs_session_n4_information": {
+"ad": "MBS Session N4 Information",
+"tip": 311,
+"tur": "compound",
+"uzunluk": 0
+},
+"mbs_session_n4mb_control_information": {
+"ad": "MBS Session N4mb Control Information",
+"tip": 300,
+"tur": "compound",
+"uzunluk": 0
+},
+"mbs_session_n4mb_information": {
+"ad": "MBS Session N4mb Information",
+"tip": 303,
+"tur": "compound",
+"uzunluk": 0
+},
+"mbs_unicast_parameters_id": {
+"ad": "MBS Unicast Parameters ID",
+"tip": 309,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mbsn4mbreq_flags": {
+"ad": "MBSN4mbReq-Flags",
+"tip": 307,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mbsn4resp_flags": {
+"ad": "MBSN4Resp-Flags",
+"tip": 312,
+"tur": "var_str",
+"uzunluk": 0
+},
+"measurement_endpoint_address": {
+"ad": "Measurement Endpoint Address",
+"tip": 358,
+"tur": "var_str",
+"uzunluk": 0
+},
+"measurement_endpoint_port_number": {
+"ad": "Measurement Endpoint Port Number",
+"tip": 379,
+"tur": "var_str",
+"uzunluk": 0
+},
+"measurement_indication": {
+"ad": "Measurement Indication",
+"tip": 337,
+"tur": "var_str",
+"uzunluk": 0
+},
+"measurement_information": {
+"ad": "Measurement Information",
+"tip": 100,
+"tur": "var_str",
+"uzunluk": 0
+},
+"measurement_method": {
+"ad": "Measurement Method",
+"tip": 62,
+"tur": "uint8",
+"uzunluk": 1
+},
+"measurement_period": {
+"ad": "Measurement Period",
+"tip": 64,
+"tur": "uint32",
+"uzunluk": 4
+},
+"measurement_reporting_type": {
+"ad": "Measurement Reporting Type",
+"tip": 375,
+"tur": "var_str",
+"uzunluk": 0
+},
+"media_related_information_transfer_info": {
+"ad": "Media Related Information Transfer Info",
+"tip": 388,
+"tur": "var_str",
+"uzunluk": 0
+},
+"media_transport_protocol": {
+"ad": "Media Transport Protocol",
+"tip": 339,
+"tur": "var_str",
+"uzunluk": 0
+},
+"metadata": {
+"ad": "Metadata",
+"tip": 322,
+"tur": "var_str",
+"uzunluk": 0
+},
+"metric": {
+"ad": "Metric",
+"tip": 53,
+"tur": "var_str",
+"uzunluk": 0
+},
+"minimum_packet_delay": {
+"ad": "Minimum Packet Delay",
+"tip": 235,
+"tur": "var_str",
+"uzunluk": 0
+},
+"minimum_wait_time": {
+"ad": "Minimum Wait Time",
+"tip": 246,
+"tur": "var_str",
+"uzunluk": 0
+},
+"monitoring_time": {
+"ad": "Monitoring Time",
+"tip": 33,
+"tur": "var_str",
+"uzunluk": 0
+},
+"moq_control_information": {
+"ad": "MoQ Control Information",
+"tip": 385,
+"tur": "var_str",
+"uzunluk": 0
+},
+"moq_information": {
+"ad": "MoQ Information",
+"tip": 386,
+"tur": "compound",
+"uzunluk": 0
+},
+"moq_relay_ip_address": {
+"ad": "MoQ Relay IP Address",
+"tip": 387,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mpquic_address_information": {
+"ad": "MPQUIC Address Information",
+"tip": 332,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mpquic_control_information": {
+"ad": "MPQUIC Control Information",
+"tip": 330,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mpquic_parameters": {
+"ad": "MPQUIC Parameters",
+"tip": 331,
+"tur": "compound",
+"uzunluk": 0
+},
+"mptcp_address_information": {
+"ad": "MPTCP Address Information",
+"tip": 228,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mptcp_control_information": {
+"ad": "MPTCP Control Information",
+"tip": 222,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mptcp_parameters": {
+"ad": "MPTCP Parameters",
+"tip": 225,
+"tur": "compound",
+"uzunluk": 0
+},
+"mt_edt_control_information": {
+"ad": "MT-EDT Control Information",
+"tip": 249,
+"tur": "var_str",
+"uzunluk": 0
+},
+"mt_sdt_control_information": {
+"ad": "MT-SDT Control Information",
+"tip": 347,
+"tur": "var_str",
+"uzunluk": 0
+},
+"multicast_transport_information": {
+"ad": "Multicast Transport Information",
+"tip": 306,
+"tur": "var_str",
+"uzunluk": 0
+},
+"multipath_applicable_indication": {
+"ad": "Multipath Applicable Indication",
+"tip": 265,
+"tur": "var_str",
+"uzunluk": 0
+},
+"multiplier": {
+"ad": "Multiplier",
+"tip": 119,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_delay_measurement_control_information": {
+"ad": "N6 Delay Measurement Control Information",
+"tip": 355,
+"tur": "compound",
+"uzunluk": 0
+},
+"n6_delay_measurement_control_information_id": {
+"ad": "N6 Delay Measurement Control Information ID",
+"tip": 377,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_delay_measurement_failure_information": {
+"ad": "N6 Delay Measurement Failure Information",
+"tip": 376,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_delay_measurement_information": {
+"ad": "N6 Delay Measurement Information",
+"tip": 357,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_delay_measurement_protocols": {
+"ad": "N6 Delay Measurement Protocols",
+"tip": 354,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_delay_measurement_report": {
+"ad": "N6 Delay Measurement Report",
+"tip": 356,
+"tur": "compound",
+"uzunluk": 0
+},
+"n6_jitter_measurement": {
+"ad": "N6 Jitter Measurement",
+"tip": 327,
+"tur": "var_str",
+"uzunluk": 0
+},
+"n6_routing_information": {
+"ad": "N6 Routing Information",
+"tip": 351,
+"tur": "var_str",
+"uzunluk": 0
+},
+"nbns_server_address": {
+"ad": "NBNS Server Address",
+"tip": 286,
+"tur": "var_str",
+"uzunluk": 0
+},
+"network_instance": {
+"ad": "Network Instance",
+"tip": 22,
+"tur": "var_str",
+"uzunluk": 0
+},
+"nf_instance_id": {
+"ad": "NF Instance ID",
+"tip": 253,
+"tur": "var_str",
+"uzunluk": 0
+},
+"node_id": {
+"ad": "Node ID",
+"tip": 60,
+"tur": "var_str",
+"uzunluk": 0
+},
+"node_report_type": {
+"ad": "Node Report Type",
+"tip": 101,
+"tur": "var_str",
+"uzunluk": 0
+},
+"non__access_forwarding_action_information": {
+"ad": "Non-3GPP Access Forwarding Action Information",
+"tip": 167,
+"tur": "compound",
+"uzunluk": 0
+},
+"notification_correlation_id": {
+"ad": "Notification Correlation ID",
+"tip": 297,
+"tur": "var_str",
+"uzunluk": 0
+},
+"number_of_reports": {
+"ad": "Number of Reports",
+"tip": 182,
+"tur": "var_str",
+"uzunluk": 0
+},
+"number_of_ue_ip_addresses": {
+"ad": "Number of UE IP Addresses",
+"tip": 268,
+"tur": "var_str",
+"uzunluk": 0
+},
+"nw_tt_port_number": {
+"ad": "NW-TT Port Number",
+"tip": 197,
+"tur": "var_str",
+"uzunluk": 0
+},
+"oci_flags": {
+"ad": "OCI Flags",
+"tip": 110,
+"tur": "var_str",
+"uzunluk": 0
+},
+"offending_ie": {
+"ad": "Offending IE",
+"tip": 40,
+"tur": "uint16",
+"uzunluk": 2
+},
+"offending_ie_information": {
+"ad": "Offending IE Information",
+"tip": 274,
+"tur": "var_str",
+"uzunluk": 0
+},
+"on_path_n6_connection_information": {
+"ad": "On-path N6 Connection Information",
+"tip": 374,
+"tur": "var_str",
+"uzunluk": 0
+},
+"operator_configurable_upf_capability": {
+"ad": "Operator Configurable UPF Capability",
+"tip": 359,
+"tur": "var_str",
+"uzunluk": 0
+},
+"outer_header_creation": {
+"ad": "Outer Header Creation",
+"tip": 84,
+"tur": "var_str",
+"uzunluk": 0
+},
+"outer_header_removal": {
+"ad": "Outer Header Removal",
+"tip": 95,
+"tur": "var_str",
+"uzunluk": 0
+},
+"overload_control_information": {
+"ad": "Overload Control Information",
+"tip": 54,
+"tur": "compound",
+"uzunluk": 0
+},
+"packet_delay_thresholds": {
+"ad": "Packet Delay Thresholds",
+"tip": 245,
+"tur": "var_str",
+"uzunluk": 0
+},
+"packet_inspection_functionality": {
+"ad": "Packet Inspection functionality",
+"tip": 360,
+"tur": "var_str",
+"uzunluk": 0
+},
+"packet_rate": {
+"ad": "Packet Rate",
+"tip": 94,
+"tur": "var_str",
+"uzunluk": 0
+},
+"packet_rate_status": {
+"ad": "Packet Rate Status",
+"tip": 193,
+"tur": "var_str",
+"uzunluk": 0
+},
+"packet_rate_status_report": {
+"ad": "Packet Rate Status Report",
+"tip": 252,
+"tur": "compound",
+"uzunluk": 0
+},
+"packet_rate_status_report_ie_within_pfcp_session_modification_response": {
+"ad": "Packet Rate Status Report IE within PFCP Session Modification Response",
+"tip": 264,
+"tur": "compound",
+"uzunluk": 0
+},
+"packet_replication_and_detection_carry_on_information": {
+"ad": "Packet Replication and Detection Carry-On Information",
+"tip": 179,
+"tur": "var_str",
+"uzunluk": 0
+},
+"paging_policy_indicator": {
+"ad": "Paging Policy Indicator",
+"tip": 158,
+"tur": "uint8",
+"uzunluk": 1
+},
+"partial_failure_information": {
+"ad": "Partial Failure Information",
+"tip": 272,
+"tur": "compound",
+"uzunluk": 0
+},
+"pdi": {
+"ad": "PDI",
+"tip": 2,
+"tur": "compound",
+"uzunluk": 0
+},
+"pdn_type": {
+"ad": "PDN Type",
+"tip": 113,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pdr_id": {
+"ad": "PDR ID",
+"tip": 56,
+"tur": "uint16",
+"uzunluk": 2
+},
+"pdu_set_importance": {
+"ad": "PDU Set Importance",
+"tip": 384,
+"tur": "var_str",
+"uzunluk": 0
+},
+"peer_up_restart_report": {
+"ad": "Peer UP Restart Report",
+"tip": 315,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfcp_association_release_request": {
+"ad": "PFCP Association Release Request",
+"tip": 111,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfcp_session_change_info": {
+"ad": "PFCP Session Change Info",
+"tip": 290,
+"tur": "compound",
+"uzunluk": 0
+},
+"pfcp_session_retention_information_within_pfcp_association_setup_request": {
+"ad": "PFCP Session Retention Information within PFCP Association Setup Request",
+"tip": 183,
+"tur": "compound",
+"uzunluk": 0
+},
+"pfcpasreq_flags": {
+"ad": "PFCPASReq-Flags",
+"tip": 259,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfcpasrsp_flags": {
+"ad": "PFCPASRsp-Flags",
+"tip": 184,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfcpaureq_flags": {
+"ad": "PFCPAUReq-Flags",
+"tip": 162,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pfcpsdrsp_flags": {
+"ad": "PFCPSDRsp-Flags",
+"tip": 318,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfcpsereq_flags": {
+"ad": "PFCPSEReq-Flags",
+"tip": 186,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pfcpsmreq_flags": {
+"ad": "PFCPSMReq-Flags",
+"tip": 49,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pfcpsrreq_flags": {
+"ad": "PFCPSRReq-Flags",
+"tip": 161,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pfcpsrrsp_flags": {
+"ad": "PFCPSRRsp-Flags",
+"tip": 50,
+"tur": "uint8",
+"uzunluk": 1
+},
+"pfd_contents": {
+"ad": "PFD contents",
+"tip": 61,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pfd_context": {
+"ad": "PFD context",
+"tip": 59,
+"tur": "compound",
+"uzunluk": 0
+},
+"pfd_partial_failure_information": {
+"ad": "PFD Partial Failure Information",
+"tip": 397,
+"tur": "compound",
+"uzunluk": 0
+},
+"pmf_address_information": {
+"ad": "PMF Address Information",
+"tip": 230,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pmf_control_information": {
+"ad": "PMF Control Information",
+"tip": 224,
+"tur": "var_str",
+"uzunluk": 0
+},
+"pmf_parameters": {
+"ad": "PMF Parameters",
+"tip": 227,
+"tur": "compound",
+"uzunluk": 0
+},
+"port_management_information_container": {
+"ad": "Port Management Information Container",
+"tip": 202,
+"tur": "var_str",
+"uzunluk": 0
+},
+"port_number": {
+"ad": "Port Number",
+"tip": 196,
+"tur": "var_str",
+"uzunluk": 0
+},
+"precedence": {
+"ad": "Precedence",
+"tip": 29,
+"tur": "uint32",
+"uzunluk": 4
+},
+"predefined_rules_name": {
+"ad": "Predefined Rules Name",
+"tip": 299,
+"tur": "var_str",
+"uzunluk": 0
+},
+"priority": {
+"ad": "Priority",
+"tip": 174,
+"tur": "var_str",
+"uzunluk": 0
+},
+"protocol_description": {
+"ad": "Protocol Description",
+"tip": 334,
+"tur": "compound",
+"uzunluk": 0
+},
+"protocol_specific_configuration_parameters": {
+"ad": "Protocol Specific Configuration Parameters",
+"tip": 378,
+"tur": "compound",
+"uzunluk": 0
+},
+"provide_atsss_control_information": {
+"ad": "Provide ATSSS Control Information",
+"tip": 220,
+"tur": "compound",
+"uzunluk": 0
+},
+"provide_rds_configuration_information": {
+"ad": "Provide RDS Configuration Information",
+"tip": 261,
+"tur": "compound",
+"uzunluk": 0
+},
+"proxying": {
+"ad": "Proxying",
+"tip": 137,
+"tur": "var_str",
+"uzunluk": 0
+},
+"qer_control_indications": {
+"ad": "QER Control Indications",
+"tip": 251,
+"tur": "var_str",
+"uzunluk": 0
+},
+"qer_correlation_id": {
+"ad": "QER Correlation ID",
+"tip": 28,
+"tur": "uint32",
+"uzunluk": 4
+},
+"qer_id": {
+"ad": "QER ID",
+"tip": 109,
+"tur": "uint32",
+"uzunluk": 4
+},
+"qer_indications": {
+"ad": "QER Indications",
+"tip": 319,
+"tur": "var_str",
+"uzunluk": 0
+},
+"qfi": {
+"ad": "QFI",
+"tip": 124,
+"tur": "uint8",
+"uzunluk": 1
+},
+"qos_information_in_gtp_u_path_qos_report": {
+"ad": "QoS Information in GTP-U Path QoS Report",
+"tip": 240,
+"tur": "compound",
+"uzunluk": 0
+},
+"qos_monitoring_measurement": {
+"ad": "QoS Monitoring Measurement",
+"tip": 248,
+"tur": "var_str",
+"uzunluk": 0
+},
+"qos_monitoring_per_qos_flow_control_information": {
+"ad": "QoS Monitoring per QoS flow Control Information",
+"tip": 242,
+"tur": "var_str",
+"uzunluk": 0
+},
+"qos_monitoring_report": {
+"ad": "QoS Monitoring Report",
+"tip": 247,
+"tur": "compound",
+"uzunluk": 0
+},
+"qos_report_trigger": {
+"ad": "QoS Report Trigger",
+"tip": 237,
+"tur": "var_str",
+"uzunluk": 0
+},
+"query_packet_rate_status_ie_within_pfcp_session_modification_request": {
+"ad": "Query Packet Rate Status IE within PFCP Session Modification Request",
+"tip": 263,
+"tur": "compound",
+"uzunluk": 0
+},
+"query_urr": {
+"ad": "Query URR",
+"tip": 77,
+"tur": "compound",
+"uzunluk": 0
+},
+"query_urr_reference": {
+"ad": "Query URR Reference",
+"tip": 125,
+"tur": "var_str",
+"uzunluk": 0
+},
+"quota_holding_time": {
+"ad": "Quota Holding Time",
+"tip": 71,
+"tur": "uint32",
+"uzunluk": 4
+},
+"quota_validity_time": {
+"ad": "Quota Validity Time",
+"tip": 181,
+"tur": "uint32",
+"uzunluk": 4
+},
+"rat_type": {
+"ad": "RAT Type",
+"tip": 275,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rds_configuration_information": {
+"ad": "RDS Configuration Information",
+"tip": 262,
+"tur": "var_str",
+"uzunluk": 0
+},
+"recovery_time_stamp": {
+"ad": "Recovery Time Stamp",
+"tip": 96,
+"tur": "uint32",
+"uzunluk": 4
+},
+"redirect_information": {
+"ad": "Redirect Information",
+"tip": 38,
+"tur": "var_str",
+"uzunluk": 0
+},
+"redundant_n3_n9_transmission_information": {
+"ad": "Redundant N3/N9 Transmission Information",
+"tip": 399,
+"tur": "var_str",
+"uzunluk": 0
+},
+"redundant_transmission_forwarding_parameters": {
+"ad": "Redundant Transmission Forwarding Parameters",
+"tip": 270,
+"tur": "compound",
+"uzunluk": 0
+},
+"redundant_transmission_parameters": {
+"ad": "Redundant Transmission Parameters",
+"tip": 255,
+"tur": "compound",
+"uzunluk": 0
+},
+"remaining_data_reporting_indication": {
+"ad": "Remaining Data Reporting Indication",
+"tip": 394,
+"tur": "var_str",
+"uzunluk": 0
+},
+"remote_gtp_u_peer": {
+"ad": "Remote GTP-U Peer",
+"tip": 103,
+"tur": "var_str",
+"uzunluk": 0
+},
+"remote_n3_n9_tunnel_information": {
+"ad": "Remote N3/N9 Tunnel Information",
+"tip": 401,
+"tur": "var_str",
+"uzunluk": 0
+},
+"remove_bar": {
+"ad": "Remove BAR",
+"tip": 87,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_far": {
+"ad": "Remove FAR",
+"tip": 16,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_mar": {
+"ad": "Remove MAR",
+"tip": 168,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_mbs_unicast_parameters": {
+"ad": "Remove MBS Unicast Parameters",
+"tip": 304,
+"tur": "var_str",
+"uzunluk": 0
+},
+"remove_pdr": {
+"ad": "Remove PDR",
+"tip": 15,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_qer": {
+"ad": "Remove QER",
+"tip": 18,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_srr": {
+"ad": "Remove SRR",
+"tip": 211,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_traffic_endpoint": {
+"ad": "Remove Traffic Endpoint",
+"tip": 130,
+"tur": "compound",
+"uzunluk": 0
+},
+"remove_urr": {
+"ad": "Remove URR",
+"tip": 17,
+"tur": "compound",
+"uzunluk": 0
+},
+"report_type": {
+"ad": "Report Type",
+"tip": 39,
+"tur": "uint8",
+"uzunluk": 1
+},
+"reporting_control_information": {
+"ad": "Reporting Control Information",
+"tip": 389,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_endpoint_id": {
+"ad": "Reporting Endpoint ID",
+"tip": 366,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_flags": {
+"ad": "Reporting Flags",
+"tip": 298,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_frequency": {
+"ad": "Reporting Frequency",
+"tip": 244,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_suggestion_info": {
+"ad": "Reporting Suggestion Info",
+"tip": 335,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_thresholds": {
+"ad": "Reporting Thresholds",
+"tip": 348,
+"tur": "var_str",
+"uzunluk": 0
+},
+"reporting_triggers": {
+"ad": "Reporting Triggers",
+"tip": 37,
+"tur": "uint24",
+"uzunluk": 3
+},
+"requested_access_availability_information": {
+"ad": "Requested Access Availability Information",
+"tip": 217,
+"tur": "var_str",
+"uzunluk": 0
+},
+"requested_clock_drift_information": {
+"ad": "Requested Clock Drift Information",
+"tip": 204,
+"tur": "var_str",
+"uzunluk": 0
+},
+"requested_qos_monitoring": {
+"ad": "Requested QoS Monitoring",
+"tip": 243,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rqi": {
+"ad": "RQI",
+"tip": 123,
+"tur": "uint8",
+"uzunluk": 1
+},
+"rtp_header_extension_additional_information": {
+"ad": "RTP Header Extension Additional Information",
+"tip": 349,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rtp_header_extension_id": {
+"ad": "RTP Header Extension ID",
+"tip": 343,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rtp_header_extension_information": {
+"ad": "RTP Header Extension Information",
+"tip": 340,
+"tur": "compound",
+"uzunluk": 0
+},
+"rtp_header_extension_type": {
+"ad": "RTP Header Extension Type",
+"tip": 342,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rtp_payload_format": {
+"ad": "RTP Payload Format",
+"tip": 345,
+"tur": "var_str",
+"uzunluk": 0
+},
+"rtp_payload_information": {
+"ad": "RTP Payload Information",
+"tip": 341,
+"tur": "compound",
+"uzunluk": 0
+},
+"rtp_payload_type": {
+"ad": "RTP Payload Type",
+"tip": 344,
+"tur": "var_str",
+"uzunluk": 0
+},
+"s_nssai": {
+"ad": "S-NSSAI",
+"tip": 257,
+"tur": "var_str",
+"uzunluk": 0
+},
+"s_tag": {
+"ad": "S-TAG",
+"tip": 135,
+"tur": "var_str",
+"uzunluk": 0
+},
+"sdf_filter": {
+"ad": "SDF Filter",
+"tip": 23,
+"tur": "var_str",
+"uzunluk": 0
+},
+"security_mode_owamp_or_twamp": {
+"ad": "Security Mode OWAMP or TWAMP",
+"tip": 392,
+"tur": "var_str",
+"uzunluk": 0
+},
+"security_mode_stamp": {
+"ad": "Security Mode STAMP",
+"tip": 390,
+"tur": "var_str",
+"uzunluk": 0
+},
+"sequence_number": {
+"ad": "Sequence Number",
+"tip": 52,
+"tur": "var_str",
+"uzunluk": 0
+},
+"session_reflector_mode": {
+"ad": "Session Reflector Mode",
+"tip": 396,
+"tur": "var_str",
+"uzunluk": 0
+},
+"session_report": {
+"ad": "Session Report",
+"tip": 214,
+"tur": "compound",
+"uzunluk": 0
+},
+"smf_change_reason": {
+"ad": "SMF Change Reason",
+"tip": 382,
+"tur": "var_str",
+"uzunluk": 0
+},
+"smf_set_id": {
+"ad": "SMF Set ID",
+"tip": 180,
+"tur": "var_str",
+"uzunluk": 0
+},
+"source_interface": {
+"ad": "Source Interface",
+"tip": 20,
+"tur": "uint8",
+"uzunluk": 1
+},
+"source_ip_address": {
+"ad": "Source IP Address",
+"tip": 192,
+"tur": "var_str",
+"uzunluk": 0
+},
+"srr_id": {
+"ad": "SRR ID",
+"tip": 215,
+"tur": "var_str",
+"uzunluk": 0
+},
+"start_time": {
+"ad": "Start Time",
+"tip": 75,
+"tur": "uint32",
+"uzunluk": 4
+},
+"steering_functionality": {
+"ad": "Steering Functionality",
+"tip": 171,
+"tur": "var_str",
+"uzunluk": 0
+},
+"steering_mode": {
+"ad": "Steering Mode",
+"tip": 172,
+"tur": "var_str",
+"uzunluk": 0
+},
+"steering_mode_indicator": {
+"ad": "Steering Mode Indicator",
+"tip": 289,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_event_quota": {
+"ad": "Subsequent Event Quota",
+"tip": 150,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_event_threshold": {
+"ad": "Subsequent Event Threshold",
+"tip": 151,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_time_quota": {
+"ad": "Subsequent Time Quota",
+"tip": 122,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_time_threshold": {
+"ad": "Subsequent Time Threshold",
+"tip": 35,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_volume_quota": {
+"ad": "Subsequent Volume Quota",
+"tip": 121,
+"tur": "var_str",
+"uzunluk": 0
+},
+"subsequent_volume_threshold": {
+"ad": "Subsequent Volume Threshold",
+"tip": 34,
+"tur": "var_str",
+"uzunluk": 0
+},
+"suggested_buffering_packets_count": {
+"ad": "Suggested Buffering Packets Count",
+"tip": 140,
+"tur": "var_str",
+"uzunluk": 0
+},
+"thresholds": {
+"ad": "Thresholds",
+"tip": 288,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_domain_number": {
+"ad": "Time Domain Number",
+"tip": 206,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_of_first_packet": {
+"ad": "Time of First Packet",
+"tip": 69,
+"tur": "uint32",
+"uzunluk": 4
+},
+"time_of_last_packet": {
+"ad": "Time of Last Packet",
+"tip": 70,
+"tur": "uint32",
+"uzunluk": 4
+},
+"time_offset_measurement": {
+"ad": "Time Offset Measurement",
+"tip": 209,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_offset_threshold": {
+"ad": "Time Offset Threshold",
+"tip": 207,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_quota": {
+"ad": "Time Quota",
+"tip": 74,
+"tur": "uint32",
+"uzunluk": 4
+},
+"time_quota_mechanism": {
+"ad": "Time Quota Mechanism",
+"tip": 115,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_stamp": {
+"ad": "Time Stamp",
+"tip": 156,
+"tur": "var_str",
+"uzunluk": 0
+},
+"time_threshold": {
+"ad": "Time Threshold",
+"tip": 32,
+"tur": "uint32",
+"uzunluk": 4
+},
+"timer": {
+"ad": "Timer",
+"tip": 55,
+"tur": "var_str",
+"uzunluk": 0
+},
+"tl_container": {
+"ad": "TL-Container",
+"tip": 336,
+"tur": "var_str",
+"uzunluk": 0
+},
+"trace_information": {
+"ad": "Trace Information",
+"tip": 152,
+"tur": "var_str",
+"uzunluk": 0
+},
+"traffic_endpoint_id": {
+"ad": "Traffic Endpoint ID",
+"tip": 131,
+"tur": "var_str",
+"uzunluk": 0
+},
+"traffic_parameter_measurement_control_information": {
+"ad": "Traffic Parameter Measurement Control Information",
+"tip": 323,
+"tur": "compound",
+"uzunluk": 0
+},
+"traffic_parameter_measurement_indication": {
+"ad": "Traffic Parameter Measurement Indication",
+"tip": 328,
+"tur": "var_str",
+"uzunluk": 0
+},
+"traffic_parameter_measurement_report": {
+"ad": "Traffic Parameter Measurement Report",
+"tip": 324,
+"tur": "var_str",
+"uzunluk": 0
+},
+"traffic_parameter_threshold": {
+"ad": "Traffic Parameter Threshold",
+"tip": 325,
+"tur": "var_str",
+"uzunluk": 0
+},
+"transport_delay_reporting": {
+"ad": "Transport Delay Reporting",
+"tip": 271,
+"tur": "compound",
+"uzunluk": 0
+},
+"transport_level_marking": {
+"ad": "Transport Level Marking",
+"tip": 30,
+"tur": "var_str",
+"uzunluk": 0
+},
+"transport_level_marking_indications": {
+"ad": "Transport Level Marking Indications",
+"tip": 398,
+"tur": "var_str",
+"uzunluk": 0
+},
+"transport_mode": {
+"ad": "Transport Mode",
+"tip": 333,
+"tur": "var_str",
+"uzunluk": 0
+},
+"tsc_management_information_ie_within_pfcp_session_modification_request": {
+"ad": "TSC Management Information IE within PFCP Session Modification Request",
+"tip": 199,
+"tur": "compound",
+"uzunluk": 0
+},
+"tsc_management_information_ie_within_pfcp_session_modification_response": {
+"ad": "TSC Management Information IE within PFCP Session Modification Response",
+"tip": 200,
+"tur": "compound",
+"uzunluk": 0
+},
+"tsc_management_information_ie_within_pfcp_session_report_request": {
+"ad": "TSC Management Information IE within PFCP Session Report Request",
+"tip": 201,
+"tur": "compound",
+"uzunluk": 0
+},
+"tunnel_password": {
+"ad": "Tunnel Password",
+"tip": 313,
+"tur": "var_str",
+"uzunluk": 0
+},
+"tunnel_preference": {
+"ad": "Tunnel Preference",
+"tip": 281,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ue_ip_address": {
+"ad": "UE IP Address",
+"tip": 93,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ue_ip_address_pool_identity": {
+"ad": "UE IP address Pool Identity",
+"tip": 177,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ue_ip_address_pool_information": {
+"ad": "UE IP address Pool Information",
+"tip": 233,
+"tur": "compound",
+"uzunluk": 0
+},
+"ue_ip_address_usage_information": {
+"ad": "UE IP Address Usage Information",
+"tip": 267,
+"tur": "compound",
+"uzunluk": 0
+},
+"ue_level_measurements_configuration": {
+"ad": "UE Level Measurements Configuration",
+"tip": 353,
+"tur": "var_str",
+"uzunluk": 0
+},
+"ul_periodicity": {
+"ad": "UL Periodicity",
+"tip": 329,
+"tur": "var_str",
+"uzunluk": 0
+},
+"up_function_features": {
+"ad": "UP Function Features",
+"tip": 43,
+"tur": "var_str",
+"uzunluk": 0
+},
+"update__access_forwarding_action_information": {
+"ad": "Update 3GPP Access Forwarding Action Information",
+"tip": 175,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_bar_pfcp_session_report_response": {
+"ad": "Update BAR PFCP Session Report Response",
+"tip": 12,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_bar_session_modification_request": {
+"ad": "Update BAR Session Modification Request",
+"tip": 86,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_duplicating_parameters": {
+"ad": "Update Duplicating Parameters",
+"tip": 105,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_far": {
+"ad": "Update FAR",
+"tip": 10,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_forwarding_parameters": {
+"ad": "Update Forwarding Parameters",
+"tip": 11,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_mar": {
+"ad": "Update MAR",
+"tip": 169,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_non__access_forwarding_action_information": {
+"ad": "Update Non-3GPP Access Forwarding Action Information",
+"tip": 176,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_pdr": {
+"ad": "Update PDR",
+"tip": 9,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_qer": {
+"ad": "Update QER",
+"tip": 14,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_srr": {
+"ad": "Update SRR",
+"tip": 213,
+"tur": "compound",
+"uzunluk": 0
+},
+"update_traffic_endpoint": {
+"ad": "Update Traffic Endpoint",
+"tip": 129,
+"tur": "var_str",
+"uzunluk": 0
+},
+"update_urr": {
+"ad": "Update URR",
+"tip": 13,
+"tur": "compound",
+"uzunluk": 0
+},
+"updated_pdr": {
+"ad": "Updated PDR",
+"tip": 256,
+"tur": "compound",
+"uzunluk": 0
+},
+"ur_seqn": {
+"ad": "UR-SEQN",
+"tip": 104,
+"tur": "uint32",
+"uzunluk": 4
+},
+"uri": {
+"ad": "URI",
+"tip": 352,
+"tur": "var_str",
+"uzunluk": 0
+},
+"urr_id": {
+"ad": "URR ID",
+"tip": 81,
+"tur": "uint32",
+"uzunluk": 4
+},
+"usage_information": {
+"ad": "Usage Information",
+"tip": 90,
+"tur": "var_str",
+"uzunluk": 0
+},
+"usage_report_session_deletion_response": {
+"ad": "Usage Report Session Deletion Response",
+"tip": 79,
+"tur": "compound",
+"uzunluk": 0
+},
+"usage_report_session_modification_response": {
+"ad": "Usage Report Session Modification Response",
+"tip": 78,
+"tur": "compound",
+"uzunluk": 0
+},
+"usage_report_session_report_request": {
+"ad": "Usage Report Session Report Request",
+"tip": 80,
+"tur": "compound",
+"uzunluk": 0
+},
+"usage_report_trigger": {
+"ad": "Usage Report Trigger",
+"tip": 63,
+"tur": "uint24",
+"uzunluk": 3
+},
+"user_id": {
+"ad": "User ID",
+"tip": 141,
+"tur": "var_str",
+"uzunluk": 0
+},
+"user_plane_inactivity_timer": {
+"ad": "User Plane Inactivity Timer",
+"tip": 117,
+"tur": "var_str",
+"uzunluk": 0
+},
+"user_plane_node_management_information_container": {
+"ad": "User Plane Node Management Information Container",
+"tip": 266,
+"tur": "var_str",
+"uzunluk": 0
+},
+"user_plane_path_failure_report": {
+"ad": "User Plane Path Failure Report",
+"tip": 102,
+"tur": "compound",
+"uzunluk": 0
+},
+"user_plane_path_recovery_report": {
+"ad": "User Plane Path Recovery Report",
+"tip": 187,
+"tur": "compound",
+"uzunluk": 0
+},
+"validity_timer": {
+"ad": "Validity Timer",
+"tip": 269,
+"tur": "var_str",
+"uzunluk": 0
+},
+"vendor_specific_node_report_type": {
+"ad": "Vendor-Specific Node Report Type",
+"tip": 320,
+"tur": "var_str",
+"uzunluk": 0
+},
+"volume_measurement": {
+"ad": "Volume Measurement",
+"tip": 66,
+"tur": "var_str",
+"uzunluk": 0
+},
+"volume_quota": {
+"ad": "Volume Quota",
+"tip": 73,
+"tur": "var_str",
+"uzunluk": 0
+},
+"volume_threshold": {
+"ad": "Volume Threshold",
+"tip": 31,
+"tur": "var_str",
+"uzunluk": 0
+},
+"weight": {
+"ad": "Weight",
+"tip": 173,
+"tur": "var_str",
+"uzunluk": 0
+}
+}

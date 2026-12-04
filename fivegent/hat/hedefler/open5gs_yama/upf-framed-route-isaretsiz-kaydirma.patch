@@ -1,0 +1,35 @@
+--- a/src/upf/context.c	2026-11-28 16:34:19.166917685 +0000
++++ b/src/upf/context.c	2026-11-28 16:34:08.736367150 +0000
+@@ -590,7 +590,7 @@
+         to_free_tries[i] = trie;
+ 
+         if (i == nbits ||
+-            ((1 << bit) & be32toh(route->mask[part])) == 0) {
++            ((1u << bit) & be32toh(route->mask[part])) == 0) {
+             (*trie)->sess = NULL;
+             if ((*trie)->left || (*trie)->right)
+                 free_from = i + 1;
+@@ -598,7 +598,7 @@
+             break;
+         }
+ 
+-        if ((1 << bit) & be32toh(route->sub[part])) {
++        if ((1u << bit) & be32toh(route->sub[part])) {
+             if ((*trie)->left || (*trie)->sess)
+                 free_from = i + 1;
+             trie = &(*trie)->right;
+@@ -633,12 +633,12 @@
+             *trie = ogs_calloc(1, sizeof(**trie));
+ 
+         if (i == nbits ||
+-            ((1 << bit) & be32toh(route->mask[part])) == 0) {
++            ((1u << bit) & be32toh(route->mask[part])) == 0) {
+             (*trie)->sess = sess;
+             break;
+         }
+ 
+-        if ((1 << bit) & be32toh(route->sub[part])) {
++        if ((1u << bit) & be32toh(route->sub[part])) {
+             trie = &(*trie)->right;
+         } else {
+             trie = &(*trie)->left;

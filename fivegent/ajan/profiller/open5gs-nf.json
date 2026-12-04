@@ -1,0 +1,105 @@
+{
+  "ad": "open5gs-nf",
+  "aciklama": "açık kaynak 5G/4G çekirdeği Open5GS: ortak kütüphaneler (lib/) VE ağ fonksiyonlarının kendi kodu (src/: MME, AMF, SMF, SGW-C, UPF…)",
+  "giris_noktalari": "MME: S1AP/NAS-EPS/SGsAP/GTPv2/Diameter işleyicileri; AMF: NGAP/NAS-5GS; SMF: PFCP/GTPv2/SBI; UPF: PFCP/GTP-U",
+  "kaynak": "/tmp/open5gs_fuzz_build/open5gs",
+  "insa": "/tmp/open5gs_fuzz_build/open5gs/build_fuzz",
+  "okuma_dizinleri": [
+    "lib",
+    "src"
+  ],
+  "hedef_dizinler": [
+    "lib/proto",
+    "lib/core",
+    "lib/crypt",
+    "src/mme",
+    "src/amf",
+    "src/smf",
+    "src/sgwc",
+    "src/upf",
+    "lib/pfcp",
+    "lib/gtp",
+    "lib/nas",
+    "lib/ngap",
+    "lib/s1ap",
+    "lib/sbi",
+    "lib/diameter",
+    "lib/ipfw",
+    "lib/asn1c"
+  ],
+  "harness_basliklari": [
+    "ogs-core.h",
+    "ogs-proto.h"
+  ],
+  "icerme": [
+    "lib",
+    "lib/proto",
+    "lib/core",
+    "lib/app",
+    "lib/crypt"
+  ],
+  "baglanti": [
+    "lib/proto/libogsproto.so.2.8.0",
+    "lib/core/libogscore.so.2.8.0",
+    "lib/app/libogsapp.so.2.8.0",
+    "lib/crypt/libogscrypt.so.2.8.0"
+  ],
+  "sistem_kutuphaneleri": [
+    "/usr/lib/x86_64-linux-gnu/libtalloc.so",
+    "/usr/lib/x86_64-linux-gnu/libyaml.so"
+  ],
+  "ek_bayraklar": [
+    "-D_FILE_OFFSET_BITS=64"
+  ],
+  "derleme_tarifi": "fivegent/hat/hedefler/open5gs_fuzz/derle_fuzz.sh",
+  "tipler": [
+    "tlv-ikili",
+    "asn1-per",
+    "http2-sba"
+  ],
+  "giris_dizinleri": [
+    "lib/nas",
+    "lib/gtp",
+    "lib/pfcp",
+    "lib/ngap",
+    "lib/s1ap",
+    "lib/sbi",
+    "lib/diameter",
+    "src"
+  ],
+  "nf_destegi": true,
+  "dil_notu": "C (Open5GS). src/<nf>/ işlevleri harness'e o ağ fonksiyonunun statik kütüphanesiyle (lib<nf>.a) ve bağımlılıklarıyla OTOMATİK bağlanır; static işlevler doğrudan çağrılamaz (çağıranı üzerinden ulaş). NF işleyicileri genel bağlam ister: önce ogs_core_initialize() ve gerekiyorsa ogs_pkbuf_default_init/ogs_pkbuf_default_create, ardından NF'nin bağlam kurucusu (ör. mme_context_init(), amf_context_init()); kurulumu LLVMFuzzerInitialize içinde BİR KEZ yap. Soket açan, olay döngüsü başlatan ya da yapılandırma dosyası okuyan işlevleri (…_open, …_run, …_parse_config) çağırma. Mesajı ogs_pkbuf_alloc ile ayrılmış pkbuf'a koy; işleyicinin beklediği bağlam nesnelerini (ör. mme_vlr_t, mme_ue_t) en az biçimde kur ya da onları bulan arama işlevini kullan. lib/<protokol> işlevleri (lib/pfcp, lib/gtp, lib/nas, lib/ngap, lib/s1ap, lib/sbi) o protokolün GÜNLÜK ALANINI ister; yoksa ilk ogs_error çağrısında 'No LogDomain' ile süreç durur (harness hatası, bulgu değil). LLVMFuzzerInitialize içinde ogs_core_initialize()'dan sonra ör. ogs_log_install_domain(&__ogs_pfcp_domain, \"pfcp\", OGS_LOG_ERROR); alan adları: __ogs_pfcp_domain, __ogs_gtp_domain, __ogs_nas_domain, __ogs_ngap_domain, __ogs_s1ap_domain, __ogs_sbi_domain, __ogs_tlv_domain. Protokol kütüphanesi işlevi, o kütüphaneyi kullanan bir ağ fonksiyonunun bağlantısıyla OTOMATİK derlenir.",
+  "giris_islevleri": [
+    "^ogs_nas_(5gs|eps)_decode",
+    "^ogs_nas_(5gs|eps)_.*_decode",
+    "^ogs_nas_parse_",
+    "^ogs_gtp[12]?_parse_msg",
+    "^ogs_gtp2?_parse_",
+    "^ogs_pfcp_parse_msg",
+    "^ogs_ngap_decode",
+    "^ogs_s1ap_decode",
+    "^ogs_tlv_parse_msg",
+    "^ogs_tlv_parse_block",
+    "^ogs_sbi_parse_",
+    "^ogs_diam_",
+    "^(s1ap|ngap)_handle_",
+    "^(emm|gmm|esm|gsm)_handle_",
+    "^sgsap_handle_",
+    "^mme_s11_handle_",
+    "^mme_s6a_handle_",
+    "^(smf|sgwc|upf|amf)_.*handle_",
+    "^ogs_ipfw_compile_rule"
+  ],
+  "lib_nf_eslemesi": {
+    "lib/pfcp": "upf",
+    "lib/gtp": "sgwc",
+    "lib/nas": "amf",
+    "lib/ngap": "amf",
+    "lib/s1ap": "mme",
+    "lib/sbi": "amf",
+    "lib/diameter": "mme",
+    "lib/ipfw": "smf",
+    "lib/asn1c": "amf"
+  },
+  "denetci_oy": 3
+}

@@ -1,0 +1,21 @@
+{
+  "ad": "tlv-ikili",
+  "aciklama": "İkili TLV/LV/IE ayrıştırıcıları (NAS 5GS/EPS, GTPv1/v2, PFCP, SGsAP, Diameter AVP)",
+  "ad_ipuclari": ["parse", "decode", "unpack", "tlv", "ie", "avp", "get_element", "from_"],
+  "oyun_kitabi": [
+    "Uzunluk alanı kalan tampona göre değil başka bir sayaca (ör. ÇIKTI konumu) göre denetleniyor: girdi konumu (i) ile çıktı konumu (j) karışıklığı. Doğrulanmış örnek: ogs_fqdn_parse, sıfır uzunluklu etiket i'yi ilerletip j'yi ilerletmediği için okuma girdinin dışına taşıyor.",
+    "Sıfır uzunluklu eleman: döngü ilerlemiyor, sayaç atlanıyor ya da 'uzunluk-1' altına taşıyor.",
+    "İç içe/gömülü blok: dış uzunluk denetlenmiş ama iç elemanların toplamı dış sınırı aşabiliyor.",
+    "Sabit boyutlu dizi + sayılan eleman (ör. en çok N IE/konteyner): sayaç sınırı döngü koşulunda var mı?",
+    "uint8_t/uint16_t uzunluğa kesme; işaretli int'e dönüşüp negatif olma; 'uzunluk - başlık' eksiye düşme.",
+    "Dize IE'leri (APN, DNN, FQDN, ad alanları): NUL sonlandırma, hedef dizinin +1 baytı.",
+    "Çağıranlar arası tutarsızlık: aynı yardımcıyı bir çağıran sınırlı, diğeri ham ağ uzunluğuyla çağırır."
+  ],
+  "bakis_ekleri": {
+    "protokol": "IE uzunluk baytından yardımcı işleve giden yolu izle; ara kopyalarda (memcpy ile yapıya) uzunluk kırpılıyor mu?",
+    "bellek": "Her döngüde okunan [i, i+len) ve yazılan [j, j+len] aralığını ayrı ayrı hesapla; denetim hangisini koruyor?",
+    "tamsayi": "Uzunluk alanının tipi (uint8/16/32) ve bunun int/size_t ile aritmetiği; 'len - başlık' ifadeleri.",
+    "durum": "Kısmi ayrıştırma hatasında daha önce ayrılmış IE belleği/havuz nesneleri serbest bırakılıyor mu?"
+  },
+  "harness_ipuclari": "Girdiyi TAM boyutlu malloc tampona kopyala; uzunluk parametresini gerçek çağıranın sınırına göre kırp; çıktı tamponunu çağıranın boyutunda ayır."
+}

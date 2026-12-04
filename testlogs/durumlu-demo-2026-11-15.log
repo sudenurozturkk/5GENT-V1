@@ -1,0 +1,58 @@
+# 5GENT durumlu demo test log — 15 Kasım 2026
+Sandbox: clang 18.1.3, 2 çekirdek, izole bulut; ASan runtime apt'ten kuruldu.
+
+## derle_calistir.sh
+== [0] Ulaşma-dizisi tohumları üretiliyor (durum_dizileyici.py) ==
+tohum yazildi: /tmp/tmp.xPcKNd3qad/tohum_tasma.bin (76 bayt)
+onek dizisi: [1, 2, 3]
+simulasyon: {'son_durum': 'OTURUM_KURULDU', 'ulasti_derin': True, 'tasma_kosulu': True, 'islenen': 4, 'reddedilen': 0}
+tohum yazildi: /tmp/tmp.xPcKNd3qad/tohum_guvenli.bin (28 bayt)
+onek dizisi: [1, 2, 3]
+simulasyon: {'son_durum': 'OTURUM_KURULDU', 'ulasti_derin': True, 'tasma_kosulu': False, 'islenen': 4, 'reddedilen': 0}
+
+== [1] DURUMLU sürücü + YAMASIZ hedef (taşma beklenir) ==
+==1501==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f97c2000050 at pc 0x55773094bd18 bp 0x7ffcf19b5760 sp 0x7ffcf19b4f20
+    [32, 80) 'o' (line 28) <== Memory access at offset 80 overflows this variable
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/tmp.xPcKNd3qad/durumlu_yamasiz+0xfed17) (BuildId: 8389c3b00f3cee0770b2b5d1d20c7ca52fe31aa8) in __asan_memcpy
+  Container overflow:      fc
+exit: 1  (0 = çökme yok, !=0 = çökme)
+
+== [2] DURUMLU sürücü + YAMALI hedef (çökme beklenmez) ==
+exit: 0  (0 = çökme yok = guard çalıştı)
+
+== [3] DURUMSUZ sürücü + YAMASIZ hedef (çökme beklenmez: derin duruma ulaşılamaz) ==
+exit: 0  (0 = çökme yok = durumsuz fuzzing bu hatayı kaçırır)
+
+== [4] DURUMLU sürücü, libFuzzer tohumdan keşif (kısa bütçe) ==
+==1522==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fbb51400050 at pc 0x562633cacd18 bp 0x7ffe79ed7c80 sp 0x7ffe79ed7440
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/tmp.xPcKNd3qad/durumlu_yamasiz+0xfed17) (BuildId: 8389c3b00f3cee0770b2b5d1d20c7ca52fe31aa8) in __asan_memcpy
+exit: 1
+
+## test_durumlu.py
+
+[A] durum_dizileyici: durum modeli (saf Python)
+  [GECTI] erisim_dizisi OTURUM = [KAYIT,KIMLIK,OTURUM_KUR]
+  [GECTI] erisim_dizisi INIT = []
+  [GECTI] erisim_dizisi KAYITLI = [KAYIT]
+  [GECTI] tel_kodla biçimi dogru
+  [GECTI] tohum_uret(64): derin duruma varir, tasma kosulu kurulur
+  [GECTI] tohum_uret(16): derin duruma varir, tasma YOK (sinir)
+  [GECTI] tek OTURUM_GUNCELLE (durumsuz) -> reddedilir, derin duruma ulasilamaz
+  [GECTI] yanlis sira (KIMLIK once) -> ilki reddedilir
+
+[B] uçtan uca: durumlu vs durumsuz sürücü (clang+ASan)
+  [GECTI] üç sürücü derlendi
+  [GECTI] DURUMLU + YAMASIZ -> stack-buffer-overflow (gerçek çökme)
+  [GECTI] DURUMLU + YAMALI -> çökme yok (guard = regresyon ayraci)
+  [GECTI] DURUMSUZ + YAMASIZ -> çökme yok (derin duruma ulaşilamaz: stateful tezi)
+  [GECTI] [4] sınıflandırıcı: bellek-guvenligi / stack-buffer-overflow
+  [GECTI] [5] doğrulayıcı: gerçek-açık-adayı
+
+==== SONUÇ: 14 geçti, 0 kaldı, 0 atlandı ====
+
+## Regresyon (tüm hat testleri)
+test_hat: ==> GECEN: 26  KALAN: 0
+test_harness_ajani: ==== SONUÇ: 12 geçti, 0 kaldı ====
+test_open5gs_fuzz: ==> GECEN: 7  KALAN: 0
+test_model_saglayici: ==== SONUC: 19 gecti, 0 kaldi ====
+test_durumlu: ==== SONUÇ: 14 geçti, 0 kaldı, 0 atlandı ====

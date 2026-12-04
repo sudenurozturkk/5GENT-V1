@@ -1,0 +1,94 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:11:03.940[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/pcf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:11:03.940[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-pcf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:11:03.946[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:11:03.946[0m: [[33mmetrics[0m] [1;32mINFO[0m: metrics_server() [http://127.0.0.13]:9090 (../lib/metrics/prometheus/context.c:391)
+[32m11/25 15:11:03.947[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-am-policy-control] (../lib/sbi/context.c:2030)
+[32m11/25 15:11:03.947[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-smpolicycontrol] (../lib/sbi/context.c:2030)
+[32m11/25 15:11:03.947[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-policyauthorization] (../lib/sbi/context.c:2030)
+[hata_enjekte] socket cagrisi #2 basarisiz yapildi (errno=24)
+=================================================================
+==14762==ERROR: AddressSanitizer: heap-use-after-free on address 0x5140000008a0 at pc 0x7f3ed6d89aa4 bp 0x7fff5def6460 sp 0x7fff5def6458
+READ of size 4 at 0x5140000008a0 thread T0
+    #0 0x7f3ed6d89aa3 in ogs_sock_socket /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:92:9
+    #1 0x7f3ed6d8eaf8 in ogs_tcp_server /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-tcp.c:43:15
+    #2 0x7f3ed6c67be9 in server_start /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/nghttp2-server.c:430:12
+    #3 0x7f3ed6c74923 in ogs_sbi_server_start_all /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/server.c:154:13
+    #4 0x56010455a3a4 in pcf_sbi_open /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/sbi-path.c:114:9
+    #5 0x56010454d1cb in pcf_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:60:10
+    #6 0x56010454c2ea in app_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/app.c:26:10
+    #7 0x56010454c954 in main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #8 0x7f3ed522a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x7f3ed522a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x560104472ef4 in _start (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0x40ef4) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+
+0x5140000008a0 is located 96 bytes inside of 392-byte region [0x514000000840,0x5140000009c8)
+freed by thread T0 here:
+    #0 0x56010450daaa in free (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0xdbaaa) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+    #1 0x7f3ed6bdd2a7  (/lib/x86_64-linux-gnu/libtalloc.so.2+0x42a7) (BuildId: 4d4d2d6fd638977d04229a51278c0aece668efc6)
+    #2 0x7f3ed6d7cc39 in ogs_talloc_free /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-memory.c:112:11
+    #3 0x7f3ed6d89915 in ogs_sock_destroy /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:77:5
+    #4 0x7f3ed6d89915 in ogs_sock_socket /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:90:9
+    #5 0x7f3ed6d8eaf8 in ogs_tcp_server /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-tcp.c:43:15
+    #6 0x7f3ed6c67be9 in server_start /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/nghttp2-server.c:430:12
+    #7 0x7f3ed6c74923 in ogs_sbi_server_start_all /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/server.c:154:13
+    #8 0x56010455a3a4 in pcf_sbi_open /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/sbi-path.c:114:9
+    #9 0x56010454d1cb in pcf_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:60:10
+    #10 0x56010454c2ea in app_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/app.c:26:10
+    #11 0x56010454c954 in main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #12 0x7f3ed522a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7f3ed522a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x560104472ef4 in _start (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0x40ef4) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+
+previously allocated by thread T0 here:
+    #0 0x56010450dd43 in malloc (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0xdbd43) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+    #1 0x7f3ed6bddde3  (/lib/x86_64-linux-gnu/libtalloc.so.2+0x4de3) (BuildId: 4d4d2d6fd638977d04229a51278c0aece668efc6)
+    #2 0x7f3ed6bde056 in _talloc_zero (/lib/x86_64-linux-gnu/libtalloc.so.2+0x5056) (BuildId: 4d4d2d6fd638977d04229a51278c0aece668efc6)
+    #3 0x7f3ed6d7ca9c in ogs_talloc_zero_size /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-memory.c:83:11
+    #4 0x7f3ed6d8979a in ogs_sock_create /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:57:12
+    #5 0x7f3ed6d8979a in ogs_sock_socket /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:84:12
+    #6 0x7f3ed6d8eaf8 in ogs_tcp_server /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-tcp.c:43:15
+    #7 0x7f3ed6c67be9 in server_start /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/nghttp2-server.c:430:12
+    #8 0x7f3ed6c74923 in ogs_sbi_server_start_all /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/server.c:154:13
+    #9 0x56010455a3a4 in pcf_sbi_open /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/sbi-path.c:114:9
+    #10 0x56010454d1cb in pcf_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:60:10
+    #11 0x56010454c2ea in app_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/app.c:26:10
+    #12 0x56010454c954 in main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #13 0x7f3ed522a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x7f3ed522a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x560104472ef4 in _start (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0x40ef4) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-socket.c:92:9 in ogs_sock_socket
+Shadow bytes around the buggy address:
+  0x514000000600: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x514000000680: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x514000000700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x514000000780: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fa fa
+  0x514000000800: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+=>0x514000000880: fd fd fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
+  0x514000000900: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x514000000980: fd fd fd fd fd fd fd fd fd fa fa fa fa fa fa fa
+  0x514000000a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x514000000a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x514000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14762==ABORTING

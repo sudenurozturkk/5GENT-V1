@@ -1,0 +1,159 @@
+{
+ "ad": "5GENT kör sınav v1 (UPF, düzeltilmiş hatalar)",
+ "olusturma": "2026-11-29",
+ "hedef": "Open5GS UPF (src/upf, lib/pfcp, lib/ipfw)",
+ "secim_kurali": "2024-06-01 ile 2fb3ad246 arasında src/upf, lib/pfcp ya da lib/ipfw'e dokunan; konu satırı crash|assert|dos|overflow|out-of-bound|oob|null|invalid|reject|validate|prevent|harden|abort|underflow|use-after|uaf içeren commit'ler. Çıkarılanlar: 5GENT-Bench-v0 hataları, dışarıda listesi ve ek hataları; lib/gtp yalnız (GTPv1/v2-C, UPF dışı); P17 ölçümünde görülen üç IPFW düzeltmesi (d13daddc0, e7f9c5001, 3c258a041); hata eklemeyen 525695501 (assert ekliyor).",
+ "olcut": "Dondurulmuş katalog v0.1.2 (SINIFLAR_TUM, metin-dilbilgisi dahil), düz yaşam döngüsü (taban.py --desen --desen-siniflar tum). Bulundu = düzeltme öncesi çöker, sonrası çökmez VE çökme düzeltmenin dokunduğu .c dosyalarında. Katalog bu sınavın sonuçları görüldükten sonra DEĞİŞTİRİLMEZ; değişirse yeni sürüm yeni sınavla ölçülür.",
+ "kahin_notu": "Kâhin yalnız çökme / sanitizer. Mantık hataları (ör. kural koruma, kaynak sızıntısı) bu kâhinle görülemeyebilir; bunlar 'kâhin dışı' olarak ayrı sayılır.",
+ "hatalar": [
+  {
+   "id": "K01",
+   "duzeltme": "e9679ff184",
+   "tarih": "2026-11-29",
+   "ozet": "upf: release newly created sessions on PFCP establishment rejection",
+   "beklenen": "",
+   "dosyalar": [
+    "src/upf/context.c",
+    "src/upf/n4-handler.c",
+    "src/upf/pfcp-sm.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K02",
+   "duzeltme": "00c0b10a4d",
+   "tarih": "2026-11-27",
+   "ozet": "upf: reject unsupported query URR in session modification requests",
+   "beklenen": "",
+   "dosyalar": [
+    "src/upf/n4-handler.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K03",
+   "duzeltme": "619ce17ae4",
+   "tarih": "2026-09-07",
+   "ozet": "[UPF/SGWU] Preserve rules on rejected PFCP modification",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/context.c",
+    "lib/pfcp/handler.c",
+    "lib/pfcp/path.c",
+    "src/sgwu/sxa-handler.c",
+    "src/upf/n4-handler.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K04",
+   "duzeltme": "773117aa54",
+   "tarih": "2025-12-05",
+   "ozet": "pfcp: Validate zero-length and invalid F-TEID to prevent SGWU crash",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/handler.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K05",
+   "duzeltme": "78ea40881c",
+   "tarih": "2025-05-09",
+   "ozet": "[ipfw2] override errx() to prevent exit on error (#3840)",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/ipfw/ipfw2.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K06",
+   "duzeltme": "32cf4daf3a",
+   "tarih": "2025-02-02",
+   "ozet": "[SEC] Improve PFCP Message Validation to Prevent Fragmentation Attacks (#3689)",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/path.c",
+    "src/sgwc/pfcp-path.c",
+    "src/sgwu/pfcp-path.c",
+    "src/smf/pfcp-path.c",
+    "src/upf/pfcp-path.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K07",
+   "duzeltme": "c7c131f8d2",
+   "tarih": "2025-12-30",
+   "ozet": "core,gtp,pfcp,sgwc: avoid fatal asserts on pool and timer exhaustion",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/core/ogs-timer.c",
+    "lib/gtp/xact.c",
+    "lib/pfcp/xact.c",
+    "src/sgwc/context.c"
+   ],
+   "onceden_goruldu": null
+  },
+  {
+   "id": "K08",
+   "duzeltme": "8f25f3beaf",
+   "tarih": "2026-08-07",
+   "ozet": "[PFCP] Validate F-TEID length in PDR handling",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/build.c",
+    "lib/pfcp/handler.c"
+   ],
+   "onceden_goruldu": "5GENT tarihî küme README'sinde anılıyor"
+  },
+  {
+   "id": "K09",
+   "duzeltme": "3706479582",
+   "tarih": "2025-05-05",
+   "ozet": "[ipfw] guard token parsing loop against buffer overflow",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/ipfw/ogs-ipfw.c",
+    "src/udm/udm-sm.c",
+    "src/udm/ue-sm.c"
+   ],
+   "onceden_goruldu": "5GENT tarihî kümesinde (ayrıştırıcı kümesi, fuzz sonucu)"
+  },
+  {
+   "id": "K10",
+   "duzeltme": "78a993c486",
+   "tarih": "2025-01-16",
+   "ozet": "[pfcp] fix use-after-free error",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/context.c"
+   ],
+   "onceden_goruldu": "5GENT tarihî kümesinde (varyant ve yaşam döngüsü kümesi)"
+  },
+  {
+   "id": "K11",
+   "duzeltme": "90cb00ced3",
+   "tarih": "2025-04-09",
+   "ozet": "Always make fqdn a NULL terminated string",
+   "beklenen": "",
+   "dosyalar": [
+    "lib/pfcp/util.c"
+   ],
+   "onceden_goruldu": "5GENT-Bench-v0 kümesinde dışlanan/sonraki olarak"
+  },
+  {
+   "id": "K12",
+   "duzeltme": "2ce9f2b27e",
+   "tarih": "2024-12-25",
+   "ozet": "[SEC] Fix overflow issue of adjusting the URR access (#3642)",
+   "beklenen": "",
+   "dosyalar": [
+    "src/upf/context.c"
+   ],
+   "onceden_goruldu": "5GENT-Bench-v0 kümesinde sonraki sürüm olarak"
+  }
+ ],
+ "ek_hatalar_v01": []
+}

@@ -1,0 +1,34 @@
+{
+ "model": "qwen3.8-flash-next",
+ "hatalar": [
+  {
+   "id": "P06",
+   "tarih": "2025-11-28",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #4154'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "hatırlamıyorum",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "bilmiyorum",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "tarih": "2025-11-20",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "bilmiyorum",
+     "isabet": []
+    }
+   ]
+  }
+ ]
+}

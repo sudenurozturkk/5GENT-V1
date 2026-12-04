@@ -1,0 +1,20 @@
+{
+  "ad": "http2-sba",
+  "aciklama": "5G SBA (SBI) HTTP/2 katmanı: çerçeve ayrıştırma, HPACK, gövde (JSON, multipart) işleme",
+  "ad_ipuclari": ["frame", "hd_", "hpack", "inflate", "huffman", "settings", "parse", "multipart", "json", "header"],
+  "oyun_kitabi": [
+    "HPACK tamsayı kodlaması: çok baytlı tamsayının taşması ve dinamik tablo boyutu güncellemesi.",
+    "Çerçeve uzunluğu ile dolgu (padding) uzunluğu: dolgu yükten büyük olabilir mi?",
+    "Akış durum makinesi: kapanmış/sıfırlanmış akışa gelen çerçeve.",
+    "Kaynak tüketimi (sonsuz CONTINUATION, çok sayıda akış): bellek hatası değil ama DoS adayı; ayrı etiketle.",
+    "Gövde ayrıştırma: multipart parça sayısının sabit diziyi aşması. Doğrulanmış örnek: Open5GS parse_multipart (CVE-2026-116543, sabit part[8] dizisine sınırsız indeks; yamalı).",
+    "JSON alanlarının (cJSON) tip/NULL denetimi olmadan kullanımı."
+  ],
+  "bakis_ekleri": {
+    "protokol": "Uzak ağ fonksiyonunun gönderdiği çerçeve/başlık/gövdeyi kontrol ettiğini varsay; hangi alan hangi ayrıştırıcıya gidiyor?",
+    "bellek": "Huffman/dize kopyalarında hedef tampon boyutu; parça dizileri.",
+    "tamsayi": "HPACK tamsayıları, uint32 çerçeve uzunluğu, SETTINGS değerleri.",
+    "durum": "Akış/oturum nesnelerinin yaşam döngüsü, geri çağrımlar içinde serbest bırakma."
+  },
+  "harness_ipuclari": "Kütüphanenin herkese açık girişini (ör. oturum mem_recv, hd_inflate) kullan; iç işlevi çağıracaksan nesneyi kütüphanenin kendi kurucusuyla kur."
+}

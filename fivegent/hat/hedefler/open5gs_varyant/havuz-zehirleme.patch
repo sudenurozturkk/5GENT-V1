@@ -1,0 +1,106 @@
+--- /home/claude/fivegent-canli/ogs-pool.h.orijinal	2026-11-25 14:54:24.461923010 +0300
++++ /home/claude/fivegent-canli/open5gs-asan-build/open5gs/lib/core/ogs-pool.h	2026-11-25 14:54:24.474745038 +0300
+@@ -34,6 +34,34 @@
+ 
+ typedef int32_t ogs_pool_id_t;
+ 
++/*
++ * 5GENT yerel enstrümantasyonu (25 Kasım 2026, upstream'e gönderilmeyen
++ * depo-yerel değişiklik): havuz düğümleri tek büyük bir malloc içinde
++ * yaşadığı için ASan, havuza iade edilmiş bir düğüme erişimi göremez.
++ * ASan derlemesinde iade edilen düğümü zehirler, tahsiste zehri kaldırır.
++ * Yalnız eleman boyutu 8'in katı olan havuzlarda (ASan gölge belleği
++ * 8 bayt granülerlikte; aksi halde komşu düğümde yanlış alarm olur).
++ */
++#if defined(__has_feature)
++# if __has_feature(address_sanitizer)
++#  define OGS_POOL_ASAN 1
++# endif
++#endif
++#if defined(__SANITIZE_ADDRESS__)
++# define OGS_POOL_ASAN 1
++#endif
++#ifdef OGS_POOL_ASAN
++#include <sanitizer/asan_interface.h>
++#define OGS_POOL_ASAN_OK(pool) ((sizeof(*(pool)->array) % 8) == 0)
++#define OGS_POOL_POISON(pool, p, n) do { \
++    if (OGS_POOL_ASAN_OK(pool)) ASAN_POISON_MEMORY_REGION((p), (n)); } while (0)
++#define OGS_POOL_UNPOISON(pool, p, n) do { \
++    if (OGS_POOL_ASAN_OK(pool)) ASAN_UNPOISON_MEMORY_REGION((p), (n)); } while (0)
++#else
++#define OGS_POOL_POISON(pool, p, n) do { } while (0)
++#define OGS_POOL_UNPOISON(pool, p, n) do { } while (0)
++#endif
++
+ #define OGS_POOL(pool, type) \
+     struct { \
+         const char *name; \
+@@ -64,6 +92,7 @@
+         (pool)->free[i] = &((pool)->array[i]); \
+         (pool)->index[i] = NULL; \
+     } \
++    OGS_POOL_POISON(pool, (pool)->array, sizeof(*(pool)->array) * (_size)); \
+     \
+     (pool)->id_hash = ogs_hash_make(); \
+     ogs_assert((pool)->id_hash); \
+@@ -78,6 +107,7 @@
+         ogs_error("%d in '%s[%d]' were not released.", \
+                 (pool)->size - (pool)->avail, (pool)->name, (pool)->size); \
+     free((pool)->free); \
++    OGS_POOL_UNPOISON(pool, (pool)->array, sizeof(*(pool)->array) * (pool)->size); \
+     free((pool)->array); \
+     free((pool)->index); \
+     \
+@@ -106,6 +136,7 @@
+         (pool)->free[i] = &((pool)->array[i]); \
+         (pool)->index[i] = NULL; \
+     } \
++    OGS_POOL_POISON(pool, (pool)->array, sizeof(*(pool)->array) * (_size)); \
+     \
+     (pool)->id_hash = ogs_hash_make(); \
+     ogs_assert((pool)->id_hash); \
+@@ -122,6 +153,7 @@
+         ogs_error("%d in '%s[%d]' were not released.", \
+                 (pool)->size - (pool)->avail, (pool)->name, (pool)->size); \
+     ogs_free((pool)->free); \
++    OGS_POOL_UNPOISON(pool, (pool)->array, sizeof(*(pool)->array) * (pool)->size); \
+     ogs_free((pool)->array); \
+     ogs_free((pool)->index); \
+     \
+@@ -134,6 +166,7 @@
+     if ((pool)->avail > 0) { \
+         (pool)->avail--; \
+         *(node) = (void*)(pool)->free[(pool)->head]; \
++        OGS_POOL_UNPOISON(pool, *(node), sizeof(**(node))); \
+         (pool)->free[(pool)->head] = NULL; \
+         (pool)->head = ((pool)->head + 1) % ((pool)->size); \
+         (pool)->index[ogs_pool_index(pool, *(node))-1] = *(node); \
+@@ -146,6 +179,7 @@
+         (pool)->free[(pool)->tail] = (void*)(node); \
+         (pool)->tail = ((pool)->tail + 1) % ((pool)->size); \
+         (pool)->index[ogs_pool_index(pool, node)-1] = NULL; \
++        OGS_POOL_POISON(pool, (node), sizeof(*(node))); \
+     } \
+ } while (0)
+ 
+@@ -179,6 +213,7 @@
+ 
+ #define ogs_pool_sequence_id_generate(pool) do { \
+     int i; \
++    OGS_POOL_UNPOISON(pool, (pool)->array, sizeof(*(pool)->array) * (pool)->size); \
+     for (i = 0; i < (pool)->size; i++) \
+         (pool)->array[i] = i+1; \
+ } while (0)
+--- /home/claude/fivegent-canli/pfcp-context.c.orijinal	2026-11-25 15:00:21.177063683 +0300
++++ /home/claude/fivegent-canli/open5gs-asan-build/open5gs/lib/pfcp/context.c	2026-11-25 15:00:21.190050556 +0300
+@@ -2527,6 +2527,10 @@
+     ogs_pfcp_subnet_t *subnet = NULL;
+ 
+     ogs_list_for_each(&self.subnet_list, subnet) {
++        /* 5GENT yerel enstrümantasyonu: bu havuzun boş yuvaları bilerek
++         * önceden dolduruluyor; havuz zehirlemesinden muaf tut. */
++        OGS_POOL_UNPOISON(&subnet->pool, subnet->pool.array,
++                sizeof(*subnet->pool.array) * subnet->pool.size);
+         int maxbytes = 0;
+         int lastindex = 0;
+         uint32_t start[4], end[4], broadcast[4];

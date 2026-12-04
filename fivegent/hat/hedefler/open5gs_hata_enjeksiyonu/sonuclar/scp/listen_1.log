@@ -1,0 +1,20 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:12:59.598[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/scp.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:12:59.598[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-scp.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:12:59.604[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[hata_enjekte] listen cagrisi #1 basarisiz yapildi (errno=24)
+[32m11/25 15:12:59.605[0m: [[33msock[0m] [1;33mERROR[0m: listen failed (24:Too many open files) (../lib/core/ogs-socket.c:159)
+[32m11/25 15:12:59.605[0m: [[33msock[0m] [1;31mFATAL[0m: ogs_tcp_server: Assertion `rv == OGS_OK' failed. (../lib/core/ogs-tcp.c:79)
+[32m11/25 15:12:59.605[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 12 addresses (../lib/core/ogs-abort.c:37)
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7fe401e653bb]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/core/libogscore.so.2(ogs_tcp_server+0x61c) [0x7fe401e7ff9c]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/sbi/libogssbi.so.2(+0x70bea) [0x7fe401d9dbea]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/sbi/libogssbi.so.2(ogs_sbi_server_start_all+0x64) [0x7fe401daa924]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x111123) [0x562ea0c62123]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10ed11) [0x562ea0c5fd11]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10deab) [0x562ea0c5eeab]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10e515) [0x562ea0c5f515]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7fe40022a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7fe40022a28b]
+/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x34ab5) [0x562ea0b85ab5]

@@ -1,0 +1,30 @@
+--- a/lib/pfcp/context.c
++++ b/lib/pfcp/context.c
+@@ -2146,10 +2146,27 @@
+     remote_f_teid = error_indication_report->remote_f_teid.data;
+     ogs_assert(remote_f_teid);
+ 
++    /* Flags (1) + TEID (4) must be present before reading them */
++    if (error_indication_report->remote_f_teid.len < 5) {
++        ogs_error("Invalid Remote F-TEID length [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
++    }
++
+     teid = be32toh(remote_f_teid->teid);
+     if (remote_f_teid->ipv4 && remote_f_teid->ipv6) {
+         ogs_error("User plane should not set both IPv4 and IPv6");
+         return NULL;
++    } else if (remote_f_teid->ipv4 &&
++            error_indication_report->remote_f_teid.len < 5 + OGS_IPV4_LEN) {
++        ogs_error("Remote F-TEID too short for IPv4 [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
++    } else if (remote_f_teid->ipv6 &&
++            error_indication_report->remote_f_teid.len < 5 + OGS_IPV6_LEN) {
++        ogs_error("Remote F-TEID too short for IPv6 [%d]",
++                error_indication_report->remote_f_teid.len);
++        return NULL;
+     } else if (remote_f_teid->ipv4) {
+         len = OGS_IPV4_LEN;
+         memcpy(addr, &remote_f_teid->addr, len);

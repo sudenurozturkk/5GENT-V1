@@ -1,0 +1,2 @@
+== P02 04cfd70fb1 23:52
+{"parca": 23, "onbellek": 0, "cagri": 23, "oneri": 49, "gecerli": 17, "tekil": 17, "red": {"kodlanamadı": 13, "tip": 4, "yol": 15}, "sure_sn": 450, "model": "glm-5.3-r2", "yanitlayan_model": {"qwen3.8-flash-next": 22, "glm-5.3": 1}, "surum": "desen-yazari-v2", "kullanim": {"istek": 23, "girdi": 102124, "cikti": 15201, "sure_sn": 997.1787140369415, "hata": 5, "yedege_gecis": 2}}

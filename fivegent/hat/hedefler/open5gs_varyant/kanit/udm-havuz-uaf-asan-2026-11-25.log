@@ -1,0 +1,214 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:04:51.169[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/udm.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:04:51.169[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/udm.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:04:51.169[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[32m11/25 15:04:51.173[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.12, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.173[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:457)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:457)
+[32m11/25 15:04:51.173[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_initial(): ENTRY (../lib/sbi/nf-sm.c:178)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): ENTRY (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nudm-ueau] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nudm-uecm] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nudm-sdm] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_initial(): ENTRY (../lib/sbi/nf-sm.c:178)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_will_register(): ENTRY (../lib/sbi/nf-sm.c:235)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PUT] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[1335] (../lib/sbi/client.c:546)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","nfType":"UDM","nfStatus":"REGISTERED","ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"6b04420e-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b04420e-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-ueau","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AUSF"],"priority":0,"capacity":100,"load":0},"6b044362-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b044362-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-uecm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0},"6b044416-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b044416-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-sdm","versions":[{"apiVersionInUri":"v2","apiFullVersion":"2.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}},"nfProfileChangesSupportInd":true} (../lib/sbi/client.c:548)
+[32m11/25 15:04:51.174[0m: [[33msock[0m] [1;37mDEBUG[0m: socket create(2:1:6) (../lib/core/ogs-socket.c:97)
+[32m11/25 15:04:51.174[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on TCP_NODELAY (../lib/core/ogs-sockopt.c:139)
+[32m11/25 15:04:51.174[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on SO_REUSEADDR (../lib/core/ogs-sockopt.c:120)
+[32m11/25 15:04:51.174[0m: [[33msock[0m] [1;37mDEBUG[0m: socket bind 127.0.0.12:7777 (../lib/core/ogs-socket.c:122)
+[32m11/25 15:04:51.174[0m: [[33msock[0m] [1;37mDEBUG[0m: tcp_server() [127.0.0.12]:7777 (../lib/core/ogs-tcp.c:61)
+[32m11/25 15:04:51.174[0m: [[33msbi[0m] [1;32mINFO[0m: nghttp2_server() [http://127.0.0.12]:7777 (../lib/sbi/nghttp2-server.c:460)
+[32m11/25 15:04:51.175[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000019a0] thread started (../lib/core/ogs-thread.c:104)
+[32m11/25 15:04:51.175[0m: [[33mapp[0m] [1;32mINFO[0m: UDM initialize...done (../src/udm/app.c:31)
+[32m11/25 15:04:51.175[0m: [[33mthread[0m] [1;37mDEBUG[0m: [0x5110000019a0] worker signal (../lib/core/ogs-thread.c:66)
+[32m11/25 15:04:51.175[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_initial(): INIT (../src/udm/udm-sm.c:25)
+[32m11/25 15:04:51.175[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): ENTRY (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: [201:PUT] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[179] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"nfProfileChangesInd":true} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.176[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_will_register(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:235)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_will_register(): EXIT (../lib/sbi/nf-sm.c:235)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): ENTRY (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.176[0m: [[33msbi[0m] [1;32mINFO[0m: [6b041518-e8c8-41f1-aa76-b9575fb7da01] NF registered [Heartbeat:10s] (../lib/sbi/nf-sm.c:336)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.10:7777/nnrf-nfm/v1/subscriptions (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[211] (../lib/sbi/client.c:546)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","subscrCond":{"nfType":"SEPP"},"reqNfType":"UDM","requesterFeatures":"1"} (../lib/sbi/client.c:548)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] http://127.0.0.10:7777/nnrf-nfm/v1/subscriptions (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[219] (../lib/sbi/client.c:546)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","subscrCond":{"serviceName":"nudr-dr"},"reqNfType":"UDM","requesterFeatures":"1"} (../lib/sbi/client.c:548)
+[32m11/25 15:04:51.177[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: [201:POST] http://127.0.0.10:7777/nnrf-nfm/v1/subscriptions (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[320] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","subscrCond":{"nfType":"SEPP"},"subscriptionId":"6b04ceb8-e8c8-41f1-bc94-9f1cfe4e8663","validityTime":"2026-11-26T15:04:51.177715+03:00","reqNfType":"UDM","nrfSupportedFeatures":"1"} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.178[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.178[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 3 (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [3] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;32mINFO[0m: [6b04ceb8-e8c8-41f1-bc94-9f1cfe4e8663] Subscription created until 2026-11-26T15:04:51.177715+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: [200:GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[394] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"_links":{"item":[{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/69d174ce-e8c8-41f1-bc94-9f1cfe4e8663"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/11111111-2222-3333-4444-555555555555"},{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01"}],"self":{"href":"http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances"},"totalItemCount":3}} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: [201:POST] http://127.0.0.10:7777/nnrf-nfm/v1/subscriptions (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[328] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfStatusNotificationUri":"http://127.0.0.12:7777/nnrf-nfm/v1/nf-status-notify","reqNfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","subscrCond":{"serviceName":"nudr-dr"},"subscriptionId":"6b04e286-e8c8-41f1-bc94-9f1cfe4e8663","validityTime":"2026-11-26T15:04:51.178183+03:00","reqNfType":"UDM","nrfSupportedFeatures":"1"} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.178[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.178[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/69d174ce-e8c8-41f1-bc94-9f1cfe4e8663 (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/11111111-2222-3333-4444-555555555555 (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:797)
+[32m11/25 15:04:51.179[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.179[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 4 (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [4] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:51.179[0m: [[33msbi[0m] [1;32mINFO[0m: [6b04e286-e8c8-41f1-bc94-9f1cfe4e8663] Subscription created until 2026-11-26T15:04:51.178183+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [200:GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/69d174ce-e8c8-41f1-bc94-9f1cfe4e8663 (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[897] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"69d174ce-e8c8-41f1-bc94-9f1cfe4e8663","nfType":"NRF","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.10"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"69d17f1e-e8c8-41f1-bc94-9f1cfe4e8663":{"serviceInstanceId":"69d17f1e-e8c8-41f1-bc94-9f1cfe4e8663","serviceName":"nnrf-nfm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0},"69d18108-e8c8-41f1-bc94-9f1cfe4e8663":{"serviceInstanceId":"69d18108-e8c8-41f1-bc94-9f1cfe4e8663","serviceName":"nnrf-disc","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.10","port":7777}],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [200:GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/11111111-2222-3333-4444-555555555555 (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[511] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"11111111-2222-3333-4444-555555555555","nfType":"UDR","nfStatus":"REGISTERED","heartBeatTimer":600,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.30"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"udr-dr-1":{"serviceInstanceId":"udr-dr-1","serviceName":"nudr-dr","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.30","port":7777}],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.180[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NULL] NFInstance added with Ref [(null)] (../lib/sbi/context.c:1272)
+[32m11/25 15:04:51.180[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:80 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.180[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.180[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NRF] NFInstance removed [69d174ce-e8c8-41f1-bc94-9f1cfe4e8663] (../lib/sbi/context.c:1375)
+[32m11/25 15:04:51.180[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [NULL] NFInstance added with Ref [(null)] (../lib/sbi/context.c:1272)
+[32m11/25 15:04:51.180[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.30, port:80 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.180[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.30, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_initial(): ENTRY (../lib/sbi/nf-sm.c:178)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): ENTRY (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;32mINFO[0m: [11111111-2222-3333-4444-555555555555] (NRF-profile-get) NF registered (../lib/sbi/nf-sm.c:104)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_instance_find_client: ogs_sbi_client_add() (../lib/sbi/context.c:2092)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;32mINFO[0m: [UDR] NFInstance associated [11111111-2222-3333-4444-555555555555] (../lib/sbi/context.c:2518)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2520)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2520)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.30:80] (../lib/sbi/context.c:2520)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: nf_service_associate_client: ogs_sbi_client_add() (../lib/sbi/context.c:2140)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;32mINFO[0m: [nudr-dr] NFService associated [udr-dr-1] (../lib/sbi/context.c:2157)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:2158)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:2158)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.30:7777] (../lib/sbi/context.c:2158)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: [200:GET] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:745)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[1359] (../lib/sbi/client.c:756)
+[32m11/25 15:04:51.180[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"6b041518-e8c8-41f1-aa76-b9575fb7da01","nfType":"UDM","nfStatus":"REGISTERED","heartBeatTimer":10,"plmnList":[{"mcc":"999","mnc":"70"}],"ipv4Addresses":["127.0.0.12"],"allowedNfTypes":["SCP","AMF","SMF","AUSF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"6b04420e-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b04420e-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-ueau","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AUSF"],"priority":0,"capacity":100,"load":0},"6b044362-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b044362-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-uecm","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0},"6b044416-e8c8-41f1-aa76-b9575fb7da01":{"serviceInstanceId":"6b044416-e8c8-41f1-aa76-b9575fb7da01","serviceName":"nudm-sdm","versions":[{"apiVersionInUri":"v2","apiFullVersion":"2.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.12","port":7777}],"allowedNfTypes":["AMF","SMF"],"priority":0,"capacity":100,"load":0}}} (../lib/sbi/client.c:758)
+[32m11/25 15:04:51.181[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:51.181[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x0) [NO-ACK] (../lib/sbi/nghttp2-server.c:1342)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: MAX_CONCURRENT_STREAMS = 100 (../lib/sbi/nghttp2-server.c:1352)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: ENABLE_PUSH = false (../lib/sbi/nghttp2-server.c:1354)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: STREAM added [1] (../lib/sbi/nghttp2-server.c:1771)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: [POST] /nudm-ueau/v1/imsi-999700000000001/security-information/generate-auth-data (../lib/sbi/nghttp2-server.c:1301)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED: 123 (../lib/sbi/nghttp2-server.c:1305)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: {
+    "servingNetworkName":"5G:mnc070.mcc999.3gppnetwork.org",
+    "ausfInstanceId":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"} (../lib/sbi/nghttp2-server.c:1306)
+0000: 00000c04 00000000 00000300 00400000   .............@..
+0010: 06000100 00                           .....
+[32m11/25 15:04:54.165[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/udm/udm-sm.c:62)
+[32m11/25 15:04:54.165[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_ue_state_operational(): ENTRY (../src/udm/ue-sm.c:49)
+[32m11/25 15:04:54.165[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_ue_state_operational(): OGS_EVENT_NAME_SBI_SERVER (../src/udm/ue-sm.c:49)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: OGS_SBI_GET_NF_INSTANCE [nf_instance:(nil),service_name:nudr-dr] (../lib/sbi/path.c:337)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_instance_find_by_discovery_param() [nf_instance:0x5300000012c0,service_name:nudr-dr] (../lib/sbi/path.c:343)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;32mINFO[0m: [11111111-2222-3333-4444-555555555555] Setup NF Instance [type:UDR] (../lib/sbi/path.c:346)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: [GET] http://127.0.0.30:7777/nudr-dr/v1/subscription-data/imsi-999700000000001/authentication-data/authentication-subscription (../lib/sbi/client.c:797)
+[32m11/25 15:04:54.165[0m: [[33msbi[0m] [1;37mDEBUG[0m: FLAGS(0x1) [ACK] (../lib/sbi/nghttp2-server.c:1342)
+0000: 00000004 01000000 00                  .........
+[32m11/25 15:04:57.167[0m: [[33msbi[0m] [1;37mDEBUG[0m: connection closed [127.0.0.1]:33776 (../lib/sbi/nghttp2-server.c:1133)
+[32m11/25 15:05:01.181[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_TIMER (../src/udm/udm-sm.c:62)
+[32m11/25 15:05:01.181[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_TIMER (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:05:01.182[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PATCH] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:797)
+[32m11/25 15:05:01.182[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[100] (../lib/sbi/client.c:546)
+[32m11/25 15:05:01.182[0m: [[33msbi[0m] [1;37mDEBUG[0m: [{"op":"replace","path":"/nfStatus","value":"REGISTERED"},{"op":"replace","path":"/load","value":0}] (../lib/sbi/client.c:548)
+[32m11/25 15:05:01.183[0m: [[33msbi[0m] [1;37mDEBUG[0m: [204:PATCH] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/6b041518-e8c8-41f1-aa76-b9575fb7da01 (../lib/sbi/client.c:745)
+[32m11/25 15:05:01.183[0m: [[33msbi[0m] [1;37mDEBUG[0m: RECEIVED[0] (../lib/sbi/client.c:756)
+[32m11/25 15:05:01.183[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_CLIENT (../src/udm/udm-sm.c:62)
+[32m11/25 15:05:01.183[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): OGS_EVENT_NAME_SBI_CLIENT (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:05:04.169[0m: [[33mudm[0m] [1;37mDEBUG[0m: udm_state_operational(): OGS_EVENT_NAME_SBI_TIMER (../src/udm/udm-sm.c:62)
+[32m11/25 15:05:04.169[0m: [[33mudm[0m] [1;33mERROR[0m: Cannot receive SBI message (../src/udm/udm-sm.c:715)
+=================================================================
+==10377==ERROR: AddressSanitizer: use-after-poison on address 0x7fd359c5b838 at pc 0x5565131f4637 bp 0x7fd358fd79b0 sp 0x7fd358fd79a8
+READ of size 4 at 0x7fd359c5b838 thread T1
+    #0 0x5565131f4636 in udm_state_operational /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/udm-sm.c:718:17
+    #1 0x7fd3615b940f in ogs_fsm_dispatch /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-fsm.c:127:9
+    #2 0x5565131e80a0 in udm_main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/init.c:109:13
+    #3 0x7fd3615a0f22 in thread_worker /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:67:5
+    #4 0x5565131a654c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #5 0x7fd35fc9cb63 in start_thread nptl/pthread_create.c:447:8
+    #6 0x7fd35fd29e8b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x7fd359c5b838 is located 56 bytes inside of 1835008-byte region [0x7fd359c5b800,0x7fd359e1b800)
+allocated by thread T0 here:
+    #0 0x5565131a8a63 in malloc (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/udm/open5gs-udmd+0xd7a63) (BuildId: 39c0b2f9522484778a62113ecf9762e699332bcc)
+    #1 0x7fd3616f3454 in ogs_sbi_context_init /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/context.c:54:5
+    #2 0x5565131e7df5 in udm_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/init.c:34:5
+    #3 0x5565131e700a in app_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/app.c:26:10
+    #4 0x5565131e7674 in main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #5 0x7fd35fc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7fd35fc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55651310dc14 in _start (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/udm/open5gs-udmd+0x3cc14) (BuildId: 39c0b2f9522484778a62113ecf9762e699332bcc)
+
+Thread T1 created by T0 here:
+    #0 0x55651318e3d5 in pthread_create (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/udm/open5gs-udmd+0xbd3d5) (BuildId: 39c0b2f9522484778a62113ecf9762e699332bcc)
+    #1 0x7fd3615a0cff in ogs_thread_create /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:96:5
+    #2 0x5565131e7e8e in udm_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/init.c:50:14
+    #3 0x5565131e700a in app_initialize /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/app.c:26:10
+    #4 0x5565131e7674 in main /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #5 0x7fd35fc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7fd35fc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55651310dc14 in _start (/home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/udm/open5gs-udmd+0x3cc14) (BuildId: 39c0b2f9522484778a62113ecf9762e699332bcc)
+
+SUMMARY: AddressSanitizer: use-after-poison /home/claude/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/udm/udm-sm.c:718:17 in udm_state_operational
+Shadow bytes around the buggy address:
+  0x7fd359c5b580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fd359c5b600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fd359c5b680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fd359c5b700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fd359c5b780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x7fd359c5b800: f7 f7 f7 f7 f7 f7 f7[f7]f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fd359c5b880: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fd359c5b900: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fd359c5b980: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fd359c5ba00: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fd359c5ba80: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==10377==ABORTING

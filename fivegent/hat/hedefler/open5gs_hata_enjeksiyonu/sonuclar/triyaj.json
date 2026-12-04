@@ -1,0 +1,34 @@
+{
+ "toplam_kosum": 187,
+ "sinif_dagilimi": {
+  "CALISIYOR": 109,
+  "ASAN": 11,
+  "CIKIS": 28,
+  "ASSERT": 39
+ },
+ "ham_cokme_sayisi": 11,
+ "tekil_bulgu_sayisi": 1,
+ "bulgular": [
+  {
+   "hata_sinifi": "heap-use-after-free",
+   "suclu_cerceve": "ogs_sock_socket",
+   "kaynak_konum": "lib/core/ogs-socket.c:92:9",
+   "etiket": "gercek-acik-adayi",
+   "guven": "orta",
+   "tetikleyiciler": [
+    "amf:socket#7",
+    "ausf:socket#1",
+    "udm:socket#1",
+    "pcf:socket#2",
+    "nssf:socket#1",
+    "bsf:socket#1",
+    "scp:socket#1",
+    "smf:socket#2",
+    "smf:socket#3",
+    "smf:socket#4",
+    "smf:socket#5"
+   ],
+   "ornek_log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_7.log"
+  }
+ ]
+}

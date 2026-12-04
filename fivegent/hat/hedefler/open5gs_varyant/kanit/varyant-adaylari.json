@@ -1,0 +1,146 @@
+[
+ {
+  "dosya": "/home/claude/open5gs-src/src/pcf/pcf-sm.c",
+  "satir_serbest": 226,
+  "satir_kullanim": 227,
+  "fonksiyon": "pcf_ue_am_remove",
+  "degisken": "pcf_ue_am",
+  "serbest": "pcf_ue_am_remove(pcf_ue_am);",
+  "kullanim": "} else if (OGS_FSM_CHECK(&pcf_ue_am->sm, pcf_am_state_deleted)) {"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/pcf/pcf-sm.c",
+  "satir_serbest": 833,
+  "satir_kullanim": 840,
+  "fonksiyon": "ogs_sbi_xact_remove",
+  "degisken": "sbi_xact",
+  "serbest": "ogs_sbi_xact_remove(sbi_xact);",
+  "kullanim": "pcf_ue_am_id = sbi_xact->sbi_object_id;"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/udm/udm-sm.c",
+  "satir_serbest": 671,
+  "satir_kullanim": 677,
+  "fonksiyon": "ogs_sbi_xact_remove",
+  "degisken": "sbi_xact",
+  "serbest": "ogs_sbi_xact_remove(sbi_xact);",
+  "kullanim": "sbi_xact->assoc_stream_id);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/nssf/nssf-sm.c",
+  "satir_serbest": 449,
+  "satir_kullanim": 455,
+  "fonksiyon": "ogs_sbi_xact_remove",
+  "degisken": "sbi_xact",
+  "serbest": "ogs_sbi_xact_remove(sbi_xact);",
+  "kullanim": "sbi_xact->assoc_stream_id);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/ausf/ausf-sm.c",
+  "satir_serbest": 350,
+  "satir_kullanim": 351,
+  "fonksiyon": "ausf_ue_remove",
+  "degisken": "ausf_ue",
+  "serbest": "ausf_ue_remove(ausf_ue);",
+  "kullanim": "} else if (OGS_FSM_CHECK(&ausf_ue->sm, ausf_ue_state_deleted)) {"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/ausf/ausf-sm.c",
+  "satir_serbest": 475,
+  "satir_kullanim": 481,
+  "fonksiyon": "ogs_sbi_xact_remove",
+  "degisken": "sbi_xact",
+  "serbest": "ogs_sbi_xact_remove(sbi_xact);",
+  "kullanim": "sbi_xact->assoc_stream_id);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/amf/sbi-path.c",
+  "satir_serbest": 952,
+  "satir_kullanim": 955,
+  "fonksiyon": "amf_sbi_cancel_registration_session_release",
+  "degisken": "amf_ue",
+  "serbest": "amf_sbi_cancel_registration_session_release(amf_ue);",
+  "kullanim": "\"release failure\", amf_ue->supi);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/src/amf/nsmf-handler.c",
+  "satir_serbest": 1299,
+  "satir_kullanim": 1301,
+  "fonksiyon": "amf_sbi_cancel_registration_session_release",
+  "degisken": "amf_ue",
+  "serbest": "amf_sbi_cancel_registration_session_release(amf_ue);",
+  "kullanim": "\"release\", amf_ue->supi);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/sbi/nf-sm.c",
+  "satir_serbest": 101,
+  "satir_kullanim": 104,
+  "fonksiyon": "ogs_sbi_nf_instance_remove",
+  "degisken": "nf_instance",
+  "serbest": "ogs_sbi_nf_instance_remove(nf_instance);",
+  "kullanim": "ogs_info(\"[%s] (NRF-profile-get) NF registered\", nf_instance->id);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/sbi/nnrf-path.c",
+  "satir_serbest": 176,
+  "satir_kullanim": 177,
+  "fonksiyon": "ogs_sbi_subscription_data_remove",
+  "degisken": "subscription_data",
+  "serbest": "ogs_sbi_subscription_data_remove(subscription_data);",
+  "kullanim": "/* subscription_data is invalid past this point */"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/proto/types.c",
+  "satir_serbest": 879,
+  "satir_kullanim": 883,
+  "fonksiyon": "ogs_free",
+  "degisken": "addr6",
+  "serbest": "ogs_free(addr6);",
+  "kullanim": "memcpy(addr6->sin6.sin6_addr.s6_addr, ip->addr6, OGS_IPV6_LEN);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/gtp/v2/conv.c",
+  "satir_serbest": 56,
+  "satir_kullanim": 60,
+  "fonksiyon": "ogs_free",
+  "degisken": "addr6",
+  "serbest": "ogs_free(addr6);",
+  "kullanim": "memcpy(addr6->sin6.sin6_addr.s6_addr, f_teid->addr6, OGS_IPV6_LEN);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/core/ogs-socket.c",
+  "satir_serbest": 90,
+  "satir_kullanim": 93,
+  "fonksiyon": "ogs_sock_destroy",
+  "degisken": "sock",
+  "serbest": "ogs_sock_destroy(sock);",
+  "kullanim": "\"socket create(%d:%d:%d) failed\", sock->family, type, protocol);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/pfcp/context.c",
+  "satir_serbest": 1416,
+  "satir_kullanim": 1422,
+  "fonksiyon": "ogs_pfcp_far_remove",
+  "degisken": "far",
+  "serbest": "ogs_pfcp_far_remove(far);",
+  "kullanim": "if (far->smreq_flags.value)"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/pfcp/context.c",
+  "satir_serbest": 1860,
+  "satir_kullanim": 1862,
+  "fonksiyon": "pdr_teid_hash_remove",
+  "degisken": "pdr",
+  "serbest": "pdr_teid_hash_remove(pdr);",
+  "kullanim": "ogs_list_remove(&pdr->sess->pdr_list, pdr);"
+ },
+ {
+  "dosya": "/home/claude/open5gs-src/lib/pfcp/conv.c",
+  "satir_serbest": 137,
+  "satir_kullanim": 141,
+  "fonksiyon": "ogs_free",
+  "degisken": "addr6",
+  "serbest": "ogs_free(addr6);",
+  "kullanim": "memcpy(addr6->sin6.sin6_addr.s6_addr, f_seid->addr6, OGS_IPV6_LEN);"
+ }
+]

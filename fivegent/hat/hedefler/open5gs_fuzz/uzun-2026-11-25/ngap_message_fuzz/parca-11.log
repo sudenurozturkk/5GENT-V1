@@ -1,0 +1,15 @@
+#11145	INITED cov: 1386 ft: 6062 corp: 2529/190Kb exec/s: 0 rss: 458Mb
+#65536	pulse  cov: 1386 ft: 6062 corp: 2529/190Kb lim: 1152 exec/s: 32768 rss: 534Mb
+#131072	pulse  cov: 1386 ft: 6062 corp: 2529/190Kb lim: 1802 exec/s: 26214 rss: 550Mb
+#262144	pulse  cov: 1386 ft: 6062 corp: 2529/190Kb lim: 3064 exec/s: 26214 rss: 550Mb
+#524288	pulse  cov: 1386 ft: 6062 corp: 2529/190Kb lim: 4096 exec/s: 22795 rss: 584Mb
+#1048576	pulse  cov: 1386 ft: 6063 corp: 2530/190Kb lim: 4096 exec/s: 22795 rss: 713Mb
+#2097152	pulse  cov: 1386 ft: 6065 corp: 2532/190Kb lim: 4096 exec/s: 23563 rss: 970Mb
+#4194304	pulse  cov: 1386 ft: 6072 corp: 2537/190Kb lim: 4096 exec/s: 21076 rss: 1503Mb
+#8388608	pulse  cov: 1389 ft: 6087 corp: 2551/192Kb lim: 4096 exec/s: 20763 rss: 2539Mb
+#10963791	DONE   cov: 1389 ft: 6089 corp: 2553/191Kb lim: 4096 exec/s: 20265 rss: 3173Mb
+stat::number_of_executed_units: 10963791
+stat::average_exec_per_sec:     20265
+stat::new_units_added:          393
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              3173

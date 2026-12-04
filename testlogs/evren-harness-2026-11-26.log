@@ -1,0 +1,29 @@
+# EVREN ile model-üretimi harness — evren_harness_demo.py (26 Kasım 2026, bulut sandbox, 2 çekirdek)
+# Model: deepseek-v4.1-flash, thinking kapalı. Hedef SENTETİK (hedefler/llm_demo, Open5GS değil). Anahtar yok.
+saglayici: harici-http | model: deepseek-v4.1-flash
+[2A] cozumleyici: ad=ctx_olustur imza=bilinmiyor fuzz_uygun=False
+[2C] derleme tur 1: BASARILI
+derleme ok=True tur=1 süre=16.3 sn
+--- üretilen harness ---
+#include "ctx_hedef.h"
+#include <stdlib.h>
+#include <string.h>
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    if (size < 1) return 0;
+    ctx_t *c = (ctx_t *)malloc(sizeof(ctx_t));
+    if (!c) return 0;
+    ctx_olustur(c);
+    int bayrak = data[0] & 1;
+    const uint8_t *buf = data + 1;
+    size_t len = size - 1;
+    ctx_ayristir(c, buf, len, bayrak);
+    free(c);
+    return 0;
+}
+fuzz çıkış kodu: 1
+==536==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5030000307d8 at pc 0x561138ba8d18 bp 0x7ffceb1a0d00 sp 0x7ffceb1a04c0
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/tmpze2zpw33/fuzz_binary+0xfed17) (BuildId: 6b311a8d985eb0adf0891e109491e97ce1f61299) in __asan_memcpy
+
+## Kontrol (aynı model harness'i, clang -fsanitize=fuzzer,address, 40 sn, max_len 64)
+zafiyetli: heap-buffer-overflow (__asan_memcpy)
+yamalı (-DFIVEGENT_YAMALI): 49.952.252 girdi, çökme yok
