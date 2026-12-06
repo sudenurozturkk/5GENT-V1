@@ -1,0 +1,10 @@
+socket 8
+bind 3
+listen 1
+connect 1
+setsockopt 12
+accept4 0
+getaddrinfo 13
+pthread_create 5
+sendmsg 0
+sendto 0

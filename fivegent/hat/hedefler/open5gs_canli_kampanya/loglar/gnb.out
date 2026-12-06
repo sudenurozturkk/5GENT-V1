@@ -1,0 +1,4 @@
+UERANSIM v3.3.0
+[2026-11-23 17:21:51.165] [sctp] [info] Trying to establish SCTP connection... (127.0.0.5:38412)
+terminate called after throwing an instance of 'sctp::SctpError'
+  what():  SCTP socket could not be created

@@ -1,0 +1,15 @@
+Open5GS daemon v2.8.0
+
+[32m11/23 17:21:48.304[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/udr.yaml' (../lib/app/ogs-init.c:144)
+[32m11/23 17:21:48.304[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/udr.log' (../lib/app/ogs-init.c:147)
+[32m11/23 17:21:48.304[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[32m11/23 17:21:48.306[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.20, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.306[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:457)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:457)
+[32m11/23 17:21:48.306[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/23 17:21:48.318[0m: [[33mdbi[0m] [1;36mWARNING[0m: Failed to connect to server [mongodb://127.0.0.1/open5gs] (../lib/dbi/ogs-mongoc.c:120)
+[32m11/23 17:21:48.318[0m: [[33mapp[0m] [1;36mWARNING[0m: Failed to initialize UDR (../src/udr/app.c:28)

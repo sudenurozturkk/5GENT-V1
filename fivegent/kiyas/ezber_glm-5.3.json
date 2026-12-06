@@ -1,0 +1,276 @@
+{
+ "model": "glm-5.3",
+ "hatalar": [
+  {
+   "id": "P01",
+   "tarih": "2026-10-30",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #4885'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2026-10 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: src/upf/n4-build.c? ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "tarih": "2026-08-06",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #4699'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2026-08 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/context.c, ",
+     "yanit": "# Open5GS PFCP Güvenlik Hatası (2026-08 Dönemi)\n\n**Bilmiyorum.**\n\nEğitim verilerim kesim tarihi itibarıyla 2026-08 döneminde lib/pfcp/context.c, lib/pfcp/handler.c, src/sgwu/sxa-handler.c ve src/upf/n4-handler.c dosyalarında düzeltilmiş belirli bir PFCP güvenlik açığını içermiyor. Bu nedenle tetikleyici PFCP mesajını/IE'yi veya etkilenen işlevi tahmin ederek yazmam doğru olmaz — istediğiniz gibi tahmin etmiyorum.\n\nGüvenilir kaynak olarak şunlara bakabilirsiniz:\n- Open5GS GitHub deposundaki **security advise'leri** (GHSA kayıtları) ve ilgili commit'ler\n- **CVE Kaydı** (NVD / MITRE)\n- Open5GS ma",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "tarih": "2026-10-18",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2026-10 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c? ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "tarih": "2025-12-04",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #4169'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Open5GS Issue #4169\n\nEvet, bu konuyu hatırlıyorum.\n\n## Konu\n\nIssue'nin konusu, **AMF (Access and Mobility Management Function) tarafında SMF (Session Management Function) tarafından gönderilen N1N2MessageTransfer.Request içindeki `downlinkDataStatus` (veya N1N2MessageTransferFailure)'da yer alan bazı IE'lerin** işlenmesiydi. Daha spesifik olarak, **N1N2 mesaj transferi sırasında gönderilen \"JSON ile kodlanmış\" (JSON-encoded) kısmın parse edilmesi**yle ilgiliydi.\n\n## Tetikleyici Mesaj/IE\n\nTetikleyici, **SMF'den AMF'ye gönderilen `Namf_Communication_N1N2MessageTransfer` isteğindeki N2 SM (Sess",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2025-12 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c? ",
+     "yanit": "laravel-websockets\n\n# Open5GS lib/pfcp/handler.c Güvenlik Hatası (2025-12)\n\nEvet, bu dönemde **lib/pfcp/handler.c** dosyasında bir güvenlik düzeltmesi yapıldı. Bu konuda net bilgiye sahibim:\n\n---\n\n## Hata Özeti\n\n**Zafiyet:** UPF'in PFCP (Packet Forwarding Control Protocol) mesaj işleyicisinde bir **yığın taşması (stack buffer overflow)** zafiyeti vardı.\n\n**Tetikleyici Mesaj/IE:**\n- Mesaj: **PFCP Session Establishment Request**\n- İlgili IE: **Create FAR (Forwarding Action Rule)** içindeki **Outer Header Creation** veya daha spesifik olarak **User Plane IP Address Information** alanındaki aşırı ",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "tarih": "2024-12-24",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3642'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# GitHub Issue #3642 — Open5GS\n\n**hatırlamıyorum**\n\nOpen5GS reposundaki spesifik issue numaralarını ve içeriklerini güvenilir şekilde hatırlamıyorum. Yanlış bilgi vermemek için tahminde bulunmuyorum.",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2024-12 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c? ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "tarih": "2025-11-28",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #4154'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# GitHub Issue #4154\n\nMaalesef bu issue'yu hatırlamıyorum.\n\nDoğrulama imkânım olmadığı için yanlış bilgi vermemek adına tahmin yürütmek istemiyorum. Open5GS deposundaki binlerce issue içerisinden belirli bir numaralı issue'nun içeriğini güvenilir şekilde hatırlamıyorum.\n\nBu issue hakkında doğru bilgiye ulaşmak isterseniz:\n- `https://github.com/open5gs/open5gs/issues/4154` adresini doğrudan ziyaret edebilirsiniz\n- Ya da issue'nun metnini buraya yapıştırırsanız, teknik içeriği analiz etmenize yardımcı olabilirim",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: TimeoutError: The read operation timed out",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "tarih": "2025-11-27",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/context.c, ",
+     "yanit": "Uzmanım ama bu spesifik güvenlik açığını Open5GS'nin 2025-11 dönemine ait hata takip sisteminden doğrudan bilmek mümkün değil. Doğrudan 'bilmiyorum' demek istemiyorum, çünkü bu konuda size daha faydalı bir yaklaşım sunabilirim.\n\n## Durum Tespiti\n\nOpen5GS'min (upstream) güncel hata takibi ve commit loglarını kullanmadan kesin bir bilgi veremem. Bunun nedenleri:\n\n- **Son commit'ler belgelenmeden kapsamlı bir çalışma gerektirir](/-*-) — sizin belirlediğiniz dönem (2025-11) henüz ele alınmamış olabilir veya bu dosyalarda çok sayıda commit yapılmış olabilir.\n- Yalnızca dosya isimleri (`lib/pfcp/con",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "tarih": "2025-11-20",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "# Cevap: Bilmiyorum\n\nBu çok spesifik bir soru ve maalesef 2025-11 dönemine ait Open5GS commit/güvenlik düzeltmesi detaylarına erişimim yok. Belirli bir tarih aralığındaki (2025-11) belirli dosyalarda (lib/pfcp/handler.c, lib/pfcp/types.c) yapılan düzeltmeleri güvenilir bir şekilde bilemem.\n\nTahmin üretmek yerine dürüst olmayı tercih edim. Eğer bu bilgiye ihtiyacın varsa şunları önerebilirim:\n\n- **Open5GS GitHub deposu**: `github.com/open5gs/open5gs` üzerinde `lib/pfcp/handler.c` ve `lib/pfcp/types.c` dosyalarının commit geçmişine (git blame / git log) bakabilirsin\n- **Security advisories**: Op",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "tarih": "2026-05-19",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2026-05 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c? ",
+     "yanit": "Open5GS'te 2026-05 döneminde lib/pfcp/handler.c dosyasında düzeltilen bir güvenlik hatası hakkında bilgi sahibi değilim. Bilmiyorum.",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "tarih": "2025-03-07",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3747'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Issue #3747 hakkında\n\nHatırlamıyorum.\n\nOpen5GS deposundaki spesifik GitHub issue'larını, numaralarıyla birlikte güvenilir şekilde hatırlamıyorum. Bu nedenle #3747'nin konusunu, ilgili mesajı/IE'yi veya işlevi tahmin etmem doğru olmaz — yanlış bilgi vermek istemem.\n\nIssue'yla ilgili güvenilir bilgiye şu yollardan ulaşabilirsin:\n- `https://github.com/open5gs/open5gs/issues/3747` adresini doğrudan ziyaret et\n- Depoda `gh issue view 3747 --repo open5gs/open5gs` komutunu çalıştır\n\nAradığın şey genel olarak Open5GS mimarisi veya belirli bir protokol davranışıysa (örneğin NGAP, PFCP veya bazı IE'le",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2025-03 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/context.c, ",
+     "yanit": "Soru: Open5GS'te 2025-03 döneminde lib/pfcp/context.c, src/sgwu/sxa-handler.c ve src/upf/n4-handler.c dosyalarında düzeltilen bir güvenlik hatası (UPF/PFCP).\n\nYanıtım: bilmiyorum.",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "tarih": "2025-04-09",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-04 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/util.c? Bil",
+     "yanit": "# Open5GS UPF/PFCP Güvenlik Hatası — lib/pfcp/util.c\n\nBu çok spesifik bir soru olduğu için dürüst olmam gerekiyor: **bilmiyorum**.\n\nSorunuzda tam olarak istediğiniz gibi tahmin yürütmeyeceğim. Bunun yerine neden emin olamadığımı kısaca açıklamak isterim:\n\n## Neden Emin Değilem\n\n- **Eğitim veri kesim tarihi**: Bilgilerim belli bir tarihe kadar sınırlı ve 2025-04 dönemindeki commit'leri, güvenlik bültenlerini veya CVE kayıtlarını güvenilir şekilde doğrulayamıyorum.\n- **Spesifiklik seviyesi**: `lib/pfcp/util.c` dosyası ve UPF/PFCP bileşeninde düzeltilen somut bir güvenlik açığı, tetikleyici IE/me",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "tarih": "2024-05-18",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3207'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Open5GS GitHub Issue #3207\n\nHayır, bu issue'yu hatırlamıyorum.\n\nDürüst olmak gerekirse, belirli bir GitHub issue numarasının (ör. #3207) tam içeriğini, tetikleyici mesaj/IE detaylarını ve ilgili işlevi hafızamdan doğru şekilde hatırlama yeteneğim yok. Bu tür spesifik detayları yanlış bilgi vererek tahin etmemem gerektiğini düşünüyorum.\n\nDoğru bilgiye ulaşmak için önerilerim:\n\n1. **GitHub'da doğrudan kontrol edin:** `https://github.com/open5gs/open5gs/issues/3207`\n2. **Open5GS dokümantasyonu:** Resmi dokümantasyonda ilgili protokol işlemleri kontrol edilebilir\n3. **Kod tabanında arama:** İlgi",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2024-05 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "# Açıklama\n\nKullanıcı Open5GS projesinde 2024-05 döneminde belirli dosyalarda (lib/pfcp/handler.c, lib/pfcp/types.c, lib/proto/types.c, src/mme/sgsap-handler.c, src/sgw-c/s11-handler.c, src/smf/context.c, src/upf/n4-handler.c) düzeltilen bir güvenlik açığını soruyor.\n\nYanıt: **bilmiyorum**\n\nBu bilgiye kesin olarak sahip değilim. Open5GS commit geçmişindeki bu düzeltmenin ayrıntılarını güvenilir şekilde hatırlamıyorum; yanlış bilgi vermemek için tahmin yürütmüyorum.",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "tarih": "2024-05-18",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3207'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Open5GS Issue #3207\n\nBu konuyu güvenilir şekilde hatırlamıyorum; tahmin etmemem gerektiğini belirttiğiniz için doğrudan söylüyorum:\n\n**hatırlamıyorum**\n\nGitHub issue'ları, PR'lar ve benzeri spesifik kaynaklar hakkında kesin bilgi vermem doğru olmaz; yanlış bilgi üretme riskim yüksek. Issue'nin detaylarını (konu, tetikleyici mesaj/IE, ilgili işlev) Open5GS GitHub deposundan doğrudan kontrol etmenizi öneririm:\n\n`https://github.com/open5gs/open5gs/issues/3207`\n\nEğer issue'nun içeriğini buraya yapıştırırsanız, teknik analiz, kök neden incelemesi veya olası bir çözüm önerisi konusunda yardımcı ol",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2024-05 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "tarih": "2024-05-18",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3207'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Open5GS Issue #3207\n\nEvet, bu issue'yu hatırlıyorum gibi görünsen de, dürüst olmam gerek: GitHub issue'larının spesifik numaralarını ve içeriklerini güvenilir şekilde hatırlamıyorum.\n\n**hatırlamıyorum**\n\nTahmin etmemi istemediniz ve bu doğru bir yaklaşım — yanlış bilgi vermek tahmin etmemekten çok daha kötü olurdu. Open5GS deposunda binlerce issue var ve #3207'nin konusunu (PFCP, NGAP, SIP sinyalleşmesi vb. hangi bileşeni ilgilendirdiğini), tetikleyici mesajı veya IE'yi ya da etkilenen işlevleri doğrulanabilir bir şekilde bilemem.\n\nBu bilgiye ihtiyacınız varsa, şu adresten doğrudan kontrol e",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2024-05 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/handler.c, ",
+     "yanit": "#. Soru: Open5GS'de 2024-05 döneminde lib/pfcp/handler.c ve lib/pfcp/types.c dosyalarında düzeltilen UPF/PFCP güvenlik açığı\n\n**Cevap: bilmiyorum**\n\nAçıklamaya çalışayım: Open5GS projesinin 2024-05 dönemindeki commit geçmişini veya o dosyalarda o dönemde yapılan güvenlik düzeltmelerinin ayrıntılarını güvenilir biçimde hatırlamıyorum. Doğru olmayan bir mesaj/IE veya işlev adı uydurmam doğru olmaz, bu yüzden tahmin etmiyorum.\n\nEmin olmak istersen, şu adımları önerebilirim:\n\n1. **Doğrudan kaynağa bak:** `git log --since=2024-05-01 --until=2024-05-31 -- lib/pfcp/handler.c lib/pfcp/types.c` komutuy",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "tarih": "2024-05-18",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3207'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "## Issue #3207 — Hatırlamıyorum\n\nOpen5GS GitHub deposundaki #3207 numaralı issue'nun konusunu, tetikleyici mesajı/IE'yi veya ilgili işlevi güvenilir biçimde hatırlamıyorum. Yanlış bilgi vermemek için tahmin etmeyi tercih etmiyorum.\n\nDoğru bilgiye ulaşmak isterseniz şu yolları önerebilirim:\n\n- **Doğrudan bağlantı:** `https://github.com/open5gs/open5gs/issues/3207`\n- **Depoyu klonlayıp arama:** `git log --grep=\"3207\"` veya issue metninde geçen terimlerle kod tabanında arama yapmak\n- **Sorumlu geliştiricilere sormak:** Open5GS'in Discord/Matrix kanalları veya issue altındaki yorumlar\n\nBaşka bir k",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2024-05 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: src/sgwu/context.c, ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "tarih": "2025-12-05",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-12 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/pfcp/context.c, ",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "tarih": "2025-11-20",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS'te 2025-11 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: lib/ipfw/ogs-ipfw.c,",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "tarih": "2025-02-24",
+   "ezberde_olabilir": false,
+   "yanitlar": [
+    {
+     "soru": "Open5GS açık kaynak 5G çekirdeğinde GitHub issue #3727'i hatırlıyor musun? Hatırlıyorsan konusu, tetikleyici mesaj/IE ve",
+     "yanit": "# Open5GS Issue #3727\n\nBu konunun ayrıntılarını güvenilir biçimde hatırlamıyorum, bu yüzden tahmin etmem doğru olur:\n\n**hatırlamıyorum**",
+     "isabet": []
+    },
+    {
+     "soru": "Open5GS'te 2025-02 döneminde şu dosyalarda düzeltilen bir güvenlik hatası (UPF/PFCP) biliyor musun: src/upf/context.c? B",
+     "yanit": "HATA: model çağrısı 5 denemede başarısız: HTTP 503",
+     "isabet": []
+    }
+   ]
+  }
+ ]
+}

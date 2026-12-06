@@ -1,0 +1,14 @@
+#172	INITED cov: 431 ft: 993 corp: 37/3847b exec/s: 0 rss: 58Mb
+#65536	pulse  cov: 791 ft: 2709 corp: 701/62Kb lim: 618 exec/s: 21845 rss: 431Mb
+#131072	pulse  cov: 897 ft: 3119 corp: 933/75Kb lim: 618 exec/s: 26214 rss: 447Mb
+#262144	pulse  cov: 971 ft: 3475 corp: 1144/88Kb lim: 618 exec/s: 26214 rss: 483Mb
+#524288	pulse  cov: 1049 ft: 3829 corp: 1357/101Kb lim: 753 exec/s: 27594 rss: 543Mb
+#1048576	pulse  cov: 1125 ft: 4097 corp: 1540/110Kb lim: 1902 exec/s: 27594 rss: 672Mb
+#2097152	pulse  cov: 1176 ft: 4375 corp: 1717/125Kb lim: 4096 exec/s: 28339 rss: 932Mb
+#4194304	pulse  cov: 1253 ft: 4834 corp: 2000/160Kb lim: 4096 exec/s: 25115 rss: 1449Mb
+SUMMARY: libFuzzer: out-of-memory
+stat::number_of_executed_units: 6597141
+stat::average_exec_per_sec:     22515
+stat::new_units_added:          10856
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              2051

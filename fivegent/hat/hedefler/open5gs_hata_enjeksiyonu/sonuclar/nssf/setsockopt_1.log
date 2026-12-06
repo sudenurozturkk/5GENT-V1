@@ -1,0 +1,21 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:11:59.278[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/nssf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:11:59.278[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-nssf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:11:59.282[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:11:59.282[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nnssf-nsselection] (../lib/sbi/context.c:2030)
+[hata_enjekte] setsockopt cagrisi #1 basarisiz yapildi (errno=24)
+[32m11/25 15:11:59.283[0m: [[33msock[0m] [1;33mERROR[0m: setsockopt(IPPROTO_TCP, TCP_NODELAY) failed (22:Invalid argument) (../lib/core/ogs-sockopt.c:143)
+[32m11/25 15:11:59.283[0m: [[33msock[0m] [1;31mFATAL[0m: ogs_tcp_server: Assertion `rv == OGS_OK' failed. (../lib/core/ogs-tcp.c:47)
+[32m11/25 15:11:59.283[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 12 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7fae33b0b3bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/../../lib/core/libogscore.so.2(ogs_tcp_server+0x61c) [0x7fae33b25f9c]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/../../lib/sbi/libogssbi.so.2(+0x70bea) [0x7fae33bfbbea]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/../../lib/sbi/libogssbi.so.2(ogs_sbi_server_start_all+0x64) [0x7fae33c08924]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/open5gs-nssfd(+0x110a47) [0x558b8ac3ba47]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/open5gs-nssfd(+0x10dc39) [0x558b8ac38c39]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/open5gs-nssfd(+0x10cdcb) [0x558b8ac37dcb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/open5gs-nssfd(+0x10d435) [0x558b8ac38435]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7fae3202a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7fae3202a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/nssf/open5gs-nssfd(+0x339d5) [0x558b8ab5e9d5]

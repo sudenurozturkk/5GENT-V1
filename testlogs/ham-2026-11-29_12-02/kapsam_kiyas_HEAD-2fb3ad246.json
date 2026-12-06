@@ -1,0 +1,147 @@
+{
+ "toplam_birlesik": 3188,
+ "kollar": {
+  "katalog": {
+   "kapsanan": 3159,
+   "ozgu": 559,
+   "ozgu_islevler": [
+    [
+     "src/upf/gtp-path.c:_gtpv1_u_recv_one",
+     99
+    ],
+    [
+     "lib/pfcp/rule-match.c:ogs_pfcp_pdr_rule_find_by_packet",
+     60
+    ],
+    [
+     "lib/pfcp/rule-match.c:decode_ipv6_header",
+     39
+    ],
+    [
+     "src/upf/context.c:upf_sess_set_ue_ip",
+     25
+    ],
+    [
+     "lib/pfcp/handler.c:ogs_pfcp_handle_create_pdr",
+     22
+    ],
+    [
+     "src/upf/n4-handler.c:upf_n4_handle_session_establishment_request",
+     20
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_far_find_by_gtpu_error_indication",
+     18
+    ],
+    [
+     "lib/pfcp/types.c:ogs_pfcp_parse_dropped_dl_traffic_threshold",
+     17
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_pdr_remove",
+     14
+    ],
+    [
+     "lib/pfcp/handler.c:ogs_pfcp_handle_create_urr",
+     14
+    ],
+    [
+     "lib/ipfw/ipfw2.c:ipfw_proto_by_name",
+     13
+    ],
+    [
+     "lib/pfcp/handler.c:ogs_pfcp_handle_heartbeat_request",
+     13
+    ],
+    [
+     "src/upf/gtp-path.c:_gtpv1_u_recv_cb",
+     11
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_find_subnet",
+     11
+    ],
+    [
+     "src/upf/context.c:upf_sess_set_ue_ipv4_framed_routes",
+     9
+    ],
+    [
+     "src/upf/context.c:upf_sess_set_ue_ipv6_framed_routes",
+     9
+    ],
+    [
+     "src/upf/gtp-path.c:is_local_data_network",
+     9
+    ],
+    [
+     "lib/ipfw/ogs-ipfw.c:ipfw_check_proto",
+     8
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_node_merge",
+     8
+    ],
+    [
+     "src/upf/context.c:upf_sess_urr_acc_timers_setup",
+     8
+    ],
+    [
+     "lib/pfcp/context.c:precedence_compare",
+     7
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_ue_ip_alloc",
+     7
+    ],
+    [
+     "lib/pfcp/context.c:ogs_pfcp_object_teid_hash_set",
+     6
+    ],
+    [
+     "lib/pfcp/path.c:ogs_pfcp_send_heartbeat_response",
+     6
+    ],
+    [
+     "lib/pfcp/util.c:ogs_pfcp_node_id_to_addrinfo",
+     6
+    ]
+   ]
+  },
+  "ajan1": {
+   "kapsanan": 2605,
+   "ozgu": 4,
+   "ozgu_islevler": [
+    [
+     "src/upf/n4-handler.c:upf_n4_handle_session_establishment_request",
+     1
+    ],
+    [
+     "lib/pfcp/types.c:ogs_pfcp_parse_sdf_filter",
+     1
+    ],
+    [
+     "lib/pfcp/handler.c:ogs_pfcp_handle_update_far_flags",
+     1
+    ],
+    [
+     "src/upf/context.c:upf_sess_add_by_message",
+     1
+    ]
+   ]
+  },
+  "ajan2": {
+   "kapsanan": 2554,
+   "ozgu": 4,
+   "ozgu_islevler": [
+    [
+     "lib/pfcp/types.c:ogs_pfcp_parse_sdf_filter",
+     3
+    ],
+    [
+     "lib/pfcp/handler.c:ogs_pfcp_handle_create_urr",
+     1
+    ]
+   ]
+  }
+ }
+}

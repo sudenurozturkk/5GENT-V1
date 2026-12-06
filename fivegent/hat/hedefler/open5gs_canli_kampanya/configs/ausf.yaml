@@ -1,0 +1,12 @@
+logger:
+  file:
+    path: /work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/ausf.log
+  level: debug
+ausf:
+  sbi:
+    server:
+      - address: 127.0.0.11
+        port: 7777
+    client:
+      nrf:
+        - uri: http://127.0.0.10:7777

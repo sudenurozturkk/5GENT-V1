@@ -1,0 +1,90 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:04:17.519[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/pcf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:04:17.519[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-pcf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:04:17.529[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:04:17.529[0m: [[33mmetrics[0m] [1;32mINFO[0m: metrics_server() [http://127.0.0.13]:9090 (../lib/metrics/prometheus/context.c:391)
+[32m11/25 15:04:17.529[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-am-policy-control] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:17.529[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-smpolicycontrol] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:17.529[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [npcf-policyauthorization] (../lib/sbi/context.c:2030)
+[32m11/25 15:04:17.531[0m: [[33msbi[0m] [1;32mINFO[0m: nghttp2_server() [http://127.0.0.13]:7777 (../lib/sbi/nghttp2-server.c:460)
+[32m11/25 15:04:17.531[0m: [[33mapp[0m] [1;32mINFO[0m: PCF initialize...done (../src/pcf/app.c:31)
+[32m11/25 15:04:17.534[0m: [[33msbi[0m] [1;32mINFO[0m: [56f5fff0-e8c8-41f1-98f3-2bc657a60670] NF registered [Heartbeat:10s] (../lib/sbi/nf-sm.c:336)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: [56f761d8-e8c8-41f1-90a5-294f9ad755e8] Subscription created until 2026-11-26T15:04:17.535327+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: [56f77808-e8c8-41f1-90a5-294f9ad755e8] Subscription created until 2026-11-26T15:04:17.535851+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:04:17.537[0m: [[33msbi[0m] [1;32mINFO[0m: [56f78a8c-e8c8-41f1-90a5-294f9ad755e8] Subscription created until 2026-11-26T15:04:17.536314+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:04:17.540[0m: [[33msbi[0m] [1;32mINFO[0m: [11111111-2222-3333-4444-555555555555] (NRF-profile-get) NF registered (../lib/sbi/nf-sm.c:104)
+[32m11/25 15:04:17.540[0m: [[33msbi[0m] [1;32mINFO[0m: [UDR] NFInstance associated [11111111-2222-3333-4444-555555555555] (../lib/sbi/context.c:2518)
+[32m11/25 15:04:17.540[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.30:80] (../lib/sbi/context.c:2520)
+[32m11/25 15:04:17.540[0m: [[33msbi[0m] [1;32mINFO[0m: [nudr-dr] NFService associated [udr-dr-1] (../lib/sbi/context.c:2157)
+[32m11/25 15:04:17.540[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.30:7777] (../lib/sbi/context.c:2158)
+[32m11/25 15:04:20.512[0m: [[33mpcf[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.5:7777] (../src/pcf/npcf-handler.c:210)
+[32m11/25 15:04:20.512[0m: [[33msbi[0m] [1;32mINFO[0m: [11111111-2222-3333-4444-555555555555] Setup NF Instance [type:UDR] (../lib/sbi/path.c:346)
+=================================================================
+==10334==ERROR: AddressSanitizer: use-after-poison on address 0x7fcec01f5868 at pc 0x55b0b9c6751f bp 0x7fcebea7f970 sp 0x7fcebea7f968
+READ of size 4 at 0x7fcec01f5868 thread T1
+    #0 0x55b0b9c6751e in pcf_state_operational ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/pcf-sm.c:840:42
+    #1 0x7fcec837940f in ogs_fsm_dispatch ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-fsm.c:127:9
+    #2 0x55b0b9c52400 in pcf_main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:130:13
+    #3 0x7fcec8360f22 in thread_worker ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:67:5
+    #4 0x55b0b9c1082c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #5 0x7fcec689cb63 in start_thread nptl/pthread_create.c:447:8
+    #6 0x7fcec6929e8b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x7fcec01f5868 is located 104 bytes inside of 1835008-byte region [0x7fcec01f5800,0x7fcec03b5800)
+allocated by thread T0 here:
+    #0 0x55b0b9c12d43 in malloc (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0xdbd43) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+    #1 0x7fcec825a454 in ogs_sbi_context_init ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/sbi/context.c:54:5
+    #2 0x55b0b9c520da in pcf_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:37:5
+    #3 0x55b0b9c512ea in app_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/app.c:26:10
+    #4 0x55b0b9c51954 in main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #5 0x7fcec682a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7fcec682a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55b0b9b77ef4 in _start (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0x40ef4) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+
+Thread T1 created by T0 here:
+    #0 0x55b0b9bf86b5 in pthread_create (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0xc16b5) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+    #1 0x7fcec8360cff in ogs_thread_create ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:96:5
+    #2 0x55b0b9c521e1 in pcf_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/init.c:63:14
+    #3 0x55b0b9c512ea in app_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/app.c:26:10
+    #4 0x55b0b9c51954 in main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #5 0x7fcec682a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7fcec682a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55b0b9b77ef4 in _start (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/pcf/open5gs-pcfd+0x40ef4) (BuildId: c6637ae83cd009a52bdf0d62ce0605de43b08d64)
+
+SUMMARY: AddressSanitizer: use-after-poison ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/pcf/pcf-sm.c:840:42 in pcf_state_operational
+Shadow bytes around the buggy address:
+  0x7fcec01f5580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fcec01f5600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fcec01f5680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fcec01f5700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7fcec01f5780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x7fcec01f5800: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7[f7]f7 f7
+  0x7fcec01f5880: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fcec01f5900: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fcec01f5980: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fcec01f5a00: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7fcec01f5a80: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==10334==ABORTING

@@ -1,0 +1,20 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:13:02.983[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/scp.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:13:02.983[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-scp.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:13:02.989[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[hata_enjekte] setsockopt cagrisi #2 basarisiz yapildi (errno=24)
+[32m11/25 15:13:02.990[0m: [[33msock[0m] [1;33mERROR[0m: setsockopt(SOL_SOCKET, SO_REUSEADDR) failed (22:Invalid argument) (../lib/core/ogs-sockopt.c:124)
+[32m11/25 15:13:02.990[0m: [[33msock[0m] [1;31mFATAL[0m: ogs_tcp_server: Assertion `rv == OGS_OK' failed. (../lib/core/ogs-tcp.c:57)
+[32m11/25 15:13:02.990[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 12 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7f6a7d7803bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/core/libogscore.so.2(ogs_tcp_server+0x61c) [0x7f6a7d79af9c]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/sbi/libogssbi.so.2(+0x70bea) [0x7f6a7d6b8bea]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/../../lib/sbi/libogssbi.so.2(ogs_sbi_server_start_all+0x64) [0x7f6a7d6c5924]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x111123) [0x55bd3a355123]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10ed11) [0x55bd3a352d11]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10deab) [0x55bd3a351eab]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x10e515) [0x55bd3a352515]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f6a7bc2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f6a7bc2a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/scp/open5gs-scpd(+0x34ab5) [0x55bd3a278ab5]

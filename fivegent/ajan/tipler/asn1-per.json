@@ -1,0 +1,20 @@
+{
+  "ad": "asn1-per",
+  "aciklama": "asn1c ile üretilmiş ASN.1 PER kodu ve ona bağlı işleyiciler (NGAP, S1AP)",
+  "ad_ipuclari": ["decode", "per", "ngap", "s1ap", "asn", "handle", "_value", "ie"],
+  "oyun_kitabi": [
+    "Üretilmiş çözücü genelde sağlamdır; hata çoğu zaman ÇÖZÜLMÜŞ yapıyı kullanan el yazımı işleyicidedir.",
+    "İsteğe bağlı (OPTIONAL) IE'nin var olduğu varsayımı: NULL işaretçi kullanımı.",
+    "SEQUENCE OF eleman sayısı ile sabit boyutlu yerel dizi arasındaki fark (ör. en çok N oturum/öğe).",
+    "OCTET STRING/BIT STRING boyutunun sabit yapıya kopyalanırken denetlenmemesi.",
+    "Kısmi çözme sonrası ASN_STRUCT_FREE çağrılmaması (sızıntı) ya da iki kez çağrılması.",
+    "CHOICE/açık tip indeksine göre yanlış üye erişimi."
+  ],
+  "bakis_ekleri": {
+    "protokol": "Hangi NGAP/S1AP mesajının hangi IE'si işleyiciye ulaşıyor; OPTIONAL mı?",
+    "bellek": "Çözülmüş buf/size alanlarının sabit tampona kopyalandığı yerler.",
+    "tamsayi": "list.count ve size alanlarının int ile kullanımı; sınır sabitleri.",
+    "durum": "Hata yollarında ASN_STRUCT_FREE / ogs_free sırası."
+  },
+  "harness_ipuclari": "Mümkünse kütüphanenin kendi çözücüsünü (aper_decode vb.) harness'te çağırıp çözülmüş yapıyı işleyiciye ver; işleyicinin bağlam nesnelerini en az biçimde kur."
+}

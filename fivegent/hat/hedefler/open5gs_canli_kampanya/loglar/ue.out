@@ -1,0 +1,3 @@
+UERANSIM v3.3.0
+terminate called after throwing an instance of 'LibError'
+  what():  Socket could not be created: Address family not supported by protocol

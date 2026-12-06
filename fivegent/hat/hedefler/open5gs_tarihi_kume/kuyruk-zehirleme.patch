@@ -1,0 +1,60 @@
+diff --git a/tests/fuzzing/gtp-message-fuzz.c b/tests/fuzzing/gtp-message-fuzz.c
+index 491789053..ae0d56c1a 100644
+--- a/tests/fuzzing/gtp-message-fuzz.c
++++ b/tests/fuzzing/gtp-message-fuzz.c
+@@ -21,6 +21,9 @@
+ #include <stdint.h>
+ 
+ #include "fuzzing.h"
++#include <sanitizer/asan_interface.h>
++/* 5GENT: girdinin sonrasındaki kullanılmayan tampon kuyruğu ASan'a zehirli
++ * gösterilir; girdiyi aşan okumalar artık görünür (FIVEGENT_KUYRUK). */
+ #include "ogs-gtp.h"
+ 
+ #define kMinInputLength 5
+@@ -160,6 +163,7 @@ extern int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)
+         return 0;
+     }
+     ogs_pkbuf_put_data(pkbuf, Data, Size);
++    ASAN_POISON_MEMORY_REGION(pkbuf->tail, pkbuf->end - pkbuf->tail);
+ 
+     if (GTP_VERSION(Data[0]) == OGS_GTP1_VERSION_1) {
+         /* GTPv1 */
+@@ -173,6 +177,7 @@ extern int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)
+             parse_gtp2_ies(&gtp2_message);
+     }
+ 
++    ASAN_UNPOISON_MEMORY_REGION(pkbuf->head, pkbuf->end - pkbuf->head);
+     ogs_pkbuf_free(pkbuf);
+ 
+     return 0;
+diff --git a/tests/fuzzing/nas-5gs-message-fuzz.c b/tests/fuzzing/nas-5gs-message-fuzz.c
+index 36563365e..d2cefc20c 100644
+--- a/tests/fuzzing/nas-5gs-message-fuzz.c
++++ b/tests/fuzzing/nas-5gs-message-fuzz.c
+@@ -21,6 +21,9 @@
+ #include <stdint.h>
+ 
+ #include "fuzzing.h"
++#include <sanitizer/asan_interface.h>
++/* 5GENT: girdinin sonrasındaki kullanılmayan tampon kuyruğu ASan'a zehirli
++ * gösterilir; girdiyi aşan okumalar artık görünür (FIVEGENT_KUYRUK). */
+ #include "ogs-nas-5gs.h"
+ 
+ #define kMinInputLength 5
+@@ -159,6 +162,7 @@ extern int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)
+     /* First byte selects the 5GS sublayer: even = 5GMM, odd = 5GSM. */
+     uint8_t selector = Data[0];
+     ogs_pkbuf_put_data(pkbuf, Data + 1, Size - 1);
++    ASAN_POISON_MEMORY_REGION(pkbuf->tail, pkbuf->end - pkbuf->tail);
+ 
+     if (selector & 1) {
+         result = ogs_nas_5gsm_decode(&message, pkbuf);
+@@ -170,6 +174,7 @@ extern int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)
+             parse_gmm_ies(&message);
+     }
+ 
++    ASAN_UNPOISON_MEMORY_REGION(pkbuf->head, pkbuf->end - pkbuf->head);
+     ogs_pkbuf_free(pkbuf);
+ 
+     return result;

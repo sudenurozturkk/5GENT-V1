@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build*/
+node_modules/
+# çökme girdileri ve koşum dizinleri depoya girmez
+cokme/
+crash-*
+korpus/

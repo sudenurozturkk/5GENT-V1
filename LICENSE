@@ -1,0 +1,108 @@
+5GENT — TELİF VE KULLANIM BİLDİRİMİ
+Copyright (c) 2026 Sudenur Öztürk. Tüm hakları saklıdır. / All rights reserved.
+
+1. HAK SAHİBİ
+Bu depodaki kaynak kod, belgeler, mimari ve tasarım, test ve ölçüm verileri,
+günlükler, ekran görüntüleri ve diğer görseller ile "5GENT" adı (birlikte
+"Eser") üzerindeki 5846 sayılı Fikir ve Sanat Eserleri Kanunu'ndan doğan mali
+ve manevi haklar dahil tüm fikrî ve sınai haklar yalnızca Sudenur Öztürk'e
+aittir.
+
+2. VERİLEN İZİN: YOK
+Depo yalnızca incelenmek üzere görüntülenmesi için yayımlanmıştır. Hak
+sahibinin önceden verilmiş yazılı izni olmadan Eserin tamamı ya da herhangi
+bir parçası:
+  a) kopyalanamaz, çoğaltılamaz, yayımlanamaz, dağıtılamaz, alt lisanslanamaz;
+  b) değiştirilemez, uyarlanamaz, başka bir esere eklenemez, türev çalışma
+     üretmek için kullanılamaz;
+  c) ticari ya da ticari olmayan herhangi bir amaçla çalıştırılamaz,
+     kurulamaz, hizmet olarak sunulamaz;
+  d) yarışma, hibe, burs, ödül ya da benzeri bir başvuruda kullanılamaz veya
+     başkasının çalışması olarak sunulamaz;
+  e) yapay zekâ ya da makine öğrenmesi modellerinin eğitimi, ince ayarı,
+     değerlendirilmesi veya karşılaştırmalı ölçümü için kullanılamaz; metin ve
+     veri madenciliğine konu edilemez. Hak sahibi, yürürlükteki mevzuatın
+     tanıdığı metin ve veri madenciliği istisnalarından açıkça çekinmektedir
+     (opt-out).
+
+3. TEK İSTİSNA
+Depo herkese açık tutulduğu sürece, GitHub Kullanım Koşulları'nın GitHub
+kullanıcılarına tanıdığı, depoyu GitHub üzerinde görüntüleme ve GitHub
+içinde çatallama (fork) hakkı saklıdır. Bu hak bunun ötesine geçen hiçbir
+kullanım izni vermez; çatallanmış kopyalar da bu bildirime tabidir. Depo özel
+(private) yapıldığında bu istisna da sona erer.
+
+4. ÖRTÜLÜ İZİN YOKTUR
+Deponun görüntülenebilir olması, indirilmesi ya da çatallanması; açıkça yazılı
+olarak verilmemiş hiçbir lisans, patent hakkı, ad ya da işaret kullanım hakkı
+doğurmaz. "5GENT" adı ve görselleri hak sahibinin izni olmadan herhangi bir
+ürün, hizmet ya da çalışma için kullanılamaz.
+
+5. ÜÇÜNCÜ TARAF BİLEŞENLER
+Depoda yer alan Open5GS kaynak alıntıları ve bunlara yönelik yamalar
+Open5GS'in kendi lisansına (AGPL-3.0); Open5GS içindeki
+contrib/multipart_parser.c alıntısı kendi özgün lisansına (MIT) tabidir. Diğer
+üçüncü taraf parçalar da kendi lisanslarına tabidir. Bu bildirim üçüncü taraf
+eserler üzerinde hak iddia etmez ve onların lisanslarını kısıtlamaz.
+
+6. GARANTİ VE SORUMLULUK
+Eser "olduğu gibi" sunulur; açık ya da örtülü hiçbir garanti verilmez. Hak
+sahibi, Eserin izinli ya da izinsiz kullanımından doğabilecek hiçbir
+zarardan sorumlu değildir.
+
+7. İZİN TALEBİ
+Bu bildirimin izin vermediği her kullanım için hak sahibinden önceden yazılı
+izin alınmalıdır. İzin talebi GitHub üzerinden hak sahibine iletilebilir.
+
+8. UYGULANACAK HUKUK
+Bu bildirim Türkiye Cumhuriyeti hukukuna tabidir. Türkçe ve İngilizce
+metinler arasında fark olursa Türkçe metin esas alınır.
+
+----------------------------------------------------------------------------
+
+5GENT — COPYRIGHT AND USE NOTICE
+Copyright (c) 2026 Sudenur Öztürk. All rights reserved.
+
+1. OWNERSHIP. All intellectual property rights, including economic and moral
+rights under Turkish Law No. 5846 on Intellectual and Artistic Works, in the
+source code, documentation, architecture and design, test and measurement
+data, logs, screenshots and other images in this repository, and in the name
+"5GENT" (together, the "Work"), belong solely to Sudenur Öztürk.
+
+2. NO PERMISSION GRANTED. This repository is published for viewing only.
+Without the owner's prior written consent, no part of the Work may be:
+(a) copied, reproduced, published, distributed or sublicensed; (b) modified,
+adapted, incorporated into other works or used to create derivative works;
+(c) run, installed or offered as a service, for any commercial or
+non-commercial purpose; (d) used in any competition, grant, scholarship,
+award or similar application, or presented as anyone else's work; or
+(e) used to train, fine-tune, evaluate or benchmark AI or machine-learning
+models, or subjected to text and data mining. The owner expressly opts out of
+any text and data mining exceptions under applicable law.
+
+3. SOLE EXCEPTION. While the repository is public, the rights GitHub's Terms
+of Service grant GitHub users to view the repository on GitHub and to fork it
+within GitHub are preserved. They confer no further permission, and forks
+remain subject to this notice. This exception ends when the repository is
+made private.
+
+4. NO IMPLIED LICENSE. Viewing, downloading or forking the repository grants
+no license, patent right, or right to use any name or mark that is not
+expressly granted in writing. The name "5GENT" and its images may not be used
+for any product, service or work without the owner's permission.
+
+5. THIRD-PARTY COMPONENTS. Open5GS source excerpts and patches to them are
+subject to Open5GS's own license (AGPL-3.0); the contrib/multipart_parser.c
+excerpt within Open5GS is subject to its original license (MIT). Other
+third-party parts are subject to their own licenses. This notice claims no
+rights in third-party works and does not restrict their licenses.
+
+6. NO WARRANTY. The Work is provided "as is", without warranty of any kind.
+The owner is not liable for any damage arising from any use of the Work,
+authorized or not.
+
+7. PERMISSION REQUESTS. Any use not permitted by this notice requires the
+owner's prior written consent, which may be requested through GitHub.
+
+8. GOVERNING LAW. This notice is governed by the laws of the Republic of
+Türkiye. If the Turkish and English texts differ, the Turkish text prevails.

@@ -1,0 +1,142 @@
+[
+ {
+  "commit": "94b44a3dd",
+  "tarih": "2020-07-28",
+  "sinif": "double-free",
+  "ozet": "Fix the AMF bug for double free",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 6,
+  "aday_sonra": 6
+ },
+ {
+  "commit": "d919b2744",
+  "tarih": "2021-11-17",
+  "sinif": "bellek",
+  "ozet": "[AMF] fix the memory problem (#1247)",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 0,
+  "aday_sonra": 0
+ },
+ {
+  "commit": "e79e35dd7",
+  "tarih": "2022-08-26",
+  "sinif": "double-free",
+  "ozet": "[metrics] Fix double-free on application exit (#1717)",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 1,
+  "aday_sonra": 1
+ },
+ {
+  "commit": "c716a1294",
+  "tarih": "2022-09-03",
+  "sinif": "double-free",
+  "ozet": "[CORE] Check if timer is double free in SBI module",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 0,
+  "aday_sonra": 0
+ },
+ {
+  "commit": "c791d97ed",
+  "tarih": "2022-12-21",
+  "sinif": "double-free",
+  "ozet": "[NF] Fix double-free crash when NF is under heavy load",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 1,
+  "aday_sonra": 1
+ },
+ {
+  "commit": "93bcd7fda",
+  "tarih": "2023-06-15",
+  "sinif": "UAF",
+  "ozet": "[SMF] Fix a use-after-free bug",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 1,
+  "aday_sonra": 1
+ },
+ {
+  "commit": "3134bcc5e",
+  "tarih": "2024-07-09",
+  "sinif": "double-free",
+  "ozet": "[MME] Fixed crash when double free mme_ue (#3196)",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 4,
+  "aday_sonra": 4
+ },
+ {
+  "commit": "78a993c48",
+  "tarih": "2025-01-16",
+  "sinif": "UAF",
+  "ozet": "[pfcp] fix use-after-free error",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 4,
+  "aday_sonra": 4
+ },
+ {
+  "commit": "0bf649226",
+  "tarih": "2025-09-14",
+  "sinif": "UAF",
+  "ozet": "[SBI] Prevent UAF/double-free by using pool ID in timer callbacks (#4074)",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ },
+ {
+  "commit": "7d0026e24",
+  "tarih": "2026-01-28",
+  "sinif": "double-free",
+  "ozet": "[SBI] Fix double-free",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ },
+ {
+  "commit": "631c366c4",
+  "tarih": "2026-06-15",
+  "sinif": "UAF",
+  "ozet": "[SMF] Fix use-after-free of h_smf_id in HR roaming V-SMF",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ },
+ {
+  "commit": "ddd683a35",
+  "tarih": "2026-07-22",
+  "sinif": "UAF",
+  "ozet": "amf: fix UAF in old AMF discovery fallback",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ },
+ {
+  "commit": "414ef4ef9",
+  "tarih": "2026-11-09",
+  "sinif": "UAF",
+  "ozet": "[PCF] Remove NBSF discovery xact before sending the response",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ },
+ {
+  "commit": "a463968d8",
+  "tarih": "2026-11-20",
+  "sinif": "UAF",
+  "ozet": "pcf: Remove app session before replying to delete",
+  "yeniden_bulundu": false,
+  "isabet": [],
+  "aday_once": 5,
+  "aday_sonra": 5
+ }
+]

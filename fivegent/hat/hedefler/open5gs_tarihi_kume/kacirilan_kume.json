@@ -1,0 +1,14 @@
+[
+ {
+  "commit": "663e51044",
+  "tarih": "2026-08-07",
+  "harness": "nas_5gs_message_fuzz",
+  "ozet": "[NAS] Validate and encode QoS rules correctly"
+ },
+ {
+  "commit": "fa7f34eea",
+  "tarih": "2026-09-21",
+  "harness": "gtp_message_fuzz",
+  "ozet": "[GTP1] Fix 1-byte OOB read in MM Context Access Restriction Data"
+ }
+]

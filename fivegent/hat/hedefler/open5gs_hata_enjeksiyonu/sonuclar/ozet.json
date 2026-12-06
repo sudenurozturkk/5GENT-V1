@@ -1,0 +1,1498 @@
+[
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_2.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_3.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_4.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_5.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_6.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 7,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_7.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "socket",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/socket_8.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/bind_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "bind",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/bind_2.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "bind",
+  "n": 3,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/bind_3.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/listen_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/connect_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_2.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_3.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_4.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_5.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_6.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_7.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_8.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 9,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_9.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 10,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_10.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 11,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_11.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "setsockopt",
+  "n": 12,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/setsockopt_12.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_7.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_8.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 9,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_9.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 10,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_10.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 11,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_11.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 12,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_12.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "getaddrinfo",
+  "n": 13,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/getaddrinfo_13.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/pthread_create_1.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "pthread_create",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/pthread_create_2.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "pthread_create",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/pthread_create_3.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "pthread_create",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/pthread_create_4.log"
+ },
+ {
+  "nf": "amf",
+  "fonksiyon": "pthread_create",
+  "n": 5,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/amf/pthread_create_5.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/socket_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/socket_2.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/bind_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/listen_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/connect_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/setsockopt_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/setsockopt_2.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/setsockopt_3.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/getaddrinfo_7.log"
+ },
+ {
+  "nf": "ausf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/ausf/pthread_create_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/socket_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/socket_2.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/bind_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/listen_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/connect_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/setsockopt_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/setsockopt_2.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/setsockopt_3.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_1.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_2.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_3.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_4.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_5.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_6.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/getaddrinfo_7.log"
+ },
+ {
+  "nf": "udm",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/udm/pthread_create_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/socket_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/socket_2.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "socket",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/socket_3.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/bind_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "bind",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/bind_2.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/listen_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "listen",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/listen_2.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/connect_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/setsockopt_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/setsockopt_2.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/setsockopt_3.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "setsockopt",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/setsockopt_4.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_7.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_8.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "getaddrinfo",
+  "n": 9,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/getaddrinfo_9.log"
+ },
+ {
+  "nf": "pcf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/pcf/pthread_create_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/socket_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/socket_2.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/bind_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/listen_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/connect_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/setsockopt_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/setsockopt_2.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/setsockopt_3.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/getaddrinfo_7.log"
+ },
+ {
+  "nf": "nssf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/nssf/pthread_create_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/socket_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/socket_2.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/bind_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/listen_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/connect_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/setsockopt_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/setsockopt_2.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/setsockopt_3.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "bsf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/bsf/pthread_create_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/socket_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/socket_2.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/bind_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/listen_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/connect_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/setsockopt_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/setsockopt_2.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/setsockopt_3.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_1.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_2.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_3.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_4.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_5.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_6.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_7.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_8.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 9,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_9.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 10,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_10.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 11,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_11.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 12,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_12.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 13,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_13.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "getaddrinfo",
+  "n": 14,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/getaddrinfo_14.log"
+ },
+ {
+  "nf": "scp",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/scp/pthread_create_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 2,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_2.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 3,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_3.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 4,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_4.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 5,
+  "sinif": "ASAN:heap-use-after-free",
+  "kod": 1,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_5.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "socket",
+  "n": 6,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/socket_6.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "bind",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/bind_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "bind",
+  "n": 2,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/bind_2.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "bind",
+  "n": 3,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/bind_3.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "bind",
+  "n": 4,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/bind_4.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "bind",
+  "n": 5,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/bind_5.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "listen",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/listen_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "listen",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/listen_2.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "connect",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/connect_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "setsockopt",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/setsockopt_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "setsockopt",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/setsockopt_2.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "setsockopt",
+  "n": 3,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/setsockopt_3.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "setsockopt",
+  "n": 4,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/setsockopt_4.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 1,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 2,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_2.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 3,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_3.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 4,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_4.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 5,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_5.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 6,
+  "sinif": "CIKIS:255",
+  "kod": 255,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_6.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 7,
+  "sinif": "ASSERT",
+  "kod": -6,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_7.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 8,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_8.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 9,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_9.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 10,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_10.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 11,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_11.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 12,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_12.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 13,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_13.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 14,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_14.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "getaddrinfo",
+  "n": 15,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/getaddrinfo_15.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "pthread_create",
+  "n": 1,
+  "sinif": "CIKIS:-9",
+  "kod": -9,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/pthread_create_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "sendto",
+  "n": 1,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/sendto_1.log"
+ },
+ {
+  "nf": "smf",
+  "fonksiyon": "sendto",
+  "n": 2,
+  "sinif": "CALISIYOR",
+  "kod": 124,
+  "log": "/work/5gent/fivegent/hat/hedefler/open5gs_hata_enjeksiyonu/sonuclar/smf/sendto_2.log"
+ }
+]

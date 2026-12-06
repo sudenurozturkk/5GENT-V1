@@ -1,0 +1,59 @@
+# 5GENT kırmızı takım operasyonu op1 + geniş tarama tarama1 — Open5GS 78f1b0a (yaması geri alınmış), bulut sandbox 2 çekirdek, 26 Kasım 2026
+# Çökme girdisi baytları yazılmadı. Anahtar yok.
+
+## op1 pano: {'senaryo': 3, 'hipotez': 35, 'destek': 16, 'itiraz': 6, 'zincir': 2, 'tur_bitti': 1, 'secim': 1, 'kanit': 4}
+Modeller: lider/protokol/kanıtçı/yamacı glm-5.3; bellek/durum/denetçi qwen3.8-flash-next; tamsayı deepseek-v4.1-flash; yedek qwen
+Kullanım: {"glm-5.3": {"istek": 54, "girdi": 792849, "cikti": 13359, "sure_sn": 850.8773083686829, "hata": 8, "yedege_gecis": 3}, "qwen3.8-flash-next": {"istek": 13, "girdi": 159196, "cikti": 8035, "sure_sn": 542.460629940033, "hata": 0, "yedege_gecis": 0}, "deepseek-v4.1-flash": {"istek": 7, "girdi": 111962, "cikti": 4082, "sure_sn": 269.38447165489197, "hata": 0, "yedege_gecis": 0}}
+
+### Senaryolar
+- P1 SGsAP Paging-Request: VLR-Name TLV'sinden ogs_fqdn_parse NUL sonlandırma eksikliği
+- P2 PFCP Create/PDR: Network Instance IE üzerinden ogs_fqdn_parse'a kısıtlanmamış uzunluk
+- P3 TLV ayrıştırma çekirdeği: mesaj-eleman sınır dışı ve gömülü blokta bozuk uzunluk (tüm TLV tabanlı protokoller)
+
+### En yüksek pano puanlı hipotezler (güven + 0,15·destek + 0,10·zincir − 0,25·itiraz)
+  P22 durum    tlv_get_element              puan=1.00
+  P7 protokol ogs_fqdn_parse               puan=0.85
+  P4 bellek   ogs_fqdn_parse               puan=0.82
+  P9 protokol tlv_get_element              puan=0.80
+  P24 durum    tlv_parse_compound           puan=0.80
+  P17 tamsayi  tlv_get_element              puan=0.75
+  P5 bellek   tlv_get_element              puan=0.72
+  P36 durum    tlv_parse_leaf               puan=0.65
+
+### Lider seçimi (ESKİ yöntem): ['P45', 'P35', 'P32']
+  ELENEN: P22, P7, P4, P9, P24, P17, P5 — Bu adimda kaynak kaniti uretilemedi (adim butcasi bitti); bu adimda yalnizca ogs-tlv-msg.c / ogs-tlv.c tarafi dogrulanabildi. ogs_fqdn_parse ve tlv_get_element ailesi icin daha once toplanan pano kani
+
+### Kanıt hattı sonuçları (op1)
+- P45 tlv_parse_compound -> kanitlanamadi
+- P35 tlv_parse_compound -> kanitlanamadi
+- P32 tlv_parse_leaf -> kanitlanamadi
+- P55 tlv_find_desc_by_type_inst -> kanitlanamadi
+
+TEŞHİS: pano gerçek hatayı (ogs_fqdn_parse; P7 0,85 / P4 0,82 / P6 0,60) öne çıkardı; lider 'adım bütçem bitti' diye eledi.
+DÜZELTME: karma seçim (yerlerin yarısı pano puanı tabanı, lider eleyemez) + 'doğrulayamadım' eleme gerekçesi değil. Aynı pano üzerinde tekrar: /tmp/op1b (sürüyor).
+
+## tarama1 (huni) — derin aşama sonuçları (koşum sürüyor)
+- ogs_fqdn_parse -> dogrulandi-yamalandi
+     K1 K1: yeniden üretildi
+     K2 K2: suçlu çerçeve hedef/kütüphane kodunda
+     D1 UYARI: ASan erişimi READ, denetçi etkide yazma/yığın bozulması iddia ediyor; etki iddiası kanıtsız, ASan esas alınır
+     D2 alıntılar: 8/8 doğrulandı
+     Y1 yamasız=cokme yamalı=temiz
+     Y2 yamalı 30 sn fuzz: temiz (1908554 koşum)
+--- a/lib/proto/types.c
++++ b/lib/proto/types.c
+@@ -725,6 +725,12 @@
+             ogs_log_hexdump(OGS_LOG_ERROR, (unsigned char *)src, length);
+             return -EINVAL;
+         }
++        if ((i + len) > length) {
++            ogs_error("Invalid FQDN encoding[i:%d+len:%d] > length[%d]",
++                    i, len, length);
++            ogs_log_hexdump(OGS_LOG_ERROR, (unsigned char *)src, length);
++            return -EINVAL;
++        }
+         memcpy(&dst[j], &src[i], len);
+ 
+         i += len;
+
+Not: D1 bu bulguda YANLIŞ UYARI verdi (denetçi 'yazma gözlenmedi' yazmıştı; kelime eşleşmesi olumsuz cümleyi yakaladı) -> D1 yapılandırılmış 'etki_erisim' alanına geçirildi.

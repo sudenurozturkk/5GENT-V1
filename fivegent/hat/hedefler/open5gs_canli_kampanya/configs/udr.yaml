@@ -1,0 +1,13 @@
+db_uri: mongodb://127.0.0.1/open5gs
+logger:
+  file:
+    path: /work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/udr.log
+  level: debug
+udr:
+  sbi:
+    server:
+      - address: 127.0.0.20
+        port: 7777
+    client:
+      nrf:
+        - uri: http://127.0.0.10:7777

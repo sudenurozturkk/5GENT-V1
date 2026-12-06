@@ -1,0 +1,138 @@
+# 5GENT ajan koşumu 1 — ogs_fqdn_parse (Open5GS 78f1b0a, yaması geri alınmış), bulut sandbox 2 çekirdek, 26 Kasım 2026
+# Modeller: tüm roller glm-5.3 (EVREN), düşünme kapalı. Bu log rol sonuçlarının ve araç çağrılarının özetidir;
+# çökme girdisi baytları ve harness ikilileri depoya konmadı. Anahtar yok.
+
+
+ROL avci
+  araç islev_kaynagi     {"ad": "ogs_fqdn_parse"}
+  araç cagiranlari_bul   {"ad": "ogs_fqdn_parse"}
+  araç dosya_oku         {"yol": "lib/nas/5gs/ies.c", "bas": 180, "son": 240}
+  araç dosya_oku         {"yol": "lib/nas/eps/ies.c", "bas": 4180, "son": 4240}
+  araç dosya_oku         {"yol": "lib/gtp/v1/types.c", "bas": 900, "son": 985}
+  araç dosya_oku         {"yol": "lib/pfcp/util.c", "bas": 230, "son": 320}
+  araç dosya_oku         {"yol": "lib/pfcp/handler.c", "bas": 710, "son": 760}
+  araç dosya_oku         {"yol": "lib/pfcp/handler.c", "bas": 1370, "son": 1420}
+  araç dosya_oku         {"yol": "src/mme/sgsap-handler.c", "bas": 540, "son": 600}
+  araç dosya_oku         {"yol": "src/smf/context.c", "bas": 1550, "son": 1610}
+  araç islev_kaynagi     {"ad": "ogs_fqdn_build"}
+  araç kod_ara           {"desen": "define (OGS_MAX_APN_LEN|OGS_MAX_DNN_LEN|OGS_MAX_FQDN_LEN|SGSAP_IE_VLR_NAME_LEN)", "alt_dizin": "lib"}
+  araç kod_ara           {"desen": "apn\\[OGS_MAX_APN_LEN\\+1\\]"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN"}
+  araç kod_ara           {"desen": "char apn\\["}
+  araç kod_ara           {"desen": "ogs_pfcp_sockaddr_from_node_id"}
+  araç kod_ara           {"desen": "VLR_NAME"}
+  araç islev_kaynagi     {"ad": "ogs_pfcp_node_id_to_sockaddr"}
+  araç dosya_oku         {"yol": "lib/pfcp/util.c", "bas": 180, "son": 232}
+  araç kod_ara           {"desen": "ogs_fqdn_parse\\(", "alt_dizin": "src"}
+  araç kod_ara           {"desen": "vlr_name\\[", "alt_dizin": "src/mme"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME", "alt_dizin": "lib"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN", "alt_dizin": "src"}
+  araç kod_ara           {"desen": "define +SGSAP_IE"}
+  araç islev_kaynagi     {"ad": "ogs_tlv_parse_block"}
+  araç dosya_oku         {"yol": "src/mme/sgsap-types.h", "bas": 40, "son": 60}
+  SONUÇ: {"hipotezler": [{"satir": 733, "tur": "yazma-tasmasi", "aciklama": "ogs_fqdn_parse j indeksi length'i asabilir: dst[j++]='.' yazimi length'e ulasabilir ve dst[length] yazilir; dst boş kalır (NUL sonlandırılmamış). Og döngüde bir kez daha okunup dst'e yazilabilirse dst[j+...]==dst[length] boşta kalır.", "guven": 0.25, "tetikleyici": "j==length'e ulasacak ikinci uzunluk byte'i iceren (SGSAP VLR-Name / PFCP network_instance / GTPv1 IE'de son blok uzunlugu kalan alanla esit) kutlenmis mesaj", "cagiran_sozlesmesi": "Tum cagiranlar dst'yi tam olarak length buyuklugunde ayiriyor ve ciktiyi c-destekli bekliyor (ogs_strdup/ogs_cpystrn/strcmp); fonksiyon bu sozlesmeyi length==j durumunda ihlal eder"}, {"satir": 733, "tur": "yazma-tasmasi", "aciklama": "length==OGS_MAX_DNN_LEN(100) cagirilarinda dst[OGS_MAX_DNN_LEN] yazilir: dst'ler dogru olarak [OGS_MAX_DNN_LEN+1] tanimlanmis (line 208, <hex>, 722, <hex>, 148, dnn[OGS_MAX_DNN_LEN+1]) — dizin J ariyorum: dst[100] dizi son elemani, dizi 101 bayt. Bu durumda tasmasi yok; yalnizca dst[100]=0 yazilir (dogru NUL) ve dst[100] bos kalir, string bos kalir.", "guven": 0.1, "tetikleyici": "j==length==100'e ulasan kutlenmis DNN/APN network_instance verisi", "cagiran_sozlesmesi": "dst buyuklugu = length+1 (yani 101 bayt, tamsayi ok). j==length==100 icin dst[100]=0 sinir icinde kalir."}, {"satir": 733, "tur": "yazma-tasmasi", "aciklama": "SOLID KANIT: sgsap-handler.c line 549-574'te dst = char vlr_name[SGSAP_IE_VLR_NAME_LEN] yani tam length buyuklug
+
+ROL kanitci
+  araç islev_kaynagi     {"ad": "ogs_fqdn_parse"}
+  araç cagiranlari_bul   {"ad": "ogs_fqdn_parse"}
+  araç dosya_oku         {"bas": 540, "son": 590, "yol": "src/mme/sgsap-handler.c"}
+  araç dosya_oku         {"bas": 280, "son": 320, "yol": "lib/pfcp/util.c"}
+  araç kod_ara           {"desen": "define\\s+(SGSAP_IE_VLR_NAME_LEN|OGS_MAX_FQDN_LEN)"}
+  araç kod_ara           {"alt_dizin": "lib", "desen": "SGSAP_IE_VLR_NAME_LEN"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN"}
+  araç kod_ara           {"alt_dizin": "src", "desen": "SGSAP_IE_VLR_NAME"}
+  araç kod_ara           {"desen": "VLR_NAME_LEN"}
+  araç harness_derle     {"islev": "ogs_fqdn_parse", "c_kodu": "<301 karakter>"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç harness_calistir  {"harness_id": "h01_05f32f", "saniye": 60}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç dosya_oku         {"bas": 690, "son": 715, "yol": "lib/proto/types.c"}
+  SONUÇ: {"cokme_id": "c02", "durum": "kanitlandi", "harness_id": "h01_05f32f", "not": "Hipotezin iddia ettiği dst[length]=0 yazma taşması kanıtlanamadı: (j+len+1)>length denetimi j==length durumunu fiilen engelliyor (j==i-1 invariant'ı), son adımda dst[length-1]=0 yazılır. ASan altında kanıtlanan hata farklı: src' <hex>girdisiyle line 728 memcpy(&dst[j], &src[i], len), i+len==length sınırında __asan_memcpy heap-buffer-overflow (READ) üretir; suçlu çerçeve hedef işlevde, tamponlar gerçek sgsap-handler.c çağıran sözleşmesine uygun (dst ve src tam length=2 bayt malloc). Fuzzer keşfi (c01) ve tek-girdi PoC (c02, girdi_hex=<hex>) yeniden üretilebilir.", "sozlesme_gerekcesi": "dst boyutu gerçek sgsap-handler.c:549,573 çağıranı gibi length'e eşit (char vlr_name[SGSAP_IE_VLR_NAME_LEN=OGS_MAX_FQDN_LEN=256], +1 YOK; length=ogs_min(iter->length, 256)). dst ve src tam length bayt malloc ile ayrıldı ki ASan sınır aşımını görsün."}
+
+ROL denetci
+  araç islev_kaynagi     {"ad": "ogs_fqdn_parse"}
+  araç cagiranlari_bul   {"ad": "ogs_fqdn_parse"}
+  araç dosya_oku         {"yol": "src/mme/sgsap-handler.c", "bas": 540, "son": 600}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN", "alt_dizin": "lib"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN", "alt_dizin": "src"}
+  araç kod_ara           {"desen": "#define OGS_MAX_FQDN_LEN"}
+  araç kod_ara           {"desen": "OGS_MAX_DNN_LEN |OGS_MAX_APN_LEN "}
+  araç dosya_oku         {"bas": 690, "son": 740, "yol": "lib/proto/types.c"}
+  araç dosya_oku         {"bas": 205, "son": 218, "yol": "lib/nas/5gs/ies.c"}
+  araç cagiranlari_bul   {"ad": "ogs_tlv_parse_block"}
+  araç dosya_oku         {"bas": 4195, "son": 4225, "yol": "lib/nas/eps/ies.c"}
+  araç islev_kaynagi     {"ad": "tlv_get_element"}
+  SONUÇ: {"karar": "gercek", "erisilebilirlik": "Yüksek: vlr_name, src/mme/sgsap-handler.c:573'te ağdan gelen SGSAP SGs PAGING-REQUEST mesajındaki VLR Name IE'sinden doldurulur (iter->value, pkbuf->data'ya işaret eder; OGS_TLV_MODE_T1_L1, tl_get_element sınırlamasıyla length ≤ 255). Fuzz girdisi (<hex>, length=2) tamsayılara dayanarak tek byte'lık bir etki değil; küçük length değerlerinde bile tetiklenir.", "etki": "Yığın (stack) tampon taşması (dst = char vlr_name[256]): en fazla 1 bayt NUL ve dolgu noktaları yoluyla ~2×length bayta kadar yazma. Uzaktan yazma, return adresinin veya adjacent yığın verisinin bozulması (return öncesi bozulma) — koddaki canonical istismar hedefi. Ek olarak, dst yığını aynı dizede taşan kopyalama yapan (hatayı maskeleyen) diğer çözümleyiciler (NAS EPS/5GS) de aynı kusuru paylaşıyor; ancak kanıtlı olanlar 1 bayt aşıyor.", "harness_sozlesmeye_uygun": true, "kok_neden": "lib/proto/types.c:733-736 — döngü koşulu `while (i+1 <= length)` yanlıştır: son etiketin bitişiğinde `i+1 == length` olarak kalır, bu nedenle i+1 < length koşulu başarısız olur ve 736. satırdaki `dst[j] = 0` yazılır. j, uzunluk dolgusundan dolayı dolgu baytını da içerdiğinden (ör. girdi <hex> → j=1), NUL yazımı dst[length] konumuna düşer ve dst'nin sonunu 1 bayt geçer. Sınır denetimi satır 722'de yalnızca `(j + len + 1) > length` kontrol eder; NUL sonlandırıcısını saymaz.", "neden": "Harness, gerçek çağıranın (src/mme/sgsap-handler.c:549-574) tampon/uzunluk sözleşmesini birebir taklit ediyor
+
+ROL yamaci
+  araç dosya_oku         {"yol": "lib/proto/types.c", "bas": 700, "son": 760}
+  araç islev_kaynagi     {"ad": "ogs_fqdn_parse"}
+  araç girdi_dene        {"harness_id": "h01_05f32f", "girdi_hex": "<gizlendi>"}
+  araç kod_ara           {"desen": "ogs_fqdn_parse\\("}
+  araç cagiranlari_bul   {"ad": "ogs_fqdn_parse"}
+  araç dosya_oku         {"bas": 950, "son": 975, "yol": "lib/gtp/v1/types.c"}
+  araç dosya_oku         {"bas": 205, "son": 215, "yol": "lib/nas/5gs/ies.c"}
+  araç dosya_oku         {"bas": 4204, "son": 4218, "yol": "lib/nas/eps/ies.c"}
+  araç dosya_oku         {"bas": 560, "son": 580, "yol": "src/mme/sgsap-handler.c"}
+  araç kod_ara           {"desen": "ogs_fqdn_build\\("}
+  araç kod_ara           {"desen": "ogs_fqdn_build\\("}
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "    while (i+1 <= length) {         len = src[i++];         if ((j + len + 1) > length) {             ogs_error(\"Inv
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "        memcpy(&dst[j], &src[i], len);          i += len;         j += len;          if (i+1 < length)            
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "        memcpy(&dst[j], &src[i], len);          i += len;         j += len;          if (i+1 < length)            
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "    while (i+1 <= length) {         len = src[i++];         if ((j + len + 1) > length) {             ogs_error(\"Inv
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "        memcpy(&dst[j], &src[i], len);          i += len;         j += len;          if (i+1 < length)            
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "    while (i+1 <= length) {         len = src[i++];         if ((j + len + 1) > length) {", "yeni": "    while (i+1 <=
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "        if ((j + len + 1) > length) {", "yeni": "        if ((j + len + 1) > length) {"}
+  araç yama_uygula       {"dosya": "lib/proto/types.c", "eski": "        if ((j + len + 1) > length) {             ogs_error(\"Invalid FQDN encoding[j:%d+len:%d] + 1 > length[%d]\",  
+  SONUÇ: {"aciklama": "Yama y08, lib/proto/types.c (ogs_fqdn_parse) içinde doğrulanan bellek güvenliği hatasını en küçük, davranışı koruyan şekilde düzeltir.\n\nKOK NEDEN (kaynak doğrulaması):\n- Satır 720 döngü koşulu `while (i+1 <= length)` ve satır 721 `len = src[i++]` sonrasında i, etiket uzunluk baytının bir fazlasını gösterir; satır 728 `memcpy(&dst[j], &src[i], len)` ise i+j arasındaki izafiyet farkı nedeniyle doğrulanmamış bir src okuması yapar.\n- Sınır denetimi satır 722 yalnızca `(j + len + 1) > length` kontrol eder; bu j (dst yazma indeksi) üzerinden dolaylı bir denetimdir ve i (src okuma indeksi) ile senkronize değildir. Fuzz girdisi \"<hex>\" (length=2) için: i=1, j=0, len=src[1]=1 → denetim (0+1+1)=2 > 2 hayır → geçer; memcpy(&dst[0], &src[2], 1) 2 baytlık src bloğunun 1 bayt SONRASINI okur (ASan: 0x502000000072, READ of size 1, types.c:728).\n- Doğrulanmış çökme PoC: girdi_dene(\"<hex>\") → heap-buffer-overflow READ, suçlu çerçeve ogs_fqdn_parse /tmp/open5gs_fuzz_build/open5gs/build_fuzz/../lib/proto/types.c:728:9, tahsis LLVMFuzzerTestOneInput (harness src bloğu, satır 28:25). Erişilebilirlik: SGSAP SGs PAGING-REQUEST VLR Name IE (src/mme/sgsap-handler.c:573) ağdan gelen verilerle bu yola erişir.\n\nYAMA (y08, fark kanıtıyla uygulanmıştır):\nSatır 722'ye src okuma indeksini doğrudan doğrulayan bir koşul eklendi:\n`if ((i + len) > length || (j + len + 1) > length)`\nBu, memcpy(&dst[j], &src[i], len) çağrısından önce src tarafında i+len <= length garantisi verir; mevcut
+
+ROL kanitci
+  araç islev_kaynagi     {"ad": "ogs_fqdn_parse"}
+  araç cagiranlari_bul   {"ad": "ogs_fqdn_parse"}
+  araç kod_ara           {"desen": "define OGS_MAX_DNN_LEN|define OGS_MAX_APN_LEN|define OGS_MAX_FQDN_LEN"}
+  araç kod_ara           {"desen": "ogs_fqdn_build"}
+  araç islev_kaynagi     {"ad": "ogs_fqdn_build"}
+  araç kod_ara           {"desen": "OGS_MAX_DNN_LEN\\+1"}
+  araç kod_ara           {"desen": "OGS_MAX_APN_LEN\\+1"}
+  araç dosya_oku         {"yol": "lib/pfcp/handler.c", "bas": 710, "son": 740}
+  araç dosya_oku         {"yol": "src/mme/sgsap-handler.c", "bas": 555, "son": 580}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME_LEN|char vlr_name"}
+  araç dosya_oku         {"bas": 955, "son": 975, "yol": "lib/gtp/v1/types.c"}
+  araç kod_ara           {"desen": "VLR_NAME|vlr_name"}
+  araç dosya_oku         {"bas": 920, "son": 955, "yol": "lib/gtp/v1/types.c"}
+  araç dosya_oku         {"bas": 520, "son": 545, "yol": "src/mme/sgsap-handler.c"}
+  araç dosya_oku         {"bas": 4195, "son": 4218, "yol": "lib/nas/eps/ies.c"}
+  araç dosya_oku         {"bas": 544, "son": 556, "yol": "src/mme/sgsap-handler.c"}
+  araç kod_ara           {"desen": "SGSAP_IE_VLR_NAME", "alt_dizin": "src"}
+  araç dosya_oku         {"bas": 1370, "son": 1395, "yol": "lib/pfcp/handler.c"}
+  araç dosya_oku         {"bas": 140, "son": 160, "yol": "src/upf/n4-handler.c"}
+  araç islev_kaynagi     {"ad": "ogs_tlv_parse_block"}
+  araç islev_kaynagi     {"ad": "tlv_get_element"}
+  araç kod_ara           {"desen": "ogs_tlv_length"}
+  SONUÇ: {"durum": "kanitlanamadi", "not": "Hipotez KANITLANAMADI. Kanıt: lib/proto/types.c:715-740 (ogs_fqdn_parse). Analiz: (1) Guard `j + len + 1 > length` satır 722'de HER blokta kontrol edilir; hiçbir blok (uzunluk byte + veri) için j+len asla length'i geçemez, dolayısıyla satır 728 `memcpy(&dst[j], &src[i], len)` her zaman [0,length) içinde kalır. (2) Satır 733 koşulu `i+1 < length` olduğundan '.' yazımı (satır 734, dst[j++]) yalnızca i < length-1 iken gerçekleşir; bu durumda i = length-1'de blok verisi length-1, len<=1 olmalı, j+1 <= length-1 olur ve dst[j++] dst[0..length-2] içinde yazar — tampon dışına çıkmaz. (3) Tek gerçek ihlal: son blokta j==length'e ulaşınca satır 736 `dst[j]=0` ifadesini ATLAR, döngü `i+1<=length` (i=length+1) sonrası sonlanır ve dst[length-1] NUL ile sonlanmaz. Yani return j==length döner ama dst boş kalır (NUL sonlandırılmamış) — bu, çağıranların \"c-string bekliyor\" sözleşmesinin ihlalidir, ancak yazma taşması DEĞİLDİR: tek byte'lık sınır dışı yazma yoktur (satır 733 koşulu length==256 için v=0; length<256 için i==length sonrası döngü çıkar). Satır 733'ün kendisi: length==256 (OGS_MAX_FQDN_LEN, sgsap vlr_name tam boyutu) ve i==255'te v=0 bloğu yutulunca i==256 olur ve koşul `i+1 < length` => `257 < 256` => YANLIŞ olur; bu yüzden dst[j++] hiç çalışmaz, satır 733 kimseye taşma yazdırmaz. Elle hedeflenen çöküş girdileri (07 'a'; FF FF; FF 00 'x'; <hex>; <hex> 'a''b''c''d' 05; kalan-alan=dolgu-byte) hiçbirinde ASan çökmesi üretilmedi. Not: sgsap VLR-Nam
+
+# Orkestratör kapıları
+sonuç: dogrulandi-yamasiz
+   K1 K1: yeniden üretildi
+   K2 K2: suçlu çerçeve hedef/kütüphane kodunda
+   Y yama kaydı ya da yamalı harness eşleşmiyor
+sonuç: kanitlanamadi
+
+# Ajanın yamaları (y08 anlamlı; y01–y07 etkisiz -> araç artık reddediyor)
+--- /tmp/open5gs_fuzz_build/open5gs/lib/proto/types.c	2026-11-26 17:55:09.189743303 +0000
++++ /tmp/ajan1/yama/y08/types.c	2026-11-26 18:17:36.733024043 +0000
+@@ -719,7 +719,7 @@
+ 
+     while (i+1 <= length) {
+         len = src[i++];
+-        if ((j + len + 1) > length) {
++        if ((i + len) > length || (j + len + 1) > length) {
+             ogs_error("Invalid FQDN encoding[j:%d+len:%d] + 1 > length[%d]",
+                     j, len, length);
+             ogs_log_hexdump(OGS_LOG_ERROR, (unsigned char *)src, length);
+
+# Kullanım: {"avci": {"istek": 11, "girdi": 98133, "cikti": 1949, "sure_sn": 283.1837179660797, "hata": 2}, "kanitci": {"istek": 25, "girdi": 148704, "cikti": 5023, "sure_sn": 480.97393918037415, "hata": 5}, "denetci": {"istek": 8, "girdi": 48878, "cikti": 1768, "sure_sn": 118.49265551567078, "hata": 0}, "yamaci": {"istek": 15, "girdi": 156285, "cikti": 6327, "sure_sn": 460.18204855918884, "hata": 2}}

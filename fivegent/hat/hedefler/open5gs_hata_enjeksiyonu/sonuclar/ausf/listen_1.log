@@ -1,0 +1,41 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:09:53.911[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/ausf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:09:53.911[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/ausf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:09:53.911[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[32m11/25 15:09:53.915[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.11, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:09:53.915[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:457)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:457)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_initial(): ENTRY (../lib/sbi/nf-sm.c:178)
+[32m11/25 15:09:53.915[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_registered(): ENTRY (../lib/sbi/nf-sm.c:324)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nausf-auth] (../lib/sbi/context.c:2030)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_initial(): ENTRY (../lib/sbi/nf-sm.c:178)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_nf_state_will_register(): ENTRY (../lib/sbi/nf-sm.c:235)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;37mDEBUG[0m: [PUT] http://127.0.0.10:7777/nnrf-nfm/v1/nf-instances/1f76ed5e-e8c9-41f1-801f-07e802e302e8 (../lib/sbi/client.c:797)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;37mDEBUG[0m: SENDING...[602] (../lib/sbi/client.c:546)
+[32m11/25 15:09:53.916[0m: [[33msbi[0m] [1;37mDEBUG[0m: {"nfInstanceId":"1f76ed5e-e8c9-41f1-801f-07e802e302e8","nfType":"AUSF","nfStatus":"REGISTERED","ipv4Addresses":["127.0.0.11"],"allowedNfTypes":["SCP","AMF"],"priority":0,"capacity":100,"load":0,"nfServiceList":{"1f770370-e8c9-41f1-801f-07e802e302e8":{"serviceInstanceId":"1f770370-e8c9-41f1-801f-07e802e302e8","serviceName":"nausf-auth","versions":[{"apiVersionInUri":"v1","apiFullVersion":"1.0.0"}],"scheme":"http","nfServiceStatus":"REGISTERED","ipEndPoints":[{"ipv4Address":"127.0.0.11","port":7777}],"allowedNfTypes":["AMF"],"priority":0,"capacity":100,"load":0}},"nfProfileChangesSupportInd":true} (../lib/sbi/client.c:548)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;37mDEBUG[0m: socket create(2:1:6) (../lib/core/ogs-socket.c:97)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on TCP_NODELAY (../lib/core/ogs-sockopt.c:139)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;37mDEBUG[0m: Turn on SO_REUSEADDR (../lib/core/ogs-sockopt.c:120)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;37mDEBUG[0m: socket bind 127.0.0.11:7777 (../lib/core/ogs-socket.c:122)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;37mDEBUG[0m: tcp_server() [127.0.0.11]:7777 (../lib/core/ogs-tcp.c:61)
+[hata_enjekte] listen cagrisi #1 basarisiz yapildi (errno=24)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;33mERROR[0m: listen failed (24:Too many open files) (../lib/core/ogs-socket.c:159)
+[32m11/25 15:09:53.916[0m: [[33msock[0m] [1;31mFATAL[0m: ogs_tcp_server: Assertion `rv == OGS_OK' failed. (../lib/core/ogs-tcp.c:79)
+[32m11/25 15:09:53.916[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 12 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7f01878f73bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/../../lib/core/libogscore.so.2(ogs_tcp_server+0x61c) [0x7f0187911f9c]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/../../lib/sbi/libogssbi.so.2(+0x70bea) [0x7f0187831bea]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/../../lib/sbi/libogssbi.so.2(ogs_sbi_server_start_all+0x64) [0x7f018783e924]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/open5gs-ausfd(+0x113ca9) [0x5610a942eca9]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/open5gs-ausfd(+0x10fce9) [0x5610a942ace9]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/open5gs-ausfd(+0x10ee7b) [0x5610a9429e7b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/open5gs-ausfd(+0x10f4e5) [0x5610a942a4e5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f0185e2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f0185e2a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/ausf/open5gs-ausfd(+0x35a85) [0x5610a9350a85]

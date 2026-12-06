@@ -1,0 +1,80 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:00:51.086[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/smf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:00:51.087[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-smf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:00:51.138[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.200:7777] (../lib/sbi/context.c:505)
+[32m11/25 15:00:51.140[0m: [[33mmetrics[0m] [1;32mINFO[0m: metrics_server() [http://127.0.0.4]:9090 (../lib/metrics/prometheus/context.c:391)
+[32m11/25 15:00:51.140[0m: [[33msmf[0m] [1;36mWARNING[0m: No diameter configuration (../src/smf/fd-path.c:30)
+[32m11/25 15:00:51.140[0m: [[33mgtp[0m] [1;32mINFO[0m: gtp_server() [127.0.0.4]:2123 (../lib/gtp/path.c:31)
+[32m11/25 15:00:51.140[0m: [[33mgtp[0m] [1;32mINFO[0m: gtp_server() [127.0.0.4]:2152 (../lib/gtp/path.c:31)
+[32m11/25 15:00:51.140[0m: [[33mpfcp[0m] [1;32mINFO[0m: pfcp_server() [127.0.0.4]:8805 (../lib/pfcp/path.c:31)
+[32m11/25 15:00:51.140[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nsmf-pdusession] (../lib/sbi/context.c:2030)
+[32m11/25 15:00:51.141[0m: [[33msbi[0m] [1;32mINFO[0m: nghttp2_server() [http://127.0.0.4]:7777 (../lib/sbi/nghttp2-server.c:460)
+[32m11/25 15:00:51.141[0m: [[33mapp[0m] [1;32mINFO[0m: SMF initialize...done (../src/smf/app.c:31)
+[32m11/25 15:00:51.142[0m: [[33msbi[0m] [1;36mWARNING[0m: Couldn't connect to server (7): Failed to connect to 127.0.0.200 port 7777 after 0 ms: Couldn't connect to server (../lib/sbi/client.c:767)
+[32m11/25 15:00:51.142[0m: [[33msbi[0m] [1;36mWARNING[0m: ogs_sbi_client_handler() failed [-1] (../lib/sbi/path.c:100)
+[32m11/25 15:00:58.649[0m: [[33mpfcp[0m] [1;36mWARNING[0m: [1] LOCAL  No Reponse. Give up! for step 1 type 5 peer [127.0.0.7]:8805 (../lib/pfcp/xact.c:647)
+=================================================================
+==10071==ERROR: AddressSanitizer: use-after-poison on address 0x7f7f3469f930 at pc 0x7f7f3b01d3e0 bp 0x7f7f1dc94a80 sp 0x7f7f1dc94a78
+READ of size 8 at 0x7f7f3469f930 thread T1
+    #0 0x7f7f3b01d3df in ogs_list_next ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-list.h:63:18
+    #1 0x7f7f3b01d3df in ogs_timer_mgr_expire ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-timer.c:183:5
+    #2 0x5632dbf3c611 in smf_main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/smf/init.c:154:9
+    #3 0x7f7f3b01ef22 in thread_worker ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:67:5
+    #4 0x5632dbefaa4c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #5 0x7f7f3829cb63 in start_thread nptl/pthread_create.c:447:8
+    #6 0x7f7f38329e8b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x7f7f3469f930 is located 304 bytes inside of 1441792-byte region [0x7f7f3469f800,0x7f7f347ff800)
+allocated by thread T0 here:
+    #0 0x5632dbefcf63 in malloc (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd+0x111f63) (BuildId: e6f17ce93f1453f8dd2e64071bf5c5c7f38d6745)
+    #1 0x7f7f3b01bb1b in ogs_timer_mgr_create ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-timer.c:63:5
+    #2 0x7f7f3b0ad6d5 in ogs_app_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/app/ogs-init.c:162:28
+    #3 0x5632dbf3bb58 in main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:210:10
+    #4 0x7f7f3822a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7f7f3822a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5632dbe62114 in _start (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd+0x77114) (BuildId: e6f17ce93f1453f8dd2e64071bf5c5c7f38d6745)
+
+Thread T1 created by T0 here:
+    #0 0x5632dbee28d5 in pthread_create (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd+0xf78d5) (BuildId: e6f17ce93f1453f8dd2e64071bf5c5c7f38d6745)
+    #1 0x7f7f3b01ecff in ogs_thread_create ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-thread.c:96:5
+    #2 0x5632dbf3c452 in smf_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/smf/init.c:93:14
+    #3 0x5632dbf3b50a in app_initialize ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/smf/app.c:26:10
+    #4 0x5632dbf3bb74 in main ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../src/main.c:219:10
+    #5 0x7f7f3822a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7f7f3822a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5632dbe62114 in _start (~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd+0x77114) (BuildId: e6f17ce93f1453f8dd2e64071bf5c5c7f38d6745)
+
+SUMMARY: AddressSanitizer: use-after-poison ~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/../lib/core/ogs-list.h:63:18 in ogs_list_next
+Shadow bytes around the buggy address:
+  0x7f7f3469f680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7f7f3469f700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7f7f3469f780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7f7f3469f800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f7f3469f880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f7f3469f900: 00 f7 f7 f7 f7 f7[f7]f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7f7f3469f980: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7
+  0x7f7f3469fa00: f7 f7 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f7f3469fa80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f7f3469fb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f7f3469fb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==10071==ABORTING

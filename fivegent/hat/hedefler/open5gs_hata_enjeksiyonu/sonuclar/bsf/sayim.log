@@ -1,0 +1,15 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:12:21.019[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/bsf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:12:21.020[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-bsf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:12:21.025[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:12:21.025[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nbsf-management] (../lib/sbi/context.c:2030)
+[32m11/25 15:12:21.026[0m: [[33msbi[0m] [1;32mINFO[0m: nghttp2_server() [http://127.0.0.15]:7777 (../lib/sbi/nghttp2-server.c:460)
+[32m11/25 15:12:21.027[0m: [[33mapp[0m] [1;32mINFO[0m: BSF initialize...done (../src/bsf/app.c:31)
+[32m11/25 15:12:21.029[0m: [[33msbi[0m] [1;32mINFO[0m: [7725f874-e8c9-41f1-a713-0d403e93b8d8] NF registered [Heartbeat:10s] (../lib/sbi/nf-sm.c:336)
+[32m11/25 15:12:21.031[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/nnrf-handler.c:1120)
+[32m11/25 15:12:21.031[0m: [[33msbi[0m] [1;32mINFO[0m: [7726e798-e8c9-41f1-a1ae-898082161109] Subscription created until 2026-11-26T15:12:21.030528+03:00 [duration:86400000000,validity:86400.000000,patch:43200.000000] (../lib/sbi/nnrf-handler.c:1045)
+[32m11/25 15:12:23.999[0m: [[33mapp[0m] [1;32mINFO[0m: SIGTERM received (../src/main.c:55)
+[32m11/25 15:12:23.999[0m: [[33mapp[0m] [1;32mINFO[0m: Open5GS daemon terminating... (../src/main.c:231)
+[32m11/25 15:12:24.000[0m: [[33msbi[0m] [1;32mINFO[0m: [7725f874-e8c9-41f1-a713-0d403e93b8d8] NF de-registered (../lib/sbi/nf-sm.c:374)
+[32m11/25 15:12:24.304[0m: [[33mapp[0m] [1;32mINFO[0m: BSF terminate...done (../src/bsf/app.c:39)

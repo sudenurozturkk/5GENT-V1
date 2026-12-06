@@ -1,0 +1,18 @@
+{
+  "ad": "sip-metin",
+  "aciklama": "Metin tabanlı protokol ayrıştırıcıları (SIP/SDP, IMS/VoLTE)",
+  "ad_ipuclari": ["parse", "hdr", "header", "uri", "via", "sdp", "str", "tok"],
+  "oyun_kitabi": [
+    "NUL sonlandırılmamış (uzunluklu) dizelerde strlen/strchr/sscanf kullanımı.",
+    "Başlık katlama, tırnaklı dize, kaçış karakteri işlenirken konum ilerletme hataları.",
+    "Sayı ayrıştırma (Content-Length, port, CSeq): taşma, negatif, Content-Length ile gerçek gövde uyumsuzluğu.",
+    "Sabit boyutlu yerel tampona başlık/URI kopyası."
+  ],
+  "bakis_ekleri": {
+    "protokol": "Uzak uç noktanın her başlığı ve gövdeyi kontrol ettiğini varsay.",
+    "bellek": "str/len çiftlerinde len'e uyulup uyulmadığı; işaretçi ilerletme.",
+    "tamsayi": "atoi/strtol sonuçlarının sınır denetimi.",
+    "durum": "İşlem/diyalog nesnelerinin yeniden iletimde ve hata yanıtında yaşam döngüsü."
+  },
+  "harness_ipuclari": "Girdiyi uzunluklu dize olarak ver (NUL'suz), kütüphanenin mesaj ayrıştırma girişini kullan."
+}

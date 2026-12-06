@@ -1,0 +1,42 @@
+== [0] toolchain ==
+Ubuntu clang version 18.1.3 (1ubuntu1)
+libFuzzer/ASan runtime: VAR
+== [1] tohum üret (3 ve 9 bölüm) ==
+[tohum] 3 bölüm, 154 bayt -> tohum/multipart_3part.bin
+[tohum] 9 bölüm, 442 bayt -> tohum/multipart_9part.bin
+== [2] derle: YAMASIZ (d919b274^) ve YAMALI (v2.7.2), hem replay hem fuzzer ==
+derleme tamam
+== [3] REPLAY doğrulama (deterministik) ==
+-- YAMALI, 3 bölüm (beklenen: num_of_part=3, çökme yok):
+[REPLAY] girdi=154 bayt -> num_of_part=3
+-- YAMALI, 9 bölüm (beklenen: 8'de kapanır, ÇÖKME YOK = guard çalışır):
+[REPLAY] girdi=442 bayt -> num_of_part=8
+-- YAMASIZ, 9 bölüm (beklenen: ASan stack-buffer-overflow):
+==2582==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f095c600198 at pc 0x5593103e141e bp 0x7fffb155bb50 sp 0x7fffb155bb48
+SUMMARY: AddressSanitizer: stack-buffer-overflow /work/5gent/fivegent/hat/hedefler/open5gs_gercek/parse_multipart_harness.c:148:47 in on_part_data
+== [4] libFuzzer YAMASIZ: tohumdan yeniden-bul (garantili demo) ==
+==2587==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fc33b200598 at pc 0x5610090b011a bp 0x7ffc25e3e3c0 sp 0x7ffc25e3e3b8
+SUMMARY: AddressSanitizer: stack-buffer-overflow /work/5gent/fivegent/hat/hedefler/open5gs_gercek/parse_multipart_harness.c:148:47 in on_part_data
+artifact_prefix='/tmp/fivegent_gercek/crash_'; Test unit written to /tmp/fivegent_gercek/crash_crash-d26a86d7c879fd270079d2357b76c1f5dca5dafb
+== [5] hat bileşeni [4] (sınıflandırıcı) GERÇEK çökme üstünde ==
+{
+  "arac": "AddressSanitizer",
+  "hata_sinifi": "stack-buffer-overflow",
+  "erisim": "READ",
+  "eri_boyut_bayt": 8,
+  "suclu_cerceve": "on_part_data",
+  "kaynak_konum": "/work/5gent/fivegent/hat/hedefler/open5gs_gercek/parse_multipart_harness.c:148:47",
+  "tahsis_cerceve": null,
+  "serbest_cerceve": null,
+  "stack_hash": "e7f6764bd27f",
+  "somurulebilirlik_sezgisi": "triaj-gerekli",
+  "ham_ilk_satir": "ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f095c600198 at pc 0x5593103e141e bp 0x7fffb155bb50 sp 0x7fffb155bb48",
+  "cokme_var": true
+}
+
+[4 sinifladi] stack-buffer-overflow (READ, 8 bayt) @ /work/5gent/fivegent/hat/hedefler/open5gs_gercek/parse_multipart_harness.c:148:47  dedup=e7f6764bd27f  triaj=triaj-gerekli
+== [NOT] YAMALI serbest-mutasyon gözlemi (ayrı sınıf) ==
+   libFuzzer YAMALI yapıyı mutasyonla ogs_assert'e düşürür (yinelenen
+   Content-Type başlığı -> abort). Bu BELLEK BOZULMASI DEĞİL; iddialı bir
+   güvenlik bulgusu için [5] doğrulamasının eleyeceği aday. Bkz. README.md.
+== bitti ==

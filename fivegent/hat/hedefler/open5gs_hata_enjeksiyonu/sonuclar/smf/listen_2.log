@@ -1,0 +1,26 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:14:08.588[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/smf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:14:08.588[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/tmp/fi-smf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:14:08.633[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[32m11/25 15:14:08.634[0m: [[33mmetrics[0m] [1;32mINFO[0m: metrics_server() [http://127.0.0.4]:9090 (../lib/metrics/prometheus/context.c:391)
+[32m11/25 15:14:08.635[0m: [[33msmf[0m] [1;36mWARNING[0m: No diameter configuration (../src/smf/fd-path.c:30)
+[32m11/25 15:14:08.635[0m: [[33mgtp[0m] [1;32mINFO[0m: gtp_server() [127.0.0.4]:2123 (../lib/gtp/path.c:31)
+[32m11/25 15:14:08.635[0m: [[33mgtp[0m] [1;32mINFO[0m: gtp_server() [127.0.0.4]:2152 (../lib/gtp/path.c:31)
+[32m11/25 15:14:08.635[0m: [[33mpfcp[0m] [1;32mINFO[0m: pfcp_server() [127.0.0.4]:8805 (../lib/pfcp/path.c:31)
+[32m11/25 15:14:08.635[0m: [[33msbi[0m] [1;32mINFO[0m: NF Service [nsmf-pdusession] (../lib/sbi/context.c:2030)
+[hata_enjekte] listen cagrisi #2 basarisiz yapildi (errno=24)
+[32m11/25 15:14:08.635[0m: [[33msock[0m] [1;33mERROR[0m: listen failed (24:Too many open files) (../lib/core/ogs-socket.c:159)
+[32m11/25 15:14:08.635[0m: [[33msock[0m] [1;31mFATAL[0m: ogs_tcp_server: Assertion `rv == OGS_OK' failed. (../lib/core/ogs-tcp.c:79)
+[32m11/25 15:14:08.635[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 12 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7fa41ebbf3bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/../../lib/core/libogscore.so.2(ogs_tcp_server+0x61c) [0x7fa41ebd9f9c]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/../../lib/sbi/libogssbi.so.2(+0x70bea) [0x7fa41eaf7bea]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/../../lib/sbi/libogssbi.so.2(ogs_sbi_server_start_all+0x64) [0x7fa41eb04924]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd(+0x228483) [0x55dd9ba7e483]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd(+0x151435) [0x55dd9b9a7435]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd(+0x15050b) [0x55dd9b9a650b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd(+0x150b75) [0x55dd9b9a6b75]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7fa41be2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7fa41be2a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/smf/open5gs-smfd(+0x77115) [0x55dd9b8cd115]

@@ -1,0 +1,78 @@
+{
+  "ad": "open5gs",
+  "aciklama": "açık kaynak 5G çekirdeği Open5GS'in C kodu (AMF/SMF/UPF/MME… ve ortak kütüphaneler)",
+  "giris_noktalari": "NAS 5GS/EPS, NGAP, PFCP, GTPv1/v2, SGsAP, SBI (HTTP/2) ayrıştırıcıları",
+  "kaynak": "/tmp/open5gs_fuzz_build/open5gs",
+  "insa": "/tmp/open5gs_fuzz_build/open5gs/build_fuzz",
+  "okuma_dizinleri": [
+    "lib",
+    "src"
+  ],
+  "hedef_dizinler": [
+    "lib/proto",
+    "lib/core",
+    "lib/crypt"
+  ],
+  "harness_basliklari": [
+    "ogs-core.h",
+    "ogs-proto.h"
+  ],
+  "icerme": [
+    "lib",
+    "lib/proto",
+    "lib/core",
+    "lib/app",
+    "lib/crypt"
+  ],
+  "baglanti": [
+    "lib/proto/libogsproto.so.2.8.0",
+    "lib/core/libogscore.so.2.8.0",
+    "lib/app/libogsapp.so.2.8.0",
+    "lib/crypt/libogscrypt.so.2.8.0"
+  ],
+  "sistem_kutuphaneleri": [
+    "/usr/lib/x86_64-linux-gnu/libtalloc.so",
+    "/usr/lib/x86_64-linux-gnu/libyaml.so"
+  ],
+  "ek_bayraklar": [
+    "-D_FILE_OFFSET_BITS=64"
+  ],
+  "derleme_tarifi": "fivegent/hat/hedefler/open5gs_fuzz/derle_fuzz.sh",
+  "tipler": [
+    "tlv-ikili",
+    "asn1-per",
+    "http2-sba"
+  ],
+  "giris_dizinleri": [
+    "lib/nas",
+    "lib/gtp",
+    "lib/pfcp",
+    "lib/ngap",
+    "lib/s1ap",
+    "lib/sbi",
+    "lib/diameter",
+    "src"
+  ],
+  "giris_islevleri": [
+    "^ogs_nas_(5gs|eps)_decode",
+    "^ogs_nas_(5gs|eps)_.*_decode",
+    "^ogs_nas_parse_",
+    "^ogs_gtp[12]?_parse_msg",
+    "^ogs_gtp2?_parse_",
+    "^ogs_pfcp_parse_msg",
+    "^ogs_ngap_decode",
+    "^ogs_s1ap_decode",
+    "^ogs_tlv_parse_msg",
+    "^ogs_tlv_parse_block",
+    "^ogs_sbi_parse_",
+    "^ogs_diam_",
+    "^(s1ap|ngap)_handle_",
+    "^(emm|gmm|esm|gsm)_handle_",
+    "^sgsap_handle_",
+    "^mme_s11_handle_",
+    "^mme_s6a_handle_",
+    "^(smf|sgwc|upf|amf)_.*handle_",
+    "^ogs_ipfw_compile_rule"
+  ],
+  "denetci_oy": 3
+}

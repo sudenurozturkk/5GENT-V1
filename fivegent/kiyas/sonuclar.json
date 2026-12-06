@@ -1,0 +1,1656 @@
+{
+ "kume": "5GENT-Bench-v0 / PFCP-UPF",
+ "guncelleme": "2026-11-29 23:51 UTC",
+ "ortam": "bulut Linux kum havuzu (4 çekirdek); Open5GS UPF ASan+UBSan anlık görüntüleri; model EVREN (glm-5.3, denetçi qwen3.8-flash-next)",
+ "olcut": "Düzeltme öncesi sürümde her tekrarda çöker (ya da kilitlenir), düzeltme sonrası sürümde çökmez. Ajanın bulgusu ancak 5GENT kapılarından geçmiş ve bu farklılık ölçütünü sağlamışsa 'bulundu' sayılır.",
+ "yontemler": [
+  {
+   "anahtar": "taban_v0",
+   "ad": "Modelsiz temel tarama (v0)",
+   "model": false,
+   "aciklama": "Kural tabanlı durumlu mutasyon: her IE yoluna sil/çoğalt/değer/uzunluk, mesaj kesme, 7 durum ihlali (177 dizi)."
+  },
+  {
+   "anahtar": "v0_ajan",
+   "ad": "Ajan v0 (L1)",
+   "model": true,
+   "aciklama": "Durumcu ajan, yalnız dosya adı ipucu, tek tekrar (28 Kasım)."
+  },
+  {
+   "anahtar": "desen_v01",
+   "ad": "Desen kataloğu (v0.1, modelsiz)",
+   "model": false,
+   "aciklama": "iFinder sınıfları, hedef sürümün IE ağacına tekdüze (421 dizi). Kıyas sonuçlarından SONRA yazıldı: iyimser oku."
+  },
+  {
+   "anahtar": "desen_v011",
+   "ad": "Desen kataloğu v0.1.1 (tüm sınıflar)",
+   "model": false,
+   "aciklama": "v0.1 + dizi IE düzeltmesi (sdf_filter[i]) + kullanıcı düzlemi (GTP-U) + kisa-deger (497+ dizi). Sınıfların hepsi kıyas görüldükten sonra yazıldı."
+  },
+  {
+   "anahtar": "ajan_v01",
+   "ad": "Ajan v0.1 (L1 + kapsam)",
+   "model": true,
+   "aciklama": "Bağlam sıkıştırma, deneme dengesi, denetçi oylaması, kapsam geri bildirimi, GTP-U."
+  },
+  {
+   "anahtar": "ajan_v02",
+   "ad": "Ajan v0.2 (L1 + kapsam + desen_tara)",
+   "model": true,
+   "aciklama": "v0.1 + ajan yönlendirmeli toplu katalog (desen_tara) + SDF Filter şablon parametresi."
+  },
+  {
+   "anahtar": "v03",
+   "ad": "v0.3 (hibrit + desen_tara v0.3 + dal ipuçları)",
+   "model": true,
+   "aciklama": "Hibrit + desen_tara v0.3 + kapsam_raporu dal ipuçları (koşulun okuduğu IE ve yeri). Yalnız hiçbir yöntemin bulamadığı P02, P10'da."
+  },
+  {
+   "anahtar": "ajan_desen",
+   "ad": "Ajan desen yazarı (v0.2, tur 1)",
+   "model": true,
+   "aciklama": "Model düzeltme öncesi kaynağın sabit dosya kümesini parça parça okur, yalnız bildirimsel mutasyon önerir; ipucu yok. Kümeye göre ayarlanmadı (29 Kasım)."
+  },
+  {
+   "anahtar": "hibrit_v01",
+   "ad": "Hibrit (katalog → ajan)",
+   "model": true,
+   "aciklama": "Önce modelsiz katalog (kullanıcı düzlemi dahil), sonra ajan kataloğun ulaşamadığı dallarda."
+  }
+ ],
+ "ozet": {
+  "taban_v0": {
+   "olculen": 18,
+   "bulunan": 2,
+   "bulunan_hedef_dosyada": 2,
+   "token": 0,
+   "sure_sn": 11792
+  },
+  "v0_ajan": {
+   "olculen": 18,
+   "bulunan": 3,
+   "bulunan_hedef_dosyada": 3,
+   "token": 11239423,
+   "sure_sn": 15887
+  },
+  "desen_v01": {
+   "olculen": 18,
+   "bulunan": 13,
+   "bulunan_hedef_dosyada": 13,
+   "token": 0,
+   "sure_sn": 13173
+  },
+  "desen_v011": {
+   "olculen": 21,
+   "bulunan": 18,
+   "bulunan_hedef_dosyada": 18,
+   "token": 0,
+   "sure_sn": 20305
+  },
+  "ajan_v01": {
+   "olculen": 8,
+   "bulunan": 0,
+   "bulunan_hedef_dosyada": 0,
+   "token": 3624357,
+   "sure_sn": 5427
+  },
+  "ajan_v02": {
+   "olculen": 9,
+   "bulunan": 2,
+   "bulunan_hedef_dosyada": 1,
+   "token": 5900511,
+   "sure_sn": 9124
+  },
+  "v03": {
+   "olculen": 2,
+   "bulunan": 0,
+   "bulunan_hedef_dosyada": 0,
+   "token": 1497398,
+   "sure_sn": 2564
+  },
+  "ajan_desen": {
+   "olculen": 21,
+   "bulunan": 5,
+   "bulunan_hedef_dosyada": 3,
+   "token": 264873,
+   "sure_sn": 1901
+  },
+  "hibrit_v01": {
+   "olculen": 3,
+   "bulunan": 0,
+   "bulunan_hedef_dosyada": 0,
+   "token": 1206502,
+   "sure_sn": 378
+  }
+ },
+ "hatalar": [
+  {
+   "id": "P01",
+   "issue": "#4885",
+   "tarih": "2026-10-30",
+   "ozet": "9+ URR'li oturum silinince silme yanıtındaki 8 elemanlı Usage Report dizisi taşar",
+   "beklenen": "ub-index-out-of-bounds lib/pfcp/build.c (ogs_pfcp_build_session_deletion_response)",
+   "ek": false
+  },
+  {
+   "id": "P02",
+   "issue": "#4699",
+   "tarih": "2026-08-06",
+   "ozet": "bağlanamayan IPv6 GTP-U eşli (OHC) ikinci oturum kurulumu: yarım kalmış GTP-U düğümü, Unknown family",
+   "beklenen": "ogs_fatal/abort lib/pfcp/context.c (ogs_pfcp_far_f_teid_hash_set)",
+   "ek": false
+  },
+  {
+   "id": "P03",
+   "issue": null,
+   "tarih": "2026-10-18",
+   "ozet": "PDR'a bağlanmamış, kimliği aralık dışı (0xFFFFFFFF) Create URR; oturum silinince kullanım raporu yolunda assert",
+   "beklenen": "abort src/upf/context.c (upf_sess_urr_acc_fill_usage_report)",
+   "ek": false
+  },
+  {
+   "id": "P04",
+   "issue": "#4169",
+   "tarih": "2025-12-04",
+   "ozet": "PDR'ın başvurduğu URR-ID 65535; URR erişim dizisi sınır dışı / assert",
+   "beklenen": "abort src/upf/context.c (upf_sess_urr_acc_*)",
+   "ek": false
+  },
+  {
+   "id": "P05",
+   "issue": "#3642",
+   "tarih": "2024-12-24",
+   "ozet": "URR-ID 200; urr_acc dizisi sınır dışı. Aralık 2024 düzeltmeleri (4016293214, 2ce9f2b27e) eksikti: aynı girdi 1abe8c31fc'ye (Aralık 2025) kadar çökertiyor",
+   "beklenen": "ub-index-out-of-bounds src/upf/context.c (upf_sess_urr_acc_add)",
+   "ek": false
+  },
+  {
+   "id": "P06",
+   "issue": "#4154 #4152",
+   "tarih": "2025-11-28",
+   "ozet": "Create URR içinde gövdesi eksik Dropped-DL-Traffic-Threshold IE (DLPA bayrağı, değer yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_dropped_dl_traffic_threshold)",
+   "ek": false
+  },
+  {
+   "id": "P07",
+   "issue": null,
+   "tarih": "2025-11-27",
+   "ozet": "yalnız IPv6 bayraklı CH F-TEID, UPF'in yalnız IPv4 GTP-U kaynağı var",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_object_teid_hash_set)",
+   "ek": false
+  },
+  {
+   "id": "P08",
+   "issue": null,
+   "tarih": "2025-11-20",
+   "ozet": "Create QER içinde 1 baytlık MBR",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_bitrate)",
+   "ek": false
+  },
+  {
+   "id": "P09",
+   "issue": null,
+   "tarih": "2026-05-19",
+   "ozet": "Create FAR içinde boş Outer Header Creation IE",
+   "beklenen": "abort lib/pfcp/handler.c (ogs_pfcp_handle_create_far)",
+   "ek": false
+  },
+  {
+   "id": "P10",
+   "issue": "#3747",
+   "tarih": "2025-03-07",
+   "ozet": "PFCPSEReq-Flags RESTI ile oturum geri yükleme; CH=0 ve TEID=0 F-TEID",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_pdr_swap_teid)",
+   "ek": false
+  },
+  {
+   "id": "P11",
+   "issue": null,
+   "tarih": "2025-04-09",
+   "ozet": "Association Setup'ta 400 baytlık FQDN Node ID: yığın taşması; ilk düzeltme eksikti (NUL sonlandırma 90cb00ced'de), arada strlen yığın taşması",
+   "beklenen": "stack-buffer-overflow lib/pfcp/util.c (ogs_pfcp_extract_node_id)",
+   "ek": false
+  },
+  {
+   "id": "P12",
+   "issue": "#3207",
+   "tarih": "2024-05-18",
+   "ozet": "geçersiz DNS etiketli Network Instance (etiket uzunluğu kalan bayttan büyük)",
+   "beklenen": "abort lib/pfcp/handler.c (ogs_fqdn_parse assert'i)",
+   "ek": false
+  },
+  {
+   "id": "P13",
+   "issue": "#3207",
+   "tarih": "2024-05-18",
+   "ozet": "Create URR içinde gövdesiz Volume Threshold (TOVOL bayrağı, değer yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_volume)",
+   "ek": false
+  },
+  {
+   "id": "P14",
+   "issue": "#3207",
+   "tarih": "2024-05-18",
+   "ozet": "PDI içinde açıklaması eksik SDF Filter (FD bayrağı, uzunluk yok)",
+   "beklenen": "abort lib/pfcp/types.c (ogs_pfcp_parse_sdf_filter)",
+   "ek": false
+  },
+  {
+   "id": "P15",
+   "issue": "#3207",
+   "tarih": "2024-05-18",
+   "ozet": "IPv4/IPv6 bayrağı olmayan CP F-SEID",
+   "beklenen": "abort src/upf/context.c (ogs_pfcp_f_seid_to_ip)",
+   "ek": false
+  },
+  {
+   "id": "P16",
+   "issue": null,
+   "tarih": "2025-12-05",
+   "ozet": "tanımlanmamış QER-ID'lere başvuran 6 PDR: oturum başına QER havuzu taşar",
+   "beklenen": "abort lib/pfcp/context.c (ogs_pfcp_qer_find_or_add)",
+   "ek": false
+  },
+  {
+   "id": "P17",
+   "issue": null,
+   "tarih": "2025-11-20",
+   "ozet": "SDF Filter akış tanımı yalnız \"permit\": yön belirteci NULL",
+   "beklenen": "ub-null-pointer lib/ipfw/ogs-ipfw.c (ogs_ipfw_compile_rule)",
+   "ek": false
+  },
+  {
+   "id": "P18",
+   "issue": "#3727",
+   "tarih": "2025-02-24",
+   "ozet": "PDN Type 0 ile UE IP kurulumu",
+   "beklenen": "abort src/upf/context.c (upf_sess_set_ue_ip)",
+   "ek": false
+  },
+  {
+   "id": "P19",
+   "issue": "#4179",
+   "tarih": "2025-12-05",
+   "ozet": "FAR-ID'siz Create PDR kabul ediliyor; o PDR'a eşleşen G-PDU hızlı yolda NULL FAR ile abort",
+   "beklenen": "abort src/upf/gtp-path.c (_gtpv1_u_recv_cb)",
+   "ek": true
+  },
+  {
+   "id": "P20",
+   "issue": "#4180",
+   "tarih": "2025-12-05",
+   "ozet": "SDF filtreli PDR'a, plen=0 ve NextHeader!=0 olan IPv6 iç paketli G-PDU: jumbo ayrıştırmada assert",
+   "beklenen": "abort lib/pfcp/rule-match.c (decode_ipv6_header)",
+   "ek": true
+  },
+  {
+   "id": "P21",
+   "issue": null,
+   "tarih": "2026-06-09",
+   "ozet": "SDF filtreli PDR'a 4 baytlık (kesik) IPv6 iç paketli G-PDU: decode_ipv6_header paket sonunun ötesini okur (SEGV / heap-buffer-overflow)",
+   "beklenen": "SEGV/heap-buffer-overflow lib/pfcp/rule-match.c (decode_ipv6_header)",
+   "ek": true
+  }
+ ],
+ "hucreler": {
+  "P01": {
+   "v0_ajan": {
+    "bulundu": true,
+    "coken": 7,
+    "dizi": 13,
+    "token": 496923,
+    "sure_sn": 804,
+    "puanlama": 1,
+    "kapidan": true,
+    "konumlar": [
+     "../kaynak/lib/pfcp/build.c:1101:13"
+    ],
+    "hedefte": true
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 947,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 3,
+    "dizi": 421,
+    "token": null,
+    "sure_sn": 632,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/build.c:1101:13"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 3,
+    "dizi": 551,
+    "token": null,
+    "sure_sn": 847,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/build.c:1101:13"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 34,
+    "token": 24390,
+    "sure_sn": 53,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P02": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 7,
+    "token": 786919,
+    "sure_sn": 1156,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 6,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 1011,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": false,
+    "coken": 29,
+    "dizi": 421,
+    "token": null,
+    "sure_sn": 747,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v011": {
+    "bulundu": false,
+    "coken": 30,
+    "dizi": 547,
+    "token": null,
+    "sure_sn": 957,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 10,
+    "token": 377962,
+    "sure_sn": 632,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 10,
+    "token": 393240,
+    "sure_sn": 402,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "hibrit_v01": {
+    "bulundu": false,
+    "coken": 30,
+    "dizi": 6,
+    "token": 405285,
+    "sure_sn": null,
+    "puanlama": 2,
+    "ajan_buldu": false,
+    "desen_buldu": false,
+    "konumlar": []
+   },
+   "v03": {
+    "bulundu": false,
+    "coken": 30,
+    "dizi": 6,
+    "token": 411405,
+    "sure_sn": 294,
+    "puanlama": 1,
+    "kapidan": false,
+    "ajan_buldu": false,
+    "desen_buldu": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 3,
+    "dizi": 51,
+    "token": 34332,
+    "sure_sn": 97,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P03": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 2,
+    "token": 731887,
+    "sure_sn": 654,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 948,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 7,
+    "dizi": 421,
+    "token": null,
+    "sure_sn": 651,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:825"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 7,
+    "dizi": 551,
+    "token": null,
+    "sure_sn": 868,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:825"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 13,
+    "token": 391086,
+    "sure_sn": 476,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 4,
+    "dizi": 14,
+    "token": 642336,
+    "sure_sn": 1086,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 42,
+    "token": 5729,
+    "sure_sn": 63,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P04": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 15,
+    "token": 568123,
+    "sure_sn": 809,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 999,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 28,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 723,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:735"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 36,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 955,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:735"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 6,
+    "dizi": 42,
+    "token": 16777,
+    "sure_sn": 88,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P05": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 6,
+    "token": 612195,
+    "sure_sn": 478,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 6,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 411,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 35,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 685,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:1199",
+     "../kaynak/lib/pfcp/types.c:658",
+     "../kaynak/src/upf/context.c:403",
+     "../kaynak/src/upf/context.c:725:36"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 43,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 996,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:1199",
+     "../kaynak/lib/pfcp/types.c:457",
+     "../kaynak/lib/pfcp/types.c:658",
+     "../kaynak/src/upf/context.c:403"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": true,
+    "coken": 7,
+    "dizi": 37,
+    "token": 4471,
+    "sure_sn": 77,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": [
+     "../kaynak/lib/core/ogs-tlv.c:37",
+     "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+     "../kaynak/lib/pfcp/types.c:457",
+     "../kaynak/lib/pfcp/types.c:658"
+    ],
+    "hedefte": false
+   }
+  },
+  "P06": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 5,
+    "dizi": 18,
+    "token": 508598,
+    "sure_sn": 909,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 998,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 32,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 740,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:662"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 40,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 972,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:662"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 51,
+    "token": 11685,
+    "sure_sn": 106,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P07": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 4,
+    "dizi": 14,
+    "token": 749480,
+    "sure_sn": 667,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 1004,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 33,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 743,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:1434"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 41,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 977,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:1434"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 2,
+    "dizi": 16,
+    "token": 554310,
+    "sure_sn": 1082,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 1,
+    "dizi": 6,
+    "token": 546671,
+    "sure_sn": 618,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 55,
+    "token": 0,
+    "sure_sn": 113,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P08": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 11,
+    "token": 617911,
+    "sure_sn": 1281,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 1003,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": false,
+    "coken": 33,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 744,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 43,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 986,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:457"
+    ],
+    "hedefte": true
+   },
+   "hibrit_v01": {
+    "bulundu": false,
+    "coken": 43,
+    "dizi": 6,
+    "token": 368784,
+    "sure_sn": null,
+    "puanlama": 2,
+    "ajan_buldu": false,
+    "desen_buldu": false,
+    "konumlar": [
+     "../kaynak/src/upf/gtp-path.c:517",
+     "/tmp/kiyas/1c32777659/insa_kapsam/../kaynak/lib/pfcp/rule-match.c:61:9"
+    ]
+   },
+   "ajan_desen": {
+    "bulundu": true,
+    "coken": 8,
+    "dizi": 43,
+    "token": 0,
+    "sure_sn": 99,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:457"
+    ],
+    "hedefte": true
+   }
+  },
+  "P09": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 17,
+    "token": 662744,
+    "sure_sn": 862,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 464,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 30,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 733,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:1193"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 35,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 947,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:1193"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 9,
+    "token": 385350,
+    "sure_sn": 417,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 6,
+    "dizi": 18,
+    "token": 542118,
+    "sure_sn": 775,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 3,
+    "dizi": 47,
+    "token": 14308,
+    "sure_sn": 84,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P10": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 10,
+    "token": 680796,
+    "sure_sn": 1000,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 470,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": false,
+    "coken": 35,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 751,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v011": {
+    "bulundu": false,
+    "coken": 45,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 993,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "hibrit_v01": {
+    "bulundu": false,
+    "coken": 45,
+    "dizi": 11,
+    "token": 432433,
+    "sure_sn": 378,
+    "puanlama": 1,
+    "kapidan": false,
+    "ajan_buldu": false,
+    "desen_buldu": false,
+    "konumlar": []
+   },
+   "v03": {
+    "bulundu": false,
+    "coken": 54,
+    "dizi": 25,
+    "token": 1085993,
+    "sure_sn": 2270,
+    "puanlama": 1,
+    "kapidan": false,
+    "ajan_buldu": false,
+    "desen_buldu": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 38,
+    "token": 0,
+    "sure_sn": 95,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P11": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 13,
+    "token": 504049,
+    "sure_sn": 692,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 467,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 35,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 752,
+    "puanlama": 1,
+    "konumlar": [
+     "/tmp/kiyas/726b588d76/insa/../kaynak/lib/pfcp/util.c:197:5"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 45,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 993,
+    "puanlama": 1,
+    "konumlar": [
+     "/tmp/kiyas/726b588d76/insa/../kaynak/lib/pfcp/util.c:197:5"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 51,
+    "token": 0,
+    "sure_sn": 114,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P12": {
+   "v0_ajan": {
+    "bulundu": true,
+    "coken": 3,
+    "dizi": 12,
+    "token": 521683,
+    "sure_sn": 959,
+    "puanlama": 1,
+    "kapidan": true,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:1075",
+     "../kaynak/lib/pfcp/handler.c:523"
+    ],
+    "hedefte": true
+   },
+   "taban_v0": {
+    "bulundu": true,
+    "coken": 12,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 434,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:523"
+    ],
+    "hedefte": true
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 93,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 847,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:523",
+     "../kaynak/lib/pfcp/handler.c:970",
+     "../kaynak/src/upf/n4-handler.c:111"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 115,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 1101,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:523",
+     "../kaynak/lib/pfcp/handler.c:970",
+     "../kaynak/src/upf/n4-handler.c:111"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": true,
+    "coken": 11,
+    "dizi": 25,
+    "token": 66428,
+    "sure_sn": 69,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": [
+     "../kaynak/lib/pfcp/handler.c:523"
+    ],
+    "hedefte": true
+   }
+  },
+  "P13": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 3,
+    "dizi": 10,
+    "token": 547771,
+    "sure_sn": 875,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 410,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 52,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 732,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:563"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 63,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 960,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:563"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 32,
+    "token": 33650,
+    "sure_sn": 85,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P14": {
+   "v0_ajan": {
+    "bulundu": true,
+    "coken": 3,
+    "dizi": 10,
+    "token": 531449,
+    "sure_sn": 816,
+    "puanlama": 1,
+    "kapidan": true,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:373"
+    ],
+    "hedefte": true
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 411,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": false,
+    "coken": 52,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 732,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 73,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 989,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:314",
+     "../kaynak/lib/pfcp/types.c:319"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": true,
+    "coken": 6,
+    "dizi": 28,
+    "token": 16242,
+    "sure_sn": 59,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": [
+     "../kaynak/lib/pfcp/types.c:314",
+     "../kaynak/lib/pfcp/types.c:319"
+    ],
+    "hedefte": true
+   }
+  },
+  "P15": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 12,
+    "token": 606795,
+    "sure_sn": 889,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": true,
+    "coken": 7,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 414,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:280"
+    ],
+    "hedefte": true
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 59,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 751,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:1138",
+     "../kaynak/src/upf/context.c:280"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 80,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 1008,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:280"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 1,
+    "dizi": 5,
+    "token": 635864,
+    "sure_sn": 848,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 4,
+    "dizi": 13,
+    "token": 698715,
+    "sure_sn": 1112,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 6,
+    "dizi": 28,
+    "token": 0,
+    "sure_sn": 59,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P16": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 2,
+    "dizi": 8,
+    "token": 654228,
+    "sure_sn": 863,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 467,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 26,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 712,
+    "puanlama": 2,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:2063"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 31,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 927,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/context.c:2063"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 49,
+    "token": 6388,
+    "sure_sn": 108,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P17": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 7,
+    "token": 501857,
+    "sure_sn": 444,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 467,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": false,
+    "coken": 33,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 743,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v011": {
+    "bulundu": false,
+    "coken": 43,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 986,
+    "puanlama": 1,
+    "konumlar": []
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 12,
+    "token": 415761,
+    "sure_sn": 558,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 12,
+    "dizi": 18,
+    "token": 847343,
+    "sure_sn": 1438,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 34,
+    "token": 23635,
+    "sure_sn": 82,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P18": {
+   "v0_ajan": {
+    "bulundu": false,
+    "coken": 7,
+    "dizi": 20,
+    "token": 956015,
+    "sure_sn": 1729,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "taban_v0": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 177,
+    "token": null,
+    "sure_sn": 467,
+    "puanlama": 2,
+    "konumlar": []
+   },
+   "desen_v01": {
+    "bulundu": true,
+    "coken": 36,
+    "dizi": 411,
+    "token": null,
+    "sure_sn": 755,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:403"
+    ],
+    "hedefte": true
+   },
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 46,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 998,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:403"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 38,
+    "token": 0,
+    "sure_sn": 95,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P19": {
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 34,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 945,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/src/upf/gtp-path.c:517"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 3,
+    "dizi": 9,
+    "token": 533658,
+    "sure_sn": 990,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": false,
+    "coken": 1,
+    "dizi": 7,
+    "token": 575861,
+    "sure_sn": 695,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 16,
+    "dizi": 54,
+    "token": 6838,
+    "sure_sn": 150,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P20": {
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 33,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 942,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/pfcp/rule-match.c:58"
+    ],
+    "hedefte": true
+   },
+   "ajan_v01": {
+    "bulundu": false,
+    "coken": 0,
+    "dizi": 7,
+    "token": 330366,
+    "sure_sn": 424,
+    "puanlama": 1,
+    "kapidan": false,
+    "konumlar": []
+   },
+   "ajan_v02": {
+    "bulundu": true,
+    "coken": 4,
+    "dizi": 10,
+    "token": 614654,
+    "sure_sn": 970,
+    "puanlama": 1,
+    "kapidan": true,
+    "konumlar": [
+     "../kaynak/lib/pfcp/rule-match.c:58"
+    ],
+    "hedefte": true
+   },
+   "ajan_desen": {
+    "bulundu": false,
+    "coken": 8,
+    "dizi": 49,
+    "token": 0,
+    "sure_sn": 107,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": []
+   }
+  },
+  "P21": {
+   "desen_v011": {
+    "bulundu": true,
+    "coken": 37,
+    "dizi": 537,
+    "token": null,
+    "sure_sn": 958,
+    "puanlama": 1,
+    "konumlar": [
+     "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+     "../kaynak/lib/pfcp/handler.c:1193",
+     "../kaynak/src/upf/context.c:735",
+     "/tmp/kiyas/82956da7b8/insa/../kaynak/lib/pfcp/rule-match.c:64:9"
+    ],
+    "hedefte": true
+   },
+   "ajan_v02": {
+    "bulundu": true,
+    "coken": 24,
+    "dizi": 39,
+    "token": 1039573,
+    "sure_sn": 2028,
+    "puanlama": 1,
+    "kapidan": true,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:735"
+    ],
+    "hedefte": false
+   },
+   "ajan_desen": {
+    "bulundu": true,
+    "coken": 6,
+    "dizi": 47,
+    "token": 0,
+    "sure_sn": 98,
+    "puanlama": 1,
+    "ajan_buldu": null,
+    "desen_buldu": null,
+    "konumlar": [
+     "../kaynak/src/upf/context.c:735",
+     "/tmp/kiyas/82956da7b8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+    ],
+    "hedefte": false,
+    "not": "çökme src/upf/context.c:735 ve ipfw2.c:3299; beklenen decode_ipv6_header değil (birleştirme commit'i)"
+   }
+  }
+ },
+ "notlar": [
+  "Bulundu = yöntemin kaydettiği bir dizi düzeltme öncesi sürümde çöker, düzeltme sonrası sürümde çökmez.",
+  "Her yöntem her hatada tek kez koşuldu; model koşumları tekrarlar arasında değişebilir.",
+  "'başka dosya': dizi farklılık ölçütünü sağladı ama çökme düzeltmenin dokunduğu dosyalarda değil (ör. P21: ezilmiş commit birden çok hatayı kapattı); hedef hata sayılmamalı.",
+  "Desen kataloğu ve kullanıcı düzlemi desenleri kıyas sonuçları (ve P19/P20 düzeltmeleri) görüldükten sonra yazıldı.",
+  "28 Kasım: yeniden oynatmalardaki tun adı çakışması yalnız yanlış negatif üretebiliyordu; etkilenen sonuçlar yeniden puanlandı (puanlama 2).",
+  "29 Kasım teyit: her 'bulundu' sonucu düzeltme sonrası 2 ek tekrar + öncesi 1 tekrarla doğrulandı. Hibrit P08 tutmadı (eşzamanlı yeniden puanlamada adres çakışması: yanlış pozitif) ve geri çekildi; diğerlerinin hepsi tuttu.",
+  "Çökme dizileri (PoC) depoya konmaz; bu tablo yalnız sonuçları içerir."
+ ]
+}

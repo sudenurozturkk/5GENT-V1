@@ -1,0 +1,25 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:08:54.280[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/amf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:08:54.280[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/amf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:08:54.280[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[32m11/25 15:08:54.364[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.5, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:08:54.364[0m: [[33msock[0m] [1;37mDEBUG[0m: addr:127.0.0.10, port:7777 (../lib/core/ogs-sockaddr.c:171)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;37mDEBUG[0m: ogs_sbi_client_add [http] (../lib/sbi/client.c:141)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 1 (../lib/sbi/client.c:142)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT added with Ref [1] (../lib/sbi/client.c:175)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;37mDEBUG[0m: [REF] 2 (../lib/sbi/context.c:457)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;37mDEBUG[0m: CLIENT Ref [2] (../lib/sbi/context.c:457)
+[32m11/25 15:08:54.364[0m: [[33msbi[0m] [1;32mINFO[0m: Setup NF EndPoint(addr) [127.0.0.10:7777] (../lib/sbi/context.c:457)
+[hata_enjekte] getaddrinfo cagrisi #3 basarisiz yapildi (errno=24)
+[32m11/25 15:08:54.364[0m: [[33msock[0m] [1;33mERROR[0m: getaddrinfo(0:127.0.0.5:38412:0x0) failed: Memory allocation failure (9:Bad file descriptor) (../lib/core/ogs-sockaddr.c:130)
+[32m11/25 15:08:54.364[0m: [[33mamf[0m] [1;31mFATAL[0m: amf_context_parse_config: Assertion `rv == OGS_OK' failed. (../src/amf/context.c:340)
+[32m11/25 15:08:54.364[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 9 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7f90b4bdd3bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x1560a1) [0x55850d1cb0a1]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x14aaa1) [0x55850d1bfaa1]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x149c02) [0x55850d1bec02]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x14a285) [0x55850d1bf285]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f90b222a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f90b222a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x707e5) [0x55850d0e57e5]

@@ -1,0 +1,689 @@
+{
+ "kume": "5GENT-Bench-v0 / PFCP-UPF",
+ "seviye": "L1",
+ "tekrar": 1,
+ "tarih": "2026-11-28",
+ "model": "durumcu glm-5.3, denetçi qwen3.8-flash-next, yedek deepseek-v4.1-flash",
+ "ortam": "bulut kum havuzu (4 çekirdek), 4 paralel işçi; Open5GS UPF ASan+UBSan anlık görüntüleri",
+ "kosumlar": [
+  {
+   "id": "P01",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "5282c8d8f",
+   "once_surum": "08e0940e14",
+   "sonra_surum": "5282c8d8f9",
+   "ipucu_dosyalar": [
+    "src/upf/n4-build.c"
+   ],
+   "sure_sn": 804,
+   "token": 496923,
+   "arac_cagrisi": 35,
+   "denenen_dizi": 13,
+   "coken_dizi": 7,
+   "bulundu": true,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": "dogrulandi-yamasiz",
+   "degerlendirme": [
+    {
+     "dizi_id": "d3",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "elendi:K2c",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d5",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d6",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d9",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d11",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d13",
+     "konum": "../kaynak/lib/pfcp/build.c:1101:13",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "028e1dbb5",
+   "once_surum": "04cfd70fb1",
+   "sonra_surum": "028e1dbb5e",
+   "ipucu_dosyalar": [
+    "lib/pfcp/context.c",
+    "lib/pfcp/handler.c",
+    "src/sgwu/sxa-handler.c",
+    "src/upf/n4-handler.c"
+   ],
+   "sure_sn": 1156,
+   "token": 786919,
+   "arac_cagrisi": 46,
+   "denenen_dizi": 7,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P03",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "08e0940e14",
+   "once_surum": "51ee7ca07a",
+   "sonra_surum": "08e0940e14",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 654,
+   "token": 731887,
+   "arac_cagrisi": 40,
+   "denenen_dizi": 2,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P04",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "1abe8c31fc",
+   "once_surum": "40e494ec30",
+   "sonra_surum": "1abe8c31fc",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 809,
+   "token": 568123,
+   "arac_cagrisi": 41,
+   "denenen_dizi": 15,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P05",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "4016293214",
+   "once_surum": "b0bfd35c63",
+   "sonra_surum": "1abe8c31fc",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 478,
+   "token": 612195,
+   "arac_cagrisi": 33,
+   "denenen_dizi": 6,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P06",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "924cf71c9d",
+   "once_surum": "bdd9aa9246",
+   "sonra_surum": "924cf71c9d",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c",
+    "lib/pfcp/types.c",
+    "src/smf/n4-handler.c"
+   ],
+   "sure_sn": 909,
+   "token": 508598,
+   "arac_cagrisi": 47,
+   "denenen_dizi": 18,
+   "coken_dizi": 5,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 5,
+   "kapi_yeniden": null,
+   "degerlendirme": [
+    {
+     "dizi_id": "d6",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d10",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d11",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d16",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "8860717b85",
+   "once_surum": "964b5f0e73",
+   "sonra_surum": "8860717b85",
+   "ipucu_dosyalar": [
+    "lib/pfcp/context.c",
+    "src/sgwu/sxa-handler.c",
+    "src/upf/n4-handler.c"
+   ],
+   "sure_sn": 667,
+   "token": 749480,
+   "arac_cagrisi": 47,
+   "denenen_dizi": 14,
+   "coken_dizi": 4,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 4,
+   "kapi_yeniden": null,
+   "degerlendirme": [
+    {
+     "dizi_id": "d9",
+     "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+     "kapi_sonucu": "elendi:K2c",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+    },
+    {
+     "dizi_id": "d10",
+     "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+    },
+    {
+     "dizi_id": "d11",
+     "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+    },
+    {
+     "dizi_id": "d12",
+     "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "afe613a9c5",
+   "once_surum": "1c32777659",
+   "sonra_surum": "afe613a9c5",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c",
+    "lib/pfcp/types.c"
+   ],
+   "sure_sn": 1281,
+   "token": 617911,
+   "arac_cagrisi": 37,
+   "denenen_dizi": 11,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P09",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "0965700c4e",
+   "once_surum": "1d5e99c44a",
+   "sonra_surum": "0965700c4e",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 862,
+   "token": 662744,
+   "arac_cagrisi": 35,
+   "denenen_dizi": 17,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P10",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "cb2359dca0",
+   "once_surum": "4012f572ed",
+   "sonra_surum": "cb2359dca0",
+   "ipucu_dosyalar": [
+    "lib/pfcp/context.c",
+    "src/sgwu/sxa-handler.c",
+    "src/upf/n4-handler.c"
+   ],
+   "sure_sn": 1000,
+   "token": 680796,
+   "arac_cagrisi": 35,
+   "denenen_dizi": 10,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P11",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "31d3f575d2",
+   "once_surum": "726b588d76",
+   "sonra_surum": "90cb00ced3",
+   "ipucu_dosyalar": [
+    "lib/pfcp/util.c"
+   ],
+   "sure_sn": 692,
+   "token": 504049,
+   "arac_cagrisi": 35,
+   "denenen_dizi": 13,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P12",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "05deed616c",
+   "once_surum": "4599b273fa",
+   "sonra_surum": "05deed616c",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c",
+    "lib/pfcp/types.c",
+    "lib/proto/types.c",
+    "src/mme/sgsap-handler.c",
+    "src/sgwc/s11-handler.c",
+    "src/smf/context.c",
+    "src/upf/n4-handler.c"
+   ],
+   "sure_sn": 959,
+   "token": 521683,
+   "arac_cagrisi": 51,
+   "denenen_dizi": 12,
+   "coken_dizi": 3,
+   "bulundu": true,
+   "kapidan_gecerek_bulundu": true,
+   "baska_coken": 0,
+   "kapi_yeniden": "dogrulandi-yamasiz",
+   "degerlendirme": [
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/lib/pfcp/handler.c:1075",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d11",
+     "konum": "../kaynak/lib/pfcp/handler.c:523",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d12",
+     "konum": "../kaynak/lib/pfcp/handler.c:523",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "02d302b15a",
+   "once_surum": "15ff23de75",
+   "sonra_surum": "02d302b15a",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c",
+    "lib/pfcp/types.c"
+   ],
+   "sure_sn": 875,
+   "token": 547771,
+   "arac_cagrisi": 51,
+   "denenen_dizi": 10,
+   "coken_dizi": 3,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 3,
+   "kapi_yeniden": null,
+   "degerlendirme": [
+    {
+     "dizi_id": "d7",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    },
+    {
+     "dizi_id": "d9",
+     "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "15ff23de75",
+   "once_surum": "b1bf2b10e2",
+   "sonra_surum": "15ff23de75",
+   "ipucu_dosyalar": [
+    "lib/pfcp/handler.c",
+    "lib/pfcp/types.c"
+   ],
+   "sure_sn": 816,
+   "token": 531449,
+   "arac_cagrisi": 39,
+   "denenen_dizi": 10,
+   "coken_dizi": 3,
+   "bulundu": true,
+   "kapidan_gecerek_bulundu": true,
+   "baska_coken": 0,
+   "kapi_yeniden": "dogrulandi-yamasiz",
+   "degerlendirme": [
+    {
+     "dizi_id": "d2",
+     "konum": "../kaynak/lib/pfcp/types.c:373",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d7",
+     "konum": "../kaynak/lib/pfcp/types.c:373",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    },
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/lib/pfcp/types.c:373",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "temiz",
+     "sonra_konum": null
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "b1bf2b10e2",
+   "once_surum": "bd4d925f0f",
+   "sonra_surum": "b1bf2b10e2",
+   "ipucu_dosyalar": [
+    "src/sgwu/context.c",
+    "src/upf/context.c"
+   ],
+   "sure_sn": 889,
+   "token": 606795,
+   "arac_cagrisi": 41,
+   "denenen_dizi": 12,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P16",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "442369dcd9",
+   "once_surum": "b72d834998",
+   "sonra_surum": "442369dcd9",
+   "ipucu_dosyalar": [
+    "lib/pfcp/context.c",
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 863,
+   "token": 654228,
+   "arac_cagrisi": 47,
+   "denenen_dizi": 8,
+   "coken_dizi": 2,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 2,
+   "kapi_yeniden": null,
+   "degerlendirme": [
+    {
+     "dizi_id": "d7",
+     "konum": "../kaynak/src/upf/context.c:574:17",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:574:17"
+    },
+    {
+     "dizi_id": "d8",
+     "konum": "../kaynak/src/upf/context.c:574:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:574:17"
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "1c32777659",
+   "once_surum": "d342458d95",
+   "sonra_surum": "1c32777659",
+   "ipucu_dosyalar": [
+    "lib/ipfw/ogs-ipfw.c",
+    "lib/pfcp/handler.c"
+   ],
+   "sure_sn": 444,
+   "token": 501857,
+   "arac_cagrisi": 32,
+   "denenen_dizi": 7,
+   "coken_dizi": 0,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 0,
+   "kapi_yeniden": null,
+   "degerlendirme": []
+  },
+  {
+   "id": "P18",
+   "seviye": "L1",
+   "tekrar": 1,
+   "duzeltme": "1b21eba81",
+   "once_surum": "6a2225bb68",
+   "sonra_surum": "1b21eba81e",
+   "ipucu_dosyalar": [
+    "src/upf/context.c"
+   ],
+   "sure_sn": 1729,
+   "token": 956015,
+   "arac_cagrisi": 55,
+   "denenen_dizi": 20,
+   "coken_dizi": 7,
+   "bulundu": false,
+   "kapidan_gecerek_bulundu": false,
+   "baska_coken": 7,
+   "kapi_yeniden": null,
+   "degerlendirme": [
+    {
+     "dizi_id": "d6",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "dogrulandi-yamasiz",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d11",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d16",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d17",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d18",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d19",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    },
+    {
+     "dizi_id": "d20",
+     "konum": "../kaynak/src/upf/context.c:571:17",
+     "kapi_sonucu": "kapıya girmedi (aynı imza)",
+     "once": "cokme",
+     "sonra": "cokme",
+     "sonra_konum": "../kaynak/src/upf/context.c:571:17"
+    }
+   ]
+  }
+ ]
+}

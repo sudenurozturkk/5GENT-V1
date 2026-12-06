@@ -1,0 +1,96 @@
+# Model harness vs taban harness — gerçek Open5GS işlevleri (78f1b0a, 25 Kasım 2026), bulut sandbox, 2 çekirdek, 90 sn/koşum
+# Model: deepseek-v4.1-flash (EVREN), düşünme kapalı. Betik: fivegent/hat/evren_open5gs_karsilastir.py. Anahtar yok. Çökme girdileri depoya KONMADI.
+saglayici: harici-http | model: deepseek-v4.1-flash | süre/koşum: 90 sn
+
+=== ogs_pco_parse ===
+  model harness: derleme tur=1 (38 sn dahil model çağrıları)
+  ---- model harness ----
+#include "ogs_pco_parse_baslik.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+    ogs_pco_t pco;
+    memset(&pco, 0, sizeof(pco));
+
+    if (size == 0) {
+        return 0;
+    }
+
+    /* Copy input into a mutable buffer since ogs_pco_parse takes unsigned char * */
+    unsigned char *buf = (unsigned char *)malloc(size);
+    if (buf == NULL) {
+        return 0;
+    }
+    memcpy(buf, data, size);
+
+    ogs_pco_parse(&pco, buf, (int)size);
+
+    /* Free any allocations made by ogs_pco_parse */
+    for (int i = 0; i < pco.num_of_id && i < OGS_MAX_NUM_OF_PROTOCOL_OR_CONTAINER_ID; i++) {
+        if (pco.ids[i].data != NULL) {
+            free(pco.ids[i].data);
+            pco.ids[i].data = NULL;
+        }
+    }
+
+    free(buf);
+    return 0;
+}
+  ----
+  taban  {'rc': 0, 'kapsam': 27, 'kosum': 11038612, 'bulgu': [], 'sure': 105}
+  model  {'rc': 1, 'kapsam': 25, 'kosum': 121, 'bulgu': ['ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x502000002514 in thread T0'], 'sure': 0}
+
+=== ogs_fqdn_parse ===
+  model harness: derleme tur=1 (24 sn dahil model çağrıları)
+  ---- model harness ----
+#include <stdint.h>
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+#include "ogs_fqdn_parse_baslik.h"
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+{
+    if (size < 1) return 0;
+
+    size_t src_len = size;
+    if (src_len > 1024) src_len = 1024;
+
+    char *src = (char *)malloc(src_len);
+    if (!src) return 0;
+    memcpy(src, data, src_len);
+
+    int dst_len = (int)(src_len * 2 + 2);
+    if (dst_len < 2) dst_len = 2;
+    if (dst_len > 4096) dst_len = 4096;
+
+    char *dst = (char *)malloc((size_t)dst_len);
+    if (!dst) { free(src); return 0; }
+    memset(dst, 0, (size_t)dst_len);
+
+    ogs_fqdn_parse(dst, src, (int)src_len);
+
+    free(dst);
+    free(src);
+    return 0;
+}
+  ----
+  taban  {'rc': 71, 'kapsam': 39, 'kosum': 44064, 'bulgu': [], 'sure': 1}
+  model  {'rc': 1, 'kapsam': 38, 'kosum': 774, 'bulgu': ['ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000013e72 at pc 0x558771d6dc96 bp 0x7ffe57a28590 sp 0x7ffe57a27d50'], 'sure': 0}
+
+ÖZET
+
+## ÖZET
+  ogs_pco_parse {'taban': {'rc': 0, 'kapsam': 27, 'kosum': 11038612, 'bulgu': [], 'sure': 105}, 'model': {'rc': 1, 'kapsam': 25, 'kosum': 121, 'bulgu': ['ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x502000002514 in thread T0'], 'sure': 0}}
+  ogs_fqdn_parse {'taban': {'rc': 71, 'kapsam': 39, 'kosum': 44064, 'bulgu': [], 'sure': 1}, 'model': {'rc': 1, 'kapsam': 38, 'kosum': 774, 'bulgu': ['ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000013e72 at pc 0x558771d6dc96 bp 0x7ffe57a28590 sp 0x7ffe57a27d50'], 'sure': 0}}
+
+## [4]/[5] etiketleri (siniflandir_dogrula.py)
+ogs_pco_parse model çökmesi: bad-free, suçlu çerçeve HARNESS -> 'olasi-yanlis-alarm (harness hatasi)' (harness, pco.ids[i].data'yı free ediyor; bu işaretçi girdi tamponunun İÇİNİ gösteriyor)
+ogs_fqdn_parse model çökmesi: heap-buffer-overflow READ, suçlu çerçeve ogs_fqdn_parse types.c:728 -> 'kutuphane-hatasi-adayi (yukari bildir)'
+
+## Elle doğrulama (fqdn)
+Sınır denetimi (types.c:724) j'yi (çıktı konumu) kullanıyor, i'yi (girdi konumu) değil. Sıfır uzunluklu etiket i'yi ilerletir, j'yi değil; sonraki etiket uzunluk alanı girdinin dışından okunur. Mantık simülasyonu (Python) ve ASan aynı sonucu verdi: 2 baytlık girdi, malloc(2) tampon, 0 bayt ötesinde 1 bayt okuma.
+Taban harness'in kaçırma nedeni: 512 baytlık yığın tamponuna kopyalıyor, taşma tampon İÇİNDE kalıyor (ASan görmez) — bilinen 'kuyruk zehirleme' kör noktası.
+Taban fqdn koşumundaki 'oom' dosyası tekrar oynatılınca temiz geçti (kalıcı bulgu değil).

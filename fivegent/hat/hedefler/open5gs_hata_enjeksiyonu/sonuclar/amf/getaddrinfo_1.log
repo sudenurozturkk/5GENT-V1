@@ -1,0 +1,18 @@
+Open5GS daemon v2.8.0
+
+[32m11/25 15:08:54.028[0m: [[33mapp[0m] [1;32mINFO[0m: Configuration: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/configs/amf.yaml' (../lib/app/ogs-init.c:144)
+[32m11/25 15:08:54.028[0m: [[33mapp[0m] [1;32mINFO[0m: File Logging: '/work/5gent/fivegent/hat/hedefler/open5gs_canli_kampanya/loglar/amf.log' (../lib/app/ogs-init.c:147)
+[32m11/25 15:08:54.028[0m: [[33mapp[0m] [1;32mINFO[0m: LOG-LEVEL: 'debug' (../lib/app/ogs-init.c:150)
+[hata_enjekte] getaddrinfo cagrisi #1 basarisiz yapildi (errno=24)
+[32m11/25 15:08:54.112[0m: [[33msock[0m] [1;33mERROR[0m: getaddrinfo(0:127.0.0.5:7777:0x0) failed: Memory allocation failure (9:Bad file descriptor) (../lib/core/ogs-sockaddr.c:130)
+[32m11/25 15:08:54.112[0m: [[33msbi[0m] [1;31mFATAL[0m: ogs_sbi_context_parse_server_config: Assertion `rv == OGS_OK' failed. (../lib/sbi/context.c:889)
+[32m11/25 15:08:54.113[0m: [[33mcore[0m] [1;31mFATAL[0m: backtrace() returned 10 addresses (../lib/core/ogs-abort.c:37)
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/../../lib/core/libogscore.so.2(ogs_abort+0xcb) [0x7faf0c0193bb]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/../../lib/sbi/libogssbi.so.2(ogs_sbi_context_parse_server_config+0x1acc) [0x7faf0b10aafc]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/../../lib/sbi/libogssbi.so.2(ogs_sbi_context_parse_config+0xb9e) [0x7faf0b106fce]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x14aa7c) [0x5575af1b1a7c]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x149c02) [0x5575af1b0c02]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x14a285) [0x5575af1b1285]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7faf0962a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7faf0962a28b]
+~/fivegent-canli/open5gs-asan-build/open5gs/build-asan/src/amf/open5gs-amfd(+0x707e5) [0x5575af0d77e5]

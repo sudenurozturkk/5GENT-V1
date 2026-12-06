@@ -1,0 +1,42 @@
+== [2] ajanı: çıktı-argümanlı imza için harness üret+derle ==
+[2A] cozumleyici: ad=tlv_ayikla imza=(const uint8_t*, size_t, tlv_kayit_t*) fuzz_uygun=True
+[2C] derleme tur 1: BASARILI
+{
+  "ok": true,
+  "turlar": 1,
+  "uygulanan_kurallar": [],
+  "cozum": {
+    "ad": "tlv_ayikla",
+    "imza": "(const uint8_t*, size_t, tlv_kayit_t*)",
+    "sekil": "cikti_argumanli",
+    "fuzz_uygun": true,
+    "cikti_tipi": "tlv_kayit_t"
+  },
+  "son_hata": ""
+}
+== üretilen harness: ==
+   #include <stdint.h>
+   #include <stddef.h>
+   #include <stdlib.h>
+   #include <string.h>
+   #include "tlv_ayikla.h"
+   
+   int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+       tlv_kayit_t cikti;
+       memset(&cikti, 0, sizeof(cikti));
+       tlv_ayikla(data, size, &cikti);
+       return 0;
+   }
+
+== YAMASIZ (sınır denetimsiz): libFuzzer çökme arıyor ==
+  SONUÇ: çökme yeniden-bulundu (beklenen)
+   ==1433==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f7ce7e943d0 at pc 0x5590e324fd18 bp 0x7ffcc8c90ec0 sp 0x7ffcc8c90680
+
+== YAMALI (guard'lı): aynı harness, çökme OLMAMALI ==
+  SONUÇ: YAMALI temiz (guard çalışıyor) = regresyon ayracı
+
+TAMAM: [2] ajanı kapsam-dışı çıktı-argümanlı imzayı uçtan uca harness'ledi.
+=== test_harness_ajani.py ===
+  [GECTI] YAMALI hedef -> çökme yok (regresyon ayracı)
+
+==== SONUÇ: 12 geçti, 0 kaldı ====

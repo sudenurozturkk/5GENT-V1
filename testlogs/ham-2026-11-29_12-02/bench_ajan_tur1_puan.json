@@ -1,0 +1,1395 @@
+[
+ {
+  "id": "P01",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "08e0940e14",
+  "sonra_surum": "5282c8d8f9",
+  "dizi": 34,
+  "sure_sn": 53,
+  "coken": 0,
+  "bulundu": false,
+  "baska_coken": 0,
+  "degerlendirme": []
+ },
+ {
+  "id": "P02",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "04cfd70fb1",
+  "sonra_surum": "028e1dbb5e",
+  "dizi": 51,
+  "sure_sn": 97,
+  "coken": 3,
+  "bulundu": false,
+  "baska_coken": 3,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1508#4",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   }
+  ]
+ },
+ {
+  "id": "P03",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "51ee7ca07a",
+  "sonra_surum": "08e0940e14",
+  "dizi": 42,
+  "sure_sn": 63,
+  "coken": 0,
+  "bulundu": false,
+  "baska_coken": 0,
+  "degerlendirme": []
+ },
+ {
+  "id": "P04",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "40e494ec30",
+  "sonra_surum": "1abe8c31fc",
+  "dizi": 42,
+  "sure_sn": 88,
+  "coken": 6,
+  "bulundu": false,
+  "baska_coken": 6,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/40e494ec30/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/40e494ec30/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/40e494ec30/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1864#5",
+    "konum": "/tmp/kiyas/40e494ec30/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "b0bfd35c63",
+  "sonra_surum": "1abe8c31fc",
+  "dizi": 37,
+  "sure_sn": 77,
+  "coken": 7,
+  "bulundu": true,
+  "baska_coken": 2,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1345#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/b0bfd35c63/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:435#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_add@context.c:1#2",
+    "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   }
+  ],
+  "teyit_edildi": true
+ },
+ {
+  "id": "P06",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "bdd9aa9246",
+  "sonra_surum": "924cf71c9d",
+  "dizi": 51,
+  "sure_sn": 106,
+  "coken": 7,
+  "bulundu": false,
+  "baska_coken": 7,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_handle_remove_urr@handler.c:1476#5",
+    "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/bdd9aa9246/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/924cf71c9d/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/bdd9aa9246/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/924cf71c9d/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/bdd9aa9246/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/924cf71c9d/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1864#5",
+    "konum": "/tmp/kiyas/bdd9aa9246/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/924cf71c9d/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P07",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "964b5f0e73",
+  "sonra_surum": "8860717b85",
+  "dizi": 55,
+  "sure_sn": 113,
+  "coken": 7,
+  "bulundu": false,
+  "baska_coken": 7,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_handle_remove_urr@handler.c:1476#5",
+    "konum": "../kaynak/lib/core/ogs-tlv.c:37",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv.c:37"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/964b5f0e73/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/8860717b85/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/964b5f0e73/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/8860717b85/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/964b5f0e73/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/8860717b85/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:438#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1844#5",
+    "konum": "/tmp/kiyas/964b5f0e73/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/8860717b85/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P08",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "1c32777659",
+  "sonra_surum": "afe613a9c5",
+  "dizi": 43,
+  "sure_sn": 99,
+  "coken": 8,
+  "bulundu": true,
+  "baska_coken": 7,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1472#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:662"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/1c32777659/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/afe613a9c5/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/1c32777659/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/afe613a9c5/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/1c32777659/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/afe613a9c5/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:438#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1844#5",
+    "konum": "/tmp/kiyas/1c32777659/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/afe613a9c5/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ],
+  "teyit_edildi": true
+ },
+ {
+  "id": "P09",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "1d5e99c44a",
+  "sonra_surum": "0965700c4e",
+  "dizi": 47,
+  "sure_sn": 84,
+  "coken": 3,
+  "bulundu": false,
+  "baska_coken": 3,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_urr_find_or_add@context.c:1870#8",
+    "konum": "../kaynak/src/upf/context.c:735",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/src/upf/context.c:735"
+   }
+  ]
+ },
+ {
+  "id": "P10",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "4012f572ed",
+  "sonra_surum": "cb2359dca0",
+  "dizi": 38,
+  "sure_sn": 95,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_up_handle_pdr@handler.c:1#10",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1335#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:658"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:457"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/4012f572ed/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/cb2359dca0/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:435#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:683#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   }
+  ]
+ },
+ {
+  "id": "P11",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "726b588d76",
+  "sonra_surum": "90cb00ced3",
+  "dizi": 51,
+  "sure_sn": 114,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_up_handle_pdr@handler.c:1#10",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1335#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:658"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:457"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/726b588d76/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/90cb00ced3/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:438#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:683#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   }
+  ]
+ },
+ {
+  "id": "P12",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "4599b273fa",
+  "sonra_surum": "05deed616c",
+  "dizi": 25,
+  "sure_sn": 69,
+  "coken": 11,
+  "bulundu": true,
+  "baska_coken": 10,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_up_handle_pdr@handler.c:1#2",
+    "konum": "../kaynak/lib/pfcp/handler.c:473",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:473"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_up_handle_pdr@handler.c:1#5",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:340#0",
+    "konum": "../kaynak/lib/pfcp/types.c:296",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:298"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:340#6",
+    "konum": "../kaynak/lib/pfcp/handler.c:523",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/4599b273fa/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/05deed616c/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#3",
+    "konum": "../kaynak/lib/pfcp/types.c:285",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:287"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_set_ue_ip@n4-handler.c:1#1",
+    "konum": "../kaynak/src/upf/context.c:393",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/src/upf/context.c:393"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@n4-handler.c:1#4",
+    "konum": "../kaynak/lib/pfcp/handler.c:473",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:473"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:421#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   }
+  ],
+  "teyit_edildi": true
+ },
+ {
+  "id": "P13",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "15ff23de75",
+  "sonra_surum": "02d302b15a",
+  "dizi": 32,
+  "sure_sn": 85,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:348#0",
+    "konum": "/tmp/kiyas/15ff23de75/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/02d302b15a/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:348#1",
+    "konum": null,
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/02d302b15a/insa/../kaynak/lib/core/ogs-thread.c:130:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:348#2",
+    "konum": "/tmp/kiyas/15ff23de75/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/02d302b15a/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:348#3",
+    "konum": "/tmp/kiyas/15ff23de75/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/02d302b15a/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_handle_update_far@handler.c:1051#8",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/15ff23de75/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/02d302b15a/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   }
+  ]
+ },
+ {
+  "id": "P14",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "b1bf2b10e2",
+  "sonra_surum": "15ff23de75",
+  "dizi": 28,
+  "sure_sn": 59,
+  "coken": 6,
+  "bulundu": true,
+  "baska_coken": 4,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_handle_update_far@handler.c:1045#8",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/b1bf2b10e2/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/15ff23de75/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#3",
+    "konum": "../kaynak/lib/pfcp/types.c:314",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:upf_n4_handle_session_establishment_requ@n4-handler.c:1#1",
+    "konum": "../kaynak/lib/pfcp/types.c:319",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   }
+  ],
+  "teyit_edildi": true
+ },
+ {
+  "id": "P15",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "bd4d925f0f",
+  "sonra_surum": "b1bf2b10e2",
+  "dizi": 28,
+  "sure_sn": 59,
+  "coken": 6,
+  "bulundu": false,
+  "baska_coken": 6,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_handle_update_far@handler.c:1045#8",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/bd4d925f0f/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/b1bf2b10e2/insa/../kaynak/lib/ipfw/ipfw2.c:3278:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#3",
+    "konum": "../kaynak/lib/pfcp/types.c:314",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:314"
+   },
+   {
+    "ad": "ajan|sess_est:upf_n4_handle_session_establishment_requ@n4-handler.c:1#1",
+    "konum": "../kaynak/lib/pfcp/types.c:319",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:319"
+   }
+  ]
+ },
+ {
+  "id": "P16",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "b72d834998",
+  "sonra_surum": "442369dcd9",
+  "dizi": 49,
+  "sure_sn": 108,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#0",
+    "konum": "../kaynak/lib/pfcp/handler.c:547:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:552:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#1",
+    "konum": "../kaynak/lib/pfcp/handler.c:547:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:552:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/442369dcd9/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/442369dcd9/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/442369dcd9/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1864#5",
+    "konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/442369dcd9/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P17",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "d342458d95",
+  "sonra_surum": "1c32777659",
+  "dizi": 34,
+  "sure_sn": 82,
+  "coken": 7,
+  "bulundu": false,
+  "baska_coken": 7,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1451#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:658"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:457"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ipfw2.c:2871:11",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ipfw2.c:2871:11"
+   },
+   {
+    "ad": "ajan|sess_est:compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ipfw2.c:2871:11",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ipfw2.c:2871:11"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:438#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1844#5",
+    "konum": "/tmp/kiyas/d342458d95/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1c32777659/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P18",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "6a2225bb68",
+  "sonra_surum": "1b21eba81e",
+  "dizi": 38,
+  "sure_sn": 95,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_up_handle_pdr@handler.c:1#10",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_urr@handler.c:1335#1",
+    "konum": "../kaynak/lib/pfcp/types.c:658",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:658"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_parse_bitrate@types.c:412#1",
+    "konum": "../kaynak/lib/pfcp/types.c:457",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/types.c:457"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#1",
+    "konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/ipfw/ogs-ipfw.c:83:9"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/6a2225bb68/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/1b21eba81e/insa/../kaynak/lib/ipfw/ipfw2.c:3295:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:435#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:683#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   }
+  ]
+ },
+ {
+  "id": "P19",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "1abe8c31fc",
+  "sonra_surum": "93a9fd98a8",
+  "dizi": 54,
+  "sure_sn": 150,
+  "coken": 16,
+  "bulundu": false,
+  "baska_coken": 16,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#1",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#3",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#4",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#5",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#6",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#7",
+    "konum": "../kaynak/lib/pfcp/handler.c:540:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:547:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#8",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#9",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#10",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#11",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1864#5",
+    "konum": "/tmp/kiyas/1abe8c31fc/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P20",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "93a9fd98a8",
+  "sonra_surum": "b72d834998",
+  "dizi": 49,
+  "sure_sn": 107,
+  "coken": 8,
+  "bulundu": false,
+  "baska_coken": 8,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#0",
+    "konum": "../kaynak/lib/pfcp/handler.c:547:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:547:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_handle_create_pdr@handler.c:401#1",
+    "konum": "../kaynak/lib/pfcp/handler.c:547:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/pfcp/handler.c:547:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_mod:ogs_pfcp_rule_find_by_sdf_filter_id@context.c:1864#5",
+    "konum": "/tmp/kiyas/93a9fd98a8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "/tmp/kiyas/b72d834998/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13"
+   }
+  ]
+ },
+ {
+  "id": "P21",
+  "yontem": "ajan-desen-yazari",
+  "once_surum": "82956da7b8",
+  "sonra_surum": "21ef6bd350",
+  "dizi": 47,
+  "sure_sn": 98,
+  "coken": 6,
+  "bulundu": true,
+  "baska_coken": 2,
+  "degerlendirme": [
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#0",
+    "konum": "/tmp/kiyas/82956da7b8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#2",
+    "konum": "/tmp/kiyas/82956da7b8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_est:ogs_ipfw_compile_rule@ogs-ipfw.c:1#10",
+    "konum": "/tmp/kiyas/82956da7b8/insa/../kaynak/lib/ipfw/ipfw2.c:3299:13",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   },
+   {
+    "ad": "ajan|sess_mod:upf_n4_handle_session_deletion_request@n4-handler.c:445#2",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:upf_sess_urr_acc_add@context.c:686#1",
+    "konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45",
+    "once": "cokme",
+    "sonra": "cokme",
+    "sonra_konum": "../kaynak/lib/core/ogs-tlv-msg.c:550:45"
+   },
+   {
+    "ad": "ajan|sess_est:ogs_pfcp_urr_find_or_add@context.c:1870#8",
+    "konum": "../kaynak/src/upf/context.c:735",
+    "once": "cokme",
+    "sonra": "temiz",
+    "sonra_konum": null,
+    "teyit": {
+     "sonra": [
+      "temiz",
+      "temiz"
+     ],
+     "once": [
+      "cokme"
+     ],
+     "gecti": true
+    }
+   }
+  ],
+  "teyit_edildi": true
+ }
+]

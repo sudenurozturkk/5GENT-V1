@@ -1,0 +1,34 @@
+5GENT hat test koşumu — 15 Kasım 2026 (öğleden sonra batch SON TUR, taze sandbox)
+Ortam: clang+ASan+libFuzzer runtime YOK (libclang-rt-18-dev kurulamadı: izin reddi).
+Derleme-bağımlı adımlar ATLANDI; saf-mantık testleri koşuldu.
+======================================================================
+
+### test_hat.py
+  [GECTI] OOM -> bellek-guvenligi disi yanlis-alarm
+
+==> GECEN: 21  KALAN: 0
+[exit 0]
+
+### test_open5gs_fuzz.py
+  [GECTI] harness dosyasinda cokme -> yanlis-alarm
+
+==> GECEN: 7  KALAN: 0
+[exit 0]
+
+### test_durumlu.py
+  [ATLANDI] clang+ASan yok (sudo apt-get install libclang-rt-18-dev)
+
+==== SONUÇ: 15 geçti, 0 kaldı, 1 atlandı ====
+[exit 0]
+
+### test_harness_ajani.py
+  [ATLANDI] clang+ASan yok (apt-get install libclang-rt-18-dev)
+
+==== SONUÇ: 9 geçti, 0 kaldı ====
+[exit 0]
+
+### test_model_saglayici.py
+  [GECTI] yapilandirilmamis -> ModelGerekli (ag denenmez)
+
+==== SONUC: 19 gecti, 0 kaldi ====
+[exit 0]

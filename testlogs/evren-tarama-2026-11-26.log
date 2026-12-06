@@ -1,0 +1,26 @@
+# Model-harness taraması — gerçek Open5GS işlevleri (78f1b0a), bulut sandbox, 2 çekirdek, 40–60 sn/koşum. Model: deepseek-v4.1-flash (EVREN), düşünme kapalı. Anahtar yok; çökme girdileri depoya konmadı.
+# Betik: fivegent/hat/evren_open5gs_tarama.py. Dört tur (ilk üçünde betik/ortam sorunları düzeltildi; sonuçlar aşağıda birleştirilmiş).
+
+## Birleşik sonuç
+ogs_tlv_parse_block        temiz   (60 sn, 1,9 milyon koşum, kapsam 39)
+ogs_uuid_parse             temiz   (40 sn, 23,7 milyon, kapsam 81)
+ogs_ipv4_from_string       temiz   (60 sn, 6,8 milyon, kapsam 20)
+ogs_ipv6addr_from_string   temiz   (40 sn, 4,6 milyon, kapsam 21)
+ogs_plmn_id_mnc_from_fqdn  temiz   (40 sn, 4,0 milyon, kapsam 36)
+ogs_plmn_id_mcc_from_fqdn  temiz   (40 sn, 4,1 milyon, kapsam 33)
+ogs_pdu_session_id_from_string temiz (40 sn, 28,7 milyon, kapsam 12)
+ogs_uint64_from_string     temiz   (40 sn, 5,3 milyon, kapsam 26)
+ogs_pco_build              temiz   (40 sn, 4,7 milyon, kapsam 35)
+ogs_base64_decoded_size    temiz   (40 sn, 24,6 milyon, kapsam 19)
+ogs_extract_digit_from_string  çökme -> HARNESS SÖZLEŞME İHLALİ (yanlış alarm): işlev tampon boyutu almaz, çağıran OGS_MAX_IMSI_BCD_LEN+1=16 bayt ayırır; model 2 bayt ayırdı.
+ogs_amf_id_from_string     model harness'i iki denemede de hatalı: (1) ogs_amf_id_to_string'in döndürdüğü talloc belleğini serbest bırakmadı (LSan), (2) geçersiz free. Kullanılabilir harness çıkmadı -> bu işlev TARANMADI.
+(önceki tur) ogs_fqdn_parse    GERÇEK mantık hatası: girdi sınırı denetimi eksik (bkz. open5gs_yama/).
+(önceki tur) ogs_pco_parse     model harness'i hatalı (iç işaretçiyi free), yanlış alarm.
+
+## 'oom' (rc 71) ARTEFAKTI — işlev/harness kaynaklı DEĞİL
+Tarama içinde libFuzzer ilk koşumda (boş girdi, #2 INITED) 2,9–12,7 GB RSS okudu; süreç gerçekte ~30 MB kullanıyordu. Aynı ikili tek başına 33 MB gösterdi ve tekrar oynatılınca temiz geçti.
+İşlevler doğrudan 3 milyon kez çağrıldığında RSS en çok +3 MB büyüdü (hata günlüğü kaynaklı). Neden bu ortamda ölçümün şiştiği BİLİNMİYOR; betikte -rss_limit_mb=0 kullanıldı ve 6 hedef yeniden koşuldu (hepsi temiz).
+
+## [4]/[5] düzeltmeleri bu taramanın doğurduğu
+1) LeakSanitizer özeti sayıyla başlıyor -> sınıf '103' diye okunuyordu; artık 'memory-leak'. 2) Sızıntı 'gercek-acik-adayi' alıyordu; artık 'olasi-yanlis-alarm (bellek-sizintisi)'.
+3) Tamponu harness ayırdıysa (sözleşme şüphesi) 'gercek-acik-adayi' denmez -> 'belirsiz (tampon harness'te tahsisli: cagiran sozlesmesi kaynaktan dogrulanmali)'. 4) HEDEF_ISARETLERI genişletildi. 5) Çözümleyici kurucu yerine girdi işleyen fonksiyonu seçiyor.
