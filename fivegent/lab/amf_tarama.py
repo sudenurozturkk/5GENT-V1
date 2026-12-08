@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Kural tabanlı DURUMLU NGAP/NAS-5GS taraması (modelsiz) — canlı Open5GS AMF.
+
+Geçerli kayıt akışının (NG Setup -> Initial UE [Registration Request] -> Authentication Response -> Security Mode
+Complete -> Initial Context Setup Response -> Registration Complete -> Deregistration -> UE Context Release Complete)
+her adımında şu dizi sınıfları denenir:
+  durum   : sıra dışı / eksik / yeniden oynatılmış iletiler, kimlik çakışması, dernek kopması, sıfırlama (elle adlı)
+  ngap    : NGAP kap düzeyi IE mutasyonları (desenler.py'deki PFCP TLV sınıflarının NGAP karşılığı): IE sil, çoğalt,
+            değer boş / yarım / uzatılmış / 0xff, uzunluk belirleyicisini boz, kritiklik, bilinmeyen IE ekle, sıra ters,
+            IE sayısını boz, ileti kesme
+  nas     : NAS IE mutasyonları (aynı sınıflar) + ileti türü bozma + kesme; korumalı iletide MAC bozulmuş metin
+            üzerinden yeniden hesaplanır (bütünlük denetimini geçer, çözücüye ulaşır)
+  ek-ie   : hedef sürümün lib/nas/5gs/message.h dosyasından okunan, şablonda OLMAYAN isteğe bağlı IE'ler (boş, 1 bayt,
+            en büyük gövde) — desenler.py 'eksik-govde' sınıfının NAS karşılığı
+Mutasyonlu adımı akışın geri kalanı izler (hatalar çoğu zaman sonraki işleyicide tetiklenir).
+
+Çökme/kilitlenme olursa aynı dizi TAZE süreçte yeniden oynatılır (canlı K1); ayrıntılı kapılar `amf_kapilar.py`.
+Her dizinin gönderilen/alınan iletileri `iz.jsonl`'a (protokol, ileti, IE'ler, UE kimliği, yön, zaman) yazılır.
+Ham çökme girdisi depoya girmez; dizi tanımı (JSON) yeterlidir.
+"""
+import argparse
+import copy
+import json
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from fivegent.lab import amf_lab, nas5g, ngap   # noqa: E402
+
+YASAM = amf_lab.YASAM
+
+
+def _al(*idx):
+    return [copy.deepcopy(YASAM[i]) for i in idx]
+
+
+def durum_dizileri():
+    ng, iue, kd, gm, ics, kt, ks, bt = range(8)
+    A = _al
+    tam = A(ng, iue, kd, gm, ics, kt)
+    return [
+        ("ngsetupsiz-initial-ue", A(iue, kd, gm)),
+        ("cift-ng-setup", A(ng, ng, iue, kd, gm, ics, kt, ks, bt)),
+        ("ran-yapilandirma-ngsetupsuz", [{"ileti": "ran_yapilandirma"}] + A(ng, iue)),
+        ("kd-oncesi-gm-tamam", A(ng, iue, gm, kd)),
+        ("kd-atla-kayit-tamam", A(ng, iue, kt, ks)),
+        ("kd-yaniti-tekrar", A(ng, iue, kd) + [{"ileti": "ul_nas", "tekrar": 2}] + A(gm, ics, kt)),
+        ("kd-yaniti-cift-uretim", A(ng, iue, kd, kd, gm)),
+        ("gm-tamam-tekrar", A(ng, iue, kd, gm) + [{"ileti": "ul_nas", "tekrar": 3}] + A(ics, kt)),
+        ("gm-tamam-iki-kez", A(ng, iue, kd, gm, gm, ics, kt)),
+        ("ics-yanit-erken", A(ng, iue, ics, kd, gm)),
+        ("ics-yanit-cift", A(ng, iue, kd, gm, ics, ics, kt)),
+        ("ics-hata", A(ng, iue, kd, gm) + [{"ileti": "ics_hata"}] + A(kt, ks)),
+        ("baglam-birak-tamam-erken", A(ng, iue, bt, kd, gm)),
+        ("baglam-birak-tamam-cift", tam + A(ks, bt, bt)),
+        ("baglam-birak-iste-kd-sirasinda", A(ng, iue) + [{"ileti": "baglam_birak_iste"}] + A(kd, gm, bt)),
+        ("baglam-birak-iste-kayitli", tam + [{"ileti": "baglam_birak_iste"}] + A(bt) + [{"ileti": "ul_nas", "nas": "kayit_tamam"}]),
+        ("bilinmeyen-amf-ue-id", A(ng, iue) + [dict(YASAM[kd], parametre={"amf_ue_id": 4242})] + A(gm)),
+        ("amf-ue-id-en-buyuk", A(ng, iue) + [dict(YASAM[kd], parametre={"amf_ue_id": (1 << 40) - 1})] + A(gm)),
+        ("ran-ue-id-cakisma", A(ng, iue) + [dict(YASAM[iue], ue=1, parametre={"ran_ue_id": 1000})] + A(kd, gm)),
+        ("ran-ue-id-en-buyuk", A(ng) + [dict(YASAM[iue], parametre={"ran_ue_id": (1 << 32) - 1})] + A(kd, gm, ics, kt)),
+        ("ayni-ue-iki-gnb", A(ng, iue, kd, gm) + [dict(YASAM[ng], gnb=1), dict(YASAM[iue], gnb=1)] + A(kd, gm, ics, kt)),
+        ("ayni-ue-iki-gnb-ul", A(ng, iue, kd) + [dict(YASAM[ng], gnb=1), dict(YASAM[gm], gnb=1)] + A(ics, kt)),
+        ("sctp-abort-kd-sonrasi", A(ng, iue, kd) + [{"ileti": "sctp_abort"}] + A(ng, gm, ics, kt)),
+        ("sctp-kapat-kayitli", tam + [{"ileti": "sctp_kapat"}] + A(ng) + [{"ileti": "ul_nas", "nas": "kayit_silme"}]),
+        ("sctp-abort-ics-beklerken", A(ng, iue, kd, gm) + [{"ileti": "sctp_abort"}, {"ileti": "bekle", "bekle": 1}] + A(ng, iue, kd)),
+        ("ng-reset-kd-sirasinda", A(ng, iue) + [{"ileti": "ng_reset"}] + A(kd, gm)),
+        ("ng-reset-kayitli", tam + [{"ileti": "ng_reset"}] + A(ks, bt)),
+        ("ng-reset-kismi", A(ng, iue, kd) + [{"ileti": "ng_reset", "parametre": {"kismi": True}}] + A(gm, ics)),
+        ("ng-reset-kismi-yanlis-id", A(ng, iue, kd) + [{"ileti": "ng_reset", "parametre": {"kismi": True, "amf_ue_id": 77,
+                                                                                            "ran_ue_id": 1000}}] + A(gm)),
+        ("hata-bildir-kd", A(ng, iue) + [{"ileti": "hata_bildir"}] + A(kd, gm)),
+        ("hata-bildir-yalniz-ran", A(ng, iue, kd) + [{"ileti": "hata_bildir", "parametre": {"amf": False}}] + A(gm)),
+        ("kayit-silme-kd-sirasinda", A(ng, iue, ks, kd)),
+        ("kayit-silme-gm-oncesi", A(ng, iue, kd, ks, gm)),
+        ("kayit-silme-cift", tam + A(ks, ks, bt)),
+        ("kayit-silme-kapanis", tam + [dict(YASAM[ks], parametre={"kapanis": True})] + A(bt)),
+        ("duz-nas-guvenlik-sonrasi", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], koruma="duz")] + A(ks)),
+        ("mac-boz-gm-tamam", A(ng, iue, kd) + [dict(YASAM[gm], koruma="mac_boz")] + A(ics, kt)),
+        ("mac-boz-kayit-tamam", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], koruma="mac_boz")] + A(ks)),
+        ("sayac-tekrar", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], sayac=0)] + A(ks)),
+        ("sayac-ileri", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], sayac=300)] + A(ks)),
+        ("sht-yalniz-butunluk", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], sht=1)] + A(ks)),
+        ("sht-gecersiz", A(ng, iue, kd, gm, ics) + [dict(YASAM[kt], sht=0xF)] + A(ks)),
+        ("kd-hatasi-esz", A(ng, iue) + [{"ileti": "ul_nas", "nas": "kd_hatasi", "parametre": {"neden": 21, "auts": "00" * 14}}] + A(kd)),
+        ("kd-hatasi-mac", A(ng, iue) + [{"ileti": "ul_nas", "nas": "kd_hatasi", "parametre": {"neden": 20}}] + A(kd)),
+        ("kd-hatasi-auts-kisa", A(ng, iue) + [{"ileti": "ul_nas", "nas": "kd_hatasi", "parametre": {"neden": 21, "auts": "00"}}]),
+        ("gm-red", A(ng, iue, kd) + [{"ileti": "ul_nas", "nas": "gm_red"}] + A(gm, ics)),
+        ("pdu-oturum-smf-yok", tam + [{"ileti": "ul_nas", "nas": "ul_nas_pdu"}, {"ileti": "bekle", "bekle": 2}] + A(ks)),
+        ("pdu-oturum-kayitsiz", A(ng, iue) + [{"ileti": "ul_nas", "nas": "ul_nas_pdu"}]),
+        ("hizmet-istegi-kayitsiz", A(ng) + [{"ileti": "initial_ue", "nas": "hizmet_istegi"}]),
+        ("hizmet-istegi-kayitli", tam + [{"ileti": "baglam_birak_iste"}] + A(bt) +
+         [{"ileti": "initial_ue", "nas": "hizmet_istegi", "parametre": {"ran_ue_id": 1500}}]),
+        ("guti-ile-kayit-bilinmeyen", A(ng) + [{"ileti": "initial_ue", "nas": "kayit_istegi_guti"}]),
+        ("guti-ile-yeniden-kayit", tam + [{"ileti": "ul_nas", "nas": "kayit_istegi_guti", "parametre": {"kayit_turu": 3}}] + A(kt)),
+        ("kayit-istegi-kd-sirasinda", A(ng, iue) + [{"ileti": "ul_nas", "nas": "kayit_istegi"}] + A(kd, gm)),
+        ("ikinci-initial-ue-ayni-ue", A(ng, iue, kd) + [dict(YASAM[iue], parametre={"ran_ue_id": 1001})] + A(kd, gm)),
+        ("nas-iletilemedi", A(ng, iue) + [{"ileti": "nas_iletilemedi", "nas": "kd_yaniti"}] + A(kd, gm)),
+        ("radyo-yetenek-baglamsiz", A(ng) + [{"ileti": "radyo_yetenek", "ue": 0}] + A(iue)),
+        ("radyo-yetenek-kayitli", tam + [{"ileti": "radyo_yetenek"}] + A(ks)),
+        ("pdu-kurulum-yanit-istenmemis", tam + [{"ileti": "pdu_kurulum_yanit"}] + A(ks)),
+        ("kimlik-yaniti-istenmemis", A(ng, iue) + [{"ileti": "ul_nas", "nas": "kimlik_yaniti"}] + A(kd)),
+        ("ue-kayitsil-kabul-istenmemis", tam + [{"ileti": "ul_nas", "nas": "ue_kayitsil_kabul"}] + A(ks)),
+        ("yap-tamam-erken", A(ng, iue) + [{"ileti": "ul_nas", "nas": "yap_tamam"}] + A(kd, gm)),
+        ("gmm-durum-kd-sirasinda", A(ng, iue) + [{"ileti": "ul_nas", "nas": "gmm_durum"}] + A(kd, gm, ics, kt)),
+        ("dort-ue-ic-ice", A(ng) + [dict(YASAM[iue], ue=u) for u in range(4)] + [dict(YASAM[kd], ue=u) for u in range(4)]
+         + [dict(YASAM[gm], ue=u) for u in range(4)] + [dict(YASAM[ics], ue=u) for u in range(4)]),
+        ("initial-ue-kayit-tamam", A(ng) + [{"ileti": "initial_ue", "nas": "kayit_tamam"}]),
+        ("initial-ue-gm-tamam", A(ng) + [{"ileti": "initial_ue", "nas": "gm_tamam"}]),
+        ("initial-ue-kayit-silme", A(ng) + [{"ileti": "initial_ue", "nas": "kayit_silme"}]),
+        ("initial-ue-ul-nas-pdu", A(ng) + [{"ileti": "initial_ue", "nas": "ul_nas_pdu"}]),
+    ]
+
+
+# ---------------------------------------------------------------------------- NGAP kap mutasyonları
+def ngap_mutasyonlari(kap):
+    out = []
+    for x in kap["ies"]:
+        iid, d = x["id"], x["deger"]
+        ad = ngap.ID_AD.get(iid, str(iid))
+        out += [("ie_sil", ad, [{"islem": "ie_sil", "id": iid}]),
+                ("cogalt", ad, [{"islem": "cogalt", "id": iid}]),
+                ("ie_deger=0B", ad, [{"islem": "ie_deger", "id": iid, "hex": ""}]),
+                ("ie_deger=ff", ad, [{"islem": "ie_deger", "id": iid, "hex": "ff" * max(1, len(d))}]),
+                ("ie_deger+8", ad, [{"islem": "ie_deger", "id": iid, "hex": (d + b"\xff" * 8).hex()}]),
+                ("uzunluk+1", ad, [{"islem": "uzunluk_boz", "id": iid, "uzunluk": len(d) + 1}]),
+                ("uzunluk=0", ad, [{"islem": "uzunluk_boz", "id": iid, "uzunluk": 0}]),
+                ("kritiklik=3", ad, [{"islem": "kritiklik", "id": iid, "deger": 3}]),
+                ("ilk-bayt=ff", ad, [{"islem": "ie_bayt", "id": iid, "konum": 0, "deger": 0xFF}])]
+        if len(d) > 1:
+            out.append(("ie_deger=yarim", ad, [{"islem": "ie_deger", "id": iid, "hex": d[:len(d) // 2].hex()}]))
+            out.append(("son-bayt=ff", ad, [{"islem": "ie_bayt", "id": iid, "konum": len(d) - 1, "deger": 0xFF}]))
+    out += [("sira_ters", "*", [{"islem": "sira_ters"}]),
+            ("sayi+1", "*", [{"islem": "sayi_boz", "sayi": len(kap["ies"]) + 1}]),
+            ("sayi=0", "*", [{"islem": "sayi_boz", "sayi": 0}]),
+            ("ek-bit", "*", [{"islem": "ek_bit"}]),
+            ("bilinmeyen-ie-reject", "*", [{"islem": "ie_ekle", "id": 0xFFFF, "kritiklik": 0, "hex": "00"}]),
+            ("ue-ngap-ids-ekle", "*", [{"islem": "ie_ekle", "id": 114, "kritiklik": 0, "hex": "ffff"}]),
+            ("govde-uzunluk-1", "*", [{"islem": "govde_uzunluk", "uzunluk": max(0, len(ngap.kap_kodla(kap)) - 5)}]),
+            ("secim=3", "*", [{"islem": "secim_boz", "secim": 3}])]
+    return out
+
+
+# ---------------------------------------------------------------------------- NAS mutasyonları
+def nas_mutasyonlari(ileti):
+    out = []
+    for x in ileti["ies"]:
+        d, ad = x["deger"], x["ad"]
+        out += [("ie_sil", ad, [{"islem": "ie_sil", "ad": ad}]),
+                ("cogalt", ad, [{"islem": "cogalt", "ad": ad}]),
+                ("ie_deger=ff", ad, [{"islem": "ie_deger", "ad": ad, "hex": "ff" * max(1, len(d))}])]
+        if x["bicim"] in ("LV", "LV-E", "TLV", "TLV-E"):
+            out += [("ie_deger=0B", ad, [{"islem": "ie_deger", "ad": ad, "hex": ""}]),
+                    ("ie_deger+8", ad, [{"islem": "ie_deger", "ad": ad, "hex": (d + b"\xff" * 8).hex()}]),
+                    ("uzunluk+1", ad, [{"islem": "uzunluk_boz", "ad": ad, "uzunluk": len(d) + 1}]),
+                    ("uzunluk=0", ad, [{"islem": "uzunluk_boz", "ad": ad, "uzunluk": 0}]),
+                    ("uzunluk=enbuyuk", ad, [{"islem": "uzunluk_boz", "ad": ad,
+                                               "uzunluk": 0xFFFF if x["bicim"].endswith("-E") else 0xFF}])]
+            buyuk = 1200 if x["bicim"].endswith("-E") else 255
+            out.append(("ie_deger=%dB" % buyuk, ad, [{"islem": "ie_deger", "ad": ad, "hex": "a5" * buyuk}]))
+            if len(d) > 1:
+                out.append(("ie_deger=yarim", ad, [{"islem": "ie_deger", "ad": ad, "hex": d[:len(d) // 2].hex()}]))
+    out += [("tur=ff", "*", [{"islem": "tur_boz", "tur": 0xFF}]),
+            ("tur=5gsm", "*", [{"islem": "tur_boz", "tur": 0xC1}]),
+            ("sira_ters", "*", [{"islem": "sira_ters"}]),
+            ("bilinmeyen-tlv", "*", [{"islem": "ie_ekle", "iei": 0x7F, "bicim": "TLV-E", "hex": "00" * 4}])]
+    return out
+
+
+# ---------------------------------------------------------------------------- hedef sürümden isteğe bağlı NAS IE'leri
+_NAS_ILETI = {"kayit_istegi": "REGISTRATION_REQUEST", "gm_tamam": "SECURITY_MODE_COMPLETE",
+              "kayit_silme": "DEREGISTRATION_REQUEST_FROM_UE", "kd_yaniti": "AUTHENTICATION_RESPONSE",
+              "kayit_tamam": "REGISTRATION_COMPLETE"}
+
+
+def ek_ie_tablosu(kaynak):
+    """lib/nas/5gs/message.h -> {OPEN5GS_ILETI: [(ad, iei)]}: hedef sürümün çözücüsünün tanıdığı isteğe bağlı IE'ler."""
+    metin = open(os.path.join(kaynak, "lib", "nas", "5gs", "message.h"), errors="replace").read()
+    out = {}
+    for ileti in _NAS_ILETI.values():
+        for ad, iei in re.findall(r"#define OGS_NAS_5GS_%s_(\w+)_TYPE\s+0x([0-9A-Fa-f]{2})" % ileti, metin):
+            out.setdefault(ileti, []).append((ad.lower(), int(iei, 16)))
+    return out
+
+
+def ek_ie_mutasyonlari(iei_listesi, mevcut):
+    out = []
+    for ad, iei in iei_listesi:
+        if iei in mevcut:
+            continue
+        if iei >= 0x80 and iei & 0x0F == 0:          # yarım baytlık TV1
+            for v in (0x0, 0x7, 0xF):
+                out.append(("ek-ie", ad, [{"islem": "ie_ekle", "bicim": "TV1", "iei": iei >> 4, "hex": "%02x" % v}]))
+            continue
+        bicim = "TLV-E" if 0x70 <= iei <= 0x7F else "TLV"
+        en = 1500 if bicim == "TLV-E" else 255
+        for g in ("", "00", "ff" * en):
+            out.append(("ek-ie=%dB" % (len(g) // 2), ad, [{"islem": "ie_ekle", "bicim": bicim, "iei": iei, "hex": g}]))
+    return out
+
+
+def _nas_ileti_ornegi(adim):
+    ist = amf_lab.Istemci.__new__(amf_lab.Istemci)
+    u = amf_lab.UE(0)
+    u.aka = {"res_star": b"\x00" * 16}
+    return amf_lab.Istemci.nas_uret(ist, u, adim["nas"], adim.get("parametre") or {})
+
+
+def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek-ie", "kes")):
+    out = []
+    if "durum" in siniflar:
+        out += [("durum|" + ad, d) for ad, d in durum_dizileri()]
+    tablo = ek_ie_tablosu(kaynak) if (kaynak and "ek-ie" in siniflar) else {}
+    for i in adimlar:
+        adim = YASAM[i]
+        ist = amf_lab.Istemci.__new__(amf_lab.Istemci)
+        u = amf_lab.UE(0)
+        u.amf_ue_id = 1
+        nas_b = nas5g.kodla(_nas_ileti_ornegi(adim)) if adim.get("nas") else None
+        kap = ngap.kap_coz(amf_lab.Istemci.ngap_bayt(ist, adim, u, nas_b))
+        if "ngap" in siniflar:
+            for tur, ie_ad, mut in ngap_mutasyonlari(kap):
+                d = copy.deepcopy(YASAM)
+                d[i]["mutasyon"] = mut
+                out.append(("ngap|%s:%s:%s" % (adim["ileti"] + ("/" + adim["nas"] if adim.get("nas") else ""), ie_ad, tur), d))
+        if "kes" in siniflar:
+            uz = len(ngap.kap_kodla(kap))
+            for k in sorted({3, 5, 8, 12, uz // 2, uz - 1}):
+                if 0 < k < uz:
+                    d = copy.deepcopy(YASAM)
+                    d[i]["kes"] = k
+                    out.append(("kes|%d:%s@%d" % (i, adim["ileti"], k), d))
+        if adim.get("nas"):
+            ileti = _nas_ileti_ornegi(adim)
+            if "nas" in siniflar:
+                for tur, ie_ad, mut in nas_mutasyonlari(ileti):
+                    d = copy.deepcopy(YASAM)
+                    d[i]["nas_mutasyon"] = mut
+                    out.append(("nas|%s:%s:%s" % (adim["nas"], ie_ad, tur), d))
+                duz = nas5g.kodla(ileti)
+                for k in sorted({1, 2, 3, 4, len(duz) // 2, len(duz) - 1}):
+                    if 0 < k < len(duz):
+                        d = copy.deepcopy(YASAM)
+                        d[i]["nas_kes"] = k
+                        out.append(("nas|%s:kes@%d" % (adim["nas"], k), d))
+            if tablo:
+                mevcut = {x["iei"] for x in ileti["ies"] if x.get("iei") is not None}
+                for tur, ie_ad, mut in ek_ie_mutasyonlari(tablo.get(_NAS_ILETI.get(adim["nas"]), []), mevcut):
+                    d = copy.deepcopy(YASAM)
+                    d[i]["nas_mutasyon"] = mut
+                    out.append(("ek-ie|%s:%s:%s" % (adim["nas"], ie_ad, tur), d))
+    return out
+
+
+# ---------------------------------------------------------------------------- tarama döngüsü
+def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0):
+    bulgular, n, onceki = [], 0, None
+    for ad, dizi in liste[baslangic:en_cok]:
+        n += 1
+        if yenile and n % yenile == 0:
+            lab.baslat()
+        izk = (lambda o, _ad=ad, _n=n: iz(dict(o, dizi=_ad, n=_n))) if iz else None
+        t = time.time()
+        r = lab.dizi_calistir(dizi, taze=False, kayit=izk)
+        olay = {"n": n, "ad": ad, "durum": r["durum"], "sure": round(time.time() - t, 2),
+                "yanitlar": [[y.get("nas") or y.get("islem") for y in (a.get("yanit") or [])] or a.get("hata")
+                             for a in r.get("adimlar", [])]}
+        if r["durum"] in ("cokme", "kilitlenme", "altyapi_cokme"):
+            olay.update(nf=r.get("nf"), siniflandirma=r.get("siniflandirma"), ozet=(r.get("ozet") or "")[:2000], dizi=dizi)
+            r2 = lab.dizi_calistir(dizi, taze=True)
+            s1, s2 = (r.get("siniflandirma") or {}), (r2.get("siniflandirma") or {})
+            olay["k1"] = r2["durum"] == r["durum"] and s1.get("kaynak_konum") == s2.get("kaynak_konum")
+            if not olay["k1"] and onceki:
+                r3 = lab.dizi_calistir(onceki[1], taze=True)
+                s3 = r3.get("siniflandirma") or {}
+                if r3["durum"] == r["durum"] and s3.get("kaynak_konum") == s1.get("kaynak_konum"):
+                    olay.update(ad=onceki[0], dizi=onceki[1], k1=True, atif="onceki-dizi", gorulen_dizi=ad)
+            olay["konum"] = s1.get("kaynak_konum")
+            bulgular.append(olay)
+            lab.baslat()
+            onceki = None
+        elif r["durum"] == "baslatilamadi":
+            olay["nf_cikti"] = r.get("nf_cikti", "")[-800:]
+            lab.durdur(hepsi=True)
+            lab.altyapi_baslat()
+            lab.baslat()
+            onceki = None
+        else:
+            onceki = (ad, dizi)
+        kayit(olay)
+    return bulgular, n
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Canlı AMF üzerinde kural tabanlı durumlu NGAP/NAS taraması")
+    ap.add_argument("--insa", required=True, help="Open5GS derleme dizini (amf_derle.sh: open5gs/build-lab)")
+    ap.add_argument("--kaynak", default=None, help="aynı sürümün kaynak ağacı (ek-ie sınıfı message.h'den okur)")
+    ap.add_argument("--mongod", default=None)
+    ap.add_argument("--calisma", default="/tmp/amf-tarama")
+    ap.add_argument("--siniflar", default="durum,ngap,nas,ek-ie,kes")
+    ap.add_argument("--adim", default="0,1,2,3,4,5,6,7")
+    ap.add_argument("--en-cok", type=int, default=None)
+    ap.add_argument("--baslangic", type=int, default=0)
+    ap.add_argument("--suzgec", default=None, help="yalnız adında bu alt dizge geçen diziler")
+    ap.add_argument("--yanit-zaman", type=float, default=0.8)
+    ap.add_argument("--kapsam-dizini", default=None)
+    ap.add_argument("--yenile", type=int, default=None, help="her N dizide AMF temiz yeniden başlatılır (kapsam profili)")
+    ap.add_argument("--listele", action="store_true")
+    a = ap.parse_args()
+    liste = diziler(a.kaynak, tuple(int(x) for x in a.adim.split(",")), tuple(a.siniflar.split(",")))
+    if a.suzgec:
+        liste = [x for x in liste if a.suzgec in x[0]]
+    if a.listele:
+        from collections import Counter
+        print(len(liste), dict(Counter(ad.split("|")[0] for ad, _ in liste)))
+        return
+    os.makedirs(a.calisma, exist_ok=True)
+    lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod)
+    lab.yanit_zaman = a.yanit_zaman
+    if a.kapsam_dizini:
+        os.makedirs(a.kapsam_dizini, exist_ok=True)
+        lab.kapsam_dizini = a.kapsam_dizini
+    print("[L] %d dizi (ikili: %s)" % (len(liste), lab.ikili("amf")), flush=True)
+    lab.altyapi_baslat()
+    if not lab.baslat():
+        print("AMF başlamadı:\n" + lab._son("amf"))
+        return
+    kf = open(os.path.join(a.calisma, "kayit.jsonl"), "a")
+    izf = open(os.path.join(a.calisma, "iz.jsonl"), "a")
+
+    def kayit(o):
+        kf.write(json.dumps(o, ensure_ascii=False, default=str) + "\n"); kf.flush()
+        if o["durum"] != "temiz" or o["n"] % 25 == 0:
+            print("  #%d %-70s %s %s" % (o["n"], o["ad"][:70], o["durum"], o.get("konum") or ""), flush=True)
+
+    def iz(o):
+        izf.write(json.dumps(o, ensure_ascii=False, default=str) + "\n")
+
+    t = time.time()
+    bulgular, n = tara(lab, liste, kayit, iz, a.en_cok, yenile=a.yenile, baslangic=a.baslangic)
+    lab.durdur(hepsi=True)
+    ozet = {"dizi": n, "sure_sn": round(time.time() - t), "bulgu": len(bulgular),
+            "bulgular": [{k: b.get(k) for k in ("ad", "durum", "nf", "konum", "k1")} for b in bulgular]}
+    json.dump({"ozet": ozet, "bulgular": bulgular}, open(os.path.join(a.calisma, "sonuc.json"), "w"),
+              ensure_ascii=False, indent=1, default=str)
+    print(json.dumps(ozet, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
