@@ -44,6 +44,7 @@ Open5GS'in kendi lisansına (AGPL-3.0); Open5GS içindeki
 contrib/multipart_parser.c alıntısı kendi özgün lisansına (MIT) tabidir. Diğer
 üçüncü taraf parçalar da kendi lisanslarına tabidir. Bu bildirim üçüncü taraf
 eserler üzerinde hak iddia etmez ve onların lisanslarını kısıtlamaz.
+Ayrıntılı liste: THIRD_PARTY_NOTICES.md; lisans metinleri: LICENSES/.
 
 6. GARANTİ VE SORUMLULUK
 Eser "olduğu gibi" sunulur; açık ya da örtülü hiçbir garanti verilmez. Hak
@@ -96,6 +97,7 @@ subject to Open5GS's own license (AGPL-3.0); the contrib/multipart_parser.c
 excerpt within Open5GS is subject to its original license (MIT). Other
 third-party parts are subject to their own licenses. This notice claims no
 rights in third-party works and does not restrict their licenses.
+Details: THIRD_PARTY_NOTICES.md; license texts: LICENSES/.
 
 6. NO WARRANTY. The Work is provided "as is", without warranty of any kind.
 The owner is not liable for any damage arising from any use of the Work,
