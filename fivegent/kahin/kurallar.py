@@ -22,7 +22,7 @@ from typing import Any
 from .olay import Olay, ad_normal
 
 TURLER = ("once_gerekli", "yasak_deger", "korumasiz_kabul", "artan_sayac", "sonra_yasak", "sahiplik",
-          "red_sonrasi_tutarlilik")
+          "red_sonrasi_tutarlilik", "izin_listesi")
 DOGRULAMA = ("dogrulandi", "dogrulanmadi", "beklenti")
 _KURAL_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kurallar.json")
 
@@ -59,6 +59,7 @@ class Kural:
     atiflar: tuple[Atif, ...]
     onem: str = "yuksek"                 # yuksek | orta | dusuk (yalnız raporlama)
     yapilandirma_izni: str | None = None  # bu anahtar yapılandırmada true ise kural ihlal saymaz
+    yapilandirma_gerekli: str | None = None  # kural YALNIZ bu anahtar yapılandırmada true ise uygulanır (ör. mTLS açık)
     notlar: str = ""
 
     def __post_init__(self) -> None:
@@ -70,7 +71,8 @@ class Kural:
                    "korumasiz_kabul": ("hedef", "koruma_alani", "korumasiz_deger", "istisna_once", "guvenli_baslangic"),
                    "artan_sayac": ("hedef", "sayac"), "sonra_yasak": ("tetik", "yasak"),
                    "sahiplik": ("kurucu", "kurucu_anahtar", "erisim", "erisim_anahtar"),
-                   "red_sonrasi_tutarlilik": ("hedef", "bozucu", "imza_alani")}[self.tur]
+                   "red_sonrasi_tutarlilik": ("hedef", "bozucu", "imza_alani"),
+                   "izin_listesi": ("kurucu", "kurucu_anahtar", "izin_alani", "hedef", "istek_alani", "sonuc_listesi_alani")}[self.tur]
         eksik = [k for k in gerekli if k not in self.parametre]
         if eksik:
             raise KuralHatasi("%s (%s): parametre eksik: %s" % (self.id, self.tur, ", ".join(eksik)))
@@ -128,7 +130,8 @@ def kural_sozlukten(d: dict[str, Any]) -> Kural:
     try:
         return Kural(id=d["id"], ad=d["ad"], protokol=d["protokol"], tur=d["tur"], aciklama=d["aciklama"],
                      parametre=dict(d.get("parametre") or {}), atiflar=tuple(Atif(**a) for a in d["atiflar"]),
-                     onem=d.get("onem", "yuksek"), yapilandirma_izni=d.get("yapilandirma_izni"), notlar=d.get("notlar", ""))
+                     onem=d.get("onem", "yuksek"), yapilandirma_izni=d.get("yapilandirma_izni"),
+                     yapilandirma_gerekli=d.get("yapilandirma_gerekli"), notlar=d.get("notlar", ""))
     except KeyError as e:
         raise KuralHatasi("kural %s: alan eksik: %s" % (d.get("id", "?"), e)) from None
     except TypeError as e:

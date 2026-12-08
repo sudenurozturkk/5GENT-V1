@@ -1,5 +1,5 @@
 {
- "surum": "0.2 (8 Aralık 2026)",
+ "surum": "0.3 (8 Aralık 2026)",
  "kaynak_notu": "Atıflar ETSI yayınlarından okundu: TS 33.512 V19.1.0 (2026-07), TS 33.501 V19.7.0 (2026-08), TS 24.501 V19.8.0 (2026-10), TS 29.244 V19.6.0. 'dogrulandi' = madde metni bu sürümde okundu; 'dogrulanmadi' = numara/içerik teyit edilmedi; 'beklenti' = 3GPP metni davranışı açıkça yasaklamıyor, kural güvenlik beklentisidir.",
  "kurallar": [
   {
@@ -680,6 +680,148 @@
     }
    ],
    "notlar": "8 Aralık 2026, Open5GS 57a8050: n4-handler.c temizleme yolu created=false iken ogs_pfcp_sess_clear ile var olan oturumun kurallarını siliyor. Yalnız oturumun sahibi eş tetikleyebiliyor (başka eş pfcp-sm.c düğüm denetimine takılır). Aradaki kabul edilmiş her istek işareti siler; yine de UPF'in kendi zamanlayıcıları gibi gözlenmeyen durum değişiklikleri yanlış alarm verebilir."
+  },
+  {
+   "id": "K-SBI-01",
+   "ad": "Keşifte yetkisiz NF türüne profil döndürülmesi",
+   "protokol": "SBI",
+   "tur": "izin_listesi",
+   "aciklama": "NRF, NFDiscover yanıtında istek sahibinin türüne (requester-nf-type) izin vermeyen (allowedNfTypes) bir NF örneğini döndürmemeli.",
+   "parametre": {
+    "kurucu": {
+     "mesaj": [
+      "NFRegister",
+      "NFUpdate"
+     ],
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "kurucu_anahtar": "ie:nf_instance_id",
+    "izin_alani": "izinli_nf_turleri",
+    "hedef": {
+     "mesaj": "NFDiscover",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "istek_alani": "requester_nf_type",
+    "sonuc_listesi_alani": "yanit_nf_instance_ids",
+    "birakan": {
+     "mesaj": "NFDeregister",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    }
+   },
+   "atiflar": [
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.3.1.3",
+     "surum": "V19.7.0",
+     "dogrulama": "dogrulandi",
+     "ozet": "NRF, üreticinin profilindeki yetki parametrelerinin tüketicinin keşfine izin verdiğini denetler; yanıtta yalnız tüketicinin keşfetmeye yetkili olduğu örnekleri döndürür."
+    },
+    {
+     "belge": "3GPP TS 29.510",
+     "madde": "6.1.6.2.2 (NFProfile, allowedNfTypes)",
+     "surum": "V19.8.0",
+     "dogrulama": "dogrulandi",
+     "ozet": "allowedNfTypes: NF örneğine erişmesine izin verilen NF türleri; verilmezse her tür izinlidir."
+    }
+   ],
+   "notlar": "requester-nf-type isteğin kendi beyanıdır; NRF'in onu istemci kimliğiyle karşılaştırması (33.501 13.3.1.3 NOT 1a, uygulamaya özgü) bu kuralla ölçülmez."
+  },
+  {
+   "id": "K-SBI-02",
+   "ad": "Başka NF'in NRF profilini değiştirme/silme (istemci doğrulamalı yapılandırmada)",
+   "protokol": "SBI",
+   "tur": "sahiplik",
+   "yapilandirma_gerekli": "sbi_istemci_dogrulama",
+   "aciklama": "İstemci kimliği doğrulanan (mTLS) yapılandırmada, bir NF örneğinin profiline (nfInstanceId) onu kaydeden kimlikten başka bir kimlikten gelen NFRegister/NFUpdate/NFDeregister kabul edilmemeli.",
+   "parametre": {
+    "kurucu": {
+     "mesaj": "NFRegister",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "kurucu_anahtar": "ie:nf_instance_id",
+    "erisim": {
+     "mesaj": [
+      "NFRegister",
+      "NFUpdate",
+      "NFDeregister"
+     ],
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "erisim_anahtar": "ie:nf_instance_id",
+    "birakan": {
+     "mesaj": "NFDeregister",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "birakan_anahtar": "ie:nf_instance_id"
+   },
+   "atiflar": [
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.1.0",
+     "surum": "V19.7.0",
+     "dogrulama": "dogrulandi",
+     "ozet": "Tüm NF'ler karşılıklı doğrulanmış TLS'yi destekler; uç sertifikalardaki kimlikler doğrulama ve POLİTİKA denetimleri için kullanılır."
+    },
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.3.1.3",
+     "surum": "V19.7.0",
+     "dogrulama": "beklenti",
+     "ozet": "Doğrulamadan sonra NRF, NF'in kayıt yapmaya yetkili olup olmadığına karar verir. Kaydın sertifika kimliğine bağlanması gerektiği buradan ve 13.1.0'dan çıkarılmıştır; açık bir 'shall' yoktur."
+    }
+   ],
+   "notlar": "es = istemci kimliği (mTLS'de sertifika CN'i). TLS'siz (h2c) yapılandırmada istemci kimliği yoktur; kural bu yüzden yalnız sbi_istemci_dogrulama=true iken uygulanır. 8 Aralık ölçümü: h2c'de farklı kaynak adresten üzerine yazma ve silme kabul ediliyor (beklenen; bulgu sayılmadı)."
+  },
+  {
+   "id": "K-SBI-03",
+   "ad": "Belirteç zorunlu yapılandırmada erişim belirteçsiz servis isteği kabulü",
+   "protokol": "SBI",
+   "tur": "yasak_deger",
+   "yapilandirma_gerekli": "oauth2_zorunlu",
+   "aciklama": "Belirteç tabanlı yetkilendirme kullanılan yapılandırmada üretici NF, Authorization: Bearer başlığı taşımayan servis isteğini kabul etmemeli (NRF'in NFManagement/NFDiscovery hizmetleri hariç).",
+   "parametre": {
+    "hedef": {
+     "yon": "hedefe",
+     "sonuc": "kabul",
+     "ie": {
+      "nrf_yonetim_kesif": false
+     }
+    },
+    "alan": "yetki_basligi",
+    "yasak": [
+     false
+    ]
+   },
+   "atiflar": [
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.3.0",
+     "surum": "V19.7.0",
+     "dogrulama": "dogrulandi",
+     "ozet": "Belirteç tabanlı yetkilendirme kullanılmıyorsa üretici, tüketicinin yetkisini yerel politikasıyla denetler (statik yetkilendirme)."
+    },
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.3.1.3 (son paragraf)",
+     "surum": "V19.7.0",
+     "dogrulama": "dogrulandi",
+     "ozet": "NF, NRF'in Nnrf_NFManagement ya da Nnrf_NFDiscovery hizmetlerini kullanırken OAuth 2.0 erişim belirteci isteğe bağlıdır."
+    },
+    {
+     "belge": "3GPP TS 33.501",
+     "madde": "13.4.1 (belirteç tabanlı yetkilendirme)",
+     "surum": "V19.7.0",
+     "dogrulama": "dogrulanmadi",
+     "ozet": "Üreticinin belirteci doğrulayıp ancak geçerliyse hizmet vermesi; madde metni okunmadı."
+    }
+   ],
+   "notlar": "Open5GS (57a8050) kaynağında OAuth2 / erişim belirteci desteği BULAMADIK (lib/sbi ve src/nrf'te access_token yok); bu kural Open5GS'e uygulanamaz, yalnız sentetik dizilerle sınandı."
   }
  ]
 }

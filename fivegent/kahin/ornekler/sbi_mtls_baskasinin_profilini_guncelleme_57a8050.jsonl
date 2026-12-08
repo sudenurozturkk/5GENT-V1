@@ -1,0 +1,3 @@
+# Open5GS NRF 57a8050, mTLS (verify_client), bulut Linux kum havuzu, 2026-12-08; canlı SBI olay kaydı
+{"es": "nf-a", "ie": {"http_durum": 201, "nf_instance_id": "aaaaaaaa-0000-4000-8000-00000000000a", "nf_type": "AUSF", "nrf_yonetim_kesif": true, "yetki_basligi": false}, "kaynak": "baskasinin-profilini-guncelleme/adim0", "mesaj": "NFRegister", "protokol": "SBI", "sonuc": "kabul", "yon": "hedefe"}
+{"es": "nf-b", "ie": {"http_durum": 204, "nf_instance_id": "aaaaaaaa-0000-4000-8000-00000000000a", "nrf_yonetim_kesif": true, "yetki_basligi": false}, "kaynak": "baskasinin-profilini-guncelleme/adim1", "mesaj": "NFUpdate", "protokol": "SBI", "sonuc": "kabul", "yon": "hedefe"}

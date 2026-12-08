@@ -459,8 +459,95 @@ def test_canli():
                 nf.durdur()
 
 
+def sbi(mesaj, es, sonuc="kabul", **ie):
+    return Olay(protokol="SBI", mesaj=mesaj, yon="hedefe", es=es, ie=dict({"nrf_yonetim_kesif": True, "yetki_basligi": False}, **ie),
+                sonuc=sonuc)
+
+
+def test_sbi_kurallari():
+    print("\n[M10] SBI kuralları: olumlu/olumsuz sentetik diziler, yapılandırmaya bağlı kurallar, gerçek kayıt")
+    X = "cccc"
+    kayit = sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM", izinli_nf_turleri=["AMF"])
+    kh = Kahin(protokoller=["SBI"])
+    ONAY("K-SBI-01" in kurallar_(kh, [kayit, sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumlu: allowedNfTypes=[AMF] profil SMF'in keşfinde döndü")
+    ONAY("K-SBI-01" not in kurallar_(kh, [kayit, sbi("NFDiscover", "nf-b", requester_nf_type="AMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: izinli tür (AMF) keşfetti")
+    ONAY("K-SBI-01" not in kurallar_(kh, [sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM"),
+                                          sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: allowedNfTypes yok = herkese açık (TS 29.510)")
+    ONAY("K-SBI-01" not in kurallar_(kh, [kayit, sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM", izinli_nf_turleri=["AMF", "SMF"]),
+                                          sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: izin listesi güncellendikten sonra SMF izinli")
+    yaz = [sbi("NFRegister", "nf-a", nf_instance_id="A"), sbi("NFUpdate", "nf-b", nf_instance_id="A")]
+    s = kh.degerlendir(copy.deepcopy(yaz))
+    ONAY(not s.ihlaller and "K-SBI-02" in s.atlanan and "K-SBI-03" in s.atlanan,
+         "K-SBI-02/03 yalnız ilgili yapılandırmada uygulanır (mTLS/OAuth2 yokken atlanır ve 'atlanan'da yazılır)")
+    km = Kahin(protokoller=["SBI"], yapilandirma={"sbi_istemci_dogrulama": True})
+    ONAY("K-SBI-02" in kurallar_(km, yaz), "K-SBI-02 olumlu: mTLS'de başka kimlik A'nın profilini güncelledi")
+    ONAY("K-SBI-02" in kurallar_(km, [yaz[0], sbi("NFDeregister", "nf-b", nf_instance_id="A")]), "K-SBI-02 olumlu: başkası sildi")
+    ONAY("K-SBI-02" not in kurallar_(km, [yaz[0], sbi("NFUpdate", "nf-b", sonuc="red", nf_instance_id="A")]),
+         "K-SBI-02 olumsuz: başkasının güncellemesi reddedildi")
+    ONAY("K-SBI-02" not in kurallar_(km, [yaz[0], sbi("NFDeregister", "nf-a", nf_instance_id="A"), sbi("NFRegister", "nf-b", nf_instance_id="A")]),
+         "K-SBI-02 olumsuz: sahibi sildikten sonra kimlik yeniden kaydedildi")
+    ko = Kahin(protokoller=["SBI"], yapilandirma={"oauth2_zorunlu": True})
+    ONAY("K-SBI-03" in kurallar_(ko, [sbi("Nsmf_PDUSession Create", "nf-a", nrf_yonetim_kesif=False)]),
+         "K-SBI-03 olumlu: belirteç zorunluyken belirteçsiz üretici isteği kabul")
+    ONAY("K-SBI-03" not in kurallar_(ko, [sbi("Nsmf_PDUSession Create", "nf-a", nrf_yonetim_kesif=False, yetki_basligi=True),
+                                          sbi("NFRegister", "nf-a", nf_instance_id="A")]),
+         "K-SBI-03 olumsuz: belirteçli istek; NRF NFM/Disc belirteçsiz olabilir")
+    gercek = jsonl_oku(open(os.path.join(ORNEK, "sbi_mtls_baskasinin_profilini_guncelleme_57a8050.jsonl")))
+    ONAY([(i.kural_id, i.olay_sira) for i in km.degerlendir(gercek).ihlaller] == [("K-SBI-02", 1)],
+         "gerçek kayıt (Open5GS NRF, mTLS): nf-b, nf-a'nın profilini güncelledi -> K-SBI-02 olay 1")
+    gercek = jsonl_oku(open(os.path.join(ORNEK, "sbi_mtls_kesif_izin_listesi_57a8050.jsonl")))
+    ONAY(km.degerlendir(gercek).ihlaller == [] and gercek[2].ie["yanit_nf_instance_ids"] == [gercek[0].ie["nf_instance_id"]],
+         "gerçek kayıt: allowedNfTypes uygulanıyor (SMF'e boş, AMF'e profil döndü) -> ihlal yok")
+    from fivegent.kahin import sbi_adaptor
+    y, u, b, g = sbi_adaptor.istek_kur({"islem": "NFDiscover", "sorgu": {"target-nf-type": "UDM"}}, "http://127.0.0.10:7777")
+    ONAY(y == "GET" and u.endswith("/nnrf-disc/v1/nf-instances?target-nf-type=UDM"), "SBI istek kurulumu (keşif)")
+    try:
+        sbi_adaptor.curl_gonder("GET", "http://10.0.0.1:7777/x", {}, None, {})
+        ONAY(False, "127.x dışı hedef reddedilmeli")
+    except ValueError:
+        ONAY(True, "SBI istemcisi yalnız 127.x hedefe gönderir")
+
+
+NRF = "/tmp/open5gs_fuzz_build/open5gs/build_ubsan/src/nrf/open5gs-nrfd"
+
+
+def test_sbi_canli():
+    print("\n[M11] canlı NRF (ASan+UBSan): h2c ve mTLS")
+    import shutil
+    from fivegent.kahin.sbi_canli import CanliNRF, dizi_kos, sertifikalar, sondaj_dizileri
+    from fivegent.kahin.kapi import olay_kapisi
+    if not os.path.exists(NRF):
+        print("  [ATLANDI] NRF ikilisi yok (%s)" % NRF); return
+    if not shutil.which("curl") or not shutil.which("openssl"):
+        print("  [ATLANDI] curl/openssl yok"); return
+    try:
+        s = socket.socket(); s.bind(("127.0.0.10", 7777)); s.close()
+    except OSError:
+        print("  [ATLANDI] 127.0.0.10:7777 meşgul"); return
+    diz = {a: d for a, _, d in sondaj_dizileri()}
+    with tempfile.TemporaryDirectory() as d:
+        for mtls in (False, True):
+            sert = sertifikalar(os.path.join(d, "tls")) if mtls else None
+            nrf = CanliNRF(NRF, os.path.join(d, "nrf%d" % mtls), sertifika=sert)
+            kh = Kahin(protokoller=["SBI"], yapilandirma={"sbi_istemci_dogrulama": mtls})
+            ol, durum = dizi_kos(nrf, diz["kontrol-kayit-kesif-silme"], "k")
+            ONAY(durum == "temiz" and [o.sonuc for o in ol] == ["kabul"] * 4 and not kh.degerlendir(ol).ihlaller,
+                 "%s: kontrol dizisi kabul, ihlal yok" % ("mTLS" if mtls else "h2c"))
+            k = olay_kapisi(lambda x: dizi_kos(nrf, x, "i")[0], diz["kesif-izin-listesi"], kh)
+            ONAY(k["karar"] == "ihlal-yok", "%s: keşif izin listesi uygulanıyor (K-SBI-01 ihlali yok)" % ("mTLS" if mtls else "h2c"))
+            k = olay_kapisi(lambda x: dizi_kos(nrf, x, "s")[0], diz["baskasinin-profilini-silme"], kh)
+            beklenen = "bulundu" if mtls else "ihlal-yok"
+            ONAY(k["karar"] == beklenen, "%s: başkasının profilini silme -> %s (%s)" % (
+                "mTLS" if mtls else "h2c", beklenen, "K-SBI-02 taze süreçte 2/2" if mtls else "kural bu yapılandırmada uygulanmaz"))
+
+
 if __name__ == "__main__":
     test_olay_bicimi(); test_kural_kumesi(); test_nas_kurallari(); test_pfcp_kurallari(); test_pfcp_adaptor()
     test_kapi(); test_nas_arayuzu(); test_canli_operasyon_baglantisi(); test_canli()
+    test_sbi_kurallari(); test_sbi_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (_g, _k))
     sys.exit(0 if _k == 0 else 1)
