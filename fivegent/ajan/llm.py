@@ -2,11 +2,10 @@
 
 Anahtar yalnız istek başlığına konur; hiçbir kayda, hata iletisine ya da çıktıya yazılmaz.
 """
-import json
 import os
 import sys as _sys_u
 _sys_u.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guvenlik"))
-from yalitim import uc_dogrula  # noqa: E402
+import model_uc  # noqa: E402
 import time
 import urllib.error
 import urllib.request
@@ -41,17 +40,12 @@ class LLM:
 
     def sohbet(self, mesajlar, araclar=None):
         """Bir asistan iletisi döndürür: {"role","content","tool_calls"?}."""
-        veri = json.dumps(self._govde(mesajlar, araclar)).encode("utf-8")
+        govde = self._govde(mesajlar, araclar)
         son_hata = None
         for i in range(self.deneme):
-            istek = urllib.request.Request(uc_dogrula(self.uc), data=veri, method="POST")
-            istek.add_header("Content-Type", "application/json")
-            if self._anahtar:
-                istek.add_header("Authorization", "Bearer " + self._anahtar)
             t = time.time()
             try:
-                with urllib.request.urlopen(istek, timeout=self.zaman_asimi) as y:
-                    d = json.loads(y.read().decode("utf-8"))
+                d = model_uc.post_json(self.uc, govde, self._anahtar, self.zaman_asimi, self.model, "ajan.llm")
                 self.kullanim["istek"] += 1
                 self.kullanim["sure_sn"] += time.time() - t
                 u = d.get("usage") or {}
@@ -66,6 +60,8 @@ class LLM:
                                       "arguments": c["function"].get("arguments") or "{}"}}
                         for c in m["tool_calls"]]
                 return ileti
+            except model_uc.UcReddedildi:
+                raise                                 # politika: yeniden deneme yok
             except urllib.error.HTTPError as e:
                 self.kullanim["hata"] += 1
                 son_hata = "HTTP %d" % e.code

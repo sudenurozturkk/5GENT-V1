@@ -26,7 +26,7 @@ deterministik. Kod yerleri sağlayıcıyı parametreyle enjekte edebilir (test +
 import os, re
 import sys as _sys_u
 _sys_u.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guvenlik"))
-from yalitim import uc_dogrula  # noqa: E402
+import model_uc  # noqa: E402
 
 
 class ModelGerekli(Exception):
@@ -132,27 +132,23 @@ class HariciHttpSaglayici(ModelSaglayici):
         Derleme hatası onarım turları da bunu kullanır."""
         if not self.yapilandirilmis_mi():
             raise ModelGerekli("harici-http saglayici yapilandirilmamis (FIVEGENT_MODEL_UC yok)")
-        import json
-        import urllib.request
-        govde = json.dumps({
+        govde = {
             "model": self.model_ad or "default",
             "messages": [{"role": "user", "content": istem}],
             # düşünen modellerde (glm, deepseek, qwen) bütçe düşünmeyle ortak: asgari 2048
             "max_tokens": int(os.environ.get("FIVEGENT_MODEL_MAXTOK", "8192")),
             **({"thinking": False} if "ssyz.org.tr" in self.uc
                and os.environ.get("FIVEGENT_MODEL_DUSUNME", "kapali") == "kapali" else {}),
-        }).encode("utf-8")
-        istek = urllib.request.Request(uc_dogrula(self.uc), data=govde, method="POST")
-        istek.add_header("Content-Type", "application/json")
-        if self.anahtar:
-            istek.add_header("Authorization", "Bearer " + self.anahtar)
+        }
         import time
         son = None
         for deneme in range(4):  # geçici "Connection reset"/503 için yeniden dene
             try:
-                with urllib.request.urlopen(istek, timeout=int(os.environ.get("FIVEGENT_MODEL_ZAMAN", "180"))) as yanit:
-                    veri = json.loads(yanit.read().decode("utf-8"))
+                veri = model_uc.post_json(self.uc, govde, self.anahtar, int(os.environ.get("FIVEGENT_MODEL_ZAMAN", "180")),
+                                          self.model_ad, "hat.model_saglayici")
                 break
+            except model_uc.UcReddedildi as e:
+                raise ModelGerekli("harici-http uç nokta politikası: %s" % e)
             except Exception as e:  # ağ/biçim hatası
                 son = e
                 time.sleep(2 * (deneme + 1))

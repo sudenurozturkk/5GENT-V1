@@ -50,6 +50,10 @@ başarısız olursa geçer). Ham sonuç: `testlogs/oz-denetim-2026-11-27.md`.
 - **Eski deney betikleri** (`fivegent/hat/evren_*.py`, `hat.py`, `harness_ajani.py`) yalnız kısmi yalıtımla çalışır.
   `open5gs_tarihi_kume/fuzz_olc.py` içinde `shell=True` var; girdileri bizim dosyalarımız, ana hat bunları kullanmaz.
 - **/tmp varsayılan yolları** (bandit B108): çok kullanıcılı makinede öngörülebilir yollar. Tek kullanıcılı kum havuzunda düşük risk.
+- **Model sağlayıcı kapısı (8 Aralık 2026).** Sağlayıcıya giden her çağrı `fivegent/guvenlik/model_uc.py`'den geçer: yalnız
+  https (şifresiz http yalnız yerel), isteğe bağlı izinli ana makine listesi (`FIVEGENT_MODEL_IZINLI_UCLAR`), yönlendirme
+  izlenmez, yanıt boyutu ve şeması denetlenir, her çağrı içeriksiz denetim kaydına (0600) yazılır. Test: `test_model_uc.py`.
+  AÇIK İŞ: sertifika sabitleme yok; TLS doğrulaması sistemin CA deposuna dayanır.
 - **Model sağlayıcıya giden içerik.** Hedef kaynak kodu ve çökme özetleri sağlayıcıya gider; bu, kullanım koşulu ve gizlilik
   kararıdır. Bildirilmemiş bulguların ayrıntısı gönderilmez kuralı süreç kuralıdır, teknik zorlama yoktur.
 - **Arayüz yerel ağ için tasarlandı.** Varsayılan bağlama 127.0.0.1; dışa açılırsa TLS ters vekili gerekir.

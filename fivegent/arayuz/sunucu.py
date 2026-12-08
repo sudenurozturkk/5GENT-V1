@@ -21,6 +21,7 @@ import os
 import sys as _sys_u
 _sys_u.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guvenlik"))
 from yalitim import uc_dogrula  # noqa: E402
+import model_uc  # noqa: E402
 import re
 import secrets
 import signal
@@ -219,7 +220,7 @@ class Durum:
             try:
                 r = urllib.request.Request(uc_dogrula(uc.rsplit("/chat/completions", 1)[0] + "/models"))
                 r.add_header("Authorization", "Bearer " + anahtar)
-                d = json.load(urllib.request.urlopen(r, timeout=8))
+                d = json.loads(model_uc.ACICI.open(r, timeout=8).read(model_uc.YANIT_SINIRI))
                 liste = [{"id": x["id"], "gorev": x.get("task")} for x in d.get("data", [])
                          if x.get("task") in (None, "chat")]
             except Exception:

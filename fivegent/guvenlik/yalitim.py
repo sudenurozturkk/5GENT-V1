@@ -232,9 +232,11 @@ def ozet(yol):
 
 
 def uc_dogrula(uc):
-    """Model uç noktası yalnız http(s) olabilir (file://, ftp:// vb. ile yerel dosya okunmasın; öz denetim, bandit B310)."""
-    from urllib.parse import urlparse
-    u = urlparse(uc or "")
-    if u.scheme not in ("http", "https") or not u.netloc:
-        raise ValueError("model uç noktası http(s) olmalı: %r" % (uc or "")[:60])
-    return uc
+    """Model uç noktası politikası (geriye uyum için burada; asıl denetim model_uc.uc_dogrula'da): yalnız https, şifresiz http
+    yalnız yerel; FIVEGENT_MODEL_IZINLI_UCLAR ayarlıysa yalnız o ana makineler. file://, ftp:// vb. reddedilir (bandit B310)."""
+    import importlib
+    try:
+        model_uc = importlib.import_module("model_uc")
+    except ImportError:
+        model_uc = importlib.import_module("fivegent.guvenlik.model_uc")
+    return model_uc.uc_dogrula(uc)

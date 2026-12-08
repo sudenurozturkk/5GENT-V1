@@ -37,7 +37,7 @@ bicim:
 	$(PYTHON) -m ruff format --check scripts
 
 tip:
-	$(PYTHON) -m mypy scripts fivegent/guvenlik/yalitim.py fivegent/hat/model_saglayici.py
+	$(PYTHON) -m mypy scripts fivegent/guvenlik/yalitim.py fivegent/guvenlik/model_uc.py fivegent/hat/model_saglayici.py
 
 denetim: lint tip test
 
