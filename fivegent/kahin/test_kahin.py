@@ -249,6 +249,19 @@ def test_pfcp_kurallari():
          "K-PFCP-06 olumlu: reddedilen kurulumun SEID'ine Modification kabul")
     ONAY("K-PFCP-06" not in kurallar_(kh, [pf("Association Setup Request", A), pf("Session Modification Request", A, sonuc="red", seid=55)]),
          "K-PFCP-06 olumsuz: kurulmamış SEID'e istek reddedildi")
+    # K-PFCP-07
+    b = "127.0.0.8/7"
+    est = pf("Session Establishment Request", A, seid=0, cp_seid=7, cp_baglam=b, yanit_up_seid=100)
+    mod = pf("Session Modification Request", A, seid=100, cp_baglam=b, govde_ozeti="g1")
+    kotu = pf("Session Establishment Request", A, sonuc="red", seid=0, cp_seid=7, cp_baglam=b, yanit_cause=66)
+    modr = pf("Session Modification Request", A, sonuc="red", seid=100, cp_baglam=b, govde_ozeti="g1", yanit_cause=69)
+    ONAY("K-PFCP-07" in kurallar_(kh, [est, mod, kotu, modr]),
+         "K-PFCP-07 olumlu: kabul edilen Modification, reddedilen tekrar kurulumdan sonra reddediliyor")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, kotu, mod]), "K-PFCP-07 olumsuz: reddedilen kurulum oturumu değiştirmedi")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, kotu, pf("Session Modification Request", A, seid=100, cp_baglam=b,
+                                                               govde_ozeti="g2"), modr]),
+         "K-PFCP-07 olumsuz: arada kabul edilmiş başka bir istek (meşru durum değişikliği) var")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, modr]), "K-PFCP-07 olumsuz: arada reddedilen kurulum yok")
 
 
 def _ornek(ad):
@@ -287,6 +300,12 @@ def test_pfcp_adaptor():
     ONAY(ol[3].es == "127.0.0.49" and ol[3].sonuc == "red" and ol[3].ie.get("seid") == ol[1].ie.get("yanit_up_seid"),
          "eşler arası silme: ikinci eş birincinin SEID'ini ('es:' başvurusu) gönderdi, Cause 65")
     ONAY(kh.degerlendir(ol).ihlaller == [], "eşler arası silme kaydı (güncel): ihlal yok")
+    red = _ornek("pfcp_reddedilen_tekrar_kurulum_57a8050.json")
+    ol = pfcp_adaptor.olaylar(red["dizi"], red["sonuc"], "x")[0]
+    ONAY(ol[2].ie.get("govde_ozeti") == ol[4].ie.get("govde_ozeti") and ol[3].ie.get("cp_baglam") == ol[4].ie.get("cp_baglam"),
+         "aynı Modification aynı gövde özetini taşır; reddedilen tekrar kurulum aynı CP bağlamına bağlanır")
+    ONAY([(i.kural_id, i.olay_sira) for i in kh.degerlendir(ol).ihlaller] == [("K-PFCP-07", 4)],
+         "gerçek kayıt (57a8050): reddedilen tekrar kurulumdan sonra aynı Modification Cause 69 -> K-PFCP-07 olay 4")
     # GTP-U ve kodlanamayan adımlar olay üretmez, sayılır
     r = {"durum": "temiz", "adimlar": [{"adim": 0, "hata": "kodlama: x"}, {"adim": 1, "sablon": "gtpu", "yanit": {}},
                                        {"adim": 2, "sablon": "heartbeat", "cp": "127.0.0.8", "yanit": {"yanit": "yok"},
@@ -413,10 +432,12 @@ def test_canli():
         print("  [ATLANDI] 127.0.0.57-59:8805 meşgul"); return
     from fivegent.lab.nf import CanliNF
     kh = Kahin(protokoller=["PFCP"])
-    sec = {"kontrol-yasam-dongusu", "es-arasi-degisiklik", "fseid-devralma", "ue-ip-devralma", "silme-sonrasi-erisim"}
+    sec = {"kontrol-yasam-dongusu", "es-arasi-degisiklik", "fseid-devralma", "ue-ip-devralma", "silme-sonrasi-erisim",
+           "kontrol-ayni-guncelleme-iki-kez", "reddedilen-tekrar-kurulum"}
     diziler = [(ad, dz) for ad, _, dz in sondaj_dizileri(a, b) if ad in sec]
-    for ikili, etiket, beklenen in ((UPF, "güncel", {}), (UPF_ESKI, "941e4cc^", {"fseid-devralma": "K-PFCP-04",
-                                                                                     "ue-ip-devralma": "K-PFCP-05"})):
+    for ikili, etiket, beklenen in ((UPF, "güncel", {"reddedilen-tekrar-kurulum": "K-PFCP-07"}),
+                                    (UPF_ESKI, "941e4cc^", {"fseid-devralma": "K-PFCP-04", "ue-ip-devralma": "K-PFCP-05",
+                                                            "reddedilen-tekrar-kurulum": "K-PFCP-07"})):
         if not os.path.exists(ikili):
             print("  [ATLANDI] %s ikilisi yok (%s)" % (etiket, ikili)); continue
         with tempfile.TemporaryDirectory() as d:

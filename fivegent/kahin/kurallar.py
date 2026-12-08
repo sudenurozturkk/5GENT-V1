@@ -21,7 +21,8 @@ from typing import Any
 
 from .olay import Olay, ad_normal
 
-TURLER = ("once_gerekli", "yasak_deger", "korumasiz_kabul", "artan_sayac", "sonra_yasak", "sahiplik")
+TURLER = ("once_gerekli", "yasak_deger", "korumasiz_kabul", "artan_sayac", "sonra_yasak", "sahiplik",
+          "red_sonrasi_tutarlilik")
 DOGRULAMA = ("dogrulandi", "dogrulanmadi", "beklenti")
 _KURAL_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kurallar.json")
 
@@ -68,7 +69,8 @@ class Kural:
         gerekli = {"once_gerekli": ("hedef", "gerekli"), "yasak_deger": ("hedef", "alan", "yasak"),
                    "korumasiz_kabul": ("hedef", "koruma_alani", "korumasiz_deger", "istisna_once", "guvenli_baslangic"),
                    "artan_sayac": ("hedef", "sayac"), "sonra_yasak": ("tetik", "yasak"),
-                   "sahiplik": ("kurucu", "kurucu_anahtar", "erisim", "erisim_anahtar")}[self.tur]
+                   "sahiplik": ("kurucu", "kurucu_anahtar", "erisim", "erisim_anahtar"),
+                   "red_sonrasi_tutarlilik": ("hedef", "bozucu", "imza_alani")}[self.tur]
         eksik = [k for k in gerekli if k not in self.parametre]
         if eksik:
             raise KuralHatasi("%s (%s): parametre eksik: %s" % (self.id, self.tur, ", ".join(eksik)))

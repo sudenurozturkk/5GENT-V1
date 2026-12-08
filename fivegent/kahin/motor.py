@@ -268,9 +268,40 @@ def _sahiplik(k: Kural, olaylar: list[Olay], yap: dict[str, Any]) -> tuple[list[
     return out, eksik
 
 
+def _red_sonrasi_tutarlilik(k: Kural, olaylar: list[Olay], yap: dict[str, Any]) -> tuple[list[Ihlal], int]:
+    """Reddedilen bir istek bağlamın durumunu değiştirmemeli. Gözlem yolu: aynı bağlamda daha önce KABUL edilen aynı
+    içerikli istek (imza_alani), aradaki tek durum değiştirici olay reddedilen bir 'bozucu' istekse, şimdi REDDEDİLİYORSA
+    ihlal. Aradaki herhangi bir kabul edilmiş istek (meşru durum değişikliği) işareti siler."""
+    kapsam = _p(k, "kapsam", "ue")
+    alan = k.parametre["imza_alani"]
+    gecmis: dict[Any, dict[Any, str]] = {}
+    isaret: dict[Any, int] = {}
+    out, eksik = [], 0
+    for o in olaylar:
+        a = kapsam_anahtari(kapsam, o)
+        if filtre_uyar(k.parametre["hedef"], o):
+            imza = o.ie.get(alan)
+            if a is None or imza is None:
+                eksik += 1
+            else:
+                g = gecmis.setdefault(a, {})
+                if a in isaret and g.get(imza) == "kabul" and o.sonuc == "red":
+                    out.append(_ihlal(k, o, "%s: daha önce kabul edilen aynı istek, olay %d'deki REDDEDİLEN isteğin ardından "
+                                            "reddedildi; reddedilen istek bağlamın (%s) durumunu değiştirmiş" % (
+                                                o.mesaj, isaret[a], a), a))
+                if o.sonuc in ("kabul", "red"):
+                    g[imza] = o.sonuc
+        if a is not None and o.sonuc == "kabul":
+            isaret.pop(a, None)
+        if filtre_uyar(k.parametre["bozucu"], o) and a is not None:
+            isaret[a] = o.sira
+    return out, eksik
+
+
 DENETLEYICI: dict[str, Callable[[Kural, list[Olay], dict[str, Any]], tuple[list[Ihlal], int]]] = {
     "once_gerekli": _once_gerekli, "yasak_deger": _yasak_deger, "korumasiz_kabul": _korumasiz_kabul,
-    "artan_sayac": _artan_sayac, "sonra_yasak": _sonra_yasak, "sahiplik": _sahiplik}
+    "artan_sayac": _artan_sayac, "sonra_yasak": _sonra_yasak, "sahiplik": _sahiplik,
+    "red_sonrasi_tutarlilik": _red_sonrasi_tutarlilik}
 
 
 class Kahin:

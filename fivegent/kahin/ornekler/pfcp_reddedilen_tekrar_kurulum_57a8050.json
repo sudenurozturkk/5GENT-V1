@@ -1,0 +1,187 @@
+{
+ "aciklama": "Canlı lab dizi kaydı (nf.dizi_calistir çıktısı), mantık kâhini PFCP adaptörü testi için. Çökme girdisi değildir.",
+ "ortam": "bulut Linux kum havuzu, 127.0.0.7 (UPF) / 127.0.0.8 ve 127.0.0.49 (CP eşleri)",
+ "tarih": "2026-12-08",
+ "hedef": "Open5GS 57a8050 (2026-12-08), ASan+UBSan",
+ "ad": "reddedilen-tekrar-kurulum",
+ "dizi": [
+  {
+   "sablon": "assoc_setup"
+  },
+  {
+   "sablon": "sess_est",
+   "parametre": {
+    "cp_seid": 7,
+    "ue_ip": "10.45.0.9"
+   }
+  },
+  {
+   "sablon": "sess_mod",
+   "parametre": {
+    "guncelle_pdr": [
+     1
+    ]
+   }
+  },
+  {
+   "sablon": "sess_est",
+   "parametre": {
+    "cp_seid": 7,
+    "ue_ip": "10.45.0.9"
+   },
+   "mutasyon": [
+    {
+     "islem": "ie_sil",
+     "yol": [
+      "create_pdr",
+      "pdi"
+     ]
+    }
+   ]
+  },
+  {
+   "sablon": "sess_mod",
+   "parametre": {
+    "guncelle_pdr": [
+     1
+    ]
+   }
+  }
+ ],
+ "sonuc": {
+  "durum": "temiz",
+  "adimlar": [
+   {
+    "adim": 0,
+    "sablon": "assoc_setup",
+    "cp": "127.0.0.8",
+    "bayt": 30,
+    "yanit": {
+     "tip": 6,
+     "ad": "Association Setup Response",
+     "seid": null,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": null,
+     "ie_turleri": [
+      60,
+      19,
+      96,
+      43
+     ]
+    },
+    "istek": {
+     "tip": 5,
+     "node_id": "127.0.0.8"
+    }
+   },
+   {
+    "adim": 1,
+    "sablon": "sess_est",
+    "cp": "127.0.0.8",
+    "bayt": 141,
+    "yanit": {
+     "tip": 51,
+     "ad": "Session Establishment Response",
+     "seid": 7,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": 60,
+     "ie_turleri": [
+      60,
+      19,
+      57,
+      8
+     ],
+     "teidler": [
+      {
+       "pdr_id": 1,
+       "teid": 1656
+      }
+     ]
+    },
+    "istek": {
+     "tip": 50,
+     "seid": 0,
+     "govde_ozeti": "153b5865785c",
+     "node_id": "127.0.0.8",
+     "cp_seid": 7,
+     "f_seid_ip": "127.0.0.8",
+     "ue_ip": "10.45.0.9"
+    }
+   },
+   {
+    "adim": 2,
+    "sablon": "sess_mod",
+    "cp": "127.0.0.8",
+    "bayt": 52,
+    "yanit": {
+     "tip": 53,
+     "ad": "Session Modification Response",
+     "seid": 7,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": null,
+     "ie_turleri": [
+      19
+     ]
+    },
+    "istek": {
+     "tip": 52,
+     "seid": 60,
+     "govde_ozeti": "ec14d75cffcd"
+    }
+   },
+   {
+    "adim": 3,
+    "sablon": "sess_est",
+    "cp": "127.0.0.8",
+    "bayt": 105,
+    "yanit": {
+     "tip": 51,
+     "ad": "Session Establishment Response",
+     "seid": 7,
+     "cause": 66,
+     "cause_ad": "Mandatory IE missing",
+     "up_seid": null,
+     "ie_turleri": [
+      60,
+      19,
+      40
+     ]
+    },
+    "istek": {
+     "tip": 50,
+     "seid": 0,
+     "govde_ozeti": "9a778f24966f",
+     "node_id": "127.0.0.8",
+     "cp_seid": 7,
+     "f_seid_ip": "127.0.0.8"
+    }
+   },
+   {
+    "adim": 4,
+    "sablon": "sess_mod",
+    "cp": "127.0.0.8",
+    "bayt": 52,
+    "yanit": {
+     "tip": 53,
+     "ad": "Session Modification Response",
+     "seid": 7,
+     "cause": 69,
+     "cause_ad": "Mandatory IE incorrect",
+     "up_seid": null,
+     "ie_turleri": [
+      19,
+      40
+     ]
+    },
+    "istek": {
+     "tip": 52,
+     "seid": 60,
+     "govde_ozeti": "ec14d75cffcd"
+    }
+   }
+  ]
+ }
+}
