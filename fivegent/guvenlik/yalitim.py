@@ -14,13 +14,20 @@ Katmanlar:
   4. Kaynak sınırı: çekirdek dökümü yok, tek dosya boyutu sınırlı.
   5. Çıktı maskeleme (ikinci savunma hattı): araç çıktısı modele ya da kayda gitmeden önce ortamdaki gizli değerler
      "[GİZLİ]" ile değiştirilir.
-Seviye: "tam" (bwrap) | "kismi" (unshare) | "yok". "yok" yalnız FIVEGENT_YALITIM=kapali ile ve açık uyarıyla mümkündür.
+Seviye: "tam" (bwrap) | "kismi" (unshare) | "yok".
+
+Politika (fail-closed, 8 Aralık 2026): varsayılan olarak yalnız "tam" yalıtımda çalışılır. Makinede bubblewrap yoksa ya da
+kullanıcı ad alanı açılamıyorsa model üretimli kod ÇALIŞTIRILMAZ (YalitimYok). Daha zayıf seviye yalnız açık izinle:
+  FIVEGENT_YALITIM=kismi   → "kismi" kabul edilir (ağ yok, dosya sistemi yalıtımı YOK); her çalıştırmada uyarı basılır.
+  FIVEGENT_YALITIM=kapali  → yalıtımsız çalışılır; yalnız güvenilen hedefle ve bilerek. Uyarı basılır.
+İzin, makinenin sağlayabildiğinden güçlü yalıtımı ASLA düşürmez: bwrap varsa yine "tam" kullanılır.
 """
 import os
 import re
 import resource
 import shutil
 import subprocess
+import sys
 
 GIZLI_AD = re.compile(r"(ANAHTAR|SIFRE|KEY|TOKEN|SECRET|PASSW|CREDENTIAL|AUTH|COOKIE|SESSION)", re.I)
 IZINLI = {"PATH", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "TZ", "ASAN_OPTIONS", "UBSAN_OPTIONS", "LSAN_OPTIONS", "MSAN_OPTIONS",
@@ -70,7 +77,63 @@ def _sinirlar():
         pass
 
 
+class YalitimYok(RuntimeError):
+    pass
+
+
 _SEVIYE = None
+SIRA = {"yok": 0, "kismi": 1, "tam": 2}
+_UYARILDI: set[str] = set()
+
+
+def gerekli_seviye():
+    """Politikanın kabul ettiği en düşük seviye. Varsayılan "tam"; yalnız FIVEGENT_YALITIM ile açıkça düşürülür."""
+    v = os.environ.get("FIVEGENT_YALITIM", "").strip().lower()
+    if v == "kapali":
+        return "yok"
+    if v == "kismi":
+        return "kismi"
+    if v not in ("", "tam"):
+        raise ValueError("FIVEGENT_YALITIM yalnız tam, kismi ya da kapali olabilir: %r" % v[:20])
+    return "tam"
+
+
+def _uyar(seviye):
+    if seviye != "tam" and seviye not in _UYARILDI:
+        _UYARILDI.add(seviye)
+        print("UYARI: model üretimli kod '%s' yalıtımla çalışıyor (FIVEGENT_YALITIM=%s). %s" % (
+            seviye, os.environ.get("FIVEGENT_YALITIM", ""),
+            "Dosya sistemi yalıtımı YOK." if seviye == "kismi" else "Hiçbir yalıtım YOK."), file=sys.stderr)
+
+
+def politika_denetle(seviye):
+    """Seviye politikanın altındaysa YalitimYok fırlatır; izinli düşük seviyede bir kez uyarır."""
+    gerekli = gerekli_seviye()
+    if SIRA[seviye] < SIRA[gerekli]:
+        raise YalitimYok(
+            "model üretimli kod çalıştırılmadı: bu makinede yalıtım seviyesi '%s', gereken '%s'. "
+            "Tam yalıtım için bubblewrap kurun (apt-get install -y bubblewrap) ve kullanıcı ad alanlarına izin verin "
+            "(Docker'da: --security-opt seccomp=unconfined --security-opt apparmor=unconfined). Bilerek daha zayıf "
+            "yalıtım için: FIVEGENT_YALITIM=kismi (ağsız, dosya sistemi açık) ya da FIVEGENT_YALITIM=kapali." % (seviye, gerekli))
+    _uyar(seviye)
+
+
+_AGSIZ = False
+
+
+def agsiz_onek():
+    """Ağsız ad alanı için önek. root'ta `unshare -n`; root olmayan kullanıcıda kullanıcı ad alanıyla `unshare -rn`
+    (ikisi de olmazsa None). Bir kez sınanır."""
+    global _AGSIZ
+    if _AGSIZ is not False:
+        return _AGSIZ
+    _AGSIZ = None
+    if shutil.which("unshare"):
+        for onek in (["unshare", "-n", "--"], ["unshare", "-rn", "--"]):
+            if subprocess.run(onek + ["true"], capture_output=True).returncode == 0:
+                _AGSIZ = onek
+                break
+    return _AGSIZ
 
 
 def kullanilabilir_seviye():
@@ -78,24 +141,17 @@ def kullanilabilir_seviye():
     global _SEVIYE
     if _SEVIYE is not None:
         return _SEVIYE
-    if os.environ.get("FIVEGENT_YALITIM", "").lower() == "kapali":
-        _SEVIYE = "yok"
-        return _SEVIYE
     if shutil.which("bwrap"):
         r = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-net",
                             "--unshare-pid", "--die-with-parent", "--", "true"], capture_output=True)
         if r.returncode == 0:
             _SEVIYE = "tam"
             return _SEVIYE
-    if shutil.which("unshare") and subprocess.run(["unshare", "-n", "--", "true"], capture_output=True).returncode == 0:
+    if agsiz_onek():
         _SEVIYE = "kismi"
         return _SEVIYE
     _SEVIYE = "yok"
     return _SEVIYE
-
-
-class YalitimYok(RuntimeError):
-    pass
 
 
 class Yalitim:
@@ -107,9 +163,7 @@ class Yalitim:
         self.okunur = [os.path.realpath(p) for p in okunur if p and os.path.exists(p)]
         self.ag = ag
         self.seviye = kullanilabilir_seviye()
-        if self.seviye == "yok" and os.environ.get("FIVEGENT_YALITIM", "").lower() != "kapali":
-            raise YalitimYok("modelin ürettiği kodu yalıtacak araç yok (bwrap ya da unshare). Kurun: apt-get install -y "
-                             "bubblewrap. Bilerek yalıtımsız çalıştırmak için FIVEGENT_YALITIM=kapali.")
+        politika_denetle(self.seviye)
 
     def sar(self, komut, cwd=None, yazilabilir=None):
         """yazilabilir verilirse bu çağrıda yalnız o dizinler yazılabilir; varsayılan yazılabilirler SALT OKUNUR bağlanır
@@ -138,7 +192,7 @@ class Yalitim:
                 a += ["--chdir", os.path.realpath(cwd)]
             return a + ["--"] + list(komut)
         if self.seviye == "kismi" and not self.ag:
-            return ["unshare", "-n", "--"] + list(komut)
+            return list(agsiz_onek() or []) + list(komut)
         return list(komut)
 
     def popen(self, komut, env_ek=None, cwd=None, yazilabilir=None, **kw):
@@ -153,12 +207,16 @@ class Yalitim:
 def kismi_run(komut, **kw):
     """Eski deney betikleri için: temiz ortam + ağsız ad alanı (dosya sistemi yalıtımı yok). subprocess.run ile aynı imza."""
     env_ek = kw.pop("env", None)
-    sev = kullanilabilir_seviye()
-    k = ["unshare", "-n", "--"] + list(komut) if sev in ("tam", "kismi") else list(komut)
+    # Bu yol yalnız ağsız ad alanı sağlar; tam yalıtımlı makinede de dosya sistemi açıktır. Ağ bile kurulamıyorsa
+    # yalnız FIVEGENT_YALITIM=kapali ile çalışılır.
+    onek = agsiz_onek()
+    if onek is None and gerekli_seviye() != "yok":
+        politika_denetle("yok")
+    k = list(onek) + list(komut) if onek else list(komut)
     if kw.get("shell"):
-        k = ["unshare", "-n", "--", "sh", "-c", komut] if sev in ("tam", "kismi") else komut
+        k = list(onek) + ["sh", "-c", komut] if onek else komut
         kw.pop("shell")
-        if sev not in ("tam", "kismi"):
+        if not onek:
             kw["shell"] = True
     return subprocess.run(k, env=temiz_ortam(env_ek), preexec_fn=_sinirlar, **kw)
 

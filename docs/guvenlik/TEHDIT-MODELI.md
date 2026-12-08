@@ -40,9 +40,11 @@ başarısız olursa geçer). Ham sonuç: `testlogs/oz-denetim-2026-11-27.md`.
 | Ö15 | Go harness'i modül kopyasının kaynaklarını değiştirip sonraki karşılaştırmaları bozar | Mümkündü (28 Kasım) | Kopya ağaç özeti her koşumdan sonra denetlenir; değişmişse kopya yenilenir, sonuç reddedilir |
 
 ## Kabul edilen / açık riskler
-- **Yalıtım seviyesi ortama bağlı.** bubblewrap yoksa "kısmi" yalıtım uygulanır: temiz ortam ve ağsız ad alanı var, dosya
-  sistemi yalıtımı yok. Seviye her koşumda araç kutusunda raporlanır. Ortamın kurulum betiği bubblewrap'i kurar.
-  Hiçbir yalıtım yoksa çalıştırma reddedilir; reddi yalnız `FIVEGENT_YALITIM=kapali` aşar.
+- **Yalıtım seviyesi ortama bağlı; politika fail-closed (8 Aralık 2026).** Varsayılan olarak model üretimli kod yalnız
+  "tam" yalıtımda (bubblewrap) çalışır; bubblewrap yoksa ya da kullanıcı ad alanı açılamıyorsa çalıştırma reddedilir.
+  Daha zayıf seviye yalnız açık izinle: `FIVEGENT_YALITIM=kismi` (ağsız ad alanı, dosya sistemi yalıtımı YOK) ya da
+  `FIVEGENT_YALITIM=kapali` (yalıtımsız); ikisi de uyarı basar. İzin, makinenin sağlayabildiği güçlü yalıtımı düşürmez.
+  Test: `fivegent/guvenlik/test_yalitim_politikasi.py`. Ayrıntı: `docs/KURULUM.md`.
 - **Go kopyasının bütünlüğü.** Go harness'i, koşum süresince modül kopyasına yazabilir; sonraki Go koşumları bu kopyayı
   kullanır. C ikililerindeki özet denetiminin Go karşılığı henüz yok. AÇIK İŞ: koşum başına taze kopya ya da ağaç özeti.
 - **Eski deney betikleri** (`fivegent/hat/evren_*.py`, `hat.py`, `harness_ajani.py`) yalnız kısmi yalıtımla çalışır.

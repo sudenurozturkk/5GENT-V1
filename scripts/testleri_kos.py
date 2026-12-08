@@ -29,11 +29,28 @@ def test_dosyalari(suzgec):
                     yield yol
 
 
+def yalitim_denetle():
+    """Model üretimli kod yalnız politikanın kabul ettiği yalıtımla çalışır; olmazsa testler baştan, açık iletiyle durur."""
+    sys.path.insert(0, os.path.join(KOK, "fivegent", "guvenlik"))
+    import yalitim
+
+    seviye = yalitim.kullanilabilir_seviye()
+    try:
+        yalitim.politika_denetle(seviye)
+    except (yalitim.YalitimYok, ValueError) as x:
+        print("Testler koşulmadı.\n%s" % x)
+        return False
+    print("Yalıtım seviyesi: %s (gereken: %s)\n" % (seviye, yalitim.gerekli_seviye()))
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zaman-asimi", type=int, default=900)
     ap.add_argument("--suzgec")
     a = ap.parse_args()
+    if not yalitim_denetle():
+        return 2
     kalan, toplam = [], 0
     for yol in test_dosyalari(a.suzgec):
         goreli = os.path.relpath(yol, KOK)
