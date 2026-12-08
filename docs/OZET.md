@@ -29,7 +29,9 @@ deterministik kapılar verir.**
 - **Kör sınav v1 (12 hata, ön kayıtlı, 2 Aralık):** kör alt kümede katalog 0/7, ajan 0/7; bir ikincil farklılık ölçüt dışı
   bırakıldı. Bu sonuç kataloğun genellemediğini gösterdi ve v2 tasarımını belirledi.
 - **Model sağlayıcıyla uçtan uca (8 Aralık, EVREN, deepseek-v4.1-flash):** model sentetik hedef için harness'i ilk turda
-  derlenebilir yazdı, 60 sn fuzz ASan bulgusu verdi. 4 çağrı, 1 304 girdi + 634 çıktı token.
+  derlenebilir yazdı; 60 sn fuzz yamasız sürümde ASan taşması buldu. Aynı harness yamalı sürümle derlendi: çökme girdisi yamalıda
+  çökmüyor, yamalı sürüm 60 sn'de 86,4 milyon koşumda temiz (Y1+Y2 geçti). Günlük:
+  [`testlogs/evren-harness-farklilik-2026-12-08.log`](../testlogs/evren-harness-farklilik-2026-12-08.log).
 
 ## Mühendislik durumu (v0.1.0)
 - Tek komutla kurulum ve test (`make kur && make test`), kilitli bağımlılıklar, Dockerfile.
