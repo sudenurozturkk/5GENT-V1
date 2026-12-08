@@ -26,6 +26,18 @@ YANIT_SINIRI = 8 * 1024 * 1024
 IZIN_DEGISKENI = "FIVEGENT_MODEL_IZINLI_UCLAR"
 
 
+def eski_adlari_esle(env=None):
+    """Projenin eski adıyla (ÇATLAK) tanımlanmış CATLAK_MODEL_* ayarlarını FIVEGENT_MODEL_* olarak da görünür kılar
+    (yeni ad ayarlıysa ona dokunmaz)."""
+    env = os.environ if env is None else env
+    for k in list(env):
+        if k.startswith("CATLAK_MODEL_"):
+            env.setdefault("FIVEGENT_MODEL_" + k[len("CATLAK_MODEL_"):], env[k])
+
+
+eski_adlari_esle()
+
+
 class UcReddedildi(ValueError):
     pass
 
@@ -151,7 +163,13 @@ def post_json(uc, govde, anahtar="", zaman_asimi=180, model="", kaynak=""):
         yanit_semasi(d)
         u = d.get("usage") or {}
         kayit.update(sonuc="tamam", girdi_token=u.get("prompt_tokens", u.get("input_tokens")),
-                     cikti_token=u.get("completion_tokens", u.get("output_tokens")))
+                     cikti_token=u.get("completion_tokens", u.get("output_tokens")),
+                     dusunme_token=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                     onbellek_token=(u.get("prompt_tokens_details") or {}).get("cached_tokens"))
+        saglayici = u.get("evren") if isinstance(u.get("evren"), dict) else {}
+        if saglayici:  # EVREN kredi muhasebesi (CR)
+            kayit.update(kredi_harcanan=saglayici.get("credits_charged_cr"), kredi_kalan=saglayici.get("credits_remaining_cr"),
+                         yonlendirilen_model=saglayici.get("routed_model"))
         return d
     except urllib.error.HTTPError as x:
         kayit.update(sonuc="http-%d" % x.code)

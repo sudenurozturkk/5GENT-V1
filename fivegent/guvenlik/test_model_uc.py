@@ -54,6 +54,10 @@ class Isleyici(http.server.BaseHTTPRequestHandler):
         if self.path == "/tamam":
             d = {"choices": [{"message": {"content": "merhaba"}}], "usage": {"prompt_tokens": 5, "completion_tokens": 2}}
             self._yanit(200, json.dumps(d).encode())
+        elif self.path == "/kredili":
+            d = {"choices": [{"message": {"content": "x"}}], "usage": {"prompt_tokens": 7, "completion_tokens": 3,
+                 "evren": {"credits_charged_cr": "0.0012", "credits_remaining_cr": "99.5", "routed_model": "m-v2"}}}
+            self._yanit(200, json.dumps(d).encode())
         elif self.path == "/arac":
             d = {"choices": [{"message": {"content": None, "tool_calls": [
                 {"id": "c1", "type": "function", "function": {"name": "oku", "arguments": "{}"}}]}}]}
@@ -87,6 +91,12 @@ def main():
     ONAY(reddedilir("https://baska.example/v1", env), "izinli liste dışı ana makine reddedildi")
     ONAY(reddedilir("https://model-api.example.saldirgan.example/v1", env), "son ek benzerliği izin vermez")
 
+    env = {"CATLAK_MODEL_UC": "https://a.example/v1", "FIVEGENT_MODEL_AD": "yeni"}
+    env["CATLAK_MODEL_AD"] = "eski"
+    model_uc.eski_adlari_esle(env)
+    ONAY(env.get("FIVEGENT_MODEL_UC") == "https://a.example/v1", "eski ad (CATLAK_MODEL_*) yeni ada eşlendi")
+    ONAY(env["FIVEGENT_MODEL_AD"] == "yeni", "yeni ad ayarlıysa eski ad onu ezmez")
+
     print("\n[M2] yanıt şeması")
     for veri, ad in ((["x"], "liste"), ({"choices": []}, "boş choices"), ({"choices": [{"message": "x"}]}, "message metin"),
                      ({"choices": [{"message": {"content": 5}}]}, "content sayı"),
@@ -113,6 +123,7 @@ def main():
         print("\n[M3] çağrılar (yerel sunucu)")
         r = model_uc.post_json(taban + "/tamam", govde, ANAHTAR, 5, "m", "test")
         ONAY(r["choices"][0]["message"]["content"] == "merhaba", "geçerli yanıt döndü")
+        model_uc.post_json(taban + "/kredili", govde, ANAHTAR, 5, "m", "test-kredi")
         r = model_uc.post_json(taban + "/arac", govde, ANAHTAR, 5, "m", "test")
         ONAY(r["choices"][0]["message"]["tool_calls"][0]["function"]["name"] == "oku", "araç çağrılı yanıt döndü")
         try:
@@ -163,6 +174,13 @@ def main():
         ONAY(all(len(s.get("istek_sha256", "")) == 64 for s in satirlar), "her satırda istek özeti var")
         ONAY({s["sonuc"] for s in satirlar} >= {"tamam", "http-302", "hata"}, "başarı, http hatası ve diğer hatalar ayrı")
         ONAY(any(s.get("kaynak") == "ajan.llm" for s in satirlar), "çağıran bileşen kayıtta")
+        kr = [s for s in satirlar if s.get("kaynak") == "test-kredi"]
+        ONAY(len(kr) == 1 and kr[0].get("kredi_harcanan") == "0.0012" and kr[0].get("kredi_kalan") == "99.5"
+             and kr[0].get("yonlendirilen_model") == "m-v2", "sağlayıcı kredi muhasebesi kayda geçti")
+        import subprocess
+        ozet = subprocess.run([sys.executable, os.path.join(BURASI, "..", "..", "scripts", "model_kullanim.py"), kayit],
+                              capture_output=True, text=True).stdout
+        ONAY("| m |" in ozet and "0.0012" in ozet and "99.5" in ozet, "kullanım özeti model ve kredi gösteriyor")
         ONAY(stat.S_IMODE(os.stat(kayit).st_mode) == 0o600, "kayıt dosyası yalnız sahibine açık (0600)")
         sunucu.shutdown()
         os.environ.pop("FIVEGENT_DENETIM_KAYDI")

@@ -58,6 +58,29 @@ make test-agir
 İzin hiçbir zaman var olan güçlü yalıtımı düşürmez. Kısmi yalıtımda dosya sistemi yalıtımı YOKTUR.
 Testler: `fivegent/guvenlik/test_yalitim_politikasi.py`, `fivegent/guvenlik/test_oz_denetim.py`.
 
+## Model sağlayıcı ve kullanım takibi
+
+Model katmanı OpenAI uyumlu bir sohbet uç noktasıyla çalışır. Ayarlar yalnız ortam değişkeninden okunur; anahtar dosyaya
+ya da kayda yazılmaz:
+
+| Değişken | Anlamı |
+|---|---|
+| `FIVEGENT_MODEL_UC` | sohbet uç noktası (https; http yalnız 127.0.0.1/localhost) |
+| `FIVEGENT_MODEL_ANAHTAR` | API anahtarı |
+| `FIVEGENT_MODEL_AD` | model adı |
+| `FIVEGENT_MODEL_IZINLI_UCLAR` | (önerilir) izinli ana makineler, virgülle |
+| `FIVEGENT_DENETIM_KAYDI` | denetim kaydı yolu (varsayılan `~/.fivegent/model-denetim.jsonl`, `kapali` ile kapanır) |
+
+Eski adla (`CATLAK_MODEL_*`) tanımlı ayarlar da okunur; yeni ad ayarlıysa o geçerlidir.
+
+Her çağrı denetim kaydına bir satır ekler: model, çağıran bileşen, girdi/çıktı/düşünme token sayıları ve sağlayıcı
+kredi bildiriyorsa harcanan ve kalan kredi. İstem ve yanıt metni yazılmaz. Model ve bileşen başına özet:
+
+```
+python3 scripts/model_kullanim.py            # varsayılan kayıt
+python3 scripts/model_kullanim.py yol/kayit.jsonl
+```
+
 ## Desteklenen platformlar
 
 5GENT Linux'a özgü çekirdek özelliklerine dayanır: yalıtım için kullanıcı/ağ/süreç ad alanları (bubblewrap, `unshare`),
