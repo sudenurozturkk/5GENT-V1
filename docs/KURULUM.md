@@ -57,3 +57,18 @@ make test-agir
 
 İzin hiçbir zaman var olan güçlü yalıtımı düşürmez. Kısmi yalıtımda dosya sistemi yalıtımı YOKTUR.
 Testler: `fivegent/guvenlik/test_yalitim_politikasi.py`, `fivegent/guvenlik/test_oz_denetim.py`.
+
+## Desteklenen platformlar
+
+5GENT Linux'a özgü çekirdek özelliklerine dayanır: yalıtım için kullanıcı/ağ/süreç ad alanları (bubblewrap, `unshare`),
+arayüzün süreç izlemesi için `/proc`, derleme için clang'ın ASan/libFuzzer çalışma zamanı.
+
+| Platform | Durum | Not |
+|---|---|---|
+| Ubuntu 24.04, x86_64, doğrudan makine | Denendi (8 Aralık 2026, bulut Linux kum havuzu, root) | Tam yalıtım (bubblewrap) |
+| Ubuntu 24.04 Docker imajı, root olmayan kullanıcı | Denendi (8 Aralık 2026) | Üç `--security-opt` ile tam yalıtım; bayraksız çalıştırmada model kodu reddedilir |
+| GitHub Actions `ubuntu-24.04` | CI'da koşar | `kernel.apparmor_restrict_unprivileged_userns=0` gerekir (Ubuntu 24.04 AppArmor kısıtı) |
+| Diğer Linux dağıtımları (Debian 12, Fedora…) | Denenmedi | Gereken: bubblewrap, clang + compiler-rt, Python ≥ 3.11, kullanıcı ad alanları açık |
+| WSL2 | Denenmedi | Kullanıcı ad alanları çekirdek yapılandırmasına bağlı |
+| macOS, Windows (doğrudan) | Desteklenmiyor | Ad alanı ve `/proc` yok; yalıtım kurulamayacağı için model kodu çalışmaz. Docker Desktop içindeki Linux imajı denenmedi |
+| ARM64 (aarch64) Linux | Denenmedi | Yazılım mimariye bağlı değil; Open5GS derlemesi ayrıca denenmeli |

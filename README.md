@@ -178,7 +178,17 @@ fivegent/
   FIZIBILITE.md, demo_parser/, classify.py, build_and_run.sh   — Hafta 1 fizibilite çıktısı (tarihsel)
 ```
 
-## Testler
+## Kurulum ve testler
+
+Kurulum, Docker ile tek komutlu çalıştırma, yalıtım politikası ve desteklenen platformlar: [`docs/KURULUM.md`](docs/KURULUM.md).
+Yalnız Linux; tam yalıtım (bubblewrap) yoksa model üretimli kod çalıştırılmaz.
+
+```bash
+make kur && make test      # tüm test dosyalarını koşar; özet: "N dosya, 0 başarısız"
+make denetim               # lint + tip denetimi + testler (CI ile aynı)
+```
+
+Tek tek:
 
 ```bash
 python3 fivegent/ajan/testler/test_ajan.py           # 22  kum havuzu, rol döngüsü, kapılar
