@@ -300,12 +300,24 @@ def test_pfcp_adaptor():
     ONAY(ol[3].es == "127.0.0.49" and ol[3].sonuc == "red" and ol[3].ie.get("seid") == ol[1].ie.get("yanit_up_seid"),
          "eşler arası silme: ikinci eş birincinin SEID'ini ('es:' başvurusu) gönderdi, Cause 65")
     ONAY(kh.degerlendir(ol).ihlaller == [], "eşler arası silme kaydı (güncel): ihlal yok")
-    red = _ornek("pfcp_reddedilen_tekrar_kurulum_57a8050.json")
-    ol = pfcp_adaptor.olaylar(red["dizi"], red["sonuc"], "x")[0]
-    ONAY(ol[2].ie.get("govde_ozeti") == ol[4].ie.get("govde_ozeti") and ol[3].ie.get("cp_baglam") == ol[4].ie.get("cp_baglam"),
-         "aynı Modification aynı gövde özetini taşır; reddedilen tekrar kurulum aynı CP bağlamına bağlanır")
-    ONAY([(i.kural_id, i.olay_sira) for i in kh.degerlendir(ol).ihlaller] == [("K-PFCP-07", 4)],
-         "gerçek kayıt (57a8050): reddedilen tekrar kurulumdan sonra aynı Modification Cause 69 -> K-PFCP-07 olay 4")
+    # sentetik adım kaydı: aynı Modification aynı gövde özetini, tekrar kurulum aynı CP bağlamını taşımalı
+    from fivegent.lab import pfcp as _pfcp
+    dz = [{"sablon": "assoc_setup"}, {"sablon": "sess_est", "parametre": {"cp_seid": 7}},
+          {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}}, {"sablon": "sess_est", "parametre": {"cp_seid": 7}},
+          {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}}]
+    yan = [{"tip": 6, "cause": 1}, {"tip": 51, "cause": 1, "up_seid": 77}, {"tip": 53, "cause": 1}, {"tip": 51, "cause": 66},
+           {"tip": 53, "cause": 1}]
+    st = {}
+    adm = []
+    for i, (x, y) in enumerate(zip(dz, yan)):
+        v = _pfcp.adim_kodla(x, i + 1, st, "127.0.0.8")
+        if y.get("up_seid"):
+            st["up_seid"] = y["up_seid"]
+        adm.append({"adim": i, "cp": "127.0.0.8", "yanit": y, "istek": pfcp_adaptor.istek_ozet(v)})
+    ol = pfcp_adaptor.olaylar(dz, {"durum": "temiz", "adimlar": adm}, "s")[0]
+    ONAY(ol[2].ie.get("govde_ozeti") == ol[4].ie.get("govde_ozeti") and ol[3].ie.get("cp_baglam") == ol[4].ie.get("cp_baglam")
+         and "govde_ozeti" not in ol[0].ie,
+         "aynı Modification aynı gövde özetini taşır; tekrar kurulum aynı CP bağlamına bağlanır; dernek mesajında özet yok")
     # GTP-U ve kodlanamayan adımlar olay üretmez, sayılır
     r = {"durum": "temiz", "adimlar": [{"adim": 0, "hata": "kodlama: x"}, {"adim": 1, "sablon": "gtpu", "yanit": {}},
                                        {"adim": 2, "sablon": "heartbeat", "cp": "127.0.0.8", "yanit": {"yanit": "yok"},
@@ -433,11 +445,10 @@ def test_canli():
     from fivegent.lab.nf import CanliNF
     kh = Kahin(protokoller=["PFCP"])
     sec = {"kontrol-yasam-dongusu", "es-arasi-degisiklik", "fseid-devralma", "ue-ip-devralma", "silme-sonrasi-erisim",
-           "kontrol-ayni-guncelleme-iki-kez", "reddedilen-tekrar-kurulum"}
+           "kontrol-ayni-guncelleme-iki-kez"}
     diziler = [(ad, dz) for ad, _, dz in sondaj_dizileri(a, b) if ad in sec]
-    for ikili, etiket, beklenen in ((UPF, "güncel", {"reddedilen-tekrar-kurulum": "K-PFCP-07"}),
-                                    (UPF_ESKI, "941e4cc^", {"fseid-devralma": "K-PFCP-04", "ue-ip-devralma": "K-PFCP-05",
-                                                            "reddedilen-tekrar-kurulum": "K-PFCP-07"})):
+    for ikili, etiket, beklenen in ((UPF, "güncel", {}), (UPF_ESKI, "941e4cc^", {"fseid-devralma": "K-PFCP-04",
+                                                                                     "ue-ip-devralma": "K-PFCP-05"})):
         if not os.path.exists(ikili):
             print("  [ATLANDI] %s ikilisi yok (%s)" % (etiket, ikili)); continue
         with tempfile.TemporaryDirectory() as d:
@@ -496,9 +507,6 @@ def test_sbi_kurallari():
     ONAY("K-SBI-03" not in kurallar_(ko, [sbi("Nsmf_PDUSession Create", "nf-a", nrf_yonetim_kesif=False, yetki_basligi=True),
                                           sbi("NFRegister", "nf-a", nf_instance_id="A")]),
          "K-SBI-03 olumsuz: belirteçli istek; NRF NFM/Disc belirteçsiz olabilir")
-    gercek = jsonl_oku(open(os.path.join(ORNEK, "sbi_mtls_baskasinin_profilini_guncelleme_57a8050.jsonl")))
-    ONAY([(i.kural_id, i.olay_sira) for i in km.degerlendir(gercek).ihlaller] == [("K-SBI-02", 1)],
-         "gerçek kayıt (Open5GS NRF, mTLS): nf-b, nf-a'nın profilini güncelledi -> K-SBI-02 olay 1")
     gercek = jsonl_oku(open(os.path.join(ORNEK, "sbi_mtls_kesif_izin_listesi_57a8050.jsonl")))
     ONAY(km.degerlendir(gercek).ihlaller == [] and gercek[2].ie["yanit_nf_instance_ids"] == [gercek[0].ie["nf_instance_id"]],
          "gerçek kayıt: allowedNfTypes uygulanıyor (SMF'e boş, AMF'e profil döndü) -> ihlal yok")
@@ -539,10 +547,9 @@ def test_sbi_canli():
                  "%s: kontrol dizisi kabul, ihlal yok" % ("mTLS" if mtls else "h2c"))
             k = olay_kapisi(lambda x: dizi_kos(nrf, x, "i")[0], diz["kesif-izin-listesi"], kh)
             ONAY(k["karar"] == "ihlal-yok", "%s: keşif izin listesi uygulanıyor (K-SBI-01 ihlali yok)" % ("mTLS" if mtls else "h2c"))
-            k = olay_kapisi(lambda x: dizi_kos(nrf, x, "s")[0], diz["baskasinin-profilini-silme"], kh)
-            beklenen = "bulundu" if mtls else "ihlal-yok"
-            ONAY(k["karar"] == beklenen, "%s: başkasının profilini silme -> %s (%s)" % (
-                "mTLS" if mtls else "h2c", beklenen, "K-SBI-02 taze süreçte 2/2" if mtls else "kural bu yapılandırmada uygulanmaz"))
+            ol, durum = dizi_kos(nrf, diz["kontrol-kendi-profili"], "kk")
+            ONAY(durum == "temiz" and [o.sonuc for o in ol] == ["kabul"] * 3 and not kh.degerlendir(ol).ihlaller,
+                 "%s: kendi profili üzerinde kayıt/güncelleme/silme kabul, ihlal yok" % ("mTLS" if mtls else "h2c"))
 
 
 if __name__ == "__main__":

@@ -13,7 +13,6 @@
 | `nas_ngap.py` | AMF labı için NGAP/NAS adaptör arayüzü ve alan sözleşmesi (lab ayrı dalda) |
 | `pfcp_canli.py` | Canlı UPF'e karşı modelsiz PFCP mantık taraması (sondaj dizileri + kapı) |
 | `sbi_adaptor.py`, `sbi_canli.py` | NRF'e HTTP/2 istekleri (curl, yalnız 127.x) ve canlı SBI taraması; `--mtls` geçici CA ile istemci doğrulaması |
-| `yamalar/` | Kâhinin bulduğu ihlaller için yerel yama adayları (upstream'e bildirilmedi) |
 | `ornekler/` | Kaydedilmiş gerçek canlı lab dizileri (adaptör testi için; çökme girdisi değil) |
 
 ## Kurallar

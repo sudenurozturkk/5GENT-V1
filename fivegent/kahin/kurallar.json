@@ -679,7 +679,7 @@
      "ozet": "UP işlevi, var olmayan bir kurala başvuran Modification'ı reddeder (gözlemlenen Cause 69 bunun sonucudur)."
     }
    ],
-   "notlar": "8 Aralık 2026, Open5GS 57a8050: n4-handler.c temizleme yolu created=false iken ogs_pfcp_sess_clear ile var olan oturumun kurallarını siliyor. Yalnız oturumun sahibi eş tetikleyebiliyor (başka eş pfcp-sm.c düğüm denetimine takılır). Aradaki kabul edilmiş her istek işareti siler; yine de UPF'in kendi zamanlayıcıları gibi gözlenmeyen durum değişiklikleri yanlış alarm verebilir."
+   "notlar": "Aradaki kabul edilmiş her istek işareti siler; yine de UPF'in kendi zamanlayıcıları gibi gözlenmeyen durum değişiklikleri yanlış alarm verebilir."
   },
   {
    "id": "K-SBI-01",
@@ -776,7 +776,7 @@
      "ozet": "Doğrulamadan sonra NRF, NF'in kayıt yapmaya yetkili olup olmadığına karar verir. Kaydın sertifika kimliğine bağlanması gerektiği buradan ve 13.1.0'dan çıkarılmıştır; açık bir 'shall' yoktur."
     }
    ],
-   "notlar": "es = istemci kimliği (mTLS'de sertifika CN'i). TLS'siz (h2c) yapılandırmada istemci kimliği yoktur; kural bu yüzden yalnız sbi_istemci_dogrulama=true iken uygulanır. 8 Aralık ölçümü: h2c'de farklı kaynak adresten üzerine yazma ve silme kabul ediliyor (beklenen; bulgu sayılmadı)."
+   "notlar": "es = istemci kimliği (mTLS'de sertifika CN'i). TLS'siz (h2c) yapılandırmada istemci kimliği yoktur; kural bu yüzden yalnız sbi_istemci_dogrulama=true iken uygulanır."
   },
   {
    "id": "K-SBI-03",

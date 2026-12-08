@@ -58,9 +58,7 @@ vermediğini gösterir.
 
 - **Yeni zafiyet adayı yok.** Güncel Open5GS UPF'te 11 diziyle hiçbir PFCP kuralının ihlalini **bulamadık**. Bu, ihlal
   olmadığı anlamına gelmez. Diziler az sayıda ve elle seçilmiştir.
-- Gözlem (bulgu değil, doğrulanmadı): güncel `n4-handler.c` temizleme yolunda, aynı eşin var olan CP F-SEID ile
-  gönderdiği **reddedilen** ikinci Establishment, var olan oturumun kurallarını temizliyor (`ogs_pfcp_sess_clear`), oturumu
-  ise bırakıyor. Yalnız aynı eşi etkiliyor. Kâhin kuralı yok; canlı denenmedi.
+- Bir kaynak okuması gözlemi ikinci turda K-PFCP-07 kuralına çevrildi (aşağıda; ayrıntı sorumlu ifşa sonrası).
 - Yanlış alarm, düzeltildi: ilk canlı koşumda kontrol dizileri K-PFCP-06 ihlali verdi. Neden, motorda isteğe bağlı
   `sifirla` filtresi yokken bağlamın her olayda sıfırlanmasıydı (`filtre_uyar(None)` "her şeye uyar" dönüyordu).
   Düzeltildi ve kontrol dizileri teste girdi.
@@ -103,57 +101,22 @@ vermediğini gösterir.
 Ortam aynı: bulut Linux kum havuzu, yalnız 127.0.0.x üzerinde kendi başlattığımız süreçler. Model çağrısı yapılmadı.
 Kural sayısı 17'ye çıktı. Yeni kuralların atıflarına TS 29.510 V19.8.0 da eklendi (ETSI PDF'inden okundu).
 
-## K-PFCP-07: reddedilen tekrar kurulum var olan oturumu değiştiriyor (Open5GS UPF 57a8050) — sorumlu ifşa bekliyor
+## Bulgular (ikinci tur)
 
-- Dizi: dernek → oturum kurulumu (CP SEID 7) → Update PDR 1 (Cause 1) → aynı CP F-SEID ile PDI'sı eksik ikinci kurulum
-  (Cause 66) → aynı Update PDR 1 (Cause **69**).
-- Kâhin sonucu: K-PFCP-07, olay 4. Taze süreçte 2/2 yeniden üretildi. Kontrol dizisinde (aynı güncelleme iki kez, arada
-  reddedilen istek yok) ihlal yok.
-- Neden: `src/upf/n4-handler.c` temizleme yolu, oturum yeni oluşturulmadıysa (`created == false`)
-  `ogs_pfcp_sess_clear` ile VAR OLAN oturumun kurallarını siliyor. Oturum ise kalıyor.
-- 3GPP: TS 29.244 §6.3.2.3 (doğrulandı) başarısız kurulumda yalnız ALINAN kuralların atılmasını ve oturum bağlamı
-  oluşturulmamasını söylüyor.
-- Etki (değerlendirme, düşük): yalnız oturumun sahibi CP eşi tetikleyebiliyor; başka eş `pfcp-sm.c` düğüm denetimine
-  takılıyor. Hatalı bir tekrar kurulum, oturumu ayakta bırakıp iletim kurallarını sessizce siler. Sonuç kullanıcı
-  düzleminde kesintidir. Kullanıcı trafiği ölçülmedi.
-- Yerel yama adayı: `fivegent/kahin/yamalar/open5gs-57a8050-k-pfcp-07.patch`. Restoration Indication taşımayan tekrar
-  kurulum, kurallara dokunmadan Cause 64 ile reddediliyor.
-  - Yamalı UPF'te 12 sondaj dizisinde ihlal yok, çökme yok.
-  - Yan etki: ihlalsiz tekrar kurulum da artık Cause 64 alıyor. SMF yeniden başlatma kurtarma yolu (Restoration
-    Indication) değişmedi ama canlı sınanmadı.
-- Upstream'e bildirilmedi (ekip kararı).
+K-PFCP-07 (Open5GS UPF 57a8050) ve K-SBI-02 (Open5GS NRF 57a8050, mTLS yapılandırması): kurallar canlı koşumda ihlal
+gösterdi ve ihlaller taze süreçte 2/2 yeniden üretildi. **Ayrıntı, sorumlu ifşa sonrası.** Upstream'e bildirilmedi
+(ekip kararı); ayrıntılar ve yerel yama adayları bu depoda değil.
 
-## SBI: Open5GS NRF 57a8050, 7 sondaj dizisi, iki yapılandırma
-
-| Yapılandırma | K-SBI-01 (keşif izin listesi) | K-SBI-02 (başkasının profili) |
-|---|---|---|
-| h2c (TLS yok) | ihlal yok; allowedNfTypes uygulanıyor | kural uygulanmaz (istemci kimliği yok). Gözlem: farklı kaynak adres başkasının profilini yazıp/güncelleyip silebiliyor (200/204). TLS'siz dağıtımda beklenir; bulgu sayılmadı. |
-| mTLS (`verify_client: true`, geçici CA) | ihlal yok | **3 dizide ihlal, taze süreçte 2/2**: `nf-b` sertifikası, `nf-a`'nın kaydettiği profili üzerine yazdı (200), güncelledi (204), sildi (204) |
-
-- mTLS'in gerçekten uygulandığı denetlendi: sertifikasız istemcinin bağlantısı kurulamıyor (curl 56).
-- Neden: `lib/sbi` içinde istemci sertifikasından kimlik okuyan kod BULAMADIK. Sertifika yalnız CA'ya göre doğrulanıyor;
-  NF Instance ID'ye bağlanmıyor.
-- 3GPP: TS 33.501 §13.1.0 (doğrulandı) uç sertifikalardaki kimliklerin doğrulama ve politika denetimleri için
-  kullanılacağını söylüyor. Kaydın sertifikadaki NF Instance ID'ye bağlanması gerektiği ise çıkarımdır (`beklenti`).
-- Değerlendirme: mTLS'li bir dağıtımda geçerli SBA sertifikası olan herhangi bir NF, başka bir NF'in NRF kaydını
-  (adresleri dahil) değiştirip silebiliyor. Bu, keşif yoluyla trafiğin yönlendirilmesine açık kapı bırakır. Saldırgan,
-  operatör CA'sından sertifika almış bir NF olmalıdır.
-- Durum: sorumlu ifşa bekliyor. Bilinen bir tasarım sınırı olup olmadığını upstream'de aramadık ("bulamadık" demiyoruz;
-  aranmadı).
-- Yerel yama adayı: `fivegent/kahin/yamalar/open5gs-57a8050-k-sbi-02.patch` (nghttp2 sunucusu SAN URI
-  `urn:uuid:` değerini isteğe ekliyor; NRF, `verify_client` açıkken yoldaki nfInstanceId ile eşleşmeyen
-  NFRegister/NFUpdate/NFDeregister'ı 403 ile reddediyor).
-  - Yamalı NRF'te başkasının profiline yazma, güncelleme ve silme 403 alıyor; kendi profili üzerindeki işlemler kabul.
-  - h2c davranışı değişmedi; çökme yok.
-  - Yan etki: bir sertifika yalnız kendi NF Instance ID'sini kaydedebiliyor. Sertifikasında SAN URI olmayan NF'ler
-    kaydedemez.
-- K-SBI-03 (belirteçsiz istek): Open5GS kaynağında OAuth2 / erişim belirteci desteği BULAMADIK. Kural yalnız `oauth2_zorunlu`
-  yapılandırmasında uygulanır ve yalnız sentetik dizilerle sınandı.
+Kamuya açık sonuçlar:
+- K-SBI-01 (keşif izin listesi): Open5GS NRF allowedNfTypes'ı uyguluyor; h2c'de de mTLS'de de ihlal yok.
+- TLS'siz (h2c) yapılandırmada istemci kimliği olmadığından K-SBI-02 uygulanmaz.
+- K-SBI-03 (belirteçsiz istek): Open5GS kaynağında OAuth2 / erişim belirteci desteği BULAMADIK; kural yalnız sentetik
+  dizilerle sınandı.
 
 ## Testler (ikinci tur)
 
-- `test_kahin.py` 128 denetimin hepsini geçti. Buna K-PFCP-07, SBI kuralları, iki yeni gerçek kayıt (`ornekler/`) ve canlı
-  NRF (h2c + mTLS) dahil.
+- `test_kahin.py`: K-PFCP-07 ve SBI kuralları için sentetik olumlu/olumsuz diziler, bir gerçek SBI kaydı (keşif) ve canlı
+  NRF (h2c + mTLS kontrol dizileri) dahil; bildirilmemiş bulgulara ait canlı beklentiler testten çıkarıldı.
 - Kaydedilmiş PFCP örnekleri, `govde_ozeti` alanı için aynı dizilerle yeniden alındı (UP SEID değerleri bu yüzden ilk
   sürümdekinden farklı).
 
@@ -164,7 +127,5 @@ bekliyorum. Bağlantı yalnız sahte NF ile sınandı.
 
 ## Açık işler
 
-- SMF yeniden başlatma kurtarma (Restoration Indication) yolunun K-PFCP-07 yamasıyla canlı sınanması.
 - SBI üretici tarafı (SMF/AUSF'e yetkisiz NF türünden servis çağrısı; TS 33.501 §13.3.0 statik yetkilendirme): kural
   yazılmadı, canlı denenmedi.
-- K-SBI-01'i yamalı mTLS'te ölçmek için sondajın üretici profilini kendi sertifikasıyla kaydetmesi gerekiyor.
