@@ -51,9 +51,23 @@ Sonuç: **0 yeni çökme / kilitlenme** (aşağıdaki asn1c bulgusu bu koşumda 
 
 Ulaşılamayan NGAP işleyicileri: `handover_request_ack`, `handover_failure`, `uplink_ran_status_transfer`,
 `amf_configuration_update_failure` (handover hazırlığı için PDU oturumu gerekir → SMF+UPF yok; AMF Configuration Update'i
-AMF başlatmıyor). GMM: `identity_response`, `service_update`.
+AMF başlatmıyor). GMM: `identity_response` (model koşumu `service_update`'e ulaştı).
 
-**Model destekli koşum** (EVREN, deepseek-v4.1-flash, yoğun saat dışı — İstanbul 01:17–): ÖZET_AJAN
+**Model destekli koşum** (EVREN, deepseek-v4.1-flash, yoğun saat dışı: 9 Aralık 01:17–01:41 İstanbul). Model, kural
+tabanlı taramanın ulaşamadığı işlev listesini görüp JSON dizi önerdi; kod çalıştırmadı.
+- Deneme turu (3 tur): 16 dizi koşuldu, 1 tur yanıtı JSON değildi; 0 bulgu.
+- Ana tur (12 tur, kapsam ölçümlü): 82 öneri → 76 koşuldu, 4 şema reddi, 2 geçersiz yanıt; **0 bulgu**.
+- Kapsam: model dizileri tek başına 315 işleve ulaştı (kural tabanlı 370); kural tabanlının **ulaşmadığı 7 işlev**:
+  `gmm_handle_service_update`, `gmm_build_service_accept`, `nas_5gs_send_service_accept`, `gmm_build_status`,
+  `nas_5gs_send_gmm_status` ve iki NAS kodlayıcı (Service Request → Service Accept yolu, 5GMM Status). Birleşik: 377 işlev.
+
+`python3 scripts/model_kullanim.py` özeti (iki kayıt birleşik):
+
+| Model | Çağrı (başarılı) | Girdi token | Çıktı token | Harcanan kredi (CR) |
+|---|---|---|---|---|
+| deepseek-v4.1-flash | 15 (15) | 208905 | 31783 | **0,0796** |
+
+Bütçe sınırı 5 CR idi; harcanan 0,0796 CR. Son görülen kalan kredi: 1019,25 CR.
 
 ## Bulgular
 ### B1 — asn1c APER açık tür çözücüsünde NULL+0 işaretçi aritmetiği (tanımsız davranış; güvenlik açığı DEĞİL)
