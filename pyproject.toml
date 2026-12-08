@@ -17,7 +17,7 @@ dependencies = []
 [project.optional-dependencies]
 # Otomat öğrenmesi (fivegent/ogrenme). Yoksa ilgili testler kendini "atlandı" diye yazar.
 ogrenme = ["aalpy==1.5.1"]
-gelistirme = ["ruff==0.16.9", "mypy==2.3.1"]
+gelistirme = ["ruff==0.17.6", "mypy==2.4.1"]
 
 [tool.setuptools.packages.find]
 include = ["fivegent*"]

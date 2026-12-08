@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Otomat öğrenmesi sonuçları aalpy 1.5.1 ile ölçüldü; büyük sürüm geçişi kör sınav v2'den sonra,
+      # gerçek UPF'e karşı yeniden doğrulanarak yapılır.
+      - dependency-name: "aalpy"
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
