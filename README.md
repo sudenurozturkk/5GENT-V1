@@ -1,6 +1,10 @@
 # 5GENT — 5G çekirdekleri için kanıt üreten yapay zekâ güvenlik ajanları
 
-> **Vitrin kopyası.** Bu depo, geliştirme deposunun incelemeye açık, geçmişsiz bir kopyasıdır (4 Aralık 2026). Başvuru belgeleri, iç durum notları ve bazı araştırma notları bu kopyada yoktur; metindeki bazı bağlantılar bu yüzden açılmayabilir. Günlük ve kanıt dosyalarındaki mutlak yollar `~/` ile kısaltılmıştır. Tüm hakları Sudenur Öztürk'e aittir; izinsiz kopyalama, kullanım ve türev çalışma yasaktır — bkz. [`LICENSE`](LICENSE).
+> **Vitrin deposu.** Bu depo, geliştirme deposunun incelemeye açık kopyası olarak 4 Aralık 2026'da başladı; 8 Aralık 2026'dan beri geliştirme burada sürüyor. Başvuru belgeleri, iç durum notları ve bazı araştırma notları bu kopyada yoktur; metindeki bazı bağlantılar bu yüzden açılmayabilir. Günlük ve kanıt dosyalarındaki mutlak yollar `~/` ile kısaltılmıştır. Tüm hakları Sudenur Öztürk'e aittir; izinsiz kopyalama, kullanım ve türev çalışma yasaktır — bkz. [`LICENSE`](LICENSE).
+
+[![ci](https://github.com/sudenurozturkk/5GENT-V1/actions/workflows/ci.yml/badge.svg)](https://github.com/sudenurozturkk/5GENT-V1/actions/workflows/ci.yml)
+**Sürüm 0.1.0** · [Kurulum](docs/KURULUM.md) · [Değişiklikler](CHANGELOG.md) · [Yol haritası](ROADMAP.md) ·
+[Güvenlik](SECURITY.md) · [Kör sınav v2 ön kaydı](docs/benchmark/ON-KAYIT.md) · [Üçüncü taraf](THIRD_PARTY_NOTICES.md)
 
 **5GENT** (5G + AGENT), açık kaynak telekom çekirdeklerinin (öncelikle **Open5GS**; ayrıca nghttp2 ve Go ile yazılmış free5GC)
 ağdan gelen veriyi işleyen kodunda **yayın öncesi** güvenlik hatası arayan çok ajanlı bir sistemdir. Ajanlar kodu okur, hipotez
