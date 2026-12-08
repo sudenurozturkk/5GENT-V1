@@ -111,6 +111,30 @@ def durum_dizileri():
         ("initial-ue-gm-tamam", A(ng) + [{"ileti": "initial_ue", "nas": "gm_tamam"}]),
         ("initial-ue-kayit-silme", A(ng) + [{"ileti": "initial_ue", "nas": "kayit_silme"}]),
         ("initial-ue-ul-nas-pdu", A(ng) + [{"ileti": "initial_ue", "nas": "ul_nas_pdu"}]),
+        ("baglam-degistir-yanit-istenmemis", tam + [{"ileti": "baglam_degistir_yanit"}] + A(ks)),
+        ("baglam-degistir-hata-istenmemis", tam + [{"ileti": "baglam_degistir_hata"}] + A(ks)),
+        ("ho-gerekli-hedef-yok", tam + [{"ileti": "ho_gerekli"}, {"ileti": "bekle", "bekle": 1}] + A(ks)),
+        ("ho-gerekli-hedef-var", tam + [dict(YASAM[ng], gnb=1), {"ileti": "ho_gerekli"}, {"ileti": "bekle", "bekle": 1}] + A(ks, bt)),
+        ("ho-gerekli-sonra-iptal", tam + [dict(YASAM[ng], gnb=1), {"ileti": "ho_gerekli"}, {"ileti": "ho_iptal"}] + A(ks)),
+        ("ho-gerekli-iki-kez", tam + [dict(YASAM[ng], gnb=1), {"ileti": "ho_gerekli"}, {"ileti": "ho_gerekli"}] + A(ks)),
+        ("ho-gerekli-sctp-abort", tam + [dict(YASAM[ng], gnb=1), {"ileti": "ho_gerekli"}, {"ileti": "sctp_abort", "gnb": 1},
+                                         {"ileti": "bekle", "bekle": 1}] + A(ks)),
+        ("ho-iptal-hosuz", tam + [{"ileti": "ho_iptal"}] + A(ks)),
+        ("ho-bildir-hosuz", tam + [{"ileti": "ho_bildir"}] + A(ks)),
+        ("ho-bildir-hedef-gnb", tam + [dict(YASAM[ng], gnb=1), {"ileti": "ho_gerekli"}, {"ileti": "ho_bildir", "gnb": 1}] + A(ks)),
+        ("ho-gerekli-kayitsiz", A(ng, iue) + [{"ileti": "ho_gerekli"}] + A(kd)),
+        ("yol-degistir-kayitli", tam + [dict(YASAM[ng], gnb=1), {"ileti": "yol_degistir", "gnb": 1, "parametre": {"ran_ue_id": 2000}},
+                                        {"ileti": "ul_nas", "gnb": 1, "nas": "kayit_silme", "parametre": {"ran_ue_id": 2000}}]),
+        ("yol-degistir-bilinmeyen", A(ng) + [{"ileti": "yol_degistir", "parametre": {"amf_ue_id": 999, "ran_ue_id": 7}}]),
+        ("yol-degistir-ayni-gnb", tam + [{"ileti": "yol_degistir", "parametre": {"ran_ue_id": 1000}}] + A(ks)),
+        ("yol-degistir-kd-sirasinda", A(ng, iue) + [dict(YASAM[ng], gnb=1), {"ileti": "yol_degistir", "gnb": 1}] + A(kd)),
+        ("pdu-birak-yanit-istenmemis", tam + [{"ileti": "pdu_birak_yanit"}] + A(ks)),
+        ("pdu-degistir-yanit-istenmemis", tam + [{"ileti": "pdu_degistir_yanit"}] + A(ks)),
+        ("konum-raporu", tam + [{"ileti": "konum_raporu"}] + A(ks)),
+        ("konum-raporu-baglamsiz", A(ng) + [{"ileti": "konum_raporu", "parametre": {"amf_ue_id": 3, "ran_ue_id": 3}}]),
+        ("amf-yapilandirma-onay-istenmemis", A(ng) + [{"ileti": "amf_yapilandirma_onay"}] + A(iue)),
+        ("ran-yapilandirma-aktar", A(ng) + [{"ileti": "ran_yapilandirma_aktar"}] + A(iue)),
+        ("ran-yapilandirma-guncelle", A(ng) + [{"ileti": "ran_yapilandirma"}] + A(iue, kd)),
     ]
 
 
@@ -208,8 +232,34 @@ def _nas_ileti_ornegi(adim):
     return amf_lab.Istemci.nas_uret(ist, u, adim["nas"], adim.get("parametre") or {})
 
 
-def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek-ie", "kes")):
+EK_ILETILER = ("radyo_yetenek", "baglam_degistir_yanit", "baglam_degistir_hata", "ho_gerekli", "ho_iptal", "ho_bildir",
+               "yol_degistir", "pdu_birak_yanit", "pdu_degistir_yanit", "konum_raporu", "pdu_kurulum_yanit", "baglam_birak_iste",
+               "ran_yapilandirma", "ng_reset", "hata_bildir")
+_EK_OPS = ("ie_sil", "cogalt", "ie_deger=0B", "ie_deger=ff", "uzunluk+1", "ie_deger=yarim")
+
+
+def ngap_ek_dizileri():
+    """Kayıtlı UE bağlamında, geçerli akışta OLMAYAN NGAP iletilerine IE mutasyonları (handover, bağlam değiştirme...)."""
     out = []
+    ist = amf_lab.Istemci.__new__(amf_lab.Istemci)
+    u = amf_lab.UE(0)
+    u.amf_ue_id = 1
+    on = [copy.deepcopy(YASAM[i]) for i in range(6)]
+    for ad in EK_ILETILER:
+        on2 = on + ([dict(YASAM[0], gnb=1)] if ad in ("ho_gerekli", "yol_degistir") else [])
+        kap = ngap.kap_coz(amf_lab.Istemci.ngap_bayt(ist, {"ileti": ad}, u, None))
+        for tur, ie_ad, mut in ngap_mutasyonlari(kap):
+            if tur not in _EK_OPS and ie_ad != "*":
+                continue
+            out.append(("ngap-ek|%s:%s:%s" % (ad, ie_ad, tur), on2 + [{"ileti": ad, "mutasyon": mut}, {"ileti": "bekle", "bekle": 0.5},
+                                                                       copy.deepcopy(YASAM[6])]))
+    return out
+
+
+def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek-ie", "kes", "ngap-ek")):
+    out = []
+    if "ngap-ek" in siniflar:
+        out += ngap_ek_dizileri()
     if "durum" in siniflar:
         out += [("durum|" + ad, d) for ad, d in durum_dizileri()]
     tablo = ek_ie_tablosu(kaynak) if (kaynak and "ek-ie" in siniflar) else {}
@@ -299,7 +349,7 @@ def main():
     ap.add_argument("--kaynak", default=None, help="aynı sürümün kaynak ağacı (ek-ie sınıfı message.h'den okur)")
     ap.add_argument("--mongod", default=None)
     ap.add_argument("--calisma", default="/tmp/amf-tarama")
-    ap.add_argument("--siniflar", default="durum,ngap,nas,ek-ie,kes")
+    ap.add_argument("--siniflar", default="durum,ngap,nas,ek-ie,kes,ngap-ek")
     ap.add_argument("--adim", default="0,1,2,3,4,5,6,7")
     ap.add_argument("--en-cok", type=int, default=None)
     ap.add_argument("--baslangic", type=int, default=0)

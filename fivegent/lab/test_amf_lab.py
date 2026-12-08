@@ -157,6 +157,8 @@ def test_ngap():
     iu = ngap.coz(ngap.initial_ue_message(1000, b"\x7e\x00\x41"))
     ONAY(iu["ad"] == "InitialUEMessage" and iu["RAN-UE-NGAP-ID"] == 1000 and iu["NAS-PDU"] == b"\x7e\x00\x41",
          "Initial UE Message: RAN UE kimliği ve NAS-PDU")
+    adlar = [ngap.coz(ngap.SABLONLAR[k](5, 1000)).get("islem") for k in ngap.UE_SABLONLARI]
+    ONAY(all(adlar), "UE bağlamlı %d NGAP şablonu kodlanır ve kap düzeyinde çözülür" % len(adlar))
     from fivegent.lab import amf_lab
     kap = ngap.kap_coz(ngap.uplink_nas_transport(5, 1000, b"\x7e\x00\x43"))
     amf_lab.ngap_mutasyon(kap, [{"islem": "ie_sil", "id": "NAS-PDU"}, {"islem": "cogalt", "id": 10},

@@ -66,6 +66,9 @@ YAML = {
     "  time:\n    t3512:\n      value: 540\n",
 }
 ALTYAPI = ("nrf", "udr", "udm", "ausf", "pcf", "nssf")
+# UBSan bastırmaları (yalnız kurtarılabilir derlenmiş denetimlerde etkilidir; bkz. amf_derle.sh). Bulgu kaydı:
+# vendored asn1c aper_opentype.c:43 — sıfır uzunluklu açık türde NULL+0 işaretçi aritmetiği (bellek erişimi yok).
+UBSAN_BASTIR = ("pointer-overflow:aper_opentype.c",)
 
 
 def abone_belgesi(i):
@@ -283,8 +286,10 @@ class Istemci:
             return ngap.uplink_nas_transport(amf, ran, nas)
         if ad == "nas_iletilemedi":
             return ngap.nas_non_delivery_indication(amf, ran, nas)
-        if ad in ("ics_yanit", "ics_hata", "baglam_birak_tamam", "radyo_yetenek"):
+        if ad in ngap.UE_SABLONLARI:
             return ngap.SABLONLAR[ad](amf, ran)
+        if ad in ("amf_yapilandirma_onay", "ran_yapilandirma_aktar"):
+            return ngap.SABLONLAR[ad]()
         if ad == "baglam_birak_iste":
             return ngap.ue_context_release_request(amf, ran)
         if ad == "pdu_kurulum_yanit":
@@ -383,7 +388,8 @@ class Istemci:
                 g.kapat(abort=(ad == "sctp_abort"))
             return {"adim": i, "ileti": ad}
         g = self.gnb(gi)
-        u = self.ue(adim.get("ue", 0)) if ad not in ("ng_setup", "ng_reset", "ran_yapilandirma") or adim.get("ue") is not None else None
+        u = self.ue(adim.get("ue", 0)) if ad not in ("ng_setup", "ng_reset", "ran_yapilandirma", "amf_yapilandirma_onay",
+                                                     "ran_yapilandirma_aktar") or adim.get("ue") is not None else None
         if adim.get("tekrar") is not None:
             veri = self.gonderilen.get(int(adim["tekrar"]))
             if veri is None:
@@ -424,6 +430,7 @@ class AmfLab:
         self.kapsam_dizini = None
         self.surecler = {}
         self.ciktilar = {}
+        self.ubsan_bastir = UBSAN_BASTIR
         os.makedirs(self.calisma, exist_ok=True)
 
     def ikili(self, nf):
@@ -443,8 +450,13 @@ class AmfLab:
         open(yaml, "w").write(YAML[nf].format(dizin=d, nf=nf, adres=ADRES[nf], ngap=self.ngap_adres))
         profil = (os.path.join(self.kapsam_dizini, "%p-%m.profraw") if (nf == "amf" and self.kapsam_dizini)
                   else os.path.join(d, "profil-%p-%m.profraw"))
+        ubsan = "print_stacktrace=1:halt_on_error=1"
+        if self.ubsan_bastir:
+            bf = os.path.join(d, "ubsan.bastir")
+            open(bf, "w").write("\n".join(self.ubsan_bastir) + "\n")
+            ubsan += ":suppressions=" + bf
         env = _yalitim.temiz_ortam({"ASAN_OPTIONS": "detect_leaks=0:handle_abort=1:abort_on_error=0:log_path=%s/asan" % d,
-                                    "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1", "LLVM_PROFILE_FILE": profil})
+                                    "UBSAN_OPTIONS": ubsan, "LLVM_PROFILE_FILE": profil})
         out = open(os.path.join(d, "nf.out"), "w")
         self.ciktilar[nf] = out
         p = subprocess.Popen([self.ikili(nf), "-c", yaml], stdout=out, stderr=subprocess.STDOUT, env=env,

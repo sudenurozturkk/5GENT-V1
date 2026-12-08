@@ -47,7 +47,10 @@ ID = {"AMF-UE-NGAP-ID": 10, "RAN-UE-NGAP-ID": 85, "NAS-PDU": 38, "UserLocationIn
       "PDUSessionResourceFailedToSetupListCxtRes": 55, "PDUSessionResourceListCxtRelCpl": 60,
       "PDUSessionResourceSetupListSURes": 75, "AMFName": 1, "ServedGUAMIList": 96, "RelativeAMFCapacity": 86,
       "PLMNSupportList": 80, "UESecurityCapabilities": 119, "SecurityKey": 94, "GUAMI": 28, "AllowedNSSAI": 0,
-      "TimeToWait": 107, "CriticalityDiagnostics": 19}
+      "TimeToWait": 107, "CriticalityDiagnostics": 19, "PDUSessionResourceReleasedListRelRes": 70,
+      "LocationReportingRequestType": 33, "SourceToTarget-TransparentContainer": 101, "HandoverType": 29, "TargetID": 105,
+      "PDUSessionResourceListHORqd": 61, "PDUSessionResourceToBeSwitchedDLList": 76, "SourceAMF-UE-NGAP-ID": 100,
+      "PDUSessionResourceModifyListModRes": 65}
 ID_AD = {v: k for k, v in ID.items()}
 
 PLMN = b"\x00\xf1\x10"          # MCC 001 / MNC 01
@@ -244,6 +247,80 @@ def pdu_session_resource_setup_response(amf_ue_id, ran_ue_id, psi=1, aktarim=b"\
          [{"pDUSessionID": psi, "pDUSessionResourceSetupResponseTransfer": aktarim}])])
 
 
+def _ids(amf_ue_id, ran_ue_id, kr="reject"):
+    return [("AMF-UE-NGAP-ID", kr, "AMF-UE-NGAP-ID", amf_ue_id), ("RAN-UE-NGAP-ID", kr, "RAN-UE-NGAP-ID", ran_ue_id)]
+
+
+def ue_context_modification_response(amf_ue_id, ran_ue_id):
+    return _ileti("successfulOutcome", "UEContextModificationResponse", 40, "reject", _ids(amf_ue_id, ran_ue_id, "ignore"))
+
+
+def ue_context_modification_failure(amf_ue_id, ran_ue_id, neden=("radioNetwork", "unspecified")):
+    return _ileti("unsuccessfulOutcome", "UEContextModificationFailure", 40, "reject",
+                  _ids(amf_ue_id, ran_ue_id, "ignore") + [("Cause", "ignore", "Cause", neden)])
+
+
+def handover_cancel(amf_ue_id, ran_ue_id, neden=("radioNetwork", "unspecified")):
+    return _ileti("initiatingMessage", "HandoverCancel", 10, "reject",
+                  _ids(amf_ue_id, ran_ue_id) + [("Cause", "ignore", "Cause", neden)])
+
+
+def handover_notify(amf_ue_id, ran_ue_id):
+    return _ileti("initiatingMessage", "HandoverNotify", 11, "ignore",
+                  _ids(amf_ue_id, ran_ue_id) + [("UserLocationInformation", "ignore", "UserLocationInformation", _konum())])
+
+
+def handover_required(amf_ue_id, ran_ue_id, hedef_gnb=2, psi=1, kap=b"\x00\x01"):
+    hedef = ("targetRANNodeID", {"globalRANNodeID": ("globalGNB-ID", {"pLMNIdentity": PLMN, "gNB-ID": ("gNB-ID", (hedef_gnb, 32))}),
+                                 "selectedTAI": {"pLMNIdentity": PLMN, "tAC": TAC}})
+    return _ileti("initiatingMessage", "HandoverRequired", 12, "reject", _ids(amf_ue_id, ran_ue_id) + [
+        ("HandoverType", "reject", "HandoverType", "intra5gs"),
+        ("Cause", "ignore", "Cause", ("radioNetwork", "handover-desirable-for-radio-reason")),
+        ("TargetID", "reject", "TargetID", hedef),
+        ("PDUSessionResourceListHORqd", "reject", "PDUSessionResourceListHORqd",
+         [{"pDUSessionID": psi, "handoverRequiredTransfer": b"\x00"}]),
+        ("SourceToTarget-TransparentContainer", "reject", "SourceToTarget-TransparentContainer", kap)])
+
+
+def path_switch_request(kaynak_amf_ue_id, ran_ue_id, psi=1):
+    return _ileti("initiatingMessage", "PathSwitchRequest", 25, "reject", [
+        ("RAN-UE-NGAP-ID", "reject", "RAN-UE-NGAP-ID", ran_ue_id),
+        ("SourceAMF-UE-NGAP-ID", "reject", "AMF-UE-NGAP-ID", kaynak_amf_ue_id),
+        ("UserLocationInformation", "ignore", "UserLocationInformation", _konum()),
+        ("UESecurityCapabilities", "ignore", "UESecurityCapabilities",
+         {"nRencryptionAlgorithms": (0xE000, 16), "nRintegrityProtectionAlgorithms": (0xE000, 16),
+          "eUTRAencryptionAlgorithms": (0xE000, 16), "eUTRAintegrityProtectionAlgorithms": (0xE000, 16)}),
+        ("PDUSessionResourceToBeSwitchedDLList", "reject", "PDUSessionResourceToBeSwitchedDLList",
+         [{"pDUSessionID": psi, "pathSwitchRequestTransfer": b"\x00"}])])
+
+
+def pdu_session_resource_release_response(amf_ue_id, ran_ue_id, psi=1):
+    return _ileti("successfulOutcome", "PDUSessionResourceReleaseResponse", 28, "reject", _ids(amf_ue_id, ran_ue_id, "ignore") + [
+        ("PDUSessionResourceReleasedListRelRes", "ignore", "PDUSessionResourceReleasedListRelRes",
+         [{"pDUSessionID": psi, "pDUSessionResourceReleaseResponseTransfer": b"\x00"}])])
+
+
+def pdu_session_resource_modify_response(amf_ue_id, ran_ue_id, psi=1):
+    return _ileti("successfulOutcome", "PDUSessionResourceModifyResponse", 26, "reject", _ids(amf_ue_id, ran_ue_id, "ignore") + [
+        ("PDUSessionResourceModifyListModRes", "ignore", "PDUSessionResourceModifyListModRes",
+         [{"pDUSessionID": psi, "pDUSessionResourceModifyResponseTransfer": b"\x00"}])])
+
+
+def location_report(amf_ue_id, ran_ue_id):
+    return _ileti("initiatingMessage", "LocationReport", 18, "ignore", _ids(amf_ue_id, ran_ue_id) + [
+        ("UserLocationInformation", "ignore", "UserLocationInformation", _konum()),
+        ("LocationReportingRequestType", "ignore", "LocationReportingRequestType",
+         {"eventType": "direct", "reportArea": "cell"})])
+
+
+def amf_configuration_update_ack():
+    return _ileti("successfulOutcome", "AMFConfigurationUpdateAcknowledge", 0, "reject", [])
+
+
+def uplink_ran_configuration_transfer():
+    return _ileti("initiatingMessage", "UplinkRANConfigurationTransfer", 48, "ignore", [])
+
+
 SABLONLAR = {
     "ng_setup": ng_setup_request, "initial_ue": initial_ue_message, "ul_nas": uplink_nas_transport,
     "ics_yanit": initial_context_setup_response, "ics_hata": initial_context_setup_failure,
@@ -251,7 +328,14 @@ SABLONLAR = {
     "ng_reset": ng_reset, "hata_bildir": error_indication, "radyo_yetenek": ue_radio_capability_info_indication,
     "nas_iletilemedi": nas_non_delivery_indication, "ran_yapilandirma": ran_configuration_update,
     "pdu_kurulum_yanit": pdu_session_resource_setup_response,
+    "baglam_degistir_yanit": ue_context_modification_response, "baglam_degistir_hata": ue_context_modification_failure,
+    "ho_iptal": handover_cancel, "ho_bildir": handover_notify, "ho_gerekli": handover_required,
+    "yol_degistir": path_switch_request, "pdu_birak_yanit": pdu_session_resource_release_response,
+    "pdu_degistir_yanit": pdu_session_resource_modify_response, "konum_raporu": location_report,
+    "amf_yapilandirma_onay": amf_configuration_update_ack, "ran_yapilandirma_aktar": uplink_ran_configuration_transfer,
 }
+UE_SABLONLARI = ("ics_yanit", "ics_hata", "baglam_birak_tamam", "radyo_yetenek", "baglam_degistir_yanit", "baglam_degistir_hata",
+                 "ho_iptal", "ho_bildir", "ho_gerekli", "yol_degistir", "pdu_birak_yanit", "pdu_degistir_yanit", "konum_raporu")
 
 
 # ====================================================================== çözme
