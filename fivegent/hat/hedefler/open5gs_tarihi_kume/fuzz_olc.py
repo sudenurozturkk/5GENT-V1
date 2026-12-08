@@ -14,7 +14,7 @@ kaydedilir.
 
 Kullanım: fuzz_olc.py <kume.json> <cikti.json> [sure_sn]
 """
-import json, os, re, signal, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 
 HAT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, HAT)

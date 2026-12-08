@@ -19,7 +19,7 @@ Kullanım:
   python3 hat.py                 # zafiyetli hedef (çökme beklenir)
   python3 hat.py --yamali        # yamalı hedef (çökme beklenmez; regresyon ayracı)
 """
-import os, sys, json, subprocess, tempfile, glob
+import os, sys, json, tempfile, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harness_ajani
 import siniflandirici
@@ -72,7 +72,7 @@ def _minimize(binary, artefakt, calisma_dizin):
     mini = os.path.join(calisma_dizin, "min-crash")
     cmd = [binary, "-minimize_crash=1", "-runs=20000",
            "-exact_artifact_path=" + mini, artefakt]
-    p = _yalitim.kismi_run(cmd, capture_output=True, text=True, cwd=calisma_dizin)
+    _yalitim.kismi_run(cmd, capture_output=True, text=True, cwd=calisma_dizin)
     boyut = os.path.getsize(mini) if os.path.exists(mini) else os.path.getsize(artefakt)
     # Küçültülmüş girdiyi bir kez daha koşup temiz ASan metni al.
     rr = _yalitim.kismi_run([binary, mini], capture_output=True, text=True, cwd=calisma_dizin)

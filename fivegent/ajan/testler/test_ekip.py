@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Kırmızı takım operasyonu birim testleri (sahte modellerle; ağ/derleme gerekmez)."""
-import json
 import os
 import sys
 import tempfile

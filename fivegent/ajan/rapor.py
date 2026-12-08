@@ -1,5 +1,4 @@
 """durum.json -> insan okunur Markdown rapor (deterministik; model kullanılmaz)."""
-import json
 
 
 def rapor(durum, kullanim, baslik="5GENT ajan koşumu"):

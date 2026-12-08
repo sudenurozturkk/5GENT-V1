@@ -3,7 +3,7 @@
 ile elle yazılmış taban harness'in kapsam karşılaştırması. Yalnız açık kaynak, izole sandbox.
 Kullanım: evren_open5gs_karsilastir.py <open5gs_dizin> <build_fuzz_dizin> [saniye] [calisma_dizin]
 Ortam: FIVEGENT_MODEL_UC / FIVEGENT_MODEL_AD / FIVEGENT_MODEL_ANAHTAR. Anahtar yazdırılmaz."""
-import os, re, subprocess, sys, time
+import os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model_saglayici as ms
 import os as _os_y, sys as _sys_y

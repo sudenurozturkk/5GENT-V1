@@ -3,10 +3,10 @@
 hat derler, kısa fuzz koşar, çökmeyi [4]/[5] ile etiketler. Yalnız açık kaynak, izole sandbox.
 Kullanım: evren_open5gs_tarama.py <open5gs_dizin> <build_fuzz_dizin> <saniye> <calisma_dizin> <islev,islev,...>
 Çökme girdileri ÇALIŞMA DİZİNİNDE kalır, depoya konmaz. Anahtar yazdırılmaz."""
-import json, os, re, subprocess, sys, time
+import json, os, re, subprocess, sys
 HAT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HAT); sys.path.insert(0, HAT + "/hedefler/open5gs_fuzz")
-import model_saglayici as ms, siniflandir_dogrula as sd
+import model_saglayici as ms
 import os as _os_y, sys as _sys_y
 _sys_y.path.insert(0, _os_y.path.join(_os_y.path.dirname(_os_y.path.abspath(__file__)), "..", "guvenlik"))
 import yalitim as _yalitim  # noqa: E402  (modelin ürettiği kod: temiz ortam + ağsız ad alanı)

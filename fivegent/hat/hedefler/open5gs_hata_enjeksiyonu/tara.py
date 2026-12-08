@@ -12,7 +12,7 @@ siniflandirici.py + dogrulayici.py'sinden geçirilir (ayrı adım).
 
 Kullanım: tara.py <cikti_dizini> <nf_adi>=<ikili>:<config> [...]
 """
-import json, os, re, subprocess, sys, time
+import json, os, re, subprocess, sys
 
 SHIM = os.path.expanduser("~/fivegent-canli/hata_enjekte.so")
 SURE = float(os.environ.get("FI_SURE", "3"))
@@ -30,7 +30,7 @@ def kos(ikili, config, ortam_ek, log_yolu):
                                 "env", "LD_PRELOAD=" + SHIM, ikili, "-c", config],
                                stdout=lf, stderr=subprocess.STDOUT, env=ortam)
             kod = p.returncode
-        except Exception as e:
+        except Exception:
             kod = -999
     metin = open(log_yolu, errors="replace").read()
     return kod, metin

@@ -9,7 +9,6 @@ ortama sahte bir gizli değer konur ve yalnız onun sızıp sızmadığı denetl
 import json
 import os
 import re
-import socket
 import sys
 import tempfile
 
@@ -180,11 +179,9 @@ def test_cerceve():
 def test_canli_lab():
     print("\n[S7] canlı lab: model kurgulu dizi gerçek ağa çıkamaz; NF ortamında gizli değer yok")
     from fivegent.lab.nf import CanliNF
-    from fivegent.lab import pfcp
     with tempfile.TemporaryDirectory(dir="/tmp") as d:
         nf = CanliNF("/bin/true", d)
         nf.p = type("P", (), {"poll": lambda self: None})()
-        r_adim = []
         nf.cp_gonder = lambda sk, veri, zaman=2.0: None
         nf.saglik = lambda zaman=1.5: True
         nf.yasiyor = lambda: True

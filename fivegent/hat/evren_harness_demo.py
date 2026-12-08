@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EVREN (ortamdaki FIVEGENT_MODEL_*) ile harness üretimi: model -> derle-tamir -> kısa fuzz.
 Hedef SENTETİKTİR (hedefler/llm_demo). Anahtar çıktıya yazılmaz."""
-import os, subprocess, sys, tempfile, time
+import os, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harness_ajani as ha, model_saglayici as ms
 import os as _os_y, sys as _sys_y

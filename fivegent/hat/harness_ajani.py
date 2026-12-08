@@ -20,7 +20,7 @@ DÜRÜST SINIR — bu bir ORKESTRASYON iskeletidir, üretim zekâsı değil:
 Şablon üretici, `(const uint8_t*, size_t)` imzalı bir giriş fonksiyonunu
 doğrudan sarar. Başka imzalar için LLM gereklidir (yuvada belirtilmiştir).
 """
-import os, re, subprocess, tempfile
+import os, re, tempfile
 import os as _os_y, sys as _sys_y
 _sys_y.path.insert(0, _os_y.path.join(_os_y.path.dirname(_os_y.path.abspath(__file__)), "..", "guvenlik"))
 import yalitim as _yalitim  # noqa: E402  (modelin ürettiği kod: temiz ortam + ağsız ad alanı)

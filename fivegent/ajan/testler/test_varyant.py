@@ -7,7 +7,7 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from test_ajan import SahteLLM, SahteKutu, cagri, ONAY        # noqa: E402
+from test_ajan import SahteLLM, cagri, ONAY        # noqa: E402
 import test_ajan                                               # noqa: E402
 from fivegent.ajan.araclar import AracKutusu                    # noqa: E402
 from fivegent.ajan.orkestrator import Orkestrator               # noqa: E402

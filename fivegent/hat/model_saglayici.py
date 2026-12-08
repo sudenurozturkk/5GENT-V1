@@ -111,8 +111,6 @@ class HariciHttpSaglayici(ModelSaglayici):
         if not self.yapilandirilmis_mi():
             raise ModelGerekli("harici-http saglayici yapilandirilmamis (FIVEGENT_MODEL_UC yok)")
         # Gerçek çağrı (yalnız yapılandırıldığında). urllib ile; proxy env'i onurlandırır.
-        import json
-        import urllib.request
         try:
             baslik_metni = open(hedef_baslik, encoding="utf-8", errors="replace").read()[:6000]
         except OSError:

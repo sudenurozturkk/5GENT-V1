@@ -12,7 +12,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-from fivegent.ajan.llm import LLM, YedekliLLM, Butce                      # noqa: E402
+from fivegent.ajan.llm import YedekliLLM, Butce                      # noqa: E402
 from fivegent.ajan.araclar import AracKutusu, profil_yukle           # noqa: E402
 from fivegent.ajan.orkestrator import Orkestrator      # noqa: E402
 from fivegent.ajan.rapor import rapor                  # noqa: E402

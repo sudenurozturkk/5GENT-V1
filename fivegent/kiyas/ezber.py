@@ -4,7 +4,6 @@ ayrı çağrılarla yapılır. Yanıt hataya özgü anahtar sözcüklerden ikisi
 Kullanım: python3 ezber.py kume_pfcp_v0.json cikti.json [model]"""
 import json
 import os
-import subprocess
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))

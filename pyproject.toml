@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fivegent"
+version = "0.1.0"
+description = "5GENT — 5G çekirdekleri için kanıt üreten yapay zekâ güvenlik ajanları"
+readme = "README.md"
+license = "LicenseRef-5GENT-Tum-Haklari-Sakli"
+license-files = ["LICENSE", "LICENSES/*", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Sudenur Öztürk" }]
+requires-python = ">=3.11"
+# Çekirdek yalnız Python standart kütüphanesini kullanır.
+dependencies = []
+
+[project.optional-dependencies]
+# Otomat öğrenmesi (fivegent/ogrenme). Yoksa ilgili testler kendini "atlandı" diye yazar.
+ogrenme = ["aalpy==1.5.1"]
+gelistirme = ["ruff==0.16.9", "mypy==2.3.1"]
+
+[tool.setuptools.packages.find]
+include = ["fivegent*"]
+namespaces = true
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["fivegent/**/kanit", "testlogs"]
+
+[tool.ruff.lint]
+# Başlangıç: gerçek hata sınıfları (sözdizimi, tanımsız ad, kullanılmayan içe aktarma vb.).
+select = ["E9", "F"]
+ignore = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = false

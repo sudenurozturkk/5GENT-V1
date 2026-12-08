@@ -5,7 +5,6 @@ Kapsam: yalnız bu kum havuzunda, yerel adreslerde (127.0.0.x) kendi başlattı�
 Çökme kanıtı: (a) süreç ölür ve ASan/assert raporu bırakır; (b) süreç yaşar ama Heartbeat'e yanıt vermez (kilitlenme/DoS).
 """
 import glob
-import json
 import os
 import signal
 import socket

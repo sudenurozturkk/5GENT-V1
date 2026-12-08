@@ -1,0 +1,59 @@
+# Kurulum ve test
+
+Bu belgedeki her komut 8 Aralık 2026'da bulut Linux kum havuzunda (Ubuntu 24.04 tabanlı imaj, Python 3.13) ve
+Docker imajında (Ubuntu 24.04, Python 3.12, clang 18.1.3) denendi. Denenmeyen yol "denenmedi" diye işaretlidir.
+
+## Hızlı yol: Docker
+
+```bash
+docker build -t fivegent:0.1.0 .
+docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
+  --security-opt systempaths=unconfined fivegent:0.1.0
+```
+
+Beklenen son satır: `17 dosya, 0 başarısız` (Open5GS derleme ağacı, Go hedefi ve AALpy gerektiren testler kendini
+`[ATLANDI]` diye yazar; atlanan test geçmiş sayılmaz).
+
+**Neden üç `--security-opt`?** 5GENT, modelin ürettiği kodu bubblewrap ile yalıtır (salt okunur kök, ağsız, ayrı süreç ad
+alanı). bubblewrap'in kapsayıcı içinde kullanıcı ad alanı açıp yeni `/proc` bağlayabilmesi için Docker'ın varsayılan
+seccomp/AppArmor profilleri ve `/proc` maskesi gevşetilmelidir. Bu bayraklar kapsayıcının ana makineye karşı yalıtımını
+zayıflatır; yalnız güvendiğiniz bir makinede ve yalnız açık kaynak hedeflerle kullanın.
+
+Bayraklar olmadan `docker run --rm fivegent:0.1.0` çalıştırılırsa 5GENT model üretimli kodu **çalıştırmaz** ve neden
+çalıştırmadığını yazar (bkz. [Yalıtım politikası](#yalıtım-politikası)). Bu beklenen davranıştır.
+
+Vekil sunucu arkasında derliyorsanız kurum CA'sını gizli olarak verin:
+`docker build --secret id=ek_ca,src=/yol/ca.crt -t fivegent:0.1.0 .`
+
+## Doğrudan makinede (Ubuntu 24.04)
+
+```bash
+sudo ./scripts/sistem_paketleri.sh   # clang-18 + ASan/libFuzzer çalışma zamanı, bubblewrap, meson/ninja, Open5GS derleme bağımlılıkları
+make kur                             # .venv + geliştirme araçları (ruff, mypy)
+make test                            # hızlı testler
+make denetim                         # lint + tip denetimi + testler
+```
+
+Python bağımlılıkları: çekirdek yalnız standart kütüphaneyi kullanır. Sürümler `pyproject.toml` ve `uv.lock` içinde
+sabitlidir; isteğe bağlı otomat öğrenmesi için `pip install -e ".[ogrenme]"` (AALpy).
+
+## Ağır testler: Open5GS derleme ağacı
+
+```bash
+make agir-hazirla    # Open5GS'i klonlar, ASan + libFuzzer ile derler (/tmp/open5gs_fuzz_build)
+make test-agir
+```
+
+Ölçülen süre (15 Kasım 2026, 2 çekirdek): üç fuzz hedefinin derlemesi ~14 sn; tüm ağ fonksiyonları ASan ile ~6,4 dk.
+8 Aralık'ta yeniden denenmedi. Canlı lab ve otomat öğrenmesi için ek hedefler gerekir; ayrıntı `fivegent/README.md`.
+
+## Yalıtım politikası
+
+| Makinenin sağlayabildiği | Varsayılan | `FIVEGENT_YALITIM=kismi` | `FIVEGENT_YALITIM=kapali` |
+|---|---|---|---|
+| tam (bubblewrap) | çalışır | çalışır (yine tam) | çalışır (yine tam) |
+| kısmi (yalnız ağsız ad alanı) | **reddedilir** | uyarıyla çalışır | uyarıyla çalışır |
+| yok | **reddedilir** | **reddedilir** | uyarıyla, yalıtımsız çalışır |
+
+İzin hiçbir zaman var olan güçlü yalıtımı düşürmez. Kısmi yalıtımda dosya sistemi yalıtımı YOKTUR.
+Testler: `fivegent/guvenlik/test_yalitim_politikasi.py`, `fivegent/guvenlik/test_oz_denetim.py`.

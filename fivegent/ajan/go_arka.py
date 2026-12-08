@@ -11,7 +11,6 @@ import ast
 import os
 import re
 import shutil
-import subprocess
 
 GO_CALISMA_ENV = {"GOFLAGS": "-mod=mod", "CGO_ENABLED": "1"}
 

@@ -383,7 +383,6 @@ def test_gtpu():
         gtpu.kodla({"tur": "gpdu"}); ONAY(False, "oturumsuz teid=oturum reddedilmeli")
     except ValueError as x:
         ONAY("Created PDR" in str(x), "oturum TEID'i yokken açıklayıcı hata")
-    yan = {"tip": 51, "ies": None}
     v = pfcp.mesaj_kodla(51, [pfcp.ie(pfcp.IE["cause"], b"\x01"),
                               pfcp.ie(pfcp.IE["created_pdr"], alt=[pfcp.ie(pfcp.IE["pdr_id"], b"\x00\x02"),
                                                                     pfcp.ie(pfcp.IE["f_teid"], b"\x01\x00\x00\x00\x2a\x7f\x00\x00\x07")])], 1, 9)
@@ -411,7 +410,7 @@ def test_otomat():
     import warnings
     warnings.filterwarnings("ignore")
     try:
-        from fivegent.ogrenme.pfcp_sul import PfcpSUL, ALFABE
+        from fivegent.ogrenme.pfcp_sul import PfcpSUL
     except ImportError:
         print("  [ATLANDI] aalpy kurulu değil (pip install aalpy)"); return
     s = PfcpSUL("/bin/true", tempfile.mkdtemp(), cp_on="127.252")
