@@ -1,0 +1,88 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      agir:
+        description: "Open5GS derleme ağacıyla ağır testleri de koş"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  denetim:
+    name: lint + tip + testler
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sistem paketleri (clang-18, ASan/libFuzzer, bubblewrap)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-18 libclang-rt-18-dev llvm-18 bubblewrap
+          for a in clang llvm-profdata llvm-cov llvm-symbolizer; do
+            command -v "$a" >/dev/null || sudo ln -s "$(command -v "$a-18")" "/usr/local/bin/$a"
+          done
+      - name: Kullanıcı ad alanlarına izin (Ubuntu 24.04 AppArmor kısıtı; bubblewrap için)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Python bağımlılıkları
+        run: pip install -e ".[gelistirme]"
+      - name: Lint (ruff)
+        run: make lint
+      - name: Biçim (ruff format)
+        run: make bicim
+      - name: Tip denetimi (mypy)
+        run: make tip
+      - name: Testler (tam yalıtım zorunlu)
+        run: make test
+
+  sir-taramasi:
+    name: sır taraması (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  bagimlilik-taramasi:
+    name: bağımlılık taraması (pip-audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Kilit dosyasından bağımlılık listesi
+        run: uv export --frozen --all-extras --no-hashes --no-emit-project > gereksinimler.txt
+      - name: pip-audit
+        run: uvx pip-audit -r gereksinimler.txt --strict
+
+  agir:
+    name: ağır testler (Open5GS ASan derlemesi)
+    if: github.event_name == 'workflow_dispatch' && inputs.agir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo ./scripts/sistem_paketleri.sh
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: pip install -e ".[gelistirme]"
+      - run: make test-agir

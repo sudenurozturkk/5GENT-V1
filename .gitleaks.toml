@@ -1,0 +1,7 @@
+# gitleaks yapılandırması: varsayılan kurallar + bilinen yanlış pozitifler.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "UERANSIM/Open5GS belgelerindeki örnek test abonesinin herkese açık anahtarları (gerçek sır değil; yalnız 127.0.0.x laboratuvarı)"
+paths = ['''fivegent/hat/hedefler/open5gs_canli_kampanya/configs/ueransim-ue\.yaml''']
