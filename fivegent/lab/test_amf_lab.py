@@ -184,6 +184,18 @@ def test_tarama():
         ONAY(("requested_nssai", 0x2F) in t.get("REGISTRATION_REQUEST", []), "ek-ie: hedef message.h'den IEI tablosu")
     else:
         print("  [ATLANDI] Open5GS kaynağı yok (ek-ie tablosu)")
+    from fivegent.lab import amf_ajan
+    ONAY(amf_ajan.dogrula(amf_tarama.YASAM) == amf_tarama.YASAM, "ajan şeması geçerli akışı kabul eder")
+    red = 0
+    for kotu in ([{"ileti": "os.system"}], [{"ileti": "ham", "hex": "zz"}], [{"ileti": "ul_nas", "nas": "x"}],
+                 [{"ileti": "ng_setup", "gnb": 9}], [{"ileti": "ng_setup", "kod": 1}], [{"ileti": "bekle", "bekle": 99}],
+                 [{"ileti": "ul_nas", "mutasyon": [{"islem": "exec"}]}], [{"ileti": "ng_setup"}] * 31, "metin"):
+        try:
+            amf_ajan.dogrula(kotu)
+        except ValueError:
+            red += 1
+    ONAY(red == 9, "ajan şeması bilinmeyen ileti/alan/işlem, bozuk hex ve sınır dışı değerleri reddeder (%d/9)" % red)
+    ONAY(amf_ajan.json_cikar('ön metin {"diziler": []} son') == {"diziler": []}, "yanıttan JSON çıkarımı")
     kok = tempfile.mkdtemp()
     os.makedirs(os.path.join(kok, "src", "amf"))
     open(os.path.join(kok, "src", "amf", "gmm-handler.c"), "w").write("")
