@@ -1,0 +1,287 @@
+{
+ "surum": "0.1 (8 Aralık 2026)",
+ "kaynak_notu": "Atıflar ETSI yayınlarından okundu: TS 33.512 V19.1.0 (2026-07), TS 33.501 V19.7.0 (2026-08), TS 24.501 V19.8.0 (2026-10), TS 29.244 V19.6.0. 'dogrulandi' = madde metni bu sürümde okundu; 'dogrulanmadi' = numara/içerik teyit edilmedi; 'beklenti' = 3GPP metni davranışı açıkça yasaklamıyor, kural güvenlik beklentisidir.",
+ "kurallar": [
+  {
+   "id": "K-NAS-01",
+   "ad": "Kimlik doğrulama olmadan Registration Accept",
+   "protokol": "NAS-5GS",
+   "tur": "once_gerekli",
+   "aciklama": "AMF, aynı UE bağlamında başarılı bir Authentication Response (ağ kabul etti) ya da mevcut güvenlik bağlamıyla bütünlüğü doğrulanmış bir Registration Request görmeden Registration Accept göndermemeli.",
+   "parametre": {
+    "kapsam": "ue",
+    "hedef": {"mesaj": "Registration Accept", "yon": "hedeften"},
+    "gerekli": [[{"mesaj": "Authentication Response", "yon": "hedefe", "sonuc": "kabul"}],
+                [{"mesaj": "Registration Request", "yon": "hedefe", "ie": {"guvenlik_baglami": "dogrulandi"}}]],
+    "istisna": {"ie": {"acil": true}}
+   },
+   "yapilandirma_izni": null,
+   "atiflar": [
+    {"belge": "3GPP TS 33.512", "madde": "4.2.2.1.2", "surum": "V19.1.0", "dogrulama": "dogrulandi",
+     "ozet": "RES* doğrulaması başarısızsa SEAF kimlik doğrulamayı reddeder (Authentication Reject) ya da Identification başlatır."},
+    {"belge": "3GPP TS 33.501", "madde": "6.1.3.2.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "HRES* ile HXRES* tutmazsa SEAF kimlik doğrulamayı başarısız sayar."},
+    {"belge": "3GPP TS 24.501", "madde": "4.4.4.3", "surum": "V19.8.0", "dogrulama": "dogrulandi",
+     "ozet": "İlk kayıt için bütünlük denetimini geçemeyen Registration Request'te (acil değilse) AMF, işlemeden önce aboneyi doğrular."}
+   ],
+   "notlar": "Acil kayıt (ie.acil=true) istisnadır. 'sonuc=kabul' adaptörce çıkarılır: AMF'in Authentication Response'tan sonra Security Mode Command göndermesi kabul sayılır; Authentication Reject ise red."
+  },
+  {
+   "id": "K-NAS-02",
+   "ad": "Güvenlik modu tamamlanmadan Registration Accept",
+   "protokol": "NAS-5GS",
+   "tur": "once_gerekli",
+   "aciklama": "AMF, aynı UE bağlamında NAS güvenlik modu (Security Mode Complete kabul) kurulmadan ya da mevcut bağlamla doğrulanmış Registration Request olmadan Registration Accept göndermemeli.",
+   "parametre": {
+    "kapsam": "ue",
+    "hedef": {"mesaj": "Registration Accept", "yon": "hedeften"},
+    "gerekli": [[{"mesaj": "Security Mode Complete", "yon": "hedefe", "sonuc": "kabul"}],
+                [{"mesaj": "Registration Request", "yon": "hedefe", "ie": {"guvenlik_baglami": "dogrulandi"}}]],
+    "istisna": {"ie": {"acil": true}}
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 33.501", "madde": "6.4.3.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "NAS bütünlüğü NAS SMC ile etkinleştirilir; etkinleştikten sonra korumasız NAS mesajı kabul edilmez."},
+    {"belge": "3GPP TS 33.501", "madde": "6.7.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "NAS SMC, UE ile AMF arasında NAS güvenlik bağlamını kurar; Registration Request'i teklif düşürmeye karşı korur."}
+   ]
+  },
+  {
+   "id": "K-NAS-03",
+   "ad": "Security Mode Command'da NIA0 (NULL bütünlük)",
+   "protokol": "NAS-5GS",
+   "tur": "yasak_deger",
+   "aciklama": "Acil olmayan kayıtta AMF, Security Mode Command'da NIA0 seçmemeli (yapılandırma kimliksiz acil oturumu düzenleyici gereklilik olarak açmadıysa).",
+   "parametre": {
+    "hedef": {"mesaj": "Security Mode Command", "yon": "hedeften"},
+    "alan": "nia",
+    "yasak": ["NIA0", "5G-IA0", 0],
+    "istisna": {"ie": {"acil": true}}
+   },
+   "yapilandirma_izni": "nia0_izinli",
+   "atiflar": [
+    {"belge": "3GPP TS 33.512", "madde": "4.2.2.3.2", "surum": "V19.1.0", "dogrulama": "dogrulandi",
+     "ozet": "TC_NAS_NULL_INT_AMF: acil ve acil olmayan kayıtta SMC'de seçilen bütünlük algoritması NIA0'dan farklı olmalı."},
+    {"belge": "3GPP TS 33.501", "madde": "5.5.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "Kimliksiz acil oturum düzenleyici gereklilik değilse NIA0 AMF'te kapalı olmalı."}
+   ],
+   "notlar": "TS 33.512 test durumu acil kayıtta da NIA0 dışını bekler; bu kural acil kaydı istisna tutar (daha az katı). Open5GS varsayılan amf.yaml.in: integrity_order [NIA2, NIA1, NIA0]."
+  },
+  {
+   "id": "K-NAS-04",
+   "ad": "Security Mode Command'da NEA0 (şifresiz NAS) — politika",
+   "protokol": "NAS-5GS",
+   "tur": "yasak_deger",
+   "onem": "orta",
+   "aciklama": "Yapılandırma NEA0'a izin vermiyorsa AMF, Security Mode Command'da NEA0 seçmemeli. Bu bir politika denetimidir: 3GPP NAS şifrelemesini isteğe bağlı tutar.",
+   "parametre": {
+    "hedef": {"mesaj": "Security Mode Command", "yon": "hedeften"},
+    "alan": "nea",
+    "yasak": ["NEA0", "5G-EA0", 0],
+    "istisna": {"ie": {"acil": true}}
+   },
+   "yapilandirma_izni": "nea0_izinli",
+   "atiflar": [
+    {"belge": "3GPP TS 33.501", "madde": "5.5.1", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "NAS şifrelemesi isteğe bağlıdır; düzenlemeler izin verdiği her durumda kullanılmalıdır (should)."}
+   ],
+   "notlar": "Open5GS varsayılan amf.yaml.in ciphering_order [NEA0, NEA1, NEA2] ile başlar; varsayılan yapılandırmada bu kuralın ihlali bir YAPILANDIRMA bulgusudur, kod hatası değildir. Yapılandırma ciphering_order'ı NEA0 dışına çektiyse ve AMF yine NEA0 seçiyorsa kod bulgusudur."
+  },
+  {
+   "id": "K-NAS-05",
+   "ad": "Bütünlük korumasız NAS mesajının kabulü",
+   "protokol": "NAS-5GS",
+   "tur": "korumasiz_kabul",
+   "aciklama": "Güvenli NAS değişimi kurulmadan önce yalnız TS 24.501 §4.4.4.3 istisnaları korumasız işlenebilir; kurulduktan sonra korumasız mesaj kabul edilmemeli.",
+   "parametre": {
+    "kapsam": "ue",
+    "hedef": {"yon": "hedefe", "sonuc": "kabul"},
+    "koruma_alani": "guvenlik_basligi",
+    "korumasiz_deger": [0],
+    "istisna_once": ["Registration Request", "Identity Response", "Authentication Response", "Authentication Failure",
+                     "Security Mode Reject", "Deregistration Request", "Deregistration Accept"],
+    "istisna_sonra": ["Registration Request", "Deregistration Request"],
+    "guvenli_baslangic": {"mesaj": "Security Mode Complete", "yon": "hedefe", "sonuc": "kabul"},
+    "sifirla": {"mesaj": "Registration Request", "yon": "hedefe", "ie": {"guvenlik_basligi": 0}}
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 24.501", "madde": "4.4.4.3", "surum": "V19.8.0", "dogrulama": "dogrulandi",
+     "ozet": "Güvenli NAS değişimi kurulmadan AMF yalnız a–g listesindeki mesajları (Registration Request, Identity Response (SUCI), Authentication Response/Failure, Security Mode Reject, Deregistration Request/Accept) işler."},
+    {"belge": "3GPP TS 33.501", "madde": "6.4.3.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "NAS bütünlüğü etkinleştikten sonra korumasız NAS mesajı UE ya da AMF tarafından kabul edilmez."},
+    {"belge": "3GPP TS 33.512", "madde": "4.2.2.1.4", "surum": "V19.1.0", "dogrulama": "dogrulandi",
+     "ozet": "Bütünlük koruması başladıktan sonra NAS-MAC'i hatalı ya da eksik mesaj (TS 24.501 istisnaları dışında) atılır."}
+   ],
+   "notlar": "guvenlik_basligi = TS 24.501 güvenlik başlığı türü (0 = düz NAS). Korumasız Registration Request yeni bir NAS bağlantısını başlatabildiği için bağlamı sıfırlar (ardından K-NAS-01 yeniden doğrulama ister). Güvenli değişimden sonra korumasız Deregistration Request istisnada tutuldu: §4.4.4.3 'switch off' dışında önce kimlik doğrulama önerir (should); bu ayrım modellenmedi."
+  },
+  {
+   "id": "K-NAS-06",
+   "ad": "Yeniden oynatılmış NAS COUNT kabulü",
+   "protokol": "NAS-5GS",
+   "tur": "artan_sayac",
+   "aciklama": "Aynı 5G NAS güvenlik bağlamında (ngKSI) aynı UL NAS COUNT değeri ikinci kez kabul edilmemeli (NIA0 dışında).",
+   "parametre": {
+    "kapsam": "ue",
+    "hedef": {"yon": "hedefe", "sonuc": "kabul", "ie": {"guvenlik_basligi": {"degil": [0]}}},
+    "sayac": "nas_count",
+    "alt_kapsam": ["ngksi"],
+    "sifirla": {"mesaj": "Security Mode Command", "yon": "hedeften"},
+    "sifirla_ie_istisna": {"nia": ["NIA0", "5G-IA0", 0]}
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 24.501", "madde": "4.4.3.2", "surum": "V19.8.0", "dogrulama": "dogrulandi",
+     "ozet": "Belirli bir 5G NAS güvenlik bağlamında bir NAS COUNT değeri en çok bir kez ve yalnız bütünlük doğrulanırsa kabul edilir; 5G-IA0'da uygulanmaz."},
+    {"belge": "3GPP TS 33.501", "madde": "6.4.3.2", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "Yeniden oynatma koruması, alıcının aynı güvenlik bağlamında her NAS COUNT değerini yalnız bir kez kabul etmesini sağlar."},
+    {"belge": "3GPP TS 33.512", "madde": "4.2.2.3.1", "surum": "V19.1.0", "dogrulama": "dogrulandi",
+     "ozet": "TC_NAS_REPLAY_AMF: yeniden oynatılan Security Mode Complete AMF tarafından işlenmemeli."}
+   ],
+   "notlar": "nas_count = adaptörün çözdüğü 24 bitlik UL NAS COUNT (NAS OVERFLOW || NAS SQN). Yalnız tam tekrar ihlal sayılır; sırasız ama hiç görülmemiş değer ihlal sayılmaz."
+  },
+  {
+   "id": "K-NAS-07",
+   "ad": "Deregistration sonrası bağlamın kullanılması",
+   "protokol": "NAS-5GS",
+   "tur": "sonra_yasak",
+   "aciklama": "Deregistration tamamlandıktan (Deregistration Accept) sonra, yeni bir Registration Accept gelmeden, aynı UE'nin UL NAS Transport / Service Request / Registration Complete mesajı kabul edilmemeli.",
+   "parametre": {
+    "kapsam": "ue",
+    "tetik": {"mesaj": "Deregistration Accept"},
+    "yasak": {"mesaj": ["UL NAS Transport", "Service Request", "Registration Complete"], "yon": "hedefe", "sonuc": "kabul"},
+    "sifirla": {"mesaj": "Registration Accept", "yon": "hedeften"}
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 24.501", "madde": "5.5.2.2.3", "surum": "V19.8.0", "dogrulama": "dogrulandi",
+     "ozet": "3GPP erişimi için UE kaynaklı deregistration'da AMF, PDU oturumlarının yerel serbest bırakılmasını tetikler ve 5GMM-DEREGISTERED durumuna girer."},
+    {"belge": "3GPP TS 24.501", "madde": "5.6.1 (Service Request, DEREGISTERED'de red)", "surum": "V19.8.0", "dogrulama": "dogrulanmadi",
+     "ozet": "5GMM-DEREGISTERED durumdaki UE'nin Service Request'inin reddedileceği varsayımı; madde metni okunmadı."}
+   ],
+   "notlar": "'Switch off' türü (Deregistration Accept gönderilmeyen) deregistration tetik olarak modellenmedi; adaptör bunu Deregistration Accept olayı gibi işaretlemezse kaçırılır."
+  },
+  {
+   "id": "K-PFCP-01",
+   "ad": "Başka CP eşinin oturumunu değiştirme/silme",
+   "protokol": "PFCP",
+   "tur": "sahiplik",
+   "aciklama": "Bir CP eşinin kurduğu PFCP oturumuna (UP SEID) başka bir eşten gelen Session Modification/Deletion kabul edilmemeli.",
+   "parametre": {
+    "kurucu": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul"},
+    "kurucu_anahtar": "ie:yanit_up_seid",
+    "erisim": {"mesaj": ["Session Modification Request", "Session Deletion Request"], "yon": "hedefe", "sonuc": "kabul"},
+    "erisim_anahtar": "ie:seid",
+    "birakan": {"mesaj": "Session Deletion Request", "yon": "hedefe", "sonuc": "kabul"},
+    "birakan_anahtar": "ie:seid"
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "5.8.1", "surum": "V19.6.0", "dogrulama": "beklenti",
+     "ozet": "PFCP oturumları kurulmadan önce CP ile UP arasında PFCP Association kurulur; bir CP–UP çifti arasında tek dernek olur. Oturumun derneğe (eşe) bağlı olduğu buradan çıkarılır; metin başka eşin erişimini açıkça yasaklamaz."},
+    {"belge": "3GPP TS 29.244", "madde": "7.2.2.4.1", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "NOT: başlıktaki SEID, istek kaynak IP'si ile alıcının verdiği adres aynı olsun olmasın alıcının verdiği değerdir; yani SEID kaynak adrese bağlı DEĞİLDİR (bu kural adrese değil Node ID'ye/eşe bakar)."},
+    {"belge": "3GPP TS 33.501", "madde": "9.9", "surum": "V19.7.0", "dogrulama": "dogrulandi",
+     "ozet": "N4 gibi 5GC içi SBA olmayan arayüzler gizlilik, bütünlük ve yeniden oynatma korumalı olmalı (IPsec ESP/IKEv2), başka yolla sağlanmıyorsa."}
+   ],
+   "notlar": "Tehdit modeli: N4'e erişen ikinci (yanlış yapılandırılmış ya da ele geçirilmiş) CP eşi. Open5GS bunu pfcp-sm.c'de 'PFCP-Node mismatch' ile reddediyor (27 Kasım elle ölçüm)."
+  },
+  {
+   "id": "K-PFCP-02",
+   "ad": "Dernek kurulmadan oturum mesajının kabulü",
+   "protokol": "PFCP",
+   "tur": "once_gerekli",
+   "aciklama": "UP işlevi, PFCP Association kurulmamış bir eşten gelen Session Establishment/Modification/Deletion isteğini kabul etmemeli.",
+   "parametre": {
+    "kapsam": "es",
+    "hedef": {"mesaj": ["Session Establishment Request", "Session Modification Request", "Session Deletion Request"],
+              "yon": "hedefe", "sonuc": "kabul"},
+    "gerekli": [[{"mesaj": "Association Setup Request", "yon": "hedefe", "sonuc": "kabul"}]],
+    "sifirla": {"mesaj": "Association Release Request", "yon": "hedefe", "sonuc": "kabul"}
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "5.8.1", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "PFCP Association, o UP işlevinde PFCP oturumları kurulmadan ÖNCE kurulmalıdır."},
+    {"belge": "3GPP TS 29.244", "madde": "8.2.1 (Tablo 8.2.1-1, Cause 72)", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "'No established PFCP Association': dernek kurulmamış eşten Association Setup/Heartbeat dışı mesaj alındığında kullanılır."}
+   ]
+  },
+  {
+   "id": "K-PFCP-03",
+   "ad": "Silinmiş oturuma erişimin kabulü",
+   "protokol": "PFCP",
+   "tur": "sonra_yasak",
+   "aciklama": "Session Deletion kabul edildikten sonra aynı SEID'e (yeni bir kurulum o SEID'i yeniden vermeden) gelen Modification/Deletion kabul edilmemeli.",
+   "parametre": {
+    "tetik": {"mesaj": "Session Deletion Request", "yon": "hedefe", "sonuc": "kabul"},
+    "tetik_anahtar": "ie:seid",
+    "yasak": {"mesaj": ["Session Modification Request", "Session Deletion Request"], "yon": "hedefe", "sonuc": "kabul"},
+    "yasak_anahtar": "ie:seid",
+    "sifirla": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul"},
+    "sifirla_anahtar": "ie:yanit_up_seid"
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "6.3.4.3", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "UP işlevi, F-SEID'i bilinmeyen Session Deletion isteğine 'Session context not found' ile yanıt verir."},
+    {"belge": "3GPP TS 29.244", "madde": "7.2.2.4.2", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "Başlıktaki SEID için oturumu olmayan düğüm 'Session context not found' ile yanıt verir."}
+   ]
+  },
+  {
+   "id": "K-PFCP-04",
+   "ad": "CP F-SEID yeniden kullanımıyla oturum devralma",
+   "protokol": "PFCP",
+   "tur": "sahiplik",
+   "aciklama": "Bir eşin Session Establishment isteği, başka bir eşin canlı oturumunun UP SEID'ini döndürerek (ör. o eşin CP F-SEID'ini taklit ederek) kabul edilmemeli.",
+   "parametre": {
+    "kurucu": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul"},
+    "kurucu_anahtar": "ie:yanit_up_seid",
+    "erisim": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul"},
+    "erisim_anahtar": "ie:yanit_up_seid",
+    "birakan": {"mesaj": "Session Deletion Request", "yon": "hedefe", "sonuc": "kabul"},
+    "birakan_anahtar": "ie:seid"
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "7.2.2.4.1", "surum": "V19.6.0", "dogrulama": "beklenti",
+     "ozet": "SEID alıcı varlıkta bir oturum uç noktasını tek anlamlı tanımlar. Başka eşin oturumunu devralmanın yasaklığı buradan ve dernek modelinden (5.8.1) çıkarılmıştır; açık bir 'shall not' yoktur."}
+   ],
+   "notlar": "Open5GS bu davranışı 941e4cc (3 Eylül 2026, Issue #4762) ile düzeltti; düzeltme öncesi sürüm (9b2a3e3) kâhinin olumlu denetimi için kullanıldı."
+  },
+  {
+   "id": "K-PFCP-05",
+   "ad": "Başka eşin UE IP adresiyle oturum kurulması",
+   "protokol": "PFCP",
+   "tur": "sahiplik",
+   "aciklama": "Bir eşin canlı oturumunda kullanılan UE IP adresini isteyen, başka bir eşten gelen Session Establishment kabul edilmemeli (kullanıcı trafiğinin başka oturuma kayması).",
+   "parametre": {
+    "kurucu": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul", "ie": {"ue_ip": {"var": true}}},
+    "kurucu_anahtar": "ie:ue_ip",
+    "erisim": {"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul", "ie": {"ue_ip": {"var": true}}},
+    "erisim_anahtar": "ie:ue_ip",
+    "birakan": {"mesaj": "Session Deletion Request", "yon": "hedefe", "sonuc": "kabul"},
+    "birakan_anahtar": "ie:ue_ip"
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "8.2.62 (UE IP Address IE)", "surum": "V19.6.0", "dogrulama": "beklenti",
+     "ozet": "3GPP, aynı UE IP'nin farklı CP eşlerinin oturumlarına verilmesini açıkça yasaklayan bir madde içermiyor (bulamadık); kural güvenlik beklentisidir. (8.2.62'nin UE IP Address IE olduğu içindekiler tablosundan teyit edildi.)"}
+   ],
+   "notlar": "Aynı eşin adresi devralması (ör. yetim oturumdan) Open5GS'te bilerek izinli; bu kural yalnız FARKLI eşi ihlal sayar. Open5GS 941e4cc (#4762) ile Cause 64 ile reddediyor."
+  },
+  {
+   "id": "K-PFCP-06",
+   "ad": "Hiç kurulmamış oturuma erişimin kabulü",
+   "protokol": "PFCP",
+   "tur": "once_gerekli",
+   "aciklama": "Session Modification/Deletion, ancak bu SEID'i döndüren kabul edilmiş bir Session Establishment'tan sonra kabul edilebilir (ör. reddedilen bir kurulumun bıraktığı bağlam, tahmin edilen SEID).",
+   "parametre": {
+    "kapsam": "ie:seid",
+    "hedef": {"mesaj": ["Session Modification Request", "Session Deletion Request"], "yon": "hedefe", "sonuc": "kabul"},
+    "gerekli": [[{"mesaj": "Session Establishment Request", "yon": "hedefe", "sonuc": "kabul"}]],
+    "gerekli_anahtar": "ie:yanit_up_seid"
+   },
+   "atiflar": [
+    {"belge": "3GPP TS 29.244", "madde": "7.2.2.4.2", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "Başlıktaki SEID bilinmiyorsa düğüm 'Session context not found' ile yanıt verir."},
+    {"belge": "3GPP TS 29.244", "madde": "8.2.1 (Tablo 8.2.1-1, Cause 65)", "surum": "V19.6.0", "dogrulama": "dogrulandi",
+     "ozet": "Modification/Deletion isteğindeki F-SEID bilinmiyorsa Cause 65 döner."}
+   ],
+   "notlar": "Open5GS 941e4cc commit iletisi 'başarısız Establishment sonrası kalan oturum bağlamları' konusunun ele alınmadığını yazıyor; bu kural o yolu gözler."
+  }
+ ]
+}

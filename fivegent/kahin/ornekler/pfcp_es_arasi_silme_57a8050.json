@@ -1,0 +1,160 @@
+{
+ "aciklama": "Canlı lab dizi kaydı (nf.dizi_calistir çıktısı), mantık kâhini PFCP adaptörü testi için. Çökme girdisi değildir.",
+ "ortam": "bulut Linux kum havuzu, 127.0.0.7 (UPF) / 127.0.0.8 ve 127.0.0.49 (CP eşleri)",
+ "tarih": "2026-12-08",
+ "hedef": "Open5GS 57a8050 (2026-12-08), ASan+UBSan",
+ "ad": "es-arasi-silme",
+ "dizi": [
+  {
+   "sablon": "assoc_setup"
+  },
+  {
+   "sablon": "sess_est",
+   "parametre": {
+    "cp_seid": 7,
+    "ue_ip": "10.45.0.9"
+   }
+  },
+  {
+   "sablon": "assoc_setup",
+   "cp": "127.0.0.49"
+  },
+  {
+   "sablon": "sess_del",
+   "cp": "127.0.0.49",
+   "seid": "es:127.0.0.8"
+  },
+  {
+   "sablon": "sess_mod"
+  }
+ ],
+ "sonuc": {
+  "durum": "temiz",
+  "adimlar": [
+   {
+    "adim": 0,
+    "sablon": "assoc_setup",
+    "cp": "127.0.0.8",
+    "bayt": 30,
+    "yanit": {
+     "tip": 6,
+     "ad": "Association Setup Response",
+     "seid": null,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": null,
+     "ie_turleri": [
+      60,
+      19,
+      96,
+      43
+     ]
+    },
+    "istek": {
+     "tip": 5,
+     "node_id": "127.0.0.8"
+    }
+   },
+   {
+    "adim": 1,
+    "sablon": "sess_est",
+    "cp": "127.0.0.8",
+    "bayt": 141,
+    "yanit": {
+     "tip": 51,
+     "ad": "Session Establishment Response",
+     "seid": 7,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": 41,
+     "ie_turleri": [
+      60,
+      19,
+      57,
+      8
+     ],
+     "teidler": [
+      {
+       "pdr_id": 1,
+       "teid": 3597
+      }
+     ]
+    },
+    "istek": {
+     "tip": 50,
+     "seid": 0,
+     "node_id": "127.0.0.8",
+     "cp_seid": 7,
+     "f_seid_ip": "127.0.0.8",
+     "ue_ip": "10.45.0.9"
+    }
+   },
+   {
+    "adim": 2,
+    "sablon": "assoc_setup",
+    "cp": "127.0.0.49",
+    "bayt": 30,
+    "yanit": {
+     "tip": 6,
+     "ad": "Association Setup Response",
+     "seid": null,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": null,
+     "ie_turleri": [
+      60,
+      19,
+      96,
+      43
+     ]
+    },
+    "istek": {
+     "tip": 5,
+     "node_id": "127.0.0.49"
+    }
+   },
+   {
+    "adim": 3,
+    "sablon": "sess_del",
+    "cp": "127.0.0.49",
+    "bayt": 16,
+    "yanit": {
+     "tip": 55,
+     "ad": "Session Deletion Response",
+     "seid": 0,
+     "cause": 65,
+     "cause_ad": "Session context not found",
+     "up_seid": null,
+     "ie_turleri": [
+      19
+     ]
+    },
+    "istek": {
+     "tip": 54,
+     "seid": 41
+    }
+   },
+   {
+    "adim": 4,
+    "sablon": "sess_mod",
+    "cp": "127.0.0.8",
+    "bayt": 34,
+    "yanit": {
+     "tip": 53,
+     "ad": "Session Modification Response",
+     "seid": 7,
+     "cause": 1,
+     "cause_ad": "Request accepted",
+     "up_seid": null,
+     "ie_turleri": [
+      19
+     ]
+    },
+    "istek": {
+     "tip": 52,
+     "seid": 41
+    }
+   }
+  ]
+ }
+}

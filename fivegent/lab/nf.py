@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import yalitim as _yalitim  # noqa: E402
 from . import pfcp     # noqa: E402
 from . import gtpu     # noqa: E402
+from ..kahin import pfcp_adaptor as _kahin_pfcp  # noqa: E402
 
 UPF_YAML = """logger:
   file:
@@ -236,9 +237,11 @@ class CanliNF:
                 if not self.yasiyor():
                     break
                 continue
+            # mantık kâhini bağlantısı: "seid": "es:<adres>" = o eşin son UP SEID'i (eşler arası senaryolar)
+            adim = _kahin_pfcp.cozumle_seid(adim, durum)
             try:
                 veri = pfcp.adim_kodla(adim, self.seq, durum.setdefault(cp, {}), cp)
-            except (ValueError, KeyError) as e:
+            except (ValueError, KeyError, TypeError) as e:
                 adimlar.append({"adim": i, "hata": "kodlama: %s" % e}); continue
             self.seq += 1
             y = self.cp_gonder(soket(cp), veri, float(adim.get("bekle", min(1.5, self.yanit_zaman))))
@@ -250,7 +253,8 @@ class CanliNF:
                 durum[cp]["teidler"] = {t["pdr_id"]: t["teid"] for t in ozet["teidler"]}
             if adim.get("sablon") == "sess_est":
                 durum[cp]["ue_ip"] = (adim.get("parametre") or {}).get("ue_ip", "10.45.0.2")
-            adimlar.append({"adim": i, "sablon": adim.get("sablon"), "cp": cp, "bayt": len(veri), "yanit": ozet})
+            adimlar.append({"adim": i, "sablon": adim.get("sablon"), "cp": cp, "bayt": len(veri), "yanit": ozet,
+                            "istek": _kahin_pfcp.istek_ozet(veri)})
             time.sleep(0.15)
             if not self.yasiyor():
                 break
