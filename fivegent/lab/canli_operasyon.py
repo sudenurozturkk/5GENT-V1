@@ -29,6 +29,7 @@ from fivegent.lab import pfcp                                      # noqa: E402
 from fivegent.lab.nf import CanliNF                                # noqa: E402
 from fivegent.lab import assert_haritasi                           # noqa: E402
 from fivegent.lab import kapsam as _kapsam                         # noqa: E402
+from fivegent.kahin.kapi import mantik_kapisi, pfcp_degerlendir      # noqa: E402
 
 _SIK = {"create_pdr", "pdi", "create_far", "forwarding_parameters", "create_urr", "create_qer", "update_pdr", "update_far",
         "remove_pdr", "remove_far", "cause", "source_interface", "f_teid", "network_instance", "precedence",
@@ -70,6 +71,7 @@ KULLANICI DÜZLEMİ (N3, GTP-U) adımı: {"sablon":"gtpu","parametre":{...}} UPF
             yeni_far [id..], guncelle_pdr [id..] (Update PDR -> far_id), network_instance
   sess_mod/sess_del SEID'i otomatik olarak kurulumda UPF'in verdiği UP SEID'dir; 'seid' ile zorlanabilir.
   "cp": "127.0.0.x" adımı İKİNCİ bir CP eşinden (ayrı soket, Node ID = o adres) gönderir; her eşin UP SEID'i ayrı izlenir.
+  "seid": "es:127.0.0.x" o eşin son UP SEID'ini kullanır (ör. ikinci eşten birincinin oturumuna mesaj).
   Birincil eş adresi: {CP}. Eşler arası senaryolar: ikinci eşin dernek kurması, birincinin oturumunu SEID ile değiştirmesi/silmesi.
 Mutasyonlar ('yol' = IE tür numaraları listesi, her düzeyde ilk eşleşen; [] = mesaj kökü):
   {"islem":"ie_sil","yol":[1,56]}                      Create PDR içindeki PDR ID'yi sil
@@ -133,6 +135,13 @@ KAPSAM GERİ BİLDİRİMİ AÇIK: her temiz denemenin özeti 'kapsam' alanında 
 gösterir. Yöntem: birkaç denemeden sonra raporu al; çalışmamış bir dalın koşulunu kaynaktan oku (dosya_oku ile o satır);
 o dala giren bir dizi kur. Hiç yeni işlev açmayan denemeleri tekrarlama. Kapsam bir araçtır, kanıt değildir: kanıt yine çökmedir."""
 
+MANTIK_EK = """
+
+MANTIK KÂHİNİ AÇIK: her denemenin özetinde 'mantik' alanı, dizinin 3GPP kaynaklı kurallara (başka eşin oturumuna erişim,
+dernek kurulmadan oturum, silinmiş/kurulmamış oturuma erişim, CP F-SEID ya da UE IP ile başka eşin bağlamını devralma)
+uyup uymadığını söyler. Çökme olmasa da bir kural ihlali bulgudur; kapılar onu taze süreçte 2/2 yeniden oynatır. Durum ve
+eşler arası hipotezlerini bu kurallara göre de kur (ikinci eş: "cp"; başka eşin SEID'i: "seid": "es:<adres>")."""
+
 ROLLER["durumcu"] = {"sistem": DURUMCU, "araclar": OKUMA + ["pfcp_rehberi", "canli_dizi_dene"], "butce": 18,
                      "sema": DURUMCU_SEMA}
 
@@ -191,9 +200,10 @@ class LabKutusu(AracKutusu):
                            "islev": ("string", "isteğe bağlı: tek işlev adı (ör. ogs_pfcp_handle_create_urr)")}, []),
     })
 
-    def __init__(self, *a, nf=None, kapsam_dosyalari=None, **k):
+    def __init__(self, *a, nf=None, kapsam_dosyalari=None, kahin=None, **k):
         super().__init__(*a, **k)
         self.nf = nf
+        self.kahin = kahin          # mantık kâhini (fivegent/kahin); None = kapalı
         self.diziler = {}
         # Kapsam geri bildirimi yalnız NF kapsam ölçümlü ikiliyle çalışıyorsa (nf.kapsam_dizini) açıktır.
         self.kapsam_dosyalari = kapsam_dosyalari or ["src/upf", "lib/pfcp"]
@@ -390,6 +400,10 @@ class LabKutusu(AracKutusu):
                              "up_seid": (a.get("yanit") or {}).get("up_seid")} for a in r.get("adimlar", [])]}
         if uyarilar:
             ozet["uyarilar"] = uyarilar
+        if self.kahin is not None:
+            s, _b = pfcp_degerlendir(self.kahin, dizi, r, did, getattr(self.nf, "cp_adres", "127.0.0.8"))
+            self.diziler[did]["mantik"] = s.sozluk()
+            ozet["mantik"] = s.ozet()
         if self.kapsam_acik():
             try:
                 if r["durum"] == "temiz":
@@ -431,6 +445,9 @@ class CanliOperasyon:
     def __init__(self, ork, nf):
         self.ork, self.kutu, self.nf = ork, ork.kutu, nf
         self.defter = {"odaklar": {}, "bulgular": [], "denenen_dizi": 0}
+        self._mantik_gorulen = []
+        if getattr(self.kutu, "kahin", None) is not None:
+            self.defter["mantik_bulgular"] = []
 
     def _hedefte(self, konum):
         """Konum hedef KAYNAK ağacında mı? Derleme dizinine göreli yol (../lib, ../kaynak/lib…) ya da mutlak yol olabilir;
@@ -530,10 +547,30 @@ class CanliOperasyon:
                 b["odak"] = od
                 self.defter["bulgular"].append(b)
                 self.ork.kaydet({"olay": "canli_bulgu", "bulgu": {k: v for k, v in b.items() if k != "dizi"}})
+            self._mantik_kapilari(yeni, od)
             print("[%s] %d dizi, %d bulgu adayı (%.0f sn)" % (od, len(yeni), sum(1 for b in self.defter["bulgular"]
                                                                               if b.get("odak") == od), time.time() - t), flush=True)
             self._yaz()
         return self.defter
+
+    def _mantik_kapilari(self, yeni, od):
+        """Mantık kâhini ihlal bulduğu dizileri K1m kapısından geçirir (taze süreçte 2/2). Aynı kural kümesi bir kez."""
+        kahin = getattr(self.kutu, "kahin", None)
+        if kahin is None:
+            return
+        gorulen = self._mantik_gorulen
+        for d in yeni:
+            k = self.kutu.diziler[d]
+            ihl = (k.get("mantik") or {}).get("ihlaller") or []
+            imza = sorted({i["kural"] for i in ihl})
+            if not ihl or imza in gorulen:
+                continue
+            gorulen.append(imza)
+            b = mantik_kapisi(lambda x: self.nf.dizi_calistir(x, taze=True), k["dizi"], kahin, ilk=k["sonuc"], dizi_id=d,
+                              varsayilan_cp=getattr(self.nf, "cp_adres", "127.0.0.8"))
+            b["odak"], b["dizi"] = od, k["dizi"]
+            self.defter.setdefault("mantik_bulgular", []).append(b)
+            self.ork.kaydet({"olay": "mantik_bulgu", "bulgu": {x: v for x, v in b.items() if x != "dizi"}})
 
     def _yaz(self):
         json.dump(self.defter, open(os.path.join(self.ork.calisma, "canli.json"), "w"), ensure_ascii=False, indent=1)
@@ -555,6 +592,19 @@ def defter_md(d):
         for x in o["denemeler"][:12]:
             if isinstance(x, dict):
                 s.append("  - %s %s — %s" % (x.get("dizi_id") or "", (x.get("hipotez") or "")[:160], (x.get("gozlem") or "")[:160]))
+    if d.get("mantik_bulgular") is not None:
+        s += ["", "## Mantık kâhini (kural ihlalleri; karar: taze süreçte 2/2 = bulundu)", ""]
+        if not d["mantik_bulgular"]:
+            s.append("Kural ihlali gözlenmedi (bu dizilerle; 'bulamadık', 'yok' değil).")
+        for b in d["mantik_bulgular"]:
+            s.append("### %s — %s (odak %s)" % (b["dizi_id"], b.get("karar"), b.get("odak")))
+            for i in b.get("ihlaller") or (b.get("ilk") or {}).get("kahin", {}).get("ihlaller", []):
+                s.append("- %s %s: %s" % (i["kural"], i["ad"], i["aciklama"]))
+                s.append("  - atıf: %s" % "; ".join(i["atiflar"]))
+            for a in b.get("asamalar", []):
+                for k_, v in a.items():
+                    s.append("- %s: %s" % (k_, v))
+            s.append("")
     s += ["", "## Bulgular", ""]
     if not d["bulgular"]:
         s.append("Çökme ya da kilitlenme gözlenmedi (bu dizilerle).")
@@ -589,6 +639,7 @@ def main():
     ap.add_argument("--kapsam", action="store_true", help="--ikili kapsam ölçümlü derleme: kapsam geri bildirimini aç")
     ap.add_argument("--desen-araci", action="store_true", help="v0.2: ajana desen_tara aracını ver (yönlendirmeli toplu katalog)")
     ap.add_argument("--kapsam-dosyalar", default="src/upf,lib/pfcp", help="kapsam raporunun dosya/dizin süzgeci")
+    ap.add_argument("--mantik", action="store_true", help="mantık kâhinini aç (fivegent/kahin; PFCP kuralları, K1m kapısı)")
     a = ap.parse_args()
     os.makedirs(a.calisma, exist_ok=True)
     if a.adim_butcesi:
@@ -604,6 +655,8 @@ def main():
         os.makedirs(nf.kapsam_dizini, exist_ok=True)
         ROLLER["durumcu"] = dict(ROLLER["durumcu"], araclar=ROLLER["durumcu"]["araclar"] + ["kapsam_raporu"],
                                  sistem=ROLLER["durumcu"]["sistem"] + KAPSAM_EK)
+    if a.mantik:
+        ROLLER["durumcu"] = dict(ROLLER["durumcu"], sistem=ROLLER["durumcu"]["sistem"] + MANTIK_EK)
     if a.desen_araci:
         ROLLER["durumcu"] = dict(ROLLER["durumcu"], araclar=ROLLER["durumcu"]["araclar"] + ["desen_tara"],
                                  sistem=ROLLER["durumcu"]["sistem"] + DESEN_EK)
@@ -617,6 +670,9 @@ def main():
         profil = dict(profil, kaynak=a.kaynak)
     kutu = LabKutusu(profil["kaynak"], profil["insa"], a.calisma, profil=profil, nf=nf,
                      kapsam_dosyalari=[x for x in a.kapsam_dosyalar.split(",") if x])
+    if a.mantik:
+        from fivegent.kahin.motor import Kahin
+        kutu.kahin = Kahin(protokoller=["PFCP"])
     ork = Orkestrator(llm, kutu, a.calisma, butce=butce)
     ork.kaydet({"olay": "kosum_basla", "tur": "canli-lab", "profil": profil.get("ad"), "hedef": "upf/pfcp", "ikili": ikili,
                 "odak": a.odak, "kapsam": bool(a.kapsam)})
