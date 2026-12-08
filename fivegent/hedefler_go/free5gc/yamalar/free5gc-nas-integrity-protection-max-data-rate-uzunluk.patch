@@ -1,0 +1,21 @@
+--- a/ie/integrity_protection_maximum_data_rate.go
++++ b/ie/integrity_protection_maximum_data_rate.go
+@@ -1,5 +1,7 @@
+ package ie
+ 
++import "fmt"
++
+ // IntegrityProtectionMaxDataRate is detailed in
+ // 9.11.4.7 Integrity protection maximum data rate, 24.501
+ type IntegrityProtectionMaxDataRate struct {
+@@ -8,6 +10,10 @@
+ }
+ 
+ func (i *IntegrityProtectionMaxDataRate) UnmarshalBinary(b []byte) error {
++	// 9.11.4.7: V biçiminde 2 sekizli; kısa girdi hata döndürür (kütüphane recover'ına bırakılmaz).
++	if len(b) < 2 {
++		return fmt.Errorf("IntegrityProtectionMaxDataRate: uzunluk %d < 2", len(b))
++	}
+ 	i.Uplink = b[0]
+ 	i.Downlink = b[1]
+ 	return nil

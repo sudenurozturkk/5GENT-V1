@@ -1,0 +1,17 @@
+--- a/ie/dl-buffering-suggested-packet-count.go
++++ b/ie/dl-buffering-suggested-packet-count.go
+@@ -21,11 +21,12 @@
+ func (i *IE) DLBufferingSuggestedPacketCount() (uint16, error) {
+ 	switch i.Type {
+ 	case DLBufferingSuggestedPacketCount:
+-		if i.Length == 1 {
++		// Başlıktaki Length alanı değil, gerçek yük uzunluğu esas alınır (kesik IE'de Payload boş olabilir).
++		if len(i.Payload) == 1 {
+ 			return uint16(i.Payload[0]), nil
+ 		}
+ 
+-		if i.Length >= 2 {
++		if len(i.Payload) >= 2 {
+ 			return i.ValueAsUint16()
+ 		}
+ 

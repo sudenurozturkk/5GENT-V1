@@ -15,8 +15,17 @@ Ara durum notu, 8 Aralık 2026 (bulut Linux kum havuzu). Birleştirmeden önce s
 - Düz kol: NAS 10 imza (hepsi Parse/ParseGSM içinde, kütüphane recover'ı hataya çevirir), PFCP 21 erişimci imzası, NGAP 0.
 - 5GENT (EVREN) NAS taraması: 10 triaj, 2 derin, kanıt yok. Harcama şimdiye kadar ≈0,17 CR.
 
+## Kapı sonuçları (yeni)
+- go-pfcp: düz kolun 21 çökme girdisinden 20'si go-pfcp ana dalında (57beee6, 25 Kasım 2026) zaten düzeltilmiş -> "bilinen".
+  Kalan 1: `IE.DLBufferingSuggestedPacketCount` başlık Length'ine güveniyor (kök: `IE.UnmarshalBinary` başlıktan ibaret IE'yi boş yükle
+  kabul ediyor). K1 2/2, Y1 geçti; yama `fivegent/hedefler_go/free5gc/yamalar/`. free5GC SMF/UPF bu erişimciyi çağırmıyor.
+- nas: 10 imzadan 9'u nas ana dalında (ff5ea67) düzeltilmiş. Kalan 1: `IntegrityProtectionMaxDataRate.UnmarshalBinary` uzunluk
+  denetimi yok; ParseGSM recover'ı yakalıyor -> SMF'de hata dönüşü, çökme yok. K1 2/2, Y1 geçti, upstream birim testleri geçiyor.
+- sdf-filter imzaları: UPF d586d8c'den beri kendi tarafında denetliyor -> UPF'de erişilmez.
+- 5GENT NAS harness'i dönen hatayı yok saydığı için recover'lı paniği göremedi; NAS profil yönergesi düzeltildi (ikinci koşum yapılacak).
+
 ## Arka planda
-- Şu an çalışan iş yok.
+- `tarama.sh ngap` sonra `pfcp` (EVREN), PFCP Y2 (yamalı go-pfcp, 180 sn, `/tmp/f5/y2-pfcp`).
 
 ## Sıradaki 3 adım
 1. PFCP `sdf-filter.go` imzaları: UPF `SDFFilter()` çağırıyor ve işleyiciler recover→Fatalf olan main goroutine'inde;
