@@ -165,10 +165,25 @@ def test_e2e_kapsam_disi():
              "YAMALI hedef -> çökme yok (regresyon ayracı)")
 
 
+def test_derle_tanimlar():
+    """_derle'nin tanimlar parametresi aynı harness'i yamalı hedefle derlemeye yarar (demo --yamali)."""
+    if not _clang_asan_var():
+        print("  [ATLANDI] clang ASan/libFuzzer yok"); return
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "h.c"), "w").write(
+            "#include <stdint.h>\n#include <stddef.h>\nint hedef(void);\n"
+            "int LLVMFuzzerTestOneInput(const uint8_t*v,size_t n){(void)v;(void)n;return hedef();}\n")
+        open(os.path.join(d, "t.c"), "w").write("#ifdef FIVEGENT_YAMALI\nint hedef(void){return 0;}\n#endif\n")
+        rc0, _ = ha._derle(os.path.join(d, "h.c"), os.path.join(d, "t.c"), d, os.path.join(d, "a"))
+        rc1, _ = ha._derle(os.path.join(d, "h.c"), os.path.join(d, "t.c"), d, os.path.join(d, "b"), tanimlar=("FIVEGENT_YAMALI",))
+        ONAY(rc0 != 0 and rc1 == 0, "tanimlar -D olarak derleyiciye geçiyor")
+
+
 def main():
     test_cozumle_sekiller()
     test_uret_sekiller()
     test_e2e_kapsam_disi()
+    test_derle_tanimlar()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (_gecen, _kalan))
     sys.exit(0 if _kalan == 0 else 1)
 

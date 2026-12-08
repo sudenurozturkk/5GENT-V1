@@ -223,9 +223,10 @@ def tamir_kurallari(kaynak: str, derleyici_hatasi: str, hedef_baslik: str):
     return kaynak, None
 
 
-def _derle(kaynak_yolu, hedef_c, hedef_dizin, cikti):
-    """clang -fsanitize=address,fuzzer ile derler. (rc, stderr) döndürür."""
-    cmd = ["clang", "-g", "-O1", "-fsanitize=address,fuzzer",
+def _derle(kaynak_yolu, hedef_c, hedef_dizin, cikti, tanimlar=()):
+    """clang -fsanitize=address,fuzzer ile derler. (rc, stderr) döndürür.
+    tanimlar: ek önişlemci tanımları (ör. ("FIVEGENT_YAMALI",)), yamalı sürümü aynı harness'le derlemek için."""
+    cmd = ["clang", "-g", "-O1", "-fsanitize=address,fuzzer"] + ["-D" + t for t in tanimlar] + [
            "-I", hedef_dizin, kaynak_yolu, hedef_c, "-o", cikti]
     p = _yalitim.kismi_run(cmd, capture_output=True, text=True)
     return p.returncode, p.stderr
