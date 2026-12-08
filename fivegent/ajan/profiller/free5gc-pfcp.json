@@ -1,0 +1,40 @@
+{
+  "ad": "free5gc-pfcp",
+  "dil": "go",
+  "aciklama": "free5GC SMF'nin kullandığı Go PFCP kütüphanesi wmnsk/go-pfcp (837df54). SMF UDP 8805'ten aldığı her PFCP iletisini message.Parse ile çözer, ardından işleyiciler IE erişimcilerini (NodeID(), FSEID(), UPIPResourceInformation()...) çağırır; go-upf aynı kütüphanenin eski bir sürümünü kullanır.",
+  "giris_noktalari": "message.Parse / message.ParseHeader, ie.Parse / ie.ParseMultiIEs, *ie.IE erişimcileri (ayrıştırılmış mesaj üzerinde işleyicilerin çağırdığı)",
+  "kaynak": "/tmp/hedefler/go-pfcp",
+  "insa": "/tmp/hedefler/go-pfcp",
+  "go_modul_koku": ".",
+  "go_paketler": [
+    "ie",
+    "message"
+  ],
+  "okuma_dizinleri": [
+    "ie",
+    "message"
+  ],
+  "hedef_dizinler": [
+    "ie",
+    "message"
+  ],
+  "giris_dizinleri": [
+    "message"
+  ],
+  "tipler": [
+    "tlv-ikili"
+  ],
+  "go_env": {
+    "GOTOOLCHAIN": "go1.26.2"
+  },
+  "go_race": false,
+  "harness_basliklari": [],
+  "icerme": [],
+  "baglanti": [],
+  "sistem_kutuphaneleri": [],
+  "ek_bayraklar": [],
+  "dosya_deseni": "*.go",
+  "dil_notu": "Go (bellek güvenli). Kanıt ASan değil PANİKTİR: dizi/dilim sınırı, nil işaretçi, açık panic, sonsuz döngü/zaman aşımı, aşırı bellek. Etkiyi 'ağdan tetiklenebilir çökme (DoS)' olarak tanımla; bellek bozulması deme. Harness hedefle AYNI paketi bildirir, 'func FuzzFivegent(f *testing.F)' tanımlar, f.Add ile 1-3 geçerli tohum ekler, f.Fuzz(func(t *testing.T, d []byte){...}) içinde hedefi çağırır; dönen error'ları yok sayar; harness'in kendisi panik/t.Fatal üretmez. Kütüphanede recover yoktur. Upstream fuzz testleri ie.Parse, ie.ParseMultiIEs, ValueAs* ve message.Parse'ı kapsar.",
+  "derleme_tarifi": "bash fivegent/hedefler_go/free5gc/kaynak_cek.sh (go-pfcp 837df54)",
+  "denetci_oy": 3
+}

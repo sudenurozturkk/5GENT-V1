@@ -1,0 +1,44 @@
+{
+  "ad": "free5gc-ngap",
+  "dil": "go",
+  "aciklama": "free5GC'nin Go dilindeki NGAP kütüphanesi (APER çözücüsü ngap/aper alt paketinde gömülü). AMF, gNB'den SCTP ile gelen her NGAP PDU'sunu message.Parse ile çözer; SMF de NGAP 'transfer' IE'lerini (OCTET STRING konteynerleri) ie.UnmarshalBinary ile çözer.",
+  "giris_noktalari": "message.Parse / message.ParseMessageType (AMF: SCTP okuma goroutine'indeki ExtractUEID ve işçi goroutine'indeki Dispatch), ie.UnmarshalBinary (SMF: PDUSessionResourceSetupResponseTransfer vb.), aper paketinin bit okuyucuları",
+  "kaynak": "/tmp/hedefler/free5gc-ngap",
+  "insa": "/tmp/hedefler/free5gc-ngap",
+  "go_modul_koku": ".",
+  "go_paketler": [
+    "aper",
+    "message",
+    "ie",
+    "."
+  ],
+  "okuma_dizinleri": [
+    "aper",
+    "message",
+    "ie",
+    "util"
+  ],
+  "hedef_dizinler": [
+    "aper",
+    "message"
+  ],
+  "giris_dizinleri": [
+    "message"
+  ],
+  "tipler": [
+    "asn1-per"
+  ],
+  "go_env": {
+    "GOTOOLCHAIN": "go1.26.2"
+  },
+  "go_race": false,
+  "harness_basliklari": [],
+  "icerme": [],
+  "baglanti": [],
+  "sistem_kutuphaneleri": [],
+  "ek_bayraklar": [],
+  "dosya_deseni": "*.go",
+  "dil_notu": "Go (bellek güvenli). Kanıt ASan değil PANİKTİR: dizi/dilim sınırı, nil işaretçi, açık panic, sonsuz döngü/zaman aşımı, aşırı bellek. Etkiyi 'ağdan tetiklenebilir çökme (DoS)' olarak tanımla; bellek bozulması deme. Harness hedefle AYNI paketi bildirir, 'func FuzzFivegent(f *testing.F)' tanımlar, f.Add ile 1-3 geçerli tohum ekler, f.Fuzz(func(t *testing.T, d []byte){...}) içinde hedefi çağırır; dönen error'ları yok sayar; harness'in kendisi panik/t.Fatal üretmez. message.Parse içinde recover YOKTUR (panik doğrudan çağırana çıkar). Upstream'in fuzz_test.go'su yalnız message.Parse'ı (yeniden kodlamayla) kapsar.",
+  "derleme_tarifi": "bash fivegent/hedefler_go/free5gc/kaynak_cek.sh (ngap v1.2.0, 7c61250)",
+  "denetci_oy": 3
+}
