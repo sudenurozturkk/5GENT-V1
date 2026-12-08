@@ -264,12 +264,15 @@ class Istemci:
         duz = nas5g.kodla(ileti)
         if adim.get("nas_kes") is not None:
             duz = duz[:int(adim["nas_kes"])]
-        ozet = {"ad": adim["nas"], "ieler": [x["ad"] for x in ileti["ies"]]}
+        ozet = {"ad": adim["nas"], "ieler": [x["ad"] for x in ileti["ies"]],
+                "nas_ie": {"guvenlik_basligi": 0, "ngksi": u.ngksi if u.guv else 7}}
         koruma = adim.get("koruma", "oto")
         if u.guv is not None and koruma != "duz":
             sht = adim.get("sht", 4 if adim["nas"] == "gm_tamam" else 2)
+            sayac = u.guv.ul_sayac if adim.get("sayac") is None else int(adim["sayac"])
             veri = u.guv.koru(duz, sht=sht, sayac=adim.get("sayac"), mac_boz=(koruma == "mac_boz"))
             ozet["korumali"] = sht
+            ozet["nas_ie"].update(guvenlik_basligi=sht, nas_count=sayac & 0xFFFFFF)
             return veri, ozet
         return duz, ozet
 
@@ -321,8 +324,10 @@ class Istemci:
             hedef.amf_ue_id = o["AMF-UE-NGAP-ID"]
         if "Cause" in o:
             ozet["neden"] = str(o["Cause"])
+        nas_ie = None
         if nas is not None and hedef is not None:
             n = nas5g.coz(nas)
+            nas_ie = {"guvenlik_basligi": n.get("sht", 0)}
             if n.get("sht"):
                 ic = n.get("ic") or {}
                 if hedef.guv is not None and n["sht"] in (2, 4):
@@ -334,8 +339,13 @@ class Istemci:
             ozet["nas"] = n.get("ad")
             if n.get("neden") is not None:
                 ozet["nas_neden"] = n["neden"]
+                nas_ie["neden"] = n["neden"]
+            if n.get("ad") == "security_mode_command":
+                nas_ie.update(nia="NIA%d" % n["butunluk"], nea="NEA%d" % n["sifreleme"], ngksi=n.get("ngksi"))
+            elif n.get("ngksi") is not None:
+                nas_ie["ngksi"] = n["ngksi"]
             self._nas_durum(hedef, n)
-        self._kaydet("dl", gi, hedef, o, ozet.get("nas"))
+        self._kaydet("dl", gi, hedef, o, ozet.get("nas"), nas_ie)
         return ozet
 
     def _nas_durum(self, u, n):
@@ -352,7 +362,7 @@ class Istemci:
         elif ad == "registration_accept" and n.get("guti"):
             u.guti = n["guti"]
 
-    def _kaydet(self, yon, gi, u, o, nas_ad):
+    def _kaydet(self, yon, gi, u, o, nas_ad, nas_ie=None):
         if not self.kayit:
             return
         z = round(time.time() - self.t0, 4)
@@ -364,7 +374,8 @@ class Istemci:
         self.kayit({"protokol": "NGAP", "yon": yon, "mesaj": o.get("ad") or o.get("islem"), "ie_idler": o.get("ie_idler"),
                     "ieler": ies, "ue": ue_k, "gnb": gi, "zaman": z})
         if nas_ad:
-            self.kayit({"protokol": "NAS-5GS", "yon": yon, "mesaj": nas_ad, "ue": ue_k, "gnb": gi, "zaman": z})
+            self.kayit({"protokol": "NAS-5GS", "yon": yon, "mesaj": nas_ad, "ue": ue_k, "gnb": gi, "zaman": z,
+                        "nas_ie": nas_ie or {}})
 
     def al(self, gi, zaman, en_az=1):
         g = self.gnbler.get(gi)
@@ -408,7 +419,7 @@ class Istemci:
             veri = veri[:int(adim["kes"])]
         self.gonderilen[i] = veri
         o = ngap.coz(veri) if adim.get("mutasyon") is None and adim.get("kes") is None else {"islem": ad}
-        self._kaydet("ul", gi, u, dict(o, ad=o.get("ad") or ad), (nas_ozet or {}).get("ad"))
+        self._kaydet("ul", gi, u, dict(o, ad=o.get("ad") or ad), (nas_ozet or {}).get("ad"), (nas_ozet or {}).get("nas_ie"))
         g.gonder(veri)
         yanit = self.al(gi, float(adim.get("bekle", self.lab.yanit_zaman)))
         # yanıt bekleyen akışlarda geç gelen ikinci iletiler (ör. ICS isteğinden sonra Configuration Update)

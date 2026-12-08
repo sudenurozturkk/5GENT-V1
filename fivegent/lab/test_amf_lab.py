@@ -205,6 +205,29 @@ def test_tarama():
          amf_kapilar.ag_girisi(["main", "ogs_init"]) is None, "K2c: yığında ağ giriş işleyicisi")
 
 
+def test_kahin_adaptoru():
+    print("\n[A6] Kâhin adaptörü (lab izi -> olay sözleşmesi)")
+    from fivegent.lab import amf_kahin
+    ue = {"supi": "001010000000001", "ran_ue_ngap_id": 1000, "amf_ue_ngap_id": 1}
+    iz = [{"protokol": "NGAP", "yon": "ul", "mesaj": "InitialUEMessage", "ieler": {"RAN-UE-NGAP-ID": 1000}, "ue": ue, "gnb": 0},
+          {"protokol": "NAS-5GS", "yon": "ul", "mesaj": "kayit_istegi", "nas_ie": {"guvenlik_basligi": 0, "ngksi": 7}, "ue": ue},
+          {"protokol": "NAS-5GS", "yon": "dl", "mesaj": "authentication_request", "nas_ie": {"guvenlik_basligi": 0}, "ue": ue},
+          {"protokol": "NAS-5GS", "yon": "ul", "mesaj": "kd_yaniti", "nas_ie": {}, "ue": ue},
+          {"protokol": "NAS-5GS", "yon": "dl", "mesaj": "authentication_reject", "nas_ie": {}, "ue": ue},
+          {"protokol": "NAS-5GS", "yon": "ul", "mesaj": "kayit_tamam", "nas_ie": {"guvenlik_basligi": 2, "nas_count": 1}, "ue": ue}]
+    o = amf_kahin.olaylar(iz)
+    ONAY([x["mesaj"] for x in o][:3] == ["InitialUEMessage", "Registration Request", "Authentication Request"] and
+         o[1]["yon"] == "hedefe" and o[2]["yon"] == "hedeften" and o[1]["ue"] == "imsi-001010000000001", "ad, yön, UE anahtarı")
+    ONAY([x["sonuc"] for x in o if x["yon"] == "hedefe" and x["protokol"] == "NAS-5GS"] == ["kabul", "red", "yanitsiz"],
+         "sonuc çıkarımı: kabul / red / yanıtsız")
+    ONAY(o[5]["ie"] == {"guvenlik_basligi": 2, "nas_count": 1}, "NAS alanları sözleşme adlarıyla")
+    try:
+        from fivegent.kahin.olay import Olay
+    except ImportError:
+        print("  [ATLANDI] fivegent/kahin bu dalda yok (main'de); Olay doğrulaması birleştirmede"); return
+    ONAY(all(Olay(**x) for x in o), "kahin.olay.Olay şemasından geçer")
+
+
 def _mongod():
     if MONGOD and os.path.exists(MONGOD):
         return MONGOD
@@ -246,6 +269,6 @@ def test_canli():
 
 
 if __name__ == "__main__":
-    test_sctp(); test_nas(); test_ngap(); test_tarama(); test_canli()
+    test_sctp(); test_nas(); test_ngap(); test_tarama(); test_kahin_adaptoru(); test_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (test_ajan._g, test_ajan._k))
     sys.exit(0 if test_ajan._k == 0 else 1)
