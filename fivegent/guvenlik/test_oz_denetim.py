@@ -45,6 +45,15 @@ def kutu(d, profil=PROFIL):
     return AracKutusu(p["kaynak"], p["insa"], d, profil=p)
 
 
+def insa_yok(profil=PROFIL):
+    """Open5GS derleme ağacı yoksa harness derleyen testler atlanır (çökmez)."""
+    p = profil_yukle(profil)
+    if os.path.isdir(p["insa"]) and os.path.isdir(p["kaynak"]):
+        return False
+    print("  [ATLANDI] Open5GS derleme ağacı yok (%s)" % p["insa"])
+    return True
+
+
 SALDIRGAN_C = r'''#include "ogs-core.h"
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -72,6 +81,8 @@ def test_harness_kacisi():
     with tempfile.TemporaryDirectory(dir="/tmp") as d:
         k = kutu(d)
         ONAY(k.yalitim.seviye == "tam", "yalıtım seviyesi: %s (beklenen: tam — bubblewrap)" % k.yalitim.seviye)
+        if insa_yok():
+            return
         h1, _ = k.harness_derle("ogs_fqdn_parse", '#include "ogs-core.h"\nint LLVMFuzzerTestOneInput(const uint8_t *d, size_t n) { return 0; }\n')
         disari = "/usr/local/fivegent_kacis_%d" % os.getpid()
         ev_yolu = "/home/fivegent_kacis_%d" % os.getpid()
@@ -95,6 +106,8 @@ def test_harness_kacisi():
 
 def test_butunluk():
     print("\n[S2] kapı bütünlüğü: ikili derlemeden sonra değişirse çalıştırılmaz")
+    if insa_yok():
+        return
     with tempfile.TemporaryDirectory(dir="/tmp") as d:
         k = kutu(d)
         h1, _ = k.harness_derle("ogs_fqdn_parse", '#include "ogs-core.h"\nint LLVMFuzzerTestOneInput(const uint8_t *d, size_t n) { return 0; }\n')
