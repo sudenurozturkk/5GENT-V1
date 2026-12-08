@@ -72,6 +72,17 @@ python3 fivegent/arayuz/sunucu.py --port 8790 --kok /tmp     # terminaldeki eri�
 
 Ekran görüntüleri 27 Kasım 2026'da bu depodaki gerçek koşum verileriyle alındı (bulut kum havuzu).
 
+## Open5GS'e kabul edilen düzeltmeler (3 Aralık 2026)
+5GENT'in bulduğu ve kapılarla doğruladığı dört hata için yazılan yamalar, Sudenur Öztürk tarafından Open5GS'e gönderildi ve
+ana dala alındı:
+
+| Upstream commit | Issue | Hata | 5GENT'te nasıl bulundu |
+|---|---|---|---|
+| [`1aa27471`](https://github.com/open5gs/open5gs/commit/1aa27471) | #5233 | `ogs_fqdn_parse` girdi sınırı dışı okuma | geniş tarama + kırmızı takım (iki mod bağımsız) |
+| [`28dd8a5c`](https://github.com/open5gs/open5gs/commit/28dd8a5c) | #5234 | PFCP Error Indication Report'ta Remote F-TEID uzunluk denetimi yok | yamadan varyant analizi |
+| [`7c77d5bd`](https://github.com/open5gs/open5gs/commit/7c77d5bd) | #5235 | UPF framed-route ağacında işaretli kaydırma taşması (UB) | UBSan kanıt ortamı |
+| [`3f8c694d`](https://github.com/open5gs/open5gs/commit/3f8c694d) | #5236 | `ogs_sock_socket` yok edilen sokete erişim (UAF) | hata enjeksiyonu kampanyası |
+
 ## Ölçülen sonuçlar (bulut kum havuzu, 26–27 Kasım 2026)
 
 Ayrıntılar ve ham günlükler [`testlogs/`](testlogs/) altında. Teyitsiz iddia yazılmaz; "bulamadık" ile "yok" ayrılır.
@@ -107,7 +118,8 @@ model, tek tekrar kullanıldı.
 - **3 / 18 hata bulundu.** Düzeltme öncesinde çöken, sonrasında çökmeyen dizi; kapılarla doğrulandı.
 - **Küme dışında 2 gerçek hata daha bulundu:**
   - biri Open5GS'te sonradan düzeltilmiş bir uzaktan DoS;
-  - biri güncel kodda hâlâ duran, düşük etkili bir tanımsız davranış (yerel yaması doğrulandı).
+  - biri o tarihte güncel kodda duran, düşük etkili bir tanımsız davranış (Framed-Route ağacı); yaması 3 Aralık 2026'da
+    upstream'e alındı (`7c77d5bd`).
 - **Ezber sondası:** modelin bu düzeltmeleri hatırladığına dair iz bulunamadı.
 
 Ayrıntı, sınırlar ve dürüst karşılaştırma notu: [`testlogs/kiyas-v0-pfcp-2026-11-28.md`](testlogs/kiyas-v0-pfcp-2026-11-28.md).

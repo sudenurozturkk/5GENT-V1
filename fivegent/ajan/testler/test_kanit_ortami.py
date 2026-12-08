@@ -97,6 +97,9 @@ def test_paylasimli_kutuphane_yamasi():
     p = profil_yukle(os.path.join(PROFIL, "open5gs-ubsan.json"))
     if not os.path.exists(os.path.join(p["insa"], "lib", "pfcp", "libogspfcp.so.2.8.0")):
         print("  [ATLANDI] UBSan derleme ağacı yok"); return
+    ctx = open(os.path.join(p["kaynak"], "lib", "pfcp", "context.c"), encoding="utf-8", errors="replace").read()
+    if "remote_f_teid.len < 5" in ctx:
+        print("  [ATLANDI] kaynak ağacında upstream düzeltmesi (28dd8a5c) var; test düzeltme öncesi ağaç ister"); return
     with tempfile.TemporaryDirectory() as d:
         k = AracKutusu(p["kaynak"], p["insa"], d, profil=p)
         y = k.yama_uygula("lib/pfcp/context.c", "    remote_f_teid = error_indication_report->remote_f_teid.data;\n",

@@ -54,7 +54,7 @@ deepseek-v4.1-flash (EVREN). Küme: `fivegent/kiyas/kume_pfcp_v0.json`. Ham sonu
    - Open5GS'te sonradan düzeltilmiş: `4a11dfd4f0` "sec: handle TLV pool exhaustion gracefully during parsing", 11 Ocak 2026.
      O düzeltmenin öncesinde çöküyor, sonrasında temiz.
    - Güncel sürümde (25 Kasım 2026) temiz.
-2. **Framed-Route trie işaretli kaydırma (tanımsız davranış) — GÜNCEL KODDA DÜZELTİLMEMİŞ.**
+2. **Framed-Route trie işaretli kaydırma (tanımsız davranış) — 28 Kasım'da güncel kodda düzeltilmemişti; 3 Aralık 2026'da upstream'e alındı (`7c77d5bd`, #5235).**
    - Yer: `add_framed_route_to_trie` / `remove_framed_route_from_trie`, `src/upf/context.c`.
    - Neden: `(1 << bit)`, `bit = 31` iken işaretli `int` taşması.
    - Tetikleyici: tek bir IPv4 Framed-Route içeren oturum kurulumu güncel UPF'i (`78f1b0af7`, 25 Kasım 2026) UBSan altında durduruyor.

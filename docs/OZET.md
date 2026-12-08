@@ -16,11 +16,23 @@ deterministik kapılar verir.**
 | **Modelsiz ve modelli yöntemler birlikte** | Desen kataloğu, kapsam geri bildirimi, aktif otomat öğrenmesi (L#) ve ddmin küçültücü; model yalnız bildirimsel öneri verir, kararı kapılar verir. |
 | **Kendi güvenliği** | Model üretimli her kod bubblewrap içinde (ağ yok, temiz ortam, salt okunur kök). Tam yalıtım yoksa **çalışmaz** (fail-closed). 59 denemelik öz denetim takımı. |
 | **Model kapısı** | Yalnız https ve izinli ana makineler, yönlendirme yasağı, yanıt şeması ve boyut sınırı; her çağrı için içeriksiz denetim kaydı (model, token, kredi). |
+| **Mantık-hatası kâhini** | "Çöktü mü?" yerine "kurala uydu mu?": 3GPP atıflı 13 kural (NAS-5GS, PFCP); ihlal taze süreçte 2/2 yeniden üretilirse kanıt. Düzeltme öncesi Open5GS'te bilinen oturum devralma hatasını 2/2 yakaladı, güncel sürümde yanlış alarm vermedi. |
 | **Dürüst ölçüm** | Kör sınavlar koşumdan önce kayda alınır; olumsuz sonuçlar da yazılır. "Bulamadık" ile "yok" ayrılır. |
 
+## Open5GS'e kabul edilen düzeltmeler (3 Aralık 2026)
+5GENT'in bulduğu ve kapılarla doğruladığı dört hata için yazılan yamalar, Sudenur Öztürk tarafından Open5GS'e gönderildi ve
+ana dala alındı:
+
+| Upstream commit | Issue | Hata | 5GENT'te nasıl bulundu |
+|---|---|---|---|
+| [`1aa27471`](https://github.com/open5gs/open5gs/commit/1aa27471) | #5233 | `ogs_fqdn_parse` girdi sınırı dışı okuma | geniş tarama + kırmızı takım (iki mod bağımsız) |
+| [`28dd8a5c`](https://github.com/open5gs/open5gs/commit/28dd8a5c) | #5234 | PFCP Error Indication Report'ta Remote F-TEID uzunluk denetimi yok | yamadan varyant analizi |
+| [`7c77d5bd`](https://github.com/open5gs/open5gs/commit/7c77d5bd) | #5235 | UPF framed-route ağacında işaretli kaydırma taşması (UB) | UBSan kanıt ortamı |
+| [`3f8c694d`](https://github.com/open5gs/open5gs/commit/3f8c694d) | #5236 | `ogs_sock_socket` yok edilen sokete erişim (UAF) | hata enjeksiyonu kampanyası |
+
 ## Ölçülmüş sonuçlar (bulut Linux kum havuzu)
-- **Open5GS'te iki güncel bulgu, yerel yamaları doğrulandı:** `ogs_fqdn_parse` girdi sınırı okuma taşması (iki ayrı mod
-  bağımsız buldu; yama 19,8 milyon girdide temiz) ve PFCP Remote F-TEID uzunluk denetimi eksikliği (düşük etki).
+- **Yukarıdaki düzeltmelerin kanıtı:** `ogs_fqdn_parse` yaması yamasız/yamalı farklılık testinde 19,8 milyon girdide temiz;
+  Remote F-TEID okuması gerçek yolda alım tamponu içinde kalıyor (düşük etki, çökme/DoS gözlenmedi).
 - **Ajan, hatayı bilmeden gerçek bir hata buldu:** eski sürümde 9+ URR'li oturum silinmesinde dizi taşması (UBSan, taze süreçte
   2/2). Open5GS bunu sonradan, bağımsız olarak düzeltti (30 Ekim 2026).
 - **Geriye dönük doğrulama:** düzeltilmiş bir uzaktan DoS (Issue #4699) düzeltme öncesi sürümde yeniden yakalandı.
@@ -36,7 +48,7 @@ deterministik kapılar verir.**
 ## Mühendislik durumu (v0.1.0)
 - Tek komutla kurulum ve test (`make kur && make test`), kilitli bağımlılıklar, Dockerfile.
 - CI: lint, biçim, tip denetimi, testler (tam yalıtım zorunlu), sır taraması (gitleaks), bağımlılık taraması (pip-audit).
-- 18 test dosyası, 0 başarısız (8 Aralık 2026).
+- 19 test dosyası, 0 başarısız (9 Aralık 2026).
 - Güvenlik politikası, üçüncü taraf lisans bildirimleri, tehdit modeli, platform matrisi.
 
 ## Gelecek planı
