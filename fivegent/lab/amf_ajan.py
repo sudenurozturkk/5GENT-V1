@@ -120,6 +120,7 @@ def main():
     ap.add_argument("--kapsam-ozeti", default=None, help="amf_kapsam.py --cikti dosyası (ulaşılmayan işlevler)")
     ap.add_argument("--tur", type=int, default=3)
     ap.add_argument("--kredi-siniri", type=float, default=4.0)
+    ap.add_argument("--kapsam-dizini", default=None, help="AMF ham profil dizini (kapsam ölçümlü derleme)")
     a = ap.parse_args()
     import model_uc                     # fivegent/guvenlik (izinli uç + denetim kaydı kapısı)
     model_uc.eski_adlari_esle()
@@ -134,6 +135,9 @@ def main():
         ulasilmayan = "\n".join("%s: %s" % (k, ", ".join(v["ulasilmayan"][:40])) for k, v in o.items() if v["ulasilmayan"])
     lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod)
     lab.yanit_zaman = 0.8
+    if a.kapsam_dizini:
+        os.makedirs(a.kapsam_dizini, exist_ok=True)
+        lab.kapsam_dizini = a.kapsam_dizini
     lab.altyapi_baslat()
     lab.baslat()
     kf = open(os.path.join(a.calisma, "kayit.jsonl"), "a")
@@ -154,6 +158,7 @@ def main():
         try:
             oneriler = json_cikar(y["content"]).get("diziler") or []
         except (ValueError, AttributeError) as e:
+            kf.write(json.dumps({"ad": "ajan|t%d" % tur, "durum": "gecersiz-yanit", "neden": str(e)[:200]}, ensure_ascii=False) + "\n")
             mesajlar.append({"role": "user", "content": "Yanıt geçersiz (%s). Yalnız şemadaki JSON." % e})
             continue
         geri = []
@@ -181,6 +186,8 @@ def main():
             kf.write(json.dumps(olay, ensure_ascii=False, default=str) + "\n"); kf.flush()
             print("  %-60s %s" % (ad[:60], r["durum"]), flush=True)
             geri.append({"ad": ad, "durum": r["durum"], "yanitlar": olay["yanitlar"], "konum": olay.get("konum")})
+        if a.kapsam_dizini:
+            lab.baslat()                   # temiz yeniden başlatma: bu turun profili diske yazılır
         mesajlar.append({"role": "user", "content": "Sonuçlar (adım başına AMF yanıtları):\n%s\n\nBunlara bakarak 8 YENİ dizi öner; "
                          "reddedilenleri şemaya uydur." % json.dumps(geri, ensure_ascii=False)[:12000]})
         time.sleep(1)
