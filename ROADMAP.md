@@ -7,7 +7,8 @@ Odak (Aralık 2026 – Ocak 2027): yeni özellik değil; yeniden üretilebilirli
 - CI: lint, biçim, tip denetimi, testler (tam yalıtım zorunlu), sır ve bağımlılık taraması
 - Fail-closed yalıtım kapısı: tam yalıtım yoksa model üretimli kod çalışmaz
 - Üçüncü taraf lisans bildirimleri, güvenlik politikası, platform matrisi
-- Model sağlayıcı kapısı: izinli uç nokta listesi, yönlendirme yasağı, yanıt şeması ve boyut sınırı, içeriksiz denetim kaydı
+- Model sağlayıcı kapısı: izinli uç nokta listesi, yönlendirme yasağı, yanıt şeması ve boyut sınırı, içeriksiz denetim kaydı;
+  model ve bileşen başına token/kredi özeti
 - Kör sınav v2 ön kaydı (küme, bu ön kayıttan sonra düzeltilen hatalardan oluşacak)
 
 ## Sırada
@@ -20,4 +21,3 @@ Odak (Aralık 2026 – Ocak 2027): yeni özellik değil; yeniden üretilebilirli
 - Ön-kayıtlı kör ölçümün koşulması ve sonuçların olumsuz olanlar dahil yayımlanması
 - Depo düzeni: kaynak, testler, belgeler, ham sonuçlar ve görsellerin ayrılması
 - Ek hedefler (free5GC, nghttp2) için aynı kapılarla tekrar ölçüm
-- Lisans stratejisinin gözden geçirilmesi (başvuru sonrası)
