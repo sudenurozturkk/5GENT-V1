@@ -1,0 +1,13 @@
+diff --git a/lib/asn1c/common/aper_opentype.c b/lib/asn1c/common/aper_opentype.c
+index cdd5999b2..0c1c77c8a 100644
+--- a/lib/asn1c/common/aper_opentype.c
++++ b/lib/asn1c/common/aper_opentype.c
+@@ -40,7 +40,7 @@ aper_open_type_get_simple(const asn_codec_ctx_t *ctx,
+ 			}
+ 			buf = ptr;
+ 		}
+-		if(per_get_many_bits(pd, buf + bufLen, 0, chunk_bytes << 3)) {
++		if(chunk_bytes && per_get_many_bits(pd, buf + bufLen, 0, chunk_bytes << 3)) {
+ 			FREEMEM(buf);
+ 			ASN__DECODE_STARVED;
+ 		}
