@@ -6,12 +6,14 @@
 | Dosya | Ne yapar |
 |---|---|
 | `olay.py` | Protokolden bağımsız olay modeli ve JSON satırı biçimi (protokol, mesaj, yön, UE, eş, zaman, IE'ler, sonuç) |
-| `kurallar.py`, `kurallar.json` | Bildirimsel kurallar: altı genel denetleyici türü ve 13 kural; her kural 3GPP atıflıdır |
+| `kurallar.py`, `kurallar.json` | Bildirimsel kurallar: sekiz genel denetleyici türü ve 17 kural; her kural 3GPP atıflıdır |
 | `motor.py` | `Kahin.degerlendir(olaylar)`: ihlaller, değerlendirilemeyen olaylar ve yapılandırma yüzünden atlanan kurallar |
 | `pfcp_adaptor.py` | Canlı lab dizi kaydını (`lab/nf.py`) olaylara çevirir |
-| `kapi.py` | K1m mantık kapısı: ihlal taze süreçte 2/2 yeniden üretilirse "bulundu" |
+| `kapi.py` | K1m mantık kapısı: ihlal taze süreçte 2/2 yeniden üretilirse "bulundu" (PFCP ve protokolden bağımsız `olay_kapisi`) |
 | `nas_ngap.py` | AMF labı için NGAP/NAS adaptör arayüzü ve alan sözleşmesi (lab ayrı dalda) |
 | `pfcp_canli.py` | Canlı UPF'e karşı modelsiz PFCP mantık taraması (sondaj dizileri + kapı) |
+| `sbi_adaptor.py`, `sbi_canli.py` | NRF'e HTTP/2 istekleri (curl, yalnız 127.x) ve canlı SBI taraması; `--mtls` geçici CA ile istemci doğrulaması |
+| `yamalar/` | Kâhinin bulduğu ihlaller için yerel yama adayları (upstream'e bildirilmedi) |
 | `ornekler/` | Kaydedilmiş gerçek canlı lab dizileri (adaptör testi için; çökme girdisi değil) |
 
 ## Kurallar
@@ -31,8 +33,14 @@
 | K-PFCP-04 | CP F-SEID yeniden kullanımıyla oturum devralma | sahiplik |
 | K-PFCP-05 | Başka eşin UE IP adresiyle oturum kurulması | sahiplik |
 | K-PFCP-06 | Hiç kurulmamış oturuma erişimin kabulü | once_gerekli |
+| K-PFCP-07 | Reddedilen tekrar kurulumun var olan oturumu değiştirmesi | red_sonrasi_tutarlilik |
+| K-SBI-01 | Keşifte yetkisiz NF türüne profil döndürülmesi (allowedNfTypes) | izin_listesi |
+| K-SBI-02 | Başka NF'in NRF profilini değiştirme/silme (yalnız mTLS yapılandırmasında) | sahiplik |
+| K-SBI-03 | Belirteç zorunluyken belirteçsiz servis isteği kabulü (yalnız OAuth2 yapılandırmasında) | yasak_deger |
 
-Atıflar ETSI yayınlarından okundu: TS 33.512 V19.1.0, TS 33.501 V19.7.0, TS 24.501 V19.8.0 ve TS 29.244 V19.6.0.
+Atıflar ETSI yayınlarından okundu: TS 33.512 V19.1.0, TS 33.501 V19.7.0, TS 24.501 V19.8.0, TS 29.244 V19.6.0 ve
+TS 29.510 V19.8.0. Bir kural `yapilandirma_gerekli` taşıyorsa yalnız o yapılandırmada uygulanır (ör. mTLS); aksi halde
+"atlanan" olarak yazılır.
 Her atıf bir doğrulama durumu taşır:
 - `dogrulandi`: madde metni o sürümde okundu.
 - `dogrulanmadi`: madde numarası ya da içeriği teyit edilmedi.
