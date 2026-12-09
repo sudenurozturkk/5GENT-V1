@@ -62,7 +62,12 @@ def panik_siniflandir(cikti, kopya_kok, harness_adi):
     b["kategori"] = {"go-timeout": "kaynak-timeout", "go-oom": "kaynak-oom", "go-test-fail": "iddia-abort"}.get(sinif, "go-panik")
     # yığın: "pkg.Func(...)\n\t/yol/dosya.go:123 +0x.." çiftleri; gürültü dışı ilk çerçeve suçludur
     satirlar = cikti.splitlines()
+    # Paniği recover edip yeniden fırlatan ya da hataya çeviren kodda (ör. free5gc/nas Parse*) yığının başında recover
+    # kapanışı ("...Parse.func1") durur; asıl suçlu ilk "panic(" çerçevesinden SONRAKİ ilk gürültüsüz çerçevedir.
+    bas = next((i + 1 for i, l in enumerate(satirlar) if re.match(r"\s*panic\(", l)), 0)
     for i, l in enumerate(satirlar[:-1]):
+        if i < bas:
+            continue
         # yığın dosya satırı her zaman yol ile gelir (\t/abs/yol.go:N +0x..); "testing.go:1591: panic" gibi
         # test günlüğü satırları çerçeve sayılmaz
         m = re.match(r"\s*((?:/|\./)\S+\.go):(\d+)(?:\s|$)", satirlar[i + 1])

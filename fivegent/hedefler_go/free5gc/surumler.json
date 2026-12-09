@@ -1,0 +1,16 @@
+{
+  "aciklama": "free5GC ikinci hedef: ölçülen sürümler. Kaynak depoya konmaz; kaynak_cek.sh bu commit'leri çeker. Kayıt tarihi 8 Aralık 2026.",
+  "go_arac_zinciri": "go1.26.2 (GOTOOLCHAIN=go1.26.2; free5GC modülleri 'go 1.26.2' ister)",
+  "free5gc": {"depo": "https://github.com/free5gc/free5gc", "etiket": "v4.3.0", "commit": "ab1280ed772ad1900a0c6c00ac4f7852eb9d491d", "tarih": "2026-09-30"},
+  "nf": {
+    "amf": {"depo": "https://github.com/free5gc/amf", "commit": "9fc0ac3f7f178136266896ab41c2b5206af19943", "not": "free5gc v4.3.0 alt modülü"},
+    "smf": {"depo": "https://github.com/free5gc/smf", "commit": "1c9d7662fb51de39df0591bad9c609ac85fec64d", "not": "free5gc v4.3.0 alt modülü"},
+    "upf": {"depo": "https://github.com/free5gc/go-upf", "commit": "616a4ff6cbd2e7de2bccd39399f37425f373bcc8", "not": "free5gc v4.3.0 alt modülü (NFs/upf)"}
+  },
+  "kutuphaneler": {
+    "nas": {"depo": "https://github.com/free5gc/nas", "etiket": "v1.3.0", "commit": "ce9d4b4139dd7cf9a697a43490e637dcbcb82cf8", "tarih": "2026-08-19", "kullanan": "amf, smf (go.mod)"},
+    "ngap": {"depo": "https://github.com/free5gc/ngap", "etiket": "v1.2.0", "commit": "7c6125004f5fa914412a4a87de3d48f0ca2ab1c8", "tarih": "2026-08-19", "kullanan": "amf, smf (go.mod)", "not": "APER çözücü bu sürümde ngap/aper alt paketi olarak gömülü (ayrı free5gc/aper modülü kullanılmıyor)"},
+    "go-pfcp": {"depo": "https://github.com/wmnsk/go-pfcp", "commit": "837df543086816a27023644f27c1a31e1c0d371e", "tarih": "2025-11-10", "kullanan": "smf (v0.0.25-0.20251110163217-837df5430868)",
+                "upf_surumu": {"commit": "d5a9c1f471146e15cecc8a2b01666cdd92cd04ca", "tarih": "2023-10-09", "not": "go-upf eski sürümü kullanır (v0.0.23-0.20231009074152-d5a9c1f47114)"}}
+  }
+}
