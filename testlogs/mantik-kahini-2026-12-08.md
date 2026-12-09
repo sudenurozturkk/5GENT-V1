@@ -58,9 +58,7 @@ vermediğini gösterir.
 
 - **Yeni zafiyet adayı yok.** Güncel Open5GS UPF'te 11 diziyle hiçbir PFCP kuralının ihlalini **bulamadık**. Bu, ihlal
   olmadığı anlamına gelmez. Diziler az sayıda ve elle seçilmiştir.
-- Gözlem (bulgu değil, doğrulanmadı): güncel `n4-handler.c` temizleme yolunda, aynı eşin var olan CP F-SEID ile
-  gönderdiği **reddedilen** ikinci Establishment, var olan oturumun kurallarını temizliyor (`ogs_pfcp_sess_clear`), oturumu
-  ise bırakıyor. Yalnız aynı eşi etkiliyor. Kâhin kuralı yok; canlı denenmedi.
+- Bir kaynak okuması gözlemi ikinci turda K-PFCP-07 kuralına çevrildi (aşağıda; ayrıntı sorumlu ifşa sonrası).
 - Yanlış alarm, düzeltildi: ilk canlı koşumda kontrol dizileri K-PFCP-06 ihlali verdi. Neden, motorda isteğe bağlı
   `sifirla` filtresi yokken bağlamın her olayda sıfırlanmasıydı (`filtre_uyar(None)` "her şeye uyar" dönüyordu).
   Düzeltildi ve kontrol dizileri teste girdi.
@@ -95,3 +93,39 @@ vermediğini gösterir.
   bir yapılandırma bulgusudur, kod hatası değildir.
 - Durumcu ajanla `--mantik` canlı operasyonu (modelli) bu oturumda koşulmadı; yalnız sahte NF ile sınandı.
 - SBI (yetkisiz NF çağrısı) kuralları henüz yok.
+
+---
+
+# Ek: ikinci tur (8 Aralık 2026 akşamı) — K-PFCP-07 ve SBI
+
+Ortam aynı: bulut Linux kum havuzu, yalnız 127.0.0.x üzerinde kendi başlattığımız süreçler. Model çağrısı yapılmadı.
+Kural sayısı 17'ye çıktı. Yeni kuralların atıflarına TS 29.510 V19.8.0 da eklendi (ETSI PDF'inden okundu).
+
+## Bulgular (ikinci tur)
+
+K-PFCP-07 (Open5GS UPF 57a8050) ve K-SBI-02 (Open5GS NRF 57a8050, mTLS yapılandırması): kurallar canlı koşumda ihlal
+gösterdi ve ihlaller taze süreçte 2/2 yeniden üretildi. **Ayrıntı, sorumlu ifşa sonrası.** Upstream'e bildirilmedi
+(ekip kararı); ayrıntılar ve yerel yama adayları bu depoda değil.
+
+Kamuya açık sonuçlar:
+- K-SBI-01 (keşif izin listesi): Open5GS NRF allowedNfTypes'ı uyguluyor; h2c'de de mTLS'de de ihlal yok.
+- TLS'siz (h2c) yapılandırmada istemci kimliği olmadığından K-SBI-02 uygulanmaz.
+- K-SBI-03 (belirteçsiz istek): Open5GS kaynağında OAuth2 / erişim belirteci desteği BULAMADIK; kural yalnız sentetik
+  dizilerle sınandı.
+
+## Testler (ikinci tur)
+
+- `test_kahin.py`: K-PFCP-07 ve SBI kuralları için sentetik olumlu/olumsuz diziler, bir gerçek SBI kaydı (keşif) ve canlı
+  NRF (h2c + mTLS kontrol dizileri) dahil; bildirilmemiş bulgulara ait canlı beklentiler testten çıkarıldı.
+- Kaydedilmiş PFCP örnekleri, `govde_ozeti` alanı için aynı dizilerle yeniden alındı (UP SEID değerleri bu yüzden ilk
+  sürümdekinden farklı).
+
+## Yapılmayan: modelli `canli_operasyon.py --mantik` koşumu
+
+Bu oturumda koşulmadı. Özgün görev "model çağrısı gerekmez" diyordu; model kredisi harcamak için kullanıcının açık onayını
+bekliyorum. Bağlantı yalnız sahte NF ile sınandı.
+
+## Açık işler
+
+- SBI üretici tarafı (SMF/AUSF'e yetkisiz NF türünden servis çağrısı; TS 33.501 §13.3.0 statik yetkilendirme): kural
+  yazılmadı, canlı denenmedi.

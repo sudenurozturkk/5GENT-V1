@@ -249,6 +249,19 @@ def test_pfcp_kurallari():
          "K-PFCP-06 olumlu: reddedilen kurulumun SEID'ine Modification kabul")
     ONAY("K-PFCP-06" not in kurallar_(kh, [pf("Association Setup Request", A), pf("Session Modification Request", A, sonuc="red", seid=55)]),
          "K-PFCP-06 olumsuz: kurulmamış SEID'e istek reddedildi")
+    # K-PFCP-07
+    b = "127.0.0.8/7"
+    est = pf("Session Establishment Request", A, seid=0, cp_seid=7, cp_baglam=b, yanit_up_seid=100)
+    mod = pf("Session Modification Request", A, seid=100, cp_baglam=b, govde_ozeti="g1")
+    kotu = pf("Session Establishment Request", A, sonuc="red", seid=0, cp_seid=7, cp_baglam=b, yanit_cause=66)
+    modr = pf("Session Modification Request", A, sonuc="red", seid=100, cp_baglam=b, govde_ozeti="g1", yanit_cause=69)
+    ONAY("K-PFCP-07" in kurallar_(kh, [est, mod, kotu, modr]),
+         "K-PFCP-07 olumlu: kabul edilen Modification, reddedilen tekrar kurulumdan sonra reddediliyor")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, kotu, mod]), "K-PFCP-07 olumsuz: reddedilen kurulum oturumu değiştirmedi")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, kotu, pf("Session Modification Request", A, seid=100, cp_baglam=b,
+                                                               govde_ozeti="g2"), modr]),
+         "K-PFCP-07 olumsuz: arada kabul edilmiş başka bir istek (meşru durum değişikliği) var")
+    ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, modr]), "K-PFCP-07 olumsuz: arada reddedilen kurulum yok")
 
 
 def _ornek(ad):
@@ -287,6 +300,24 @@ def test_pfcp_adaptor():
     ONAY(ol[3].es == "127.0.0.49" and ol[3].sonuc == "red" and ol[3].ie.get("seid") == ol[1].ie.get("yanit_up_seid"),
          "eşler arası silme: ikinci eş birincinin SEID'ini ('es:' başvurusu) gönderdi, Cause 65")
     ONAY(kh.degerlendir(ol).ihlaller == [], "eşler arası silme kaydı (güncel): ihlal yok")
+    # sentetik adım kaydı: aynı Modification aynı gövde özetini, tekrar kurulum aynı CP bağlamını taşımalı
+    from fivegent.lab import pfcp as _pfcp
+    dz = [{"sablon": "assoc_setup"}, {"sablon": "sess_est", "parametre": {"cp_seid": 7}},
+          {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}}, {"sablon": "sess_est", "parametre": {"cp_seid": 7}},
+          {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}}]
+    yan = [{"tip": 6, "cause": 1}, {"tip": 51, "cause": 1, "up_seid": 77}, {"tip": 53, "cause": 1}, {"tip": 51, "cause": 66},
+           {"tip": 53, "cause": 1}]
+    st = {}
+    adm = []
+    for i, (x, y) in enumerate(zip(dz, yan)):
+        v = _pfcp.adim_kodla(x, i + 1, st, "127.0.0.8")
+        if y.get("up_seid"):
+            st["up_seid"] = y["up_seid"]
+        adm.append({"adim": i, "cp": "127.0.0.8", "yanit": y, "istek": pfcp_adaptor.istek_ozet(v)})
+    ol = pfcp_adaptor.olaylar(dz, {"durum": "temiz", "adimlar": adm}, "s")[0]
+    ONAY(ol[2].ie.get("govde_ozeti") == ol[4].ie.get("govde_ozeti") and ol[3].ie.get("cp_baglam") == ol[4].ie.get("cp_baglam")
+         and "govde_ozeti" not in ol[0].ie,
+         "aynı Modification aynı gövde özetini taşır; tekrar kurulum aynı CP bağlamına bağlanır; dernek mesajında özet yok")
     # GTP-U ve kodlanamayan adımlar olay üretmez, sayılır
     r = {"durum": "temiz", "adimlar": [{"adim": 0, "hata": "kodlama: x"}, {"adim": 1, "sablon": "gtpu", "yanit": {}},
                                        {"adim": 2, "sablon": "heartbeat", "cp": "127.0.0.8", "yanit": {"yanit": "yok"},
@@ -413,7 +444,8 @@ def test_canli():
         print("  [ATLANDI] 127.0.0.57-59:8805 meşgul"); return
     from fivegent.lab.nf import CanliNF
     kh = Kahin(protokoller=["PFCP"])
-    sec = {"kontrol-yasam-dongusu", "es-arasi-degisiklik", "fseid-devralma", "ue-ip-devralma", "silme-sonrasi-erisim"}
+    sec = {"kontrol-yasam-dongusu", "es-arasi-degisiklik", "fseid-devralma", "ue-ip-devralma", "silme-sonrasi-erisim",
+           "kontrol-ayni-guncelleme-iki-kez"}
     diziler = [(ad, dz) for ad, _, dz in sondaj_dizileri(a, b) if ad in sec]
     for ikili, etiket, beklenen in ((UPF, "güncel", {}), (UPF_ESKI, "941e4cc^", {"fseid-devralma": "K-PFCP-04",
                                                                                      "ue-ip-devralma": "K-PFCP-05"})):
@@ -438,8 +470,91 @@ def test_canli():
                 nf.durdur()
 
 
+def sbi(mesaj, es, sonuc="kabul", **ie):
+    return Olay(protokol="SBI", mesaj=mesaj, yon="hedefe", es=es, ie=dict({"nrf_yonetim_kesif": True, "yetki_basligi": False}, **ie),
+                sonuc=sonuc)
+
+
+def test_sbi_kurallari():
+    print("\n[M10] SBI kuralları: olumlu/olumsuz sentetik diziler, yapılandırmaya bağlı kurallar, gerçek kayıt")
+    X = "cccc"
+    kayit = sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM", izinli_nf_turleri=["AMF"])
+    kh = Kahin(protokoller=["SBI"])
+    ONAY("K-SBI-01" in kurallar_(kh, [kayit, sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumlu: allowedNfTypes=[AMF] profil SMF'in keşfinde döndü")
+    ONAY("K-SBI-01" not in kurallar_(kh, [kayit, sbi("NFDiscover", "nf-b", requester_nf_type="AMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: izinli tür (AMF) keşfetti")
+    ONAY("K-SBI-01" not in kurallar_(kh, [sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM"),
+                                          sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: allowedNfTypes yok = herkese açık (TS 29.510)")
+    ONAY("K-SBI-01" not in kurallar_(kh, [kayit, sbi("NFRegister", "nf-a", nf_instance_id=X, nf_type="UDM", izinli_nf_turleri=["AMF", "SMF"]),
+                                          sbi("NFDiscover", "nf-b", requester_nf_type="SMF", yanit_nf_instance_ids=[X])]),
+         "K-SBI-01 olumsuz: izin listesi güncellendikten sonra SMF izinli")
+    yaz = [sbi("NFRegister", "nf-a", nf_instance_id="A"), sbi("NFUpdate", "nf-b", nf_instance_id="A")]
+    s = kh.degerlendir(copy.deepcopy(yaz))
+    ONAY(not s.ihlaller and "K-SBI-02" in s.atlanan and "K-SBI-03" in s.atlanan,
+         "K-SBI-02/03 yalnız ilgili yapılandırmada uygulanır (mTLS/OAuth2 yokken atlanır ve 'atlanan'da yazılır)")
+    km = Kahin(protokoller=["SBI"], yapilandirma={"sbi_istemci_dogrulama": True})
+    ONAY("K-SBI-02" in kurallar_(km, yaz), "K-SBI-02 olumlu: mTLS'de başka kimlik A'nın profilini güncelledi")
+    ONAY("K-SBI-02" in kurallar_(km, [yaz[0], sbi("NFDeregister", "nf-b", nf_instance_id="A")]), "K-SBI-02 olumlu: başkası sildi")
+    ONAY("K-SBI-02" not in kurallar_(km, [yaz[0], sbi("NFUpdate", "nf-b", sonuc="red", nf_instance_id="A")]),
+         "K-SBI-02 olumsuz: başkasının güncellemesi reddedildi")
+    ONAY("K-SBI-02" not in kurallar_(km, [yaz[0], sbi("NFDeregister", "nf-a", nf_instance_id="A"), sbi("NFRegister", "nf-b", nf_instance_id="A")]),
+         "K-SBI-02 olumsuz: sahibi sildikten sonra kimlik yeniden kaydedildi")
+    ko = Kahin(protokoller=["SBI"], yapilandirma={"oauth2_zorunlu": True})
+    ONAY("K-SBI-03" in kurallar_(ko, [sbi("Nsmf_PDUSession Create", "nf-a", nrf_yonetim_kesif=False)]),
+         "K-SBI-03 olumlu: belirteç zorunluyken belirteçsiz üretici isteği kabul")
+    ONAY("K-SBI-03" not in kurallar_(ko, [sbi("Nsmf_PDUSession Create", "nf-a", nrf_yonetim_kesif=False, yetki_basligi=True),
+                                          sbi("NFRegister", "nf-a", nf_instance_id="A")]),
+         "K-SBI-03 olumsuz: belirteçli istek; NRF NFM/Disc belirteçsiz olabilir")
+    gercek = jsonl_oku(open(os.path.join(ORNEK, "sbi_mtls_kesif_izin_listesi_57a8050.jsonl")))
+    ONAY(km.degerlendir(gercek).ihlaller == [] and gercek[2].ie["yanit_nf_instance_ids"] == [gercek[0].ie["nf_instance_id"]],
+         "gerçek kayıt: allowedNfTypes uygulanıyor (SMF'e boş, AMF'e profil döndü) -> ihlal yok")
+    from fivegent.kahin import sbi_adaptor
+    y, u, b, g = sbi_adaptor.istek_kur({"islem": "NFDiscover", "sorgu": {"target-nf-type": "UDM"}}, "http://127.0.0.10:7777")
+    ONAY(y == "GET" and u.endswith("/nnrf-disc/v1/nf-instances?target-nf-type=UDM"), "SBI istek kurulumu (keşif)")
+    try:
+        sbi_adaptor.curl_gonder("GET", "http://10.0.0.1:7777/x", {}, None, {})
+        ONAY(False, "127.x dışı hedef reddedilmeli")
+    except ValueError:
+        ONAY(True, "SBI istemcisi yalnız 127.x hedefe gönderir")
+
+
+NRF = "/tmp/open5gs_fuzz_build/open5gs/build_ubsan/src/nrf/open5gs-nrfd"
+
+
+def test_sbi_canli():
+    print("\n[M11] canlı NRF (ASan+UBSan): h2c ve mTLS")
+    import shutil
+    from fivegent.kahin.sbi_canli import CanliNRF, dizi_kos, sertifikalar, sondaj_dizileri
+    from fivegent.kahin.kapi import olay_kapisi
+    if not os.path.exists(NRF):
+        print("  [ATLANDI] NRF ikilisi yok (%s)" % NRF); return
+    if not shutil.which("curl") or not shutil.which("openssl"):
+        print("  [ATLANDI] curl/openssl yok"); return
+    try:
+        s = socket.socket(); s.bind(("127.0.0.10", 7777)); s.close()
+    except OSError:
+        print("  [ATLANDI] 127.0.0.10:7777 meşgul"); return
+    diz = {a: d for a, _, d in sondaj_dizileri()}
+    with tempfile.TemporaryDirectory() as d:
+        for mtls in (False, True):
+            sert = sertifikalar(os.path.join(d, "tls")) if mtls else None
+            nrf = CanliNRF(NRF, os.path.join(d, "nrf%d" % mtls), sertifika=sert)
+            kh = Kahin(protokoller=["SBI"], yapilandirma={"sbi_istemci_dogrulama": mtls})
+            ol, durum = dizi_kos(nrf, diz["kontrol-kayit-kesif-silme"], "k")
+            ONAY(durum == "temiz" and [o.sonuc for o in ol] == ["kabul"] * 4 and not kh.degerlendir(ol).ihlaller,
+                 "%s: kontrol dizisi kabul, ihlal yok" % ("mTLS" if mtls else "h2c"))
+            k = olay_kapisi(lambda x: dizi_kos(nrf, x, "i")[0], diz["kesif-izin-listesi"], kh)
+            ONAY(k["karar"] == "ihlal-yok", "%s: keşif izin listesi uygulanıyor (K-SBI-01 ihlali yok)" % ("mTLS" if mtls else "h2c"))
+            ol, durum = dizi_kos(nrf, diz["kontrol-kendi-profili"], "kk")
+            ONAY(durum == "temiz" and [o.sonuc for o in ol] == ["kabul"] * 3 and not kh.degerlendir(ol).ihlaller,
+                 "%s: kendi profili üzerinde kayıt/güncelleme/silme kabul, ihlal yok" % ("mTLS" if mtls else "h2c"))
+
+
 if __name__ == "__main__":
     test_olay_bicimi(); test_kural_kumesi(); test_nas_kurallari(); test_pfcp_kurallari(); test_pfcp_adaptor()
     test_kapi(); test_nas_arayuzu(); test_canli_operasyon_baglantisi(); test_canli()
+    test_sbi_kurallari(); test_sbi_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (_g, _k))
     sys.exit(0 if _k == 0 else 1)

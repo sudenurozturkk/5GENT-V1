@@ -36,6 +36,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Iterable, Protocol
 
+from .kapi import olay_kapisi
 from .motor import Kahin, Sonuc
 from .olay import Olay, jsonl_dosya_oku
 
@@ -62,14 +63,4 @@ def nas_mantik_kapisi(adaptor: NGAPNASAdaptor | Callable[[Any], list[Olay]], sen
                       tekrar: int = 2) -> dict[str, Any]:
     """NAS senaryosu için K1m: ilk koşum + `tekrar` taze koşum; ortak ihlal imzası varsa "bulundu"."""
     kos = adaptor.senaryo_kos if hasattr(adaptor, "senaryo_kos") else adaptor
-    s0 = kahin.degerlendir(kos(senaryo))
-    if not s0.ihlaller:
-        return {"tur": "mantik", "karar": "ihlal-yok", "ilk": s0.sozluk()}
-    ortak = set(s0.imzalar)
-    tekrarlar = []
-    for _ in range(max(1, tekrar)):
-        s = kahin.degerlendir(kos(senaryo))
-        tekrarlar.append(sorted(s.imzalar))
-        ortak &= s.imzalar
-    return {"tur": "mantik", "karar": "bulundu" if ortak else "elendi:K1m", "ilk": s0.sozluk(), "tekrarlar": tekrarlar,
-            "ihlaller": [i.sozluk() for i in s0.ihlaller if i.imza in ortak]}
+    return olay_kapisi(kos, senaryo, kahin, tekrar=tekrar)

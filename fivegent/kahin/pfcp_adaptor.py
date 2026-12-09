@@ -15,6 +15,7 @@ yaptığı gibi yeniden kodlanır (aynı durum izleme: eş başına son UP SEID)
 """
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import struct
 from typing import Any
@@ -59,6 +60,10 @@ def istek_ozet(veri: bytes) -> dict[str, Any]:
         ies = pfcp.ie_coz(veri[4 + (8 if s else 0) + 4:])
     except (struct.error, IndexError):
         return dict(out, hata="IE çözülemedi")
+    # gövde özeti: aynı içerikli oturum isteğini (sıra numarası ve SEID dışında) tanımak için (K-PFCP-07). Yalnız oturum
+    # mesajlarında: Association/Heartbeat gövdesi canlı NF'in Recovery Time Stamp ayarına göre değişir.
+    if veri[1] >= 50:
+        out["govde_ozeti"] = hashlib.sha1(veri[4 + (8 if s else 0) + 4:]).hexdigest()[:12]
     n = _ilk(ies, pfcp.IE["node_id"])
     if n and len(n["deger"]) >= 5 and n["deger"][0] & 0x0f == 0:
         out["node_id"] = _ipv4(n["deger"][1:5])
@@ -109,6 +114,7 @@ def olaylar(dizi: list[dict], sonuc: dict, dizi_id: str = "d", varsayilan_cp: st
     yedek = None
     atlanan = {"gtpu": 0, "gonderilmedi": 0, "cozulemedi": 0}
     ue_ip_seid: dict[int, str] = {}
+    seid_baglam: dict[int, str] = {}
     out: list[Olay] = []
     for a in adimlar:
         if a.get("hata"):
@@ -134,7 +140,8 @@ def olaylar(dizi: list[dict], sonuc: dict, dizi_id: str = "d", varsayilan_cp: st
             durum = "kabul"
         else:
             durum = "kabul" if y.get("cause") == 1 else "red"
-        ie: dict[str, Any] = {k: ist[k] for k in ("seid", "cp_seid", "f_seid_ip", "ue_ip", "node_id") if ist.get(k) is not None}
+        ie: dict[str, Any] = {k: ist[k] for k in ("seid", "cp_seid", "f_seid_ip", "ue_ip", "node_id", "govde_ozeti")
+                              if ist.get(k) is not None}
         if y.get("cause") is not None:
             ie["yanit_cause"] = y["cause"]
         if y.get("up_seid"):
@@ -144,6 +151,14 @@ def olaylar(dizi: list[dict], sonuc: dict, dizi_id: str = "d", varsayilan_cp: st
             ue_ip_seid[ie["yanit_up_seid"]] = ie["ue_ip"]
         if tip in (pfcp.SESS_MOD_REQ, pfcp.SESS_DEL_REQ) and "ue_ip" not in ie and ie.get("seid") in ue_ip_seid:
             ie["ue_ip"] = ue_ip_seid[ie["seid"]]
+        # cp_baglam: oturumun CP tarafı kimliği (F-SEID adresi/SEID). Establishment'ta istekten; Modification/Deletion'da
+        # o SEID'i döndüren kabul edilmiş kurulumdan. Reddedilen tekrar kurulumu var olan oturuma bağlamak için.
+        if tip == pfcp.SESS_EST_REQ and ie.get("cp_seid") is not None:
+            ie["cp_baglam"] = "%s/%d" % (ie.get("f_seid_ip") or a.get("cp") or varsayilan_cp, ie["cp_seid"])
+            if durum == "kabul" and ie.get("yanit_up_seid"):
+                seid_baglam[ie["yanit_up_seid"]] = ie["cp_baglam"]
+        elif tip in (pfcp.SESS_MOD_REQ, pfcp.SESS_DEL_REQ) and ie.get("seid") in seid_baglam:
+            ie["cp_baglam"] = seid_baglam[ie["seid"]]
         out.append(Olay(protokol="PFCP", mesaj=ISTEK_ADI.get(tip, "PFCP mesaj %d" % tip), yon="hedefe",
                         es=a.get("cp") or varsayilan_cp, zaman=None, ie=ie, sonuc=durum,
                         kaynak="%s/adim%d" % (dizi_id, a["adim"])))

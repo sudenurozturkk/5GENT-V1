@@ -58,3 +58,23 @@ def mantik_kapisi(calistir: Callable[[list[dict]], dict], dizi: list[dict], kahi
         k["asamalar"].append({"not": "süreç durumu her koşumda 'temiz' değil: %s (çökme kapıları ayrıca bakar)" % sorted(
             d for d in durumlar if d)})
     return k
+
+
+def olay_kapisi(kos: Callable[[Any], list], senaryo: Any, kahin: Kahin, ilk: list | None = None,
+                tekrar: int = 2) -> dict[str, Any]:
+    """Protokolden bağımsız K1m: kos(senaryo) TAZE süreçle koşup olay listesi döndürür (SBI, NAS ...).
+    İlk koşum + `tekrar` taze koşumda ortak ihlal imzası varsa "bulundu"."""
+    s0 = kahin.degerlendir(ilk if ilk is not None else kos(senaryo))
+    if not s0.ihlaller:
+        return {"tur": "mantik", "karar": "ihlal-yok", "ilk": s0.sozluk()}
+    ortak = set(s0.imzalar)
+    tekrarlar = []
+    for _ in range(max(1, tekrar)):
+        s = kahin.degerlendir(kos(senaryo))
+        tekrarlar.append(sorted(s.imzalar))
+        ortak &= s.imzalar
+    n = len(tekrarlar)
+    return {"tur": "mantik", "karar": "bulundu" if ortak else "elendi:K1m", "ilk": s0.sozluk(), "tekrarlar": tekrarlar,
+            "asamalar": [{"K1m": ("%d ihlal taze süreçte %d/%d yeniden üretildi: %s" % (len(ortak), n, n, ", ".join(sorted(ortak))))
+                          if ortak else "ilk koşumdaki ihlal(ler) taze süreçte tekrarlanmadı"}],
+            "ihlaller": [i.sozluk() for i in s0.ihlaller if i.imza in ortak]}

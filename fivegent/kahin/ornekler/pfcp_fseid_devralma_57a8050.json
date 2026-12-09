@@ -79,7 +79,7 @@
      "seid": 7,
      "cause": 1,
      "cause_ad": "Request accepted",
-     "up_seid": 95,
+     "up_seid": 153,
      "ie_turleri": [
       60,
       19,
@@ -89,13 +89,14 @@
      "teidler": [
       {
        "pdr_id": 1,
-       "teid": 3317
+       "teid": 436
       }
      ]
     },
     "istek": {
      "tip": 50,
      "seid": 0,
+     "govde_ozeti": "153b5865785c",
      "node_id": "127.0.0.8",
      "cp_seid": 7,
      "f_seid_ip": "127.0.0.8",
@@ -147,6 +148,7 @@
     "istek": {
      "tip": 50,
      "seid": 0,
+     "govde_ozeti": "dd921663ebc4",
      "node_id": "127.0.0.49",
      "cp_seid": 7,
      "f_seid_ip": "127.0.0.8",
@@ -171,7 +173,8 @@
     },
     "istek": {
      "tip": 52,
-     "seid": 95
+     "seid": 153,
+     "govde_ozeti": "7762b8c26711"
     }
    }
   ]
