@@ -58,6 +58,7 @@ const IKON = {
   profiller: "M4 7h16M4 7l2-3h12l2 3M4 7v12h16V7M9 12h6",
   hakkinda: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 100 18 9 9 0 000-18z",
   kiyas: "M4 20V11M10 20V5M16 20v-6M21 20H3",
+  sozluk: "M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7M8 11h5",
 };
 function ikon(ad) {
   const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -69,7 +70,7 @@ function ikon(ad) {
 
 // ------------------------------------------------------------------ yönlendirme
 let zamanlayici = null;
-const SAYFALAR = [["gosterge", "Gösterge paneli"], ["kosumlar", "Koşumlar"], ["yeni", "Yeni koşum"], ["kiyas", "Kıyas (Bench)"], ["profiller", "Hedefler ve tipler"], ["hakkinda", "Nasıl çalışır"]];
+const SAYFALAR = [["gosterge", "Gösterge paneli"], ["kosumlar", "Koşumlar"], ["yeni", "Yeni koşum"], ["kiyas", "Kıyas (Bench)"], ["profiller", "Hedefler ve tipler"], ["hakkinda", "Nasıl çalışır"], ["sozluk", "Sözlük"]];
 function navCiz(aktif) {
   const n = $("#nav"); n.replaceChildren();
   for (const [ad, baslik] of SAYFALAR) n.append(el("a", {href: "#/" + ad, sinif: aktif === ad ? "aktif" : ""}, ikon(ad), baslik));
@@ -87,6 +88,7 @@ async function yonlendir() {
     else if (sayfa === "yeni") await yeniKosum(kok);
     else if (sayfa === "profiller") await profiller(kok);
     else if (sayfa === "hakkinda") hakkinda(kok);
+    else if (sayfa === "sozluk") sozluk(kok, p[1] ? decodeURIComponent(p[1]) : null);
     else if (sayfa === "kiyas") await kiyas(kok);
     else if (sayfa === "kosum") await kosumDetay(kok, p[1], p[2] || "ozet");
     else kok.replaceChildren(el("div", {sinif: "bos", metin: "Sayfa yok."}));
@@ -100,21 +102,27 @@ async function gosterge(kok) {
   baslik("Gösterge paneli");
   const [oz, ks] = await Promise.all([api("/api/ozet"), api("/api/kosumlar")]);
   const b = oz.bulgu || {};
-  const kpi = (etiket, deger, alt, renk) => el("div", {sinif: "kart kpi"}, el("div", {sinif: "etiket", metin: etiket}),
-    el("div", {sinif: "deger", metin: deger, stil: renk ? "color:var(--" + renk + ")" : null}), el("div", {sinif: "alt", metin: alt || ""}));
+  const kpi = (etiket, deger, alt, renk, aciklama) => el("div", {sinif: "kart kpi"}, el("div", {sinif: "etiket", metin: etiket}),
+    el("div", {sinif: "deger", metin: deger, stil: renk ? "color:var(--" + renk + ")" : null}), el("div", {sinif: "alt", metin: alt || ""}),
+    aciklama ? el("div", {sinif: "aciklama"}, aciklama) : null);
+  const dogru = (b.dogrulandi || 0) + (b.yamalandi || 0);
   kok.replaceChildren(
+    el("div", {sinif: "kart ic", stil: "margin-bottom:16px"},
+      el("h2", {stil: "margin-bottom:4px", metin: "Bugüne kadar ne bulduk?"}),
+      el("p", {stil: "margin:0", metin: sayi(oz.kosum) + " koşumda yapay zekâ ekibinin şüphelerinden " + sayi(dogru) + " tanesi gerçek hata olarak doğrulandı, bunların " + sayi(b.yamalandi || 0) + " tanesi için doğrulanmış yama var. " + sayi(b.elendi || 0) + " şüphe yanlış alarm olarak elendi."}),
+      el("div", {sinif: "kucuk soluk", stil: "margin-top:6px"}, "Terimlerin anlamı için ", el("a", {href: "#/hakkinda", stil: "color:var(--vurgu)", metin: "Nasıl çalışır"}), " ve ", el("a", {href: "#/sozluk", stil: "color:var(--vurgu)", metin: "Sözlük"}), " sayfalarına bakın.")),
     el("div", {sinif: "izgara k6"},
-      kpi("Koşum", sayi(oz.kosum), Object.entries(oz.tur || {}).map(([k, v]) => (TUR[k] || [k])[0] + ": " + v).join(" · ")),
-      kpi("Şu an çalışan", sayi(oz.calisan), oz.calisan ? "canlı izleniyor" : "boşta", oz.calisan ? "iyi" : null),
-      kpi("Doğrulanan bulgu", sayi((b.dogrulandi || 0) + (b.yamalandi || 0)), "K1+K2+denetçi+D2 geçti", "vurgu"),
-      kpi("Yamalanan", sayi(b.yamalandi || 0), "Y1 + Y2 geçti", "iyi"),
-      kpi("Elenen yanlış alarm", sayi(b.elendi || 0), "kapılar ayıkladı", "mor"),
-      kpi("Model kullanımı", sayi(oz.token), "token (tüm koşumlar)")),
+      kpi("Koşum", sayi(oz.kosum), Object.entries(oz.tur || {}).map(([k, v]) => (TUR[k] || [k])[0] + ": " + v).join(" · "), null, "Ekibin bir hedef üzerinde yaptığı her arama bir koşumdur."),
+      kpi("Şu an çalışan", sayi(oz.calisan), oz.calisan ? "canlı izleniyor" : "boşta", oz.calisan ? "iyi" : null, "Çalışan koşumun Ekip akışı sekmesi canlı güncellenir."),
+      kpi("Doğrulanan bulgu", sayi(dogru), "dört kanıt kapısı geçti", "vurgu", el("span", {}, "Hakem yeniden çalıştırdı (", terim("K1"), "), hata hedef kodda (", terim("K2"), "), alıntılar doğru (", terim("D2"), ").")),
+      kpi("Yamalanan", sayi(b.yamalandi || 0), "yama da sınandı", "iyi", el("span", {}, "Yama hatayı kapattı (", terim("Y1"), ") ve yeni hata açmadı (", terim("Y2"), ").")),
+      kpi("Elenen yanlış alarm", sayi(b.elendi || 0), "kapılar ayıkladı", "mor", "Yapay zekânın 'buldum' dediği ama kanıtlanamayan iddialar. Bunları ayıklamak sistemin işidir."),
+      kpi("Model kullanımı", sayi(oz.token), "token (tüm koşumlar)", null, el("span", {}, "Ajanların okuduğu ve yazdığı metin miktarı; ", terim("EVREN"), " üzerinden."))),
     el("div", {sinif: "izgara k2", stil: "margin-top:16px"},
       el("div", {sinif: "kart ic"}, el("h2", {metin: "Son koşumlar"}), kosumTablosu(ks.slice(0, 8), true)),
       el("div", {sinif: "kart ic"}, el("h2", {metin: "Bulgu sonuçları"}), sonucCubuklari(b),
         el("div", {sinif: "ayirici"}),
-        el("div", {sinif: "kucuk soluk", metin: "Bir bulgu ancak orkestratörün deterministik kapılarından geçerse 'doğrulandı' sayılır: K1 yeniden üretim, K2 suçlu çerçeve hedefte, D1/D2 denetçi tutarlılığı ve birebir alıntı, Y1/Y2 yama etkisi ve gerileme. 'Kanıtlanamadı' açık olmadığı anlamına gelmez."}))));
+        el("div", {sinif: "kucuk soluk"}, "Bir şüphe ancak hakemin altı kapısından geçerse 'doğrulandı' sayılır (", el("a", {href: "#/hakkinda", stil: "color:var(--vurgu)", metin: "nasıl?"}), "). 'Kanıtlanamadı', hatanın olmadığı anlamına gelmez; yalnızca o denemede kanıt bulunamadı."))));
   damga();
   zamanlayici = setInterval(() => { if (location.hash.startsWith("#/gosterge") || !location.hash) gosterge(kok).catch(() => {}); }, 8000);
 }
@@ -234,7 +242,7 @@ function kapilar(asamalar, kisa = false) {
   };
   const ADLAR = {K1: "K1 tekrar çöktü", K2: "K2 hata hedef kodda", D1: "D1 etki tutarlı", D2: "D2 alıntılar doğru", Y1: "Y1 yama düzeltti", Y2: "Y2 yama temiz"};
   const isaret = {gecti: "✓", kaldi: "✗", uyari: "!", yok: "·"};
-  return {d, durum, el: el("div", {sinif: "zincir"}, ...Object.keys(ADLAR).map((k) => el("span", {sinif: "halka " + durum(k), title: KAPI_SADE[k] + "\n" + (d[k] || "bu aşamaya gelinmedi")}, isaret[durum(k)] + " " + (kisa ? k : ADLAR[k]))))};
+  return {d, durum, el: el("div", {sinif: "zincir"}, ...Object.keys(ADLAR).map((k) => el(kisa ? "span" : "a", {sinif: "halka " + durum(k), href: kisa ? null : "#/sozluk/" + k, title: KAPI_SADE[k] + " — " + SOZLUK[k].bir + "\n\nBu bulguda: " + (d[k] || "bu aşamaya gelinmedi") + (kisa ? "" : "\n(Tıkla: sözlükte aç)")}, isaret[durum(k)] + " " + (kisa ? k : ADLAR[k]))))};
 }
 function diffEl(metin) {
   const p = el("pre", {sinif: "kod diff"});
@@ -252,8 +260,34 @@ function bulgularSekme(g, id, bulgular) {
   const sira = {yamalandi: 0, dogrulandi: 1, belirsiz: 2, elendi: 3, kanitlanamadi: 4};
   const ciz = () => liste.replaceChildren(...bulgular.filter((b) => filtre === "hepsi" || sonucSinifi(b.sonuc) === filtre)
     .sort((a, b) => sira[sonucSinifi(a.sonuc)] - sira[sonucSinifi(b.sonuc)]).map((b) => bulguKarti(id, b)));
-  g.replaceChildren(el("div", {sinif: "bilgi-kutu", stil: "margin-bottom:12px", metin: "Her kart bir hipotezin kanıt hattındaki yolculuğudur. Halkalar orkestratörün deterministik kapılarıdır; modelin iddiası değil, araç çıktısı karar verir."}), cipler, liste);
+  g.replaceChildren(el("div", {sinif: "bilgi-kutu", stil: "margin-bottom:12px", metin: "Her kart bir şüphenin hikâyesidir: üç satırda ne olduğu, ne kadar ciddi olduğu ve şimdi ne durumda olduğu. Altındaki halkalar altı kanıt kapısıdır; birine tıklarsanız ne sorduğu açılır. Ham ayrıntılar katlanmış bölümlerdedir."}), cipler, liste);
   ciz();
+}
+// üç cümlelik sade özet: ne oldu, ne kadar ciddi, ne durumda
+function bulguOzet(b, c, z, denetci) {
+  const h = b.hipotez || {};
+  const tur = h.tur && SOZLUK[h.tur] ? h.tur : (h.tur === "tamsayi-tasmasi" ? "tamsayi" : null);
+  const turYazi = TUR_YAZI[h.tur] || h.tur || "bir hata";
+  const prot = protokolBul(b.islev, h.dosya, h.aciklama, h.saldirgan_yolu);
+  const ne = el("span", {}, el("code", {metin: b.islev || "?"}), " işlevinde ", tur ? terim(tur, turYazi) : turYazi,
+    prot ? el("span", {}, " (", terim(prot), " mesajı işlenirken)") : null, ".");
+  let ciddi;
+  if (c === "elendi" || c === "kanitlanamadi") ciddi = el("span", {metin: "Gerçek bir hata olduğu gösterilemediği için etki değerlendirilmedi."});
+  else {
+    const etki = denetci && denetci.etki ? kisa(denetci.etki, 220) : (tur ? SOZLUK[tur].neden : "Denetçi etki yazmadı.");
+    const ag = /ağ|uzaktan|saldırgan|paket|mesaj/i.test((denetci && denetci.erisilebilirlik) || h.saldirgan_yolu || "");
+    ciddi = el("span", {}, etki, ag ? el("span", {}, " Ağdan gelen bir mesajla tetiklenebiliyor (", terim("DoS", "hizmet kesintisi"), " riski).") : null);
+  }
+  const kalan = ["K1", "K2", "D2", "Y1", "Y2"].find((k) => z.durum(k) === "kaldi");
+  const durum = {
+    yamalandi: "Yama yazıldı ve iki kez sınandı: aynı girdi artık çökertmiyor (Y1), yamalı kod kısa fuzz'da yeni hata vermedi (Y2).",
+    dogrulandi: "Hata gerçek ve hedef kodda; ancak doğrulanmış bir yama henüz yok.",
+    belirsiz: "Kapılar net karar veremedi; insan incelemesi gerekiyor.",
+    elendi: "Yanlış alarm olarak elendi" + (kalan ? ": " + kalan + " kapısı (" + KAPI_SADE[kalan].toLocaleLowerCase("tr-TR") + ") geçilemedi." : "."),
+    kanitlanamadi: "Ajan çökme üretemedi. Bu, hatanın olmadığı anlamına gelmez; yalnızca bu denemede kanıt bulunamadı.",
+  }[c] || SONUC_YAZI[c] || "";
+  const satir = (a, ...m) => el("div", {}, el("span", {metin: a}), el("span", {}, ...m));
+  return el("div", {sinif: "ozet3"}, satir("Ne oldu?", ne), satir("Ne kadar ciddi?", ciddi), satir("Şimdi ne durumda?", durum));
 }
 function bulguKarti(id, b) {
   const c = sonucSinifi(b.sonuc); const z = kapilar(b.asamalar);
@@ -267,9 +301,11 @@ function bulguKarti(id, b) {
       el("div", {sinif: "kucuk soluk", metin: [h.tur, h.satir ? "satır " + h.satir : null, b.pano_id ? "pano " + b.pano_id : null, h.guven !== undefined ? "güven " + h.guven : null].filter(Boolean).join(" · ")})),
       el("div", {sinif: "satir"}, rozet(SONUC[c][0], SONUC[c][1]), el("span", {sinif: "mono kucuk soluk", metin: b.sonuc}))),
     b.tesadufi ? el("div", {sinif: "bilgi-kutu kucuk", stil: "margin-top:8px", metin: "Tesadüfi bulgu: kanıtçı kendi hipotezini çürüttü, ama aynı koşumda hedef kodda başka bir çökme kaydetti; sistem modelin özetine değil araç kaydına bakıp onu kapılara aldı. " + (((b.asamalar || []).find((a) => a.T) || {}).T || "")}) : null,
-    el("p", {stil: "margin:10px 0 4px", metin: h.aciklama || ""}),
-    h.saldirgan_yolu ? el("div", {sinif: "kucuk soluk", metin: "Saldırgan yolu: " + h.saldirgan_yolu}) : null,
-    z.el);
+    bulguOzet(b, c, z, denetci),
+    z.el,
+    (h.aciklama || h.saldirgan_yolu) ? el("details", {}, el("summary", {metin: "Ajanın teknik açıklaması"}),
+      el("p", {stil: "margin:8px 0 4px", metin: h.aciklama || ""}),
+      h.saldirgan_yolu ? el("div", {sinif: "kucuk soluk", metin: "Saldırgan yolu: " + h.saldirgan_yolu}) : null) : null);
   if (denetci) {
     kart.append(el("details", {open: c === "dogrulandi" || c === "yamalandi" ? true : null}, el("summary", {metin: "Bağımsız denetçi: " + (denetci.karar || "?")}),
       tanim([["Neden", denetci.neden], ["Kök neden", denetci.kok_neden], ["Erişilebilirlik", denetci.erisilebilirlik], ["Etki", denetci.etki],
@@ -820,11 +856,190 @@ async function kiyas(kok) {
       el("div", {sinif: "kart ic"}, el("h2", {metin: "Dürüstlük notları"}), el("ul", {sinif: "kucuk"}, ...t.notlar.map((n) => el("li", {metin: n}))))));
 }
 
+// ------------------------------------------------------------------ sözlük (her teknik terimin sade karşılığı)
+// Her kayıt: ad, kat (kategori), bir (tek cümlelik özet), ne (ne yapar / nasıl), neden (neden önemli), ek (örnek, isteğe bağlı)
+const SOZLUK_KAT = [["kapi", "Kanıt kapıları", "Bir şüphenin 'gerçek hata' sayılması için geçmesi gereken altı sınav. Hepsini yapay zekâ değil, orkestratör kendisi yürütür."],
+  ["protokol", "Protokoller", "Mobil ağın parçalarının birbirleriyle konuşurken kullandığı diller. Saldırgan bu dillerde bozuk ya da beklenmedik mesaj gönderir."],
+  ["ag", "Ağın parçaları", "5G/4G çekirdek ağını oluşturan yazılım bileşenleri. Hataları bunların kodunda arıyoruz."],
+  ["arac", "Araçlar ve yöntemler", "Ajanların kullandığı test araçları. Kanıtı model değil, bu araçların çıktısı oluşturur."],
+  ["hata", "Hata türleri", "Bulduğumuz hataların sade adları ve gerçek hayatta ne anlama geldikleri."],
+  ["sonuc", "Sonuç etiketleri", "Bir şüphenin kanıt hattından çıktığı hâl."]];
+const SOZLUK = {
+  K1: {kat: "kapi", ad: "K1 · Tekrar çöküyor mu?", bir: "Ajanın 'bu girdi programı çökertti' iddiası, orkestratör tarafından temiz bir ortamda yeniden denenir.",
+    ne: "Ajan bir girdi ve bir test programı (harness) bırakır. Orkestratör bunu kendi kum havuzunda, ajandan bağımsız olarak yeniden çalıştırır ve ASan raporu çıkıyor mu bakar.",
+    neden: "Yapay zekâ 'çöktü' diye yanılabilir ya da uydurabilir. K1, iddiayı değil gerçekte olanı esas alır.", ek: "Geçmezse sonuç: kanıtlanamadı."},
+  K2: {kat: "kapi", ad: "K2 · Hata hedef kodda mı?", bir: "Çökme gerçekten incelenen yazılımda mı oldu, yoksa ajanın yazdığı test programının kendi hatası mı?",
+    ne: "ASan raporundaki ilk suçlu satıra bakılır. Satır hedefin kaynak ağacındaysa (ör. Open5GS lib/ ya da src/) geçer; harness dosyasındaysa kalır.",
+    neden: "Ajan bazen test programını yanlış yazar ve kendi hatasını bulgu sanır. Bu kapı en sık görülen yanlış alarmı ayıklar.", ek: "Geçmezse sonuç: elendi (yanlış alarm)."},
+  D1: {kat: "kapi", ad: "D1 · Etki iddiası tutarlı mı?", bir: "Bağımsız denetçi ajanın 'bu hata şuna yol açar' iddiası, ASan'ın gördüğü erişim türüyle çelişiyor mu?",
+    ne: "Denetçi, önceki ajanların konuşmasını görmeden hatayı yeniden değerlendirir. Orkestratör, denetçinin söylediği etkiyi (okuma mı yazma mı, kaç bayt) ASan raporuyla karşılaştırır.",
+    neden: "Etkiyi abartmak (ör. okuma hatasına 'kod çalıştırma' demek) raporu güvenilmez kılar. Çelişki varsa kart üstünde uyarı görünür."},
+  D2: {kat: "kapi", ad: "D2 · Alıntılar koddakiyle aynı mı?", bir: "Denetçinin dayandığı kaynak kod satırları dosyada birebir var mı?",
+    ne: "Denetçi gerekçesini kod alıntılarıyla yazmak zorundadır. Orkestratör her alıntıyı belirtilen dosya ve satırda arar; harfi harfine tutmayan alıntı sayılmaz.",
+    neden: "Yapay zekânın en tehlikeli hatası, var olmayan kodu varmış gibi anlatmasıdır. D2 bunu mekanik olarak yakalar."},
+  Y1: {kat: "kapi", ad: "Y1 · Yama hatayı gideriyor mu?", bir: "Aynı çökme girdisi yamasız sürümde çöker, yamalı sürümde çökmezse geçer.",
+    ne: "Yamacı ajanın önerdiği değişiklik kaynağın bir kopyasına uygulanır, hedefin kendi derleme ayarlarıyla derlenir ve K1'deki girdi iki sürümde de denenir.",
+    neden: "'Düzelttim' demek yetmez; düzeltmenin gerçekten işe yaradığı ölçülmeli."},
+  Y2: {kat: "kapi", ad: "Y2 · Yama yeni hata açıyor mu?", bir: "Yamalı sürüm kısa bir rastgele girdi testinden (fuzz) yeni çökme olmadan çıkarsa geçer.",
+    ne: "Yamalı kod, aynı test programıyla bir süre fuzz edilir. Yeni bir ASan raporu çıkarsa yama reddedilir.",
+    neden: "Bir hatayı kapatırken başka bir hata açan yamalar gerçek projelerde sık görülür."},
+
+  NAS: {kat: "protokol", ad: "NAS", bir: "Telefonun çekirdek ağla doğrudan konuştuğu kontrol dili: kayıt olma, kimlik doğrulama, internet oturumu isteme.",
+    ne: "Telefon ile AMF (4G'de MME) arasındadır; baz istasyonu yalnızca taşır. Mesajlar ikili (binary) biçimde kodlanır.",
+    neden: "Bazı NAS mesajları kimlik doğrulamadan önce kabul edilir. Yani sıradan bir telefon (ya da sahte bir telefon) çekirdeğe bozuk mesaj ulaştırabilir.", ek: "Yer: N1 arayüzü."},
+  NGAP: {kat: "protokol", ad: "NGAP", bir: "Baz istasyonunun (gNB) çekirdek ağa (AMF) konuştuğu dil.",
+    ne: "Baz istasyonu telefon bağlantılarını, devir (handover) işlemlerini ve NAS mesajlarını bu protokolle iletir. ASN.1 adlı katı bir şemayla kodlanır.",
+    neden: "Ele geçirilmiş ya da sahte bir baz istasyonu çekirdeğe doğrudan bozuk NGAP mesajı gönderebilir.", ek: "Yer: N2 arayüzü (SCTP üzerinden)."},
+  PFCP: {kat: "protokol", ad: "PFCP", bir: "Oturum yöneticisinin (SMF) veri taşıyıcısına (UPF) 'bu kullanıcının paketlerini şöyle yönlendir' kurallarını yüklediği dil.",
+    ne: "Kurallar PDR (hangi paket), FAR (ne yapılsın), QER (hız sınırı) gibi iç içe bilgi öğeleriyle (IE) gönderilir.",
+    neden: "UPF tüm kullanıcı trafiğini taşır. PFCP'deki bir hata trafiği kesebilir ya da başka kullanıcının oturumunu ele geçirmeye yol açabilir. 2026'daki iFinder çalışmasında bulguların yarıdan fazlası PFCP'deydi.", ek: "Yer: N4 arayüzü (UDP 8805)."},
+  "GTP-U": {kat: "protokol", ad: "GTP-U", bir: "Kullanıcının asıl verisini (web, video) baz istasyonundan çekirdeğe taşıyan tünel.",
+    ne: "Her paket TEID adlı bir tünel numarasıyla etiketlenir; UPF bu numaraya bakıp paketi doğru kullanıcıya bağlar.",
+    neden: "Saldırgan için en kolay ulaşılan yüzeylerden biridir; kullanıcı düzlemindeki bir çökme herkesin internetini keser.", ek: "Yer: N3/N9 arayüzü (UDP 2152)."},
+  GTPv2: {kat: "protokol", ad: "GTPv2-C", bir: "4G çekirdekte oturum kurma ve taşıma için kontrol dili (MME, SGW, PGW arasında).",
+    ne: "Kullanıcı bağlandığında, yer değiştirdiğinde ya da ayrıldığında tünel bilgileri bu protokolle güncellenir.",
+    neden: "Dolaşım (roaming) bağlantılarında operatörler arasında da kullanılır; dışarıdan erişilebilen bir yüzeydir.", ek: "Yer: S11, S5/S8 arayüzleri."},
+  SBI: {kat: "protokol", ad: "SBI (HTTP/2 + JSON)", bir: "5G çekirdek parçalarının birbirleriyle web servisi gibi konuştuğu arayüz.",
+    ne: "Her ağ fonksiyonu (AMF, SMF, UDM…) bir REST API sunar. NRF hangi fonksiyonun nerede olduğunu tutar; erişim OAuth2 belirteçleri ve karşılıklı TLS ile sınırlanır.",
+    neden: "Web dünyasının tüm hata sınıfları (yetki atlatma, bozuk JSON, çok parçalı ileti ayrıştırma) çekirdek ağa taşınmış olur. Yetki denetimi eksikse ele geçirilmiş bir fonksiyon diğerlerini yönetebilir."},
+  Diameter: {kat: "protokol", ad: "Diameter", bir: "4G'de abone veritabanına (HSS) ve faturalamaya erişim dili; operatörler arası dolaşımda da kullanılır.",
+    ne: "MME, kullanıcıyı tanımak ve yetkilendirmek için HSS'e Diameter (S6a) ile sorar.",
+    neden: "Dolaşım ağı üzerinden yabancı operatörlerden gelebilir; konum takibi ve hizmet kesintisi saldırılarında kullanılır."},
+  SGsAP: {kat: "protokol", ad: "SGsAP", bir: "4G çekirdeğin eski 2G/3G santraliyle (MSC) SMS ve sesli arama için konuştuğu dil.",
+    ne: "4G'deki telefona gelen arama ya da SMS bu yolla haber verilir.",
+    neden: "Eski ve yeni nesli birbirine bağlayan köprüler, iki tarafın varsayımlarının çeliştiği yerlerdir."},
+  SS7: {kat: "protokol", ad: "SS7 (kapsam dışı)", bir: "2G/3G döneminden kalma operatörler arası sinyalleşme ağı.",
+    ne: "Arama yönlendirme, SMS ve dolaşım için hâlâ kullanılır.",
+    neden: "Gerçek dünyada konum takibi ve SMS ele geçirme saldırılarının en sık kaynağıdır. Ancak bu sorunlar yazılım hatası değil protokol tasarımından gelir; 5GENT kod hatası aradığı için kapsamı dışındadır."},
+
+  AMF: {kat: "ag", ad: "AMF", bir: "5G çekirdeğin kapı görevlisi: telefonların kaydını, kimlik doğrulamasını ve hareketliliğini yönetir.", ne: "NAS ve NGAP mesajlarını işler.", neden: "İnternete en yakın kontrol parçasıdır; çökerse bölgedeki tüm telefonlar ağdan düşer."},
+  SMF: {kat: "ag", ad: "SMF", bir: "İnternet oturumlarını (PDU oturumu) kurar ve UPF'e kural yükler.", ne: "UPF ile PFCP, diğer fonksiyonlarla SBI üzerinden konuşur.", neden: "Yanlış kural, trafiğin yanlış yere akmasına yol açar."},
+  UPF: {kat: "ag", ad: "UPF", bir: "Kullanıcı verisinin geçtiği yönlendirici.", ne: "GTP-U tünellerini açıp kapatır, PFCP kurallarını uygular.", neden: "Tüm veri buradan geçer; en yüksek trafik ve en geniş saldırı yüzeyi."},
+  NRF: {kat: "ag", ad: "NRF", bir: "5G çekirdeğin rehberi: hangi fonksiyon nerede, kim kime erişebilir.", ne: "Fonksiyonların kaydını tutar, erişim belirteci (OAuth2) verir.", neden: "Rehber kandırılırsa trafik sahte bir fonksiyona yönlendirilebilir."},
+  MME: {kat: "ag", ad: "MME", bir: "4G'deki AMF karşılığı: telefon kaydı ve hareketlilik.", ne: "NAS, S1AP, GTPv2-C, Diameter ve SGsAP konuşur.", neden: "Çok protokollü olduğu için en çok hata bulunan 4G parçasıdır."},
+  "Open5GS": {kat: "ag", ad: "Open5GS", bir: "C ile yazılmış açık kaynak 4G/5G çekirdek ağı. 5GENT'in ana hedefi.", ne: "Araştırmalarda, test ağlarında ve bazı özel ağlarda kullanılır.", neden: "Açık olduğu için bulgu ve yamalar herkesçe doğrulanabilir."},
+  "free5GC": {kat: "ag", ad: "free5GC", bir: "Go ile yazılmış açık kaynak 5G çekirdek. 5GENT'in ikinci hedefi.", ne: "Go'da bellek taşması yerine 'panik' (program kendini durdurur) görülür.", neden: "Farklı dilde ikinci hedef, yöntemin tek projeye ezber olmadığını gösterir."},
+
+  ASan: {kat: "arac", ad: "ASan (AddressSanitizer)", bir: "Programın izin verilmeyen bir bellek alanına dokunduğu anı yakalayıp hangi satırda olduğunu raporlayan derleyici eklentisi.",
+    ne: "Hedef kod ASan ile derlenir. Bir dizinin dışına okuma ya da yazma, silinmiş belleği kullanma gibi durumlarda program durur ve ayrıntılı rapor bırakır.",
+    neden: "Kanıtın asıl kaynağıdır: 'çöktü' iddiası ASan raporuyla somutlaşır. K1, K2 ve D1 bu rapora dayanır."},
+  UBSan: {kat: "arac", ad: "UBSan", bir: "Sayı taşması, geçersiz kaydırma gibi 'tanımsız davranışları' yakalayan eklenti.", ne: "ASan ile birlikte derlenir.", neden: "Sayı hataları çoğu zaman çökmeden önce sessizce yanlış uzunluk üretir; UBSan bunu görünür kılar."},
+  libFuzzer: {kat: "arac", ad: "libFuzzer", bir: "Programa saniyede binlerce rastgele ya da değiştirilmiş girdi veren test motoru.",
+    ne: "Yeni kod satırlarına ulaştıran girdileri saklar ve onları değiştirerek ilerler (kapsam güdümlü fuzz).", neden: "İnsanın aklına gelmeyecek bozuk mesajları otomatik üretir."},
+  fuzz: {kat: "arac", ad: "Fuzz (fuzzing)", bir: "Yazılıma çok sayıda bozuk girdi verip çöküp çökmediğine bakma yöntemi.",
+    ne: "Rastgele, şablondan türetilmiş ya da kapsam bilgisiyle yönlendirilmiş girdiler kullanılır.", neden: "Güvenlik hatalarını bulmanın en yaygın ve en kanıtlanmış yoludur."},
+  harness: {kat: "arac", ad: "Harness (test programı)", bir: "Hedef işlevi tek başına çağıran, fuzz motorunun girdisini ona veren küçük program.",
+    ne: "Ajan, incelediği işlev için bir harness yazar; orkestratör onu derleyip çalıştırır.", neden: "Tüm çekirdeği ayağa kaldırmadan tek bir ayrıştırıcıyı saatlerce test etmeyi sağlar. Yanlış yazılan harness sahte çökme verir; K2 bunu ayıklar."},
+  kapsam: {kat: "arac", ad: "Kapsam (coverage)", bir: "Testin kodun hangi satırlarını ve dallarını gerçekten çalıştırdığının ölçüsü.",
+    ne: "Canlı lab, hiç çalışmamış işlevleri listeler; ajan oraya ulaşacak mesaj dizisi kurar.", neden: "Körlemesine denemek yerine ulaşılmamış koda yönelmek."},
+  "canli-lab": {kat: "arac", ad: "Canlı lab", bir: "Hedef ağ fonksiyonunu (ör. UPF) yerel makinede gerçekten çalıştırıp ona mesaj dizileri gönderen test ortamı.",
+    ne: "Bazı hatalar tek mesajda değil, belli bir sıradaki mesajlarda ortaya çıkar. Lab bu durumlu dizileri dener.", neden: "Tek mesajlık testin göremediği 'durum' hatalarını yakalar. Hedef her zaman bizim başlattığımız yerel süreçtir; canlı ağa dokunulmaz."},
+  kahin: {kat: "arac", ad: "Mantık kâhini", bir: "Program çökmese bile 3GPP standardına aykırı davranışı yakalayan kural denetleyicisi.",
+    ne: "Gözlenen mesaj dizisini, her biri standarttan madde atfıyla yazılmış kurallarla karşılaştırır.", neden: "En tehlikeli hataların bir kısmı çökme değil yanlış karardır (ör. yetkisiz isteği kabul etmek)."},
+  katalog: {kat: "arac", ad: "Desen kataloğu", bir: "Bilinen hata kalıplarını (eksik alan, sınır dışı kimlik, aşırı uzunluk) yapay zekâsız ve sistematik olarak deneyen araç.",
+    ne: "Hedef sürümün gerçekten okuduğu her bilgi öğesine aynı kalıpları uygular.", neden: "Ucuz ve tekrarlanabilir bir taban çizgisi; ajan, kataloğun ulaşamadığı yerlere yönlendirilir."},
+  bwrap: {kat: "arac", ad: "Kum havuzu (bwrap)", bir: "Ajanların çalıştırdığı her şeyin kapalı bir kutuda çalışması.",
+    ne: "Ağ erişimi yok, kaynak klasörü dışına yazma yok, kabuk yok; yamalar yalnız kopyaya uygulanır.", neden: "Hata arayan yapay zekânın kendisi de bir risk; yetkileri kodla sınırlanır."},
+  pano: {kat: "arac", ad: "Ortak pano", bir: "Ajanların şüphelerini, itirazlarını ve desteklerini yazdığı ortak defter.",
+    ne: "Her ileti numaralıdır ve hangi iletiye cevap verdiğini söyler. Ekip akışı ekranı bu defteri canlandırır.", neden: "Ajanların birbirini denetlemesini ve kararların izlenebilir olmasını sağlar."},
+  EVREN: {kat: "arac", ad: "EVREN", bir: "Ajanların çağırdığı yapay zekâ modellerinin sunulduğu model sunucusu.",
+    ne: "Her ajan rolü bir model kullanır; kullanılan model ve token sayısı her koşumda kayda geçer.", neden: "Hangi modelin ne kadar kullanıldığı bilinmeden sonuçlar ve maliyet karşılaştırılamaz."},
+
+  "okuma-tasmasi": {kat: "hata", ad: "Bellek dışından okuma", bir: "Program, ayrılan alanın ötesindeki belleği okur.", ne: "Genellikle mesajdaki bir uzunluk alanına körü körüne güvenmekten doğar.", neden: "Çökme (hizmet kesintisi) ya da bellekteki başka verinin sızması."},
+  "yazma-tasmasi": {kat: "hata", ad: "Bellek dışına yazma", bir: "Program, ayrılan alanın ötesine yazar.", ne: "Kopyalanan veri hedef alandan büyük olduğunda olur.", neden: "En ciddi sınıf: bazı koşullarda saldırganın kod çalıştırmasına kadar gidebilir."},
+  "null-deref": {kat: "hata", ad: "Boş işaretçi kullanımı", bir: "Program, olmayan bir veriyi varmış gibi kullanır ve çöker.", ne: "Mesajda beklenen bir alan eksik geldiğinde sık görülür.", neden: "Uzaktan tetiklenebilen çökme = hizmet kesintisi (DoS)."},
+  "serbest-sonrasi": {kat: "hata", ad: "Silinmiş belleği kullanma", bir: "Program, geri verdiği bir belleği kullanmaya devam eder.", ne: "Oturum kapanırken ya da beklenmedik sırada gelen mesajlarda olur.", neden: "Çökme ya da bellek bozulması; istismar edilebilir olabilir."},
+  tamsayi: {kat: "hata", ad: "Sayı taşması", bir: "Bir uzunluk hesabı eksiye düşer ya da sınırını aşar.", ne: "Ör. 'uzunluk − 4' işlemi uzunluk 2 iken çok büyük bir sayıya dönüşür.", neden: "Çoğu bellek taşmasının asıl nedeni budur."},
+  assert: {kat: "hata", ad: "Assert ile çökme", bir: "Kod 'bu asla olmaz' dediği bir durumla karşılaşınca kendini kapatır.", ne: "Geliştirici kontrolü olarak konur ama ağdan gelen veriyle tetiklenebiliyorsa hatadır.", neden: "Bellek bozulmaz ama tüm servis durur (DoS)."},
+  DoS: {kat: "hata", ad: "Hizmet kesintisi (DoS)", bir: "Saldırganın sistemi çökertmesi ya da kullanılamaz hâle getirmesi.", ne: "Tek bir bozuk paketle bir ağ fonksiyonunu düşürmek en tipik örnektir.", neden: "Çekirdek ağda bir fonksiyonun düşmesi binlerce kullanıcıyı etkiler."},
+  "pre-auth": {kat: "hata", ad: "Kimlik doğrulamadan önce", bir: "Saldırganın hiçbir hesap ya da SIM yetkisi olmadan tetikleyebildiği hata.", ne: "Kayıt öncesi kabul edilen mesajlardaki hatalar bu sınıftadır.", neden: "Saldırgan için en ucuz, savunan için en ciddi senaryo."},
+  mantik: {kat: "hata", ad: "Mantık hatası", bir: "Program çökmez ama yanlış karar verir.", ne: "Ör. başka bir kullanıcının oturumuna kural eklemeye izin vermek ya da yetkisiz isteği kabul etmek.", neden: "Fuzz ile görünmez; standarda göre ne olması gerektiğini bilen bir denetleyici (kâhin) gerekir."},
+
+  yamalandi: {kat: "sonuc", ad: "Yamalandı", bir: "Hata gerçek ve yaması Y1 ile Y2'den geçti.", ne: "Altı kapının tamamı geçti.", neden: "Üretici projeye gönderilmeye hazır en güçlü sonuç."},
+  dogrulandi: {kat: "sonuc", ad: "Doğrulandı", bir: "Hata gerçek (K1, K2, D1, D2 geçti) ama yama henüz doğrulanmadı.", ne: "", neden: ""},
+  elendi: {kat: "sonuc", ad: "Elendi", bir: "Yanlış alarm: kapılardan biri ajanın iddiasını çürüttü.", ne: "Çoğunlukla K2 (hata harness'teydi) ya da D2 (uydurma alıntı).", neden: "Elenenleri göstermek, sistemin kendini nasıl denetlediğini gösterir."},
+  kanitlanamadi: {kat: "sonuc", ad: "Kanıtlanamadı", bir: "Ajan çökme üretemedi.", ne: "", neden: "Hatanın olmadığı anlamına gelmez; yalnızca bu denemede kanıt bulunamadı."},
+  belirsiz: {kat: "sonuc", ad: "Belirsiz", bir: "Kapılar net karar veremedi (ör. etki iddiası uyarılı).", ne: "", neden: "İnsan incelemesi gerekir."},
+};
+// metin içinden sözlük anahtarı tahmini (işlev adı, dosya yolu → protokol)
+function protokolBul(...metinler) {
+  const s = metinler.filter(Boolean).join(" ").toLowerCase();
+  const kural = [[/pfcp/, "PFCP"], [/ngap|ngsetup|s1ap/, "NGAP"], [/\bnas|nas_|5gmm|5gsm|emm|esm/, "NAS"], [/gtpv2|gtp2|s11|s5c/, "GTPv2"], [/gtp|gtpu|teid/, "GTP-U"],
+    [/sbi|nrf|nnrf|http2|multipart|openapi/, "SBI"], [/diameter|s6a|fd_/, "Diameter"], [/sgsap|sgs_/, "SGsAP"]];
+  for (const [r, k] of kural) if (r.test(s)) return k;
+  return null;
+}
+// bir terimi tıklanabilir, üstüne gelince açıklanan bir öğeye çevirir
+function terim(anahtar, metin) {
+  const s = SOZLUK[anahtar]; if (!s) return el("span", {metin: metin || anahtar});
+  return el("a", {sinif: "terim", href: "#/sozluk/" + encodeURIComponent(anahtar), title: s.ad + ": " + s.bir, metin: metin || anahtar});
+}
+function sozluk(kok, odak) {
+  baslik("Sözlük");
+  let ara = "";
+  const liste = el("div", {sinif: "yigin"});
+  const kart = (k, s) => el("div", {sinif: "kart ic sozluk-kart" + (k === odak ? " odak" : ""), id: "s-" + k},
+    el("div", {sinif: "satir", stil: "justify-content:space-between;align-items:baseline"}, el("h3", {stil: "margin:0", metin: s.ad}),
+      el("span", {sinif: "kucuk soluk", metin: (SOZLUK_KAT.find((x) => x[0] === s.kat) || [])[1] || ""})),
+    el("p", {sinif: "sozluk-bir", metin: s.bir}),
+    s.ne ? el("div", {sinif: "kucuk"}, el("b", {metin: "Ne yapar: "}), s.ne) : null,
+    s.neden ? el("div", {sinif: "kucuk", stil: "margin-top:4px"}, el("b", {metin: "Neden önemli: "}), s.neden) : null,
+    s.ek ? el("div", {sinif: "kucuk soluk", stil: "margin-top:4px", metin: s.ek}) : null);
+  const ciz = () => {
+    const q = ara.toLocaleLowerCase("tr-TR");
+    const uy = ([k, s]) => !q || [k, s.ad, s.bir, s.ne, s.neden].join(" ").toLocaleLowerCase("tr-TR").includes(q);
+    liste.replaceChildren(...SOZLUK_KAT.map(([kat, ad, aciklama]) => {
+      const ogeler = Object.entries(SOZLUK).filter(([, s]) => s.kat === kat).filter(uy);
+      if (!ogeler.length) return null;
+      return el("section", {}, el("h2", {metin: ad}), el("div", {sinif: "kucuk soluk", stil: "margin:-4px 0 10px", metin: aciklama}),
+        el("div", {sinif: "izgara k2"}, ...ogeler.map(([k, s]) => kart(k, s))));
+    }).filter(Boolean));
+    if (!liste.children.length) liste.append(el("div", {sinif: "bos", metin: "Eşleşen terim yok."}));
+  };
+  kok.replaceChildren(
+    el("div", {sinif: "bilgi-kutu", stil: "margin-bottom:12px", metin: "Arayüzde altı noktalı çizgiyle gösterilen her terim buraya bağlanır. Üstüne gelince kısa açıklama, tıklayınca bu sayfa açılır."}),
+    el("input", {sinif: "arama", type: "search", placeholder: "Terim ara: K1, PFCP, ASan, harness…", stil: "max-width:420px;margin-bottom:14px",
+      oninput: (e) => { ara = e.target.value; ciz(); }}),
+    liste);
+  ciz();
+  if (odak) setTimeout(() => { const h = document.getElementById("s-" + odak); if (h) h.scrollIntoView({block: "center"}); }, 30);
+}
+
 // ------------------------------------------------------------------ nasıl çalışır
 function hakkinda(kok) {
   baslik("Nasıl çalışır");
   const k = (b, m) => el("div", {sinif: "kart ic"}, el("h2", {metin: b}), el("div", {sinif: "kucuk", stil: "white-space:pre-line", metin: m}));
-  kok.replaceChildren(el("div", {sinif: "izgara k2"},
+  const adim = (no, ajan, bas, ...metin) => el("div", {sinif: "adim"}, el("span", {sinif: "no", metin: no}), amblem(ajan, 44), el("h3", {metin: bas}), el("p", {}, ...metin));
+  const T = terim;
+  kok.replaceChildren(
+    el("div", {sinif: "kart ic"},
+      el("h2", {metin: "Tek cümleyle"}),
+      el("p", {stil: "margin:0;font-size:15px", metin: "5GENT, mobil ağın çekirdek yazılımındaki güvenlik hatalarını bir yapay zekâ ekibine aratır; ama bir hatanın gerçek olduğuna yapay zekâ değil, sonuçları kendisi yeniden çalıştıran bir hakem karar verir."})),
+    el("h2", {stil: "margin:22px 0 10px", metin: "Bir hata nasıl bulunur: altı adım"}),
+    el("div", {sinif: "adimlar"},
+      adim("1", "lider", "Nereye bakılacak?", "Lider ajan hedef kodu (ör. ", T("Open5GS"), ") tarar ve saldırı senaryoları yazar: “sahte baz istasyonu ", T("NGAP"), " mesajını bozarsa ne olur?”"),
+      adim("2", "protokol", "Uzmanlar şüphelenir", "Protokol, bellek, tamsayı ve durum uzmanları kodu okuyup şüphe yazar: “bu uzunluk alanına güveniliyor, ", T("okuma-tasmasi", "bellek dışından okuma"), " olabilir.”"),
+      adim("3", "bellek", "Birbirlerini sorgularlar", "Şüpheler ", T("pano", "ortak panoya"), " yazılır. Diğer uzmanlar itiraz eder, destekler ya da iki şüpheyi birleştirir. Lider en umut vericileri seçer."),
+      adim("4", "orkestrator", "Kanıt ekibi dener", "Kanıtçı bir ", T("harness", "test programı"), " yazar ve kodu ", T("fuzz", "bozuk girdilerle"), " dener. Çökerse ", T("ASan"), " tam satırı raporlar."),
+      adim("5", "orkestrator", "Hakem altı kapıdan geçirir", "Orkestratör (model değil) iddiayı kendisi tekrar çalıştırır: ", T("K1"), ", ", T("K2"), ", ", T("D1"), ", ", T("D2"), ". Yalnız hepsinden geçen hata “doğrulandı” sayılır."),
+      adim("6", "durum", "Yama ve rapor", "Yamacı düzeltme yazar; ", T("Y1"), " yamanın hatayı kapattığını, ", T("Y2"), " yeni hata açmadığını ölçer. Sonuç üreticiye gönderilmeye hazır bir rapordur.")),
+    el("div", {sinif: "izgara k2", stil: "margin-top:16px"},
+      el("div", {sinif: "kart ic"}, el("h2", {metin: "Neden böyle?"}),
+        el("p", {sinif: "kucuk", stil: "margin-top:0", metin: "Yapay zekâ hızlıdır ama yanılabilir: var olmayan bir hatayı “buldum” diyebilir, kodu yanlış alıntılayabilir ya da etkiyi abartabilir. Bu yüzden 5GENT'te model hüküm vermez, kanıt üretir. Her karar, herkesin tekrar çalıştırabileceği bir araç çıktısına dayanır."}),
+        el("p", {sinif: "kucuk", metin: "Kapılardan geçemeyen şüpheler de saklanır ve “elendi” ya da “kanıtlanamadı” diye gösterilir; böylece sistemin neyi ayıkladığı da görünür."})),
+      el("div", {sinif: "kart ic"}, el("h2", {metin: "Hangi kapı ne sorar?"}),
+        el("div", {sinif: "yigin", stil: "gap:6px"}, ...["K1", "K2", "D1", "D2", "Y1", "Y2"].map((x) => el("div", {sinif: "kucuk"}, el("b", {}, T(x, x)), " — " + SOZLUK[x].bir))))),
+    el("div", {sinif: "kart ic", stil: "margin-top:16px"}, el("h2", {metin: "Hangi protokollere bakıyoruz?"}),
+      el("div", {sinif: "kucuk soluk", stil: "margin-bottom:8px", metin: "Mobil ağ parçaları birbiriyle farklı dillerde konuşur. Saldırgan bu dillerde bozuk mesaj gönderir; biz de bu mesajları işleyen kodu inceleriz."}),
+      el("table", {sinif: "tablo kucuk"}, el("thead", {}, el("tr", {}, ...["Protokol", "Kim kiminle konuşur", "Saldırgan nereden gelir"].map((x) => el("th", {metin: x})))),
+        el("tbody", {}, ...[["NAS", "Telefon ↔ AMF/MME", "Herhangi bir telefon, kimlik doğrulamadan önce bile"], ["NGAP", "Baz istasyonu ↔ AMF", "Sahte ya da ele geçirilmiş baz istasyonu"],
+          ["PFCP", "SMF ↔ UPF", "Çekirdek içinden; yanlış yapılandırılmış ağda dışarıdan"], ["GTP-U", "Baz istasyonu ↔ UPF (kullanıcı verisi)", "Kullanıcı trafiği, dolaşım ağı"],
+          ["GTPv2", "MME ↔ SGW/PGW (4G)", "Dolaşım ortağı operatör"], ["SBI", "5G çekirdek parçaları arası (HTTP/2)", "Ele geçirilmiş bir ağ fonksiyonu"],
+          ["Diameter", "MME ↔ HSS (4G abone veritabanı)", "Dolaşım ortağı operatör"], ["SGsAP", "MME ↔ eski santral (MSC)", "Eski nesil bağlantı"]]
+          .map(([p, a, s]) => el("tr", {}, el("td", {}, T(p)), el("td", {metin: a}), el("td", {metin: s}))))),
+      el("div", {sinif: "kucuk", stil: "margin-top:8px"}, "Tüm terimler için: ", el("a", {href: "#/sozluk", stil: "color:var(--vurgu);font-weight:600", metin: "Sözlük →"})))),
+    el("details", {sinif: "kart ic", stil: "margin-top:16px"}, el("summary", {stil: "cursor:pointer;font-weight:650", metin: "Teknik ayrıntılar (uzmanlar için)"}),
+      el("div", {sinif: "izgara k2", stil: "margin-top:12px"},
     k("İlke: model hüküm vermez, kanıt üretir", "Ajanlar kodu okur, hipotez kurar, harness yazar ve yama önerir. 'Bulundu' ve 'yamalandı' kararlarını orkestratör, araç çıktılarını kendisi yeniden çalıştırarak verir."),
     k("Kanıt kapıları", "K1 — iddia edilen çökme orkestratörce yeniden üretilir\nK2 — suçlu çerçeve hedef kodda mı, harness'te mi\nD1 — denetçinin etki iddiası ASan erişim türüyle tutarlı mı\nD2 — denetçinin kaynak alıntıları dosyada birebir var mı\nY1 — çökme girdisi yamasızda çöker, yamalıda çökmez\nY2 — yamalı sürüm kısa fuzz'da yeni çökme vermez"),
     k("Geniş tarama: huni", "E — envanter: modelsiz; imza, ad ipucu, ağ girişinden erişim\nT — triaj: hızlı model; gerekçe birebir alıntı ister, tutmazsa risk yarıya iner\nD — derin: tam ajan zinciri, kapalı döngü (kanıtlanana ya da hipotezler bitene kadar)\nKapsam defteri her işlevin hangi derinlikte incelendiğini yazar."),

@@ -20,6 +20,8 @@ python3 fivegent/arayuz/test_sunucu.py     # 28 güvenlik/işlev testi
 | Koşum → Bulgular | her hipotezin kanıt zinciri halkaları (K1, K2, D1, D2, Y1, Y2), bağımsız denetçi kararı ve D2'nin denetlediği alıntılar, ASan/panik özeti, harness kaynağı, renkli yama farkı |
 | Koşum → Kapsam defteri | huni (E/T/D sayıları), işlev başına triaj riski, doğrulanan alıntı oranı, aşama; "bulamadık ≠ yok" notu |
 | Koşum → Ekip akışı | kırmızı takım operasyonunun oynatılabilir haritası: lider, uzmanlar ve orkestratör ortak pano çevresinde; her ileti türüne göre renkli ok, zaman çizgisi (oynat/duraklat/sürgü), her ajanın amblemi ve sade dilde görevi; ajana tıklayınca **Yazdıkları / Baktıkları / Düşündükleri** (pano iletileri, araç çağrıları, modelin araç öncesi açıklaması ve sağlayıcının düşünme metni; zaman çizgisine göre süzülür); konuşan ajanın üstünde sade cümleli balon; iletiye tıklayınca tam metni, yanıt verdiği ileti ve kanıt kapıları; altta seçilen hipotezlerin K1–Y2 kapıları |
+| Nasıl çalışır | altı adımlık resimli akış (ajan amblemleriyle), her kapının sade sorusu, hangi protokolün kim kiminle konuştuğu ve saldırganın nereden geldiği; teknik ayrıntılar katlanır bölümde |
+| Sözlük | kanıt kapıları, protokoller, ağ parçaları, araçlar, hata türleri ve sonuç etiketleri için sade açıklama (ne yapar, neden önemli); aranabilir. Arayüzde noktalı altı çizili her terim ve her kapı halkası buraya bağlanır |
 | Koşum → Ekip panosu | senaryo/hipotez/itiraz/destek/zincir/seçim/kanıt iletileri; hedefe tıklayınca ilgili iletiye gider; yazara göre süzgeç |
 | Koşum → Denetim izi | her rol olayı ve araç çağrısı (argüman + çıktı) |
 | Koşum → Günlük | arayüzden başlatılan koşumun canlı çıktısı |
@@ -36,6 +38,8 @@ Sunum ve çevrimdışı gösterim için örnek operasyon: `python3 fivegent/aray
 `python3 fivegent/arayuz/sunucu.py --kok KOK`. Bu veri 26 Kasım op1e kaydından özetlenmiştir ve ekranda "örnek veri" diye işaretlenir.
 
 ![](ekran/ekip_akisi.png) Ekip akışı (örnek veri, 9 Aralık 2026)
+
+![](ekran/nasil_calisir.png) Nasıl çalışır (9 Aralık 2026)
 
 Ekran görüntüleri `ekran/` altında (27 Kasım 2026, gerçek koşum verileriyle):
 

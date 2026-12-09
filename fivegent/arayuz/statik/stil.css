@@ -204,3 +204,21 @@ a.akis-olay:hover { border-color: var(--vurgu); }
 .akis-sozluk[open] { background: var(--yuzey2); padding: 8px 10px; border-radius: 8px; }
 @media (max-width: 1300px) { .akis-serit { grid-template-columns: 40px 1fr; } }
 @media (prefers-reduced-motion: reduce) { .akis-akan, .akis-dugum.aktif .hale { animation: none; } .akis-dugum .govde { transition: none; } }
+
+/* ---------- sözlük ve sade anlatım */
+a.terim { color: inherit; text-decoration: underline dotted color-mix(in srgb, var(--vurgu) 70%, transparent); text-underline-offset: 3px; cursor: help; }
+a.terim:hover { color: var(--vurgu); }
+a.halka { text-decoration: none; cursor: help; } a.halka:not(.gecti):not(.kaldi):not(.uyari) { color: inherit; }
+.sozluk-kart.odak { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.sozluk-bir { margin: 6px 0 8px; font-weight: 500; }
+.ozet3 { display: grid; gap: 6px; margin: 10px 0 6px; }
+.ozet3 > div { display: grid; grid-template-columns: 128px 1fr; gap: 10px; font-size: 14px; }
+.ozet3 > div > span:first-child { color: var(--metin3); font-size: 12px; font-weight: 600; padding-top: 2px; }
+.adimlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: adim; }
+.adim { position: relative; padding: 16px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--yuzey); }
+.adim .no { position: absolute; top: 10px; right: 12px; font-size: 12px; color: var(--metin3); font-weight: 700; }
+.adim h3 { margin: 10px 0 4px; font-size: 15px; }
+.adim p { margin: 0; font-size: 13px; color: var(--metin2); }
+.kpi .aciklama { font-size: 12px; color: var(--metin2); margin-top: 6px; line-height: 1.35; }
+@media (max-width: 900px) { .adimlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .adimlar { grid-template-columns: 1fr; } .ozet3 > div { grid-template-columns: 1fr; gap: 2px; } }
