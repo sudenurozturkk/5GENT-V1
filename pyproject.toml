@@ -16,7 +16,7 @@ dependencies = []
 
 [project.optional-dependencies]
 # Otomat öğrenmesi (fivegent/ogrenme). Yoksa ilgili testler kendini "atlandı" diye yazar.
-ogrenme = ["aalpy==1.5.1"]
+ogrenme = ["aalpy==1.6.2"]
 gelistirme = ["ruff==0.17.6", "mypy==2.4.1"]
 # Canlı AMF NGAP/NAS labı (fivegent/lab/amf_*.py): ASN.1 APER (pycrate, LGPL-2.1), NAS güvenliği (AES), abone kaydı.
 # Yoksa ilgili testler kendini "ATLANDI" diye yazar.
