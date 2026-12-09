@@ -103,8 +103,10 @@ _UB_SINIFLARI = (
     (r"signed integer overflow", "ub-signed-integer-overflow"),
     (r"division by zero", "ub-divide-by-zero"),
     (r"out of bounds for type|index -?\d+ out of bounds", "ub-index-out-of-bounds"),
+    # İşaretçi aritmetiği önce: "applying zero offset to null pointer" (NULL+0) bellek erişimi DEĞİLDİR; "null pointer"
+    # kalıbına düşüp bellek-guvenligi sayılıyordu (9 Aralık, AMF labı asn1c aper_opentype.c:43).
+    (r"pointer index expression|applying (non-)?zero offset|applying (non-zero )?offset|pointer overflow", "ub-pointer-overflow"),
     (r"null pointer", "ub-null-pointer"),
-    (r"pointer index expression|applying (non-zero )?offset|pointer overflow", "ub-pointer-overflow"),
     (r"is not a valid value for type", "ub-invalid-value"),
     (r"implicit conversion", "ub-implicit-conversion"),
     (r"unreachable", "ub-unreachable"),

@@ -27,3 +27,5 @@ Bu araçlar depoya konmaz; kurulumda ayrıca edinilir (bkz. `docs/KURULUM.md`). 
 | LLVM/Clang (libFuzzer, ASan, UBSan) | Derleme ve fuzzing |
 | bubblewrap | Model üretimli kodun yalıtımı |
 | AALpy (isteğe bağlı) | Otomat öğrenmesi |
+| pycrate (isteğe bağlı, LGPL-2.1), cryptography, pymongo | AMF labı: NGAP/NAS kodlama, 5G-AKA, abone kaydı (`amf-lab` extra; değiştirilmeden bağımlılık olarak kullanılır) |
+| MongoDB | AMF labında yerel abone veritabanı |

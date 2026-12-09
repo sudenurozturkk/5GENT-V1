@@ -130,6 +130,13 @@ def test_siniflandirici():
     ONAY(b["stack_hash"] and len(b["stack_hash"]) == 12, "stack-hash uretildi")
     ONAY("yuksek-triaj" in b["somurulebilirlik_sezgisi"], "triaj sezgisi (heap write)")
 
+    z = siniflandirici.siniflandir("../lib/asn1c/common/aper_opentype.c:43:6: runtime error: applying zero offset to null pointer\n"
+                                   "    #0 0x7f in aper_open_type_get_simple ../lib/asn1c/common/aper_opentype.c:43:6\n")
+    ONAY(z["hata_sinifi"] == "ub-pointer-overflow" and z["kategori"] == "tanimsiz-davranis",
+         "UBSan NULL+0 işaretçi aritmetiği bellek-guvenligi sayılmaz")
+    n = siniflandirici.siniflandir("x.c:5:3: runtime error: member access within null pointer of type 'struct s'\n")
+    ONAY(n["hata_sinifi"] == "ub-null-pointer" and n["kategori"] == "bellek-guvenligi", "NULL üzerinden erişim bellek-guvenligi kalır")
+
     u = siniflandirici.siniflandir(ASAN_UAF)
     ONAY(u["hata_sinifi"] == "heap-use-after-free", "UAF sinifi")
     ONAY(u["serbest_cerceve"] and u["serbest_cerceve"]["fonksiyon"] == "hedef_sil",
