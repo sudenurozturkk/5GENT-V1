@@ -38,6 +38,13 @@ def test_siniflandirma():
     ONAY(panik_siniflandir("--- FAIL: FuzzFivegent\n    x_test.go:5: beklenmeyen\n", "", "")["kategori"] == "iddia-abort",
          "t.Fatal paniği değil iddia sayıldı")
     ONAY(not panik_siniflandir("PASS\nok  x 1.0s\n", "", "")["cokme_var"], "temiz çıktı çökme değil")
+    RECOVER = ("panic: ParseGMM(): panic: goroutine 8 [running]:\nruntime/debug.Stack()\n\t/go/src/runtime/debug/stack.go:26 +0x5e\n"
+               "github.com/free5gc/nas/message.ParseGMM.func1()\n\t/k/go_kopya/message/message.go:497 +0x2f\n"
+               "panic({0x7, 0x8})\n\t/go/src/runtime/panic.go:860 +0x13a\n"
+               "github.com/free5gc/nas/ie.(*RejectedNssai).UnmarshalBinary(0x1)\n\t/k/go_kopya/ie/rejected_nssai.go:39 +0x4ef\n")
+    r = panik_siniflandir(RECOVER, "/k/go_kopya", "zz_fivegent_h01_test.go")
+    ONAY(r["kaynak_konum"].endswith("ie/rejected_nssai.go:39") and "RejectedNssai" in r["suclu_cerceve"],
+         "recover kapanışı atlandı, suçlu panic( sonrasındaki hedef çerçeve (%s)" % r["kaynak_konum"])
     g = bytes([0, 1, 0x41, 0xff, 0x22, 0x5c])
     ONAY(go_korpus_coz(go_literal(g)) == g, "Go korpus biçimi gidiş-dönüş")
 
