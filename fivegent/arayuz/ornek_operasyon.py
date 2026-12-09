@@ -79,6 +79,58 @@ P6_ZINCIR = [
 ]
 
 
+def rol_adi(i):
+    if i["tur"] == "secim":
+        return "lider_secim"
+    if i["tur"] == "kanit":
+        return "kanitci"
+    if i["yazar"] == "lider":
+        return "lider"
+    return "uzman_%s%s" % (i["yazar"], "_capraz" if i["tur"] in ("destek", "itiraz", "zincir") else "")
+
+
+DUSUNCE = {
+    "P1": "SGsAP ve PFCP ikisi de ağdan gelen adları ogs_fqdn_parse ile çözüyor. Önce bu işlevin girdi uzunluğunu nasıl denetlediğine bakmalıyız.",
+    "P3": "TLV çekirdeği bütün protokollerin ortak girişi; burada bir sınır hatası varsa etkisi en geniş olur.",
+    "P4": "Döngü her etikette len kadar kopyalıyor. j için sınır var ama kopyalanan kaynağın sonunu kim denetliyor?",
+    "P6": "Saldırgan etiket uzunluğunu istediği gibi yazabilir. Denetim yalnız çıktı konumuna (j) bakıyor; girdi konumu (i) paketin dışına çıkabilir.",
+    "P8": "size - header_length küçük paketlerde eksiye düşerse karşılaştırma anlamsızlaşır.",
+    "P12": "Aynı işlev hem SGsAP'tan hem PFCP'den çağrılıyor; bu şüpheyi destekliyorum.",
+    "P16": "P4'teki yazma iddiası tutmuyor: j sınırı korunuyor. Ama aynı satırda okuma tarafı açık kalıyor.",
+    "P21": "Pano puanına göre ilk iki yer P9 ve P6'ya gidiyor; üçüncü yeri bileşik ayrıştırmaya veriyorum, orası henüz hiç sınanmadı.",
+    "P23": "Yazma taşması iddiasını çürüttüm, ama fuzz types.c:728'de 1 baytlık okuma taşması yakaladı. Bunu kanıt olarak bildiriyorum.",
+}
+
+
+def etkinlikler(i):
+    """Örnek: her pano mesajından önce ajanın baktığı yerler ve düşüncesi (gösterim içindir)."""
+    t = i["zaman"]
+    c = i.get("icerik") or {}
+    rol = rol_adi(i)
+    out = []
+    if i["tur"] == "senaryo":
+        out.append({"olay": "arac", "rol": rol, "ad": "kod_ara", "arg": {"desen": (c.get("hedef_islevler") or ["?"])[0]},
+                    "cikti": "lib/proto/types.c:700 ... ogs_fqdn_parse(...)", "zaman": t - 14})
+    if i["tur"] == "hipotez":
+        out.append({"olay": "arac", "rol": rol, "ad": "islev_kaynagi", "arg": {"ad": c.get("islev")},
+                    "cikti": "(%s kaynağı, %d satır civarı)" % (c.get("islev"), c.get("satir") or 0), "zaman": t - 20})
+        out.append({"olay": "arac", "rol": rol, "ad": "cagiranlari_bul", "arg": {"ad": c.get("islev")},
+                    "cikti": "src/mme/sgsap-handler.c, lib/pfcp/handler.c ...", "zaman": t - 12})
+    if i["tur"] == "kanit":
+        out.append({"olay": "arac", "rol": "kanitci", "ad": "harness_derle", "arg": {"islev": i["hedef"]},
+                    "cikti": "derlendi (ASan + libFuzzer)", "zaman": t - 60})
+        out.append({"olay": "arac", "rol": "kanitci", "ad": "harness_calistir", "arg": {"sure": 30},
+                    "cikti": "çökme yok" if c.get("sonuc") != "dogrulandi-yamalandi" else "heap-buffer-overflow READ of size 1 (types.c:728)",
+                    "zaman": t - 30})
+        if c.get("sonuc") == "dogrulandi-yamalandi":
+            out.append({"olay": "dusunce", "rol": "denetci", "adim": 3, "zaman": t - 15,
+                        "metin": "ASan okuma diyor, kök neden de okuma: 722. satırdaki denetim girdi konumunu (i) kontrol etmiyor. Gerçek hata."})
+    metin = DUSUNCE.get(i["id"])
+    if metin:
+        out.append({"olay": "dusunce", "rol": rol, "adim": 1, "metin": metin, "zaman": t - 6})
+    return out
+
+
 def uret(kok):
     d = os.path.join(kok, "ornek-op1e")
     os.makedirs(d, exist_ok=True)
@@ -99,7 +151,9 @@ def uret(kok):
     kayit = [{"olay": "kosum_basla", "tur": "operasyon", "profil": "open5gs", "zaman": t0},
              {"olay": "operasyon_basla", "kapsam": ["lib/proto", "lib/core"], "zaman": t0 + 1}]
     for i in pano:
-        kayit.append({"olay": "rol_bitti", "rol": i["yazar"], "sonuc": {"pano": i["id"]}, "zaman": i["zaman"]})
+        for e in etkinlikler(i):
+            kayit.append(e)
+        kayit.append({"olay": "rol_bitti", "rol": rol_adi(i), "sonuc": {"pano": i["id"]}, "zaman": i["zaman"]})
     kayit.append({"olay": "operasyon_bitti", "zaman": pano[-1]["zaman"] + 30})
     bulgular = [
         {"islev": "tlv_get_element", "pano_id": "P9", "sonuc": "kanitlanamadi", "hipotez": pano[8]["icerik"],
@@ -125,7 +179,7 @@ def uret(kok):
               open(os.path.join(d, "kullanim.json"), "w"), indent=1)
     json.dump({"tur": "operasyon", "profil": "open5gs", "baslangic": t0, "roller_model": MODELLER,
                "ornek": "26 Kasım 2026 op1e kırmızı takım operasyonunun kaydından özetlenerek yeniden kuruldu "
-                        "(ajanlar, modeller, senaryolar ve ogs_fqdn_parse kanıt zinciri kayıttaki gibi; mesaj numaraları, sayısı ve metinleri kısaltıldı)."},
+                        "(ajanlar, modeller, senaryolar ve ogs_fqdn_parse kanıt zinciri kayıttaki gibi; mesaj numaraları, sayısı ve metinleri kısaltıldı; ajanların düşünce ve araç satırları bu kayda dayanılarak gösterim için yazıldı)."},
               open(os.path.join(d, "arayuz_meta.json"), "w"), ensure_ascii=False, indent=1)
     return d
 

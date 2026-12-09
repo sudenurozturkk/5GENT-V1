@@ -160,32 +160,47 @@ details[open] > summary { margin-bottom: 8px; }
 @media (max-width: 520px) { .izgara.k6, .izgara.k3, .izgara.k2, .mod-sec, .form-izgara, .huni { grid-template-columns: 1fr; } }
 
 /* ---------- ekip akışı ---------- */
-.akis-izgara { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+.akis-izgara { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
 @media (max-width: 1100px) { .akis-izgara { grid-template-columns: 1fr; } }
-.akis-svg { width: 100%; height: auto; display: block; }
+.akis-giris { margin-bottom: 16px; border-left: 4px solid var(--vurgu); }
+.akis-svg { width: 100%; height: auto; display: block; margin-top: 6px; }
 .akis-dugum { cursor: pointer; outline: none; }
-.akis-dugum .govde { fill: var(--yuzey); stroke: var(--cizgi2); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
-.akis-dugum .govde.pano { fill: var(--yuzey2); stroke-dasharray: 4 4; }
-.akis-dugum .ad { font: 650 15px var(--font); fill: var(--metin); }
-.akis-dugum .alt { font: 500 12.5px var(--font); fill: var(--metin3); paint-order: stroke; stroke: var(--yuzey); stroke-width: 5px; stroke-linejoin: round; }
-.akis-dugum .govde.ork { fill: var(--yuzey2); stroke: var(--metin2); }
-.akis-dugum:hover .govde, .akis-dugum:focus-visible .govde { stroke: var(--vurgu); }
-.akis-dugum.aktif .govde { stroke: var(--vurgu); stroke-width: 3; fill: var(--vurgu-acik); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--vurgu) 45%, transparent)); }
-.akis-dugum.secili .govde { stroke: var(--metin); stroke-width: 2.5; }
+.akis-dugum .govde { fill: color-mix(in srgb, var(--r) 12%, var(--yuzey)); stroke: color-mix(in srgb, var(--r) 55%, var(--cizgi)); stroke-width: 2; transition: stroke .2s, fill .2s; }
+.akis-dugum .hale { fill: none; stroke: transparent; stroke-width: 3; }
+.akis-dugum .ikon path { fill: none; stroke: var(--r); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.akis-dugum .ad { font: 700 15px var(--font); fill: var(--metin); }
+.akis-dugum .alt { font: 500 12px var(--font); fill: var(--metin3); paint-order: stroke; stroke: var(--yuzey); stroke-width: 5px; stroke-linejoin: round; }
+.akis-dugum.pano { cursor: default; }
+.akis-dugum.pano .govde { fill: var(--yuzey2); stroke: var(--cizgi2); stroke-dasharray: 5 4; }
+.akis-dugum:hover .govde, .akis-dugum:focus-visible .govde { stroke: var(--r); }
+.akis-dugum.aktif .hale { stroke: var(--r); stroke-opacity: .35; animation: akis-nabiz 1.2s ease-in-out infinite; }
+.akis-dugum.aktif .govde { fill: color-mix(in srgb, var(--r) 24%, var(--yuzey)); stroke: var(--r); stroke-width: 3; }
+.akis-dugum.secili .govde { stroke: var(--metin); stroke-width: 3; }
+.rozet-svg circle { fill: var(--r); } .rozet-svg text { font: 700 11px var(--font); fill: var(--yuzey); }
+.balon rect { fill: var(--yuzey); stroke: var(--r); stroke-width: 1.5; filter: drop-shadow(0 2px 6px rgba(0,0,0,.12)); }
+.balon text { font: 500 12.5px var(--font); fill: var(--metin); }
+@keyframes akis-nabiz { 50% { stroke-opacity: .05; } }
 .akis-akan { stroke-dasharray: 8 6; animation: akis-ak .6s linear infinite; }
 @keyframes akis-ak { to { stroke-dashoffset: -14; } }
-.akis-zaman { display: flex; gap: 10px; align-items: center; margin: 10px 0 4px; }
+.akis-zaman { display: flex; gap: 10px; align-items: center; }
+.akis-zaman select { background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi2); border-radius: 6px; padding: 5px 6px; }
 .akis-kaydirac { flex: 1; accent-color: var(--vurgu); }
-.akis-lejant { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.akis-anlati { display: flex; gap: 8px; align-items: center; min-height: 34px; margin-top: 8px; font-size: 14px; }
+.amblem { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: none; color: var(--r);
+  background: color-mix(in srgb, var(--r) 14%, var(--yuzey)); border: 2px solid color-mix(in srgb, var(--r) 55%, transparent); }
 .akis-panel { position: sticky; top: 84px; max-height: calc(100vh - 110px); overflow: auto; }
 .akis-panel .ileti { margin-left: 0; }
-.akis-liste { display: flex; flex-direction: column; gap: 2px; }
-.akis-satir { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; }
-.akis-satir:hover { background: var(--yuzey2); }
-@media (prefers-reduced-motion: reduce) { .akis-akan { animation: none; } .akis-dugum .govde { transition: none; } }
-.akis-hat { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); }
-.akis-serit { display: grid; grid-template-columns: 44px 160px 1fr auto; gap: 10px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.akis-cumle { font-size: 15px; line-height: 1.5; padding: 10px 12px; background: var(--yuzey2); border-radius: 8px; }
+.akis-liste { display: flex; flex-direction: column; gap: 6px; }
+.akis-olay { display: block; padding: 8px 10px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); }
+a.akis-olay:hover { border-color: var(--vurgu); }
+.akis-olay.dusunce { background: var(--mor-acik); border-color: color-mix(in srgb, var(--mor) 25%, transparent); }
+.akis-olay details summary { cursor: pointer; color: var(--metin3); margin-top: 4px; }
+.akis-hat { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--cizgi); }
+.akis-serit { display: grid; grid-template-columns: 40px 170px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; }
 .akis-serit .zincir { margin: 0; }
 .akis-serit.yeni { background: var(--vurgu-acik); }
-@media (max-width: 1300px) { .akis-serit { grid-template-columns: 44px 1fr; } }
-.akis-zaman select { background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi2); border-radius: 6px; padding: 4px 6px; }
+.akis-sozluk summary { cursor: pointer; color: var(--bilgi); }
+.akis-sozluk[open] { background: var(--yuzey2); padding: 8px 10px; border-radius: 8px; }
+@media (max-width: 1300px) { .akis-serit { grid-template-columns: 40px 1fr; } }
+@media (prefers-reduced-motion: reduce) { .akis-akan, .akis-dugum.aktif .hale { animation: none; } .akis-dugum .govde { transition: none; } }

@@ -53,6 +53,9 @@ class LLM:
                 self.kullanim["cikti"] += u.get("completion_tokens", 0)
                 m = d["choices"][0]["message"]
                 ileti = {"role": "assistant", "content": m.get("content") or ""}
+                akil = m.get("reasoning_content") or m.get("reasoning")
+                if isinstance(akil, str) and akil.strip():
+                    ileti["_dusunce"] = akil      # sağlayıcının düşünme metni: yalnız kayda gider, modele geri gönderilmez
                 if m.get("tool_calls"):
                     ileti["tool_calls"] = [
                         {"id": c["id"], "type": "function",

@@ -84,8 +84,25 @@ class Orkestrator:
     # ------------------------------------------------------------ kayıt
     def kaydet(self, olay):
         olay = dict(olay, zaman=round(time.time(), 1))
+        if olay.get("olay") == "arac" and "rol" not in olay and getattr(self, "_etkin_rol", None):
+            olay["rol"] = self._etkin_rol           # arayüz: "hangi ajan neye baktı"
         with open(self.kayit_yolu, "a") as f:
             f.write(json.dumps(olay, ensure_ascii=False) + "\n")
+
+    def _dusunce_kaydet(self, ad, adim, metin, akil):
+        """Arayüz için "ajan ne düşündü": araç çağırmadan önce yazdığı açıklama ve (varsa) sağlayıcının düşünme metni.
+        Gizli değerler araç çıktısındaki gibi maskelenir; kayda kısaltılmış girer, modele geri gönderilmez."""
+        parca = {}
+        for k, v, sinir in (("metin", metin, 1500), ("akil", akil, 2500)):
+            if isinstance(v, str) and v.strip():
+                try:
+                    from .araclar import _yalitim
+                    v = _yalitim.maskele(v)
+                except Exception:
+                    pass
+                parca[k] = v.strip()[:sinir]
+        if parca:
+            self.kaydet(dict({"olay": "dusunce", "rol": ad, "adim": adim + 1}, **parca))
 
     def _kaydet_durum(self):
         json.dump(self.durum, open(os.path.join(self.calisma, "durum.json"), "w"), ensure_ascii=False, indent=1)
@@ -110,6 +127,7 @@ class Orkestrator:
                      self.kutu.gercekleri_listele("")
         mesajlar = [{"role": "system", "content": sistem}, {"role": "user", "content": gorev}]
         self.kaydet({"olay": "rol_basla", "rol": ad, "gorev": gorev[:600]})
+        self._etkin_rol = ad
         cagrilan = []                          # "kanıt önce" kuralı için bu rolde çağrılan araçlar
         uyarildi = set()
         for adim in range(r["butce"] + 2):
@@ -146,8 +164,10 @@ class Orkestrator:
             except Exception as e:            # model/ağ hatası operasyonu öldürmesin: rol sonuçsuz sayılır
                 self.kaydet({"olay": "rol_model_hatasi", "rol": ad, "hata": str(e)[:300]})
                 return None
+            akil = m.pop("_dusunce", None)
             mesajlar.append(m)
             cagrilar = m.get("tool_calls") or []
+            self._dusunce_kaydet(ad, adim, m.get("content") if cagrilar else None, akil)
             if not cagrilar:
                 j = _json_coz(m.get("content", ""))
                 if j is not None and (son_adim or adim > 0):

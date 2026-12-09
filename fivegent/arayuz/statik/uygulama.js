@@ -185,7 +185,7 @@ async function kosumDetay(kok, id, sekme) {
     if (sekme === "ozet") ozetSekme(govde, k);
     else if (sekme === "bulgular") bulgularSekme(govde, id, await api("/api/kosum/" + id + "/bulgular"));
     else if (sekme === "kapsam") kapsamSekme(govde, await api("/api/kosum/" + id + "/kapsam"));
-    else if (sekme === "akis") { if (!govde.firstChild || !govde.dataset.akis) { govde.dataset.akis = "1"; akisSekme(govde, k, await api("/api/kosum/" + id + "/pano"), await api("/api/kosum/" + id + "/bulgular")); } }
+    else if (sekme === "akis") { if (!govde.firstChild || !govde.dataset.akis) { govde.dataset.akis = "1"; akisSekme(govde, k, await api("/api/kosum/" + id + "/pano"), await api("/api/kosum/" + id + "/bulgular"), await api("/api/kosum/" + id + "/kayit?son=6000")); } }
     else if (sekme === "pano") panoSekme(govde, await api("/api/kosum/" + id + "/pano"));
     else if (sekme === "varyant") varyantSekme(govde, await api("/api/kosum/" + id + "/varyant"));
     else if (sekme === "canli") canliSekme(govde, await api("/api/kosum/" + id + "/canli"));
@@ -232,9 +232,9 @@ function kapilar(asamalar, kisa = false) {
     if (k === "Y2") return v.includes(": temiz") ? "gecti" : "kaldi";
     return "yok";
   };
-  const ADLAR = {K1: "K1 yeniden üretim", K2: "K2 suçlu çerçeve", D1: "D1 etki tutarlılığı", D2: "D2 alıntı denetimi", Y1: "Y1 yama etkisi", Y2: "Y2 gerileme"};
+  const ADLAR = {K1: "K1 tekrar çöktü", K2: "K2 hata hedef kodda", D1: "D1 etki tutarlı", D2: "D2 alıntılar doğru", Y1: "Y1 yama düzeltti", Y2: "Y2 yama temiz"};
   const isaret = {gecti: "✓", kaldi: "✗", uyari: "!", yok: "·"};
-  return {d, el: el("div", {sinif: "zincir"}, ...Object.keys(ADLAR).map((k) => el("span", {sinif: "halka " + durum(k), title: d[k] || "bu aşamaya gelinmedi"}, isaret[durum(k)] + " " + (kisa ? k : ADLAR[k]))))};
+  return {d, durum, el: el("div", {sinif: "zincir"}, ...Object.keys(ADLAR).map((k) => el("span", {sinif: "halka " + durum(k), title: KAPI_SADE[k] + "\n" + (d[k] || "bu aşamaya gelinmedi")}, isaret[durum(k)] + " " + (kisa ? k : ADLAR[k]))))};
 }
 function diffEl(metin) {
   const p = el("pre", {sinif: "kod diff"});
@@ -401,36 +401,75 @@ function canliSekme(g, d) {
 }
 
 // ---------- ekip panosu
-const PANO_ETIKET = {senaryo: ["Senaryo", "bilgi"], hipotez: ["Hipotez", "vurgu"], itiraz: ["İtiraz", "kotu"], destek: ["Destek", "iyi"], zincir: ["Zincir", "mor"], secim: ["Lider seçimi", ""], kanit: ["Kanıt sonucu", "uyari"]};
+const PANO_ETIKET = {senaryo: ["Senaryo", "bilgi"], hipotez: ["Şüphe", "vurgu"], itiraz: ["İtiraz", "kotu"], destek: ["Katılıyor", "iyi"], zincir: ["Birleştirdi", "mor"], secim: ["Lider seçimi", ""], kanit: ["Kanıt sonucu", "uyari"]};
 // ---------- ekip akışı: ajanların ortak pano üzerinden birlikte çalışmasının oynatılabilir görünümü
 const AKIS_RENK = {senaryo: "--bilgi", hipotez: "--vurgu", destek: "--iyi", itiraz: "--kotu", zincir: "--mor", secim: "--metin2", kanit: "--uyari"};
-const ROL_ACIKLAMA = {
-  lider: "Saldırı senaryolarını yazar; kanıt hattına girecek hipotezleri seçer (yerlerin bir kısmı pano puanına ayrılır, lider eleyemez).",
-  protokol: "Protokol saldırganı gözüyle bakar: ağdan gelen hangi alan bu koda ulaşıyor?",
-  bellek: "Bellek güvenliği uzmanı: taşma, serbest bırakma sonrası kullanım, sınır denetimi.",
-  tamsayi: "Tamsayı uzmanı: taşma, işaret karışması, uzunluk aritmetiği.",
-  durum: "Durum makinesi uzmanı: sıra dışı mesajlar, yarım kalan oturumlar.",
-  orkestrator: "Model değildir. Araçları kendisi çalıştırır, kanıt kapılarını uygular ve 'bulundu' kararını yalnız o verir.",
+// Her ajanın amblemi (24'lük ızgarada çizgi ikon), rengi, unvanı ve sade dille görevi
+const AJANLAR = {
+  lider: {ad: "Lider", unvan: "Stratejist", renk: "--vurgu", ikon: "M5 21V4M5 4h11l-2.5 4 2.5 4H5",
+    gorev: "Nereye bakılacağına karar verir: saldırı senaryolarını yazar, sonunda hangi şüphelerin sınanacağını seçer."},
+  protokol: {ad: "Protokol", unvan: "Saldırgan gözü", renk: "--bilgi", ikon: "M12 13v8M8.5 9.5a5 5 0 017 0M5.5 6.5a9 9 0 0113 0M12 13.2a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z",
+    gorev: "Kendini saldırganın yerine koyar: ağdan gelen hangi alan bu koda kadar ulaşabiliyor?"},
+  bellek: {ad: "Bellek", unvan: "Taşma avcısı", renk: "--mor", ikon: "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+    gorev: "Bellek hatalarını arar: arabelleğin dışına okuma ya da yazma, silinmiş belleği kullanma."},
+  tamsayi: {ad: "Tamsayı", unvan: "Hesap denetçisi", renk: "--uyari", ikon: "M5 9h14M5 15h14M10 4L8 20M16 4l-2 16",
+    gorev: "Uzunluk ve boyut hesaplarını denetler: eksiye düşen, taşan ya da yanlış karşılaştırılan sayılar."},
+  durum: {ad: "Durum", unvan: "Akış takipçisi", renk: "--iyi", ikon: "M4 5h5v5H4zM15 5h5v5h-5zM9.5 15h5v5h-5zM9 7.5h6M17.5 10l-4 5M6.5 10l4 5",
+    gorev: "Mesajların sırasına bakar: beklenmedik sırada gelen ya da yarım kalan işlemler sistemi nasıl etkiler?"},
+  orkestrator: {ad: "Orkestratör", unvan: "Hakem · model değil", renk: "--metin2", ikon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-4.5",
+    gorev: "Yapay zekâ değildir. Seçilen şüpheleri kanıt ekibine (kanıtçı, denetçi, yamacı) sınatır, sonuçları kendisi yeniden çalıştırır ve 'bulundu' kararını yalnız o verir."},
 };
+const ALT_ROL = {kanitci: "Kanıtçı", denetci: "Denetçi", yamaci: "Yamacı"};
+const ajanOf = (rol) => { rol = String(rol || ""); if (ALT_ROL[rol]) return "orkestrator";
+  return rol.replace(/^uzman_/, "").replace(/_(capraz|secim|geri.*)$/, ""); };
+const ajanBilgi = (a) => AJANLAR[a] || {ad: a[0].toUpperCase() + a.slice(1), unvan: "Uzman", renk: "--metin2", ikon: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", gorev: "Uzman ajan."};
+const TUR_YAZI = {"okuma-tasmasi": "bellek dışından okuma", "yazma-tasmasi": "bellek dışına yazma", "tamsayi-tasmasi": "sayı taşması", tamsayi: "sayı taşması",
+  "null-deref": "boş işaretçi kullanımı", "serbest-sonrasi": "silinmiş belleği kullanma"};
+const SONUC_YAZI = {yamalandi: "hata gerçek, yaması da doğrulandı", dogrulandi: "hata gerçek", belirsiz: "sonuç belirsiz", elendi: "yanlış alarm, elendi", kanitlanamadi: "kanıtlanamadı"};
+const KAPI_SADE = {K1: "Tekrar çöküyor mu?", K2: "Hata hedef kodda mı?", D1: "Etki iddiası tutarlı mı?", D2: "Alıntılar koddakiyle aynı mı?", Y1: "Yama hatayı gideriyor mu?", Y2: "Yama yeni hata açıyor mu?"};
+const ARAC_YAZI = {
+  kod_ara: (a) => `Kodda “${a.desen || a.metin || "?"}” aradı`, islev_kaynagi: (a) => `${a.ad || "bir"} işlevinin kaynağını okudu`,
+  dosya_oku: (a) => `${a.yol || "bir dosya"} dosyasını okudu${a.bas ? " (satır " + a.bas + (a.son ? "–" + a.son : "") + ")" : ""}`,
+  cagiranlari_bul: (a) => `${a.ad || a.islev || "işlevi"} kimlerin çağırdığına baktı`, gercekleri_listele: () => "Ekibin ortak notlarına baktı",
+  gercek_kaydet: (a) => `Ortak hafızaya not düştü: ${(a.iddia || "").slice(0, 90)}`, harness_derle: () => "Bir test programı (harness) yazıp derledi",
+  harness_calistir: (a) => `Test programını ${a.sure || a.saniye || ""} sn rastgele girdilerle çalıştırdı (fuzz)`, girdi_dene: () => "Hazırladığı bir girdiyi denedi",
+  yama_uygula: () => "Bir yama yazıp uyguladı"};
+const kisa = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+function cumle(i) {
+  const c = i.icerik || {}; const A = ajanBilgi(i.yazar).ad;
+  if (i.tur === "senaryo") return `${A} bir saldırı senaryosu önerdi: “${c.baslik}”.`;
+  if (i.tur === "hipotez") return `${A}, ${c.islev} işlevinde ${TUR_YAZI[c.tur] || "bir hata"} olabileceğinden şüpheleniyor (güven %${Math.round((c.guven || 0) * 100)}).`;
+  if (i.tur === "destek") return `${A}, ${i.hedef} şüphesine katılıyor.`;
+  if (i.tur === "itiraz") return `${A}, ${i.hedef} şüphesine itiraz ediyor.`;
+  if (i.tur === "zincir") return `${A}, ${i.hedef} şüphesini başka bir zayıflıkla birleştirdi.`;
+  if (i.tur === "secim") return `Lider, gerçekten sınanmak üzere ${(c.secilenler || []).join(", ")} şüphelerini seçti.`;
+  if (i.tur === "kanit") return `Hakem ${i.hedef} şüphesini çalıştırarak sınadı: ${SONUC_YAZI[sonucSinifi(c.sonuc)]}.`;
+  return "";
+}
 const svg = (etiket, oz = {}, ...c) => { const e = document.createElementNS("http://www.w3.org/2000/svg", etiket); for (const [k, v] of Object.entries(oz)) if (v !== null && v !== undefined) e.setAttribute(k, v); c.flat().forEach((x) => x && e.append(x)); return e; };
+function amblem(a, boyut = 40) {
+  const b = ajanBilgi(a);
+  return el("span", {sinif: "amblem", stil: `--r:var(${b.renk});width:${boyut}px;height:${boyut}px`},
+    svg("svg", {viewBox: "0 0 24 24", width: boyut * 0.55, height: boyut * 0.55, fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round"}, svg("path", {d: b.ikon})));
+}
 
-function akisSekme(g, k, pano, bulgular) {
+function akisSekme(g, k, pano, bulgular, kayit) {
   const iletiler = pano.filter((i) => PANO_ETIKET[i.tur]);
   if (!iletiler.length) { g.replaceChildren(el("div", {sinif: "bos", metin: "Bu koşumun ekip panosu boş."})); return; }
   const meta = k.meta || {}; const par = meta.parametreler || {};
   const modelOf = (r) => (meta.roller_model || {})[r] || par["model_" + r] || par["model_uzman_" + r] || null;
   const yazarOf = (pid) => (pano.find((i) => i.id === pid) || {}).yazar;
+  const etkinlik = (kayit || []).filter((e) => e.rol && (e.olay === "arac" || e.olay === "dusunce"));
   const uzmanlar = [...new Set(iletiler.map((i) => i.yazar))].filter((y) => y !== "lider" && y !== "orkestrator");
-  // ---- yerleşim (viewBox 960x440): lider solda, ortak pano ortada, uzmanlar çevresinde, orkestratör sağda
-  const W = 820, H = 450, MX = 410, MY = 225;
+  // ---- yerleşim (viewBox 820x470)
+  const W = 820, H = 470, MX = 410, MY = 235;
   const poz = {pano: [MX, MY], lider: [80, MY], orkestrator: [740, MY]};
   const ustSira = uzmanlar.filter((_, n) => n % 2 === 0), altSira = uzmanlar.filter((_, n) => n % 2 === 1);
-  [[ustSira, 62], [altSira, 378]].forEach(([liste, y]) => liste.forEach((u, n) => {
+  [[ustSira, 70], [altSira, 380]].forEach(([liste, y]) => liste.forEach((u, n) => {
     poz[u] = [liste.length === 1 ? MX : 250 + n * (320 / (liste.length - 1)), y];
   }));
   const dugumler = ["lider", ...uzmanlar, "orkestrator"];
   const renk = (t) => `var(${AKIS_RENK[t] || "--metin3"})`;
-  // ---- yol: yazardan hedefin yazarına (pano üzerinden kıvrılarak) ya da panoya
   const uc = (i) => {
     const a = i.yazar in poz ? i.yazar : "orkestrator";
     let b = "pano";
@@ -444,34 +483,32 @@ function akisSekme(g, k, pano, bulgular) {
     const cx = (x1 + x2) / 2 + (MX - (x1 + x2) / 2) * 0.9, cy = (y1 + y2) / 2 + (MY - (y1 + y2) / 2) * 0.9;
     return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
   };
-  // ---- durum
-  let adim = iletiler.length, secili = {tur: "ileti", deger: iletiler.length - 1}, oynuyor = null;
+  let adim = iletiler.length, secili = {tur: "ileti", deger: iletiler.length - 1}, ajanSekme = "yazdi", oynuyor = null;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cizim = svg("svg", {viewBox: `0 0 ${W} ${H}`, class: "akis-svg", role: "img", "aria-label": "Ajanların ortak pano üzerinden haberleşmesi"});
-  const kenarKat = svg("g"), aktifKat = svg("g"), dugumKat = svg("g");
-  cizim.append(kenarKat, aktifKat, dugumKat);
+  const kenarKat = svg("g"), aktifKat = svg("g"), dugumKat = svg("g"), balonKat = svg("g");
+  cizim.append(kenarKat, aktifKat, dugumKat, balonKat);
   const panel = el("div", {sinif: "kart ic akis-panel"});
   const seritKap = el("div", {sinif: "yigin", stil: "gap:6px"});
   const kaydirac = el("input", {type: "range", min: 1, max: iletiler.length, value: adim, sinif: "akis-kaydirac", "aria-label": "Zaman çizgisi"});
-  const oynat = el("button", {sinif: "dugme", metin: "▶ Baştan oynat"});
-  const adimYazi = el("span", {sinif: "kucuk soluk mono"});
-  const hiz = el("select", {sinif: "kucuk", "aria-label": "Hız"}, ...[["700", "Yavaş"], ["320", "Normal"], ["120", "Hızlı"]].map(([v, m]) => el("option", {value: v, selected: v === "320" ? true : null}, m)));
+  const oynat = el("button", {sinif: "dugme birincil", metin: "▶ Baştan oynat"});
+  const adimYazi = el("div", {sinif: "akis-anlati"});
+  const hiz = el("select", {"aria-label": "Hız"}, ...[["1400", "Yavaş"], ["700", "Normal"], ["250", "Hızlı"]].map(([v, m]) => el("option", {value: v, selected: v === "700" ? true : null}, m)));
 
-  // ---- üst sayılar
   const kanitlanan = bulgular.filter((b) => ["yamalandi", "dogrulandi"].includes(sonucSinifi(b.sonuc))).length;
   const kpi = (etiket, deger, alt) => el("div", {sinif: "kart kpi"}, el("div", {sinif: "etiket", metin: etiket}), el("div", {sinif: "deger", metin: deger}), alt ? el("div", {sinif: "alt", metin: alt}) : null);
   const sayilar = el("div", {sinif: "izgara k3", stil: "margin-bottom:16px"},
-    kpi("Birlikte çalışan ajan", sayi(dugumler.length), uzmanlar.length + " uzman · lider · orkestratör"),
-    kpi("Pano mesajı", sayi(iletiler.length), sayi(iletiler.filter((i) => i.tur === "hipotez").length) + " hipotez · " + sayi(iletiler.filter((i) => ["destek", "itiraz", "zincir"].includes(i.tur)).length) + " tepki"),
-    kpi("Kanıtlanan bulgu", sayi(kanitlanan) + " / " + sayi(bulgular.length), "yalnız orkestratörün kapıları karar verir"));
+    kpi("Birlikte çalışan ajan", sayi(dugumler.length), uzmanlar.length + " uzman, bir lider ve bir hakem"),
+    kpi("Panoya yazılan mesaj", sayi(iletiler.length), sayi(iletiler.filter((i) => i.tur === "hipotez").length) + " şüphe, " + sayi(iletiler.filter((i) => ["destek", "itiraz", "zincir"].includes(i.tur)).length) + " karşılıklı yorum"),
+    kpi("Kanıtlanan hata", sayi(kanitlanan) + " / " + sayi(bulgular.length), "sınanan şüphelerden gerçek çıkanlar"));
 
   function ciz() {
     const gorulen = iletiler.slice(0, adim);
+    const son = gorulen[gorulen.length - 1];
     const say = {}; const yazarSay = {};
     gorulen.forEach((i) => { const [a, b] = uc(i); const key = a + ">" + b + ">" + i.tur; say[key] = (say[key] || 0) + 1; yazarSay[i.yazar] = (yazarSay[i.yazar] || 0) + 1; });
     kenarKat.replaceChildren(...Object.entries(say).map(([key, n]) => { const [a, b, t] = key.split(">");
-      return svg("path", {d: yolD(a, b), fill: "none", stroke: renk(t), "stroke-opacity": 0.32, "stroke-width": Math.min(1.2 + n * 0.7, 9), "stroke-linecap": "round"}); }));
-    const son = gorulen[gorulen.length - 1];
+      return svg("path", {d: yolD(a, b), fill: "none", stroke: renk(t), "stroke-opacity": 0.3, "stroke-width": Math.min(1.2 + n * 0.7, 9), "stroke-linecap": "round"}); }));
     aktifKat.replaceChildren();
     if (son) {
       const [a, b] = uc(son); const d = yolD(a, b);
@@ -479,61 +516,114 @@ function akisSekme(g, k, pano, bulgular) {
       if (!azHareket) { const nokta = svg("circle", {r: 6, fill: renk(son.tur)}); nokta.append(svg("animateMotion", {dur: "0.6s", path: d, fill: "freeze"})); aktifKat.append(nokta); }
     }
     const aktif = son && (son.yazar in poz ? son.yazar : "orkestrator");
-    const dugum = (ad, [x, y], etiket, alt, sekil) => {
+    const dugum = (ad, [x, y]) => {
+      const b = ajanBilgi(ad); const R = ad === "lider" || ad === "orkestrator" ? 34 : 30;
       const sec = secili.tur === "ajan" && secili.deger === ad;
-      const grup = svg("g", {class: "akis-dugum" + (ad === aktif ? " aktif" : "") + (sec ? " secili" : ""), tabindex: 0, role: "button", "aria-label": etiket,
-        transform: `translate(${x},${y})`});
-      if (sekil === "pano") grup.append(svg("rect", {x: -72, y: -36, width: 144, height: 72, rx: 14, class: "govde pano"}));
-      else if (ad === "orkestrator") grup.append(svg("rect", {x: -50, y: -30, width: 100, height: 60, rx: 10, class: "govde ork"}));
-      else grup.append(svg("circle", {r: ad === "lider" ? 40 : 36, class: "govde"}));
-      const t = svg("text", {"text-anchor": "middle", y: sekil === "pano" ? -2 : 5, class: "ad"}); t.textContent = etiket; grup.append(t);
-      if (alt) { const t2 = svg("text", {"text-anchor": "middle", y: sekil === "pano" ? 18 : (ad === "orkestrator" ? 50 : ad === "lider" ? 60 : 56), class: "alt"}); t2.textContent = alt; grup.append(t2); }
-      if (ad !== "pano") { grup.addEventListener("click", () => { secili = {tur: "ajan", deger: ad}; ciz(); });
-        grup.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); secili = {tur: "ajan", deger: ad}; ciz(); } }); }
+      const grup = svg("g", {class: "akis-dugum" + (ad === aktif ? " aktif" : "") + (sec ? " secili" : ""), tabindex: 0, role: "button",
+        "aria-label": b.ad + ", " + b.unvan, transform: `translate(${x},${y})`, style: `--r:var(${b.renk})`});
+      grup.append(svg("circle", {r: R + 6, class: "hale"}));
+      grup.append(ad === "orkestrator" ? svg("rect", {x: -R, y: -R, width: 2 * R, height: 2 * R, rx: 12, class: "govde"}) : svg("circle", {r: R, class: "govde"}));
+      const s = R * 0.95;
+      grup.append(svg("g", {transform: `translate(${-s / 2},${-s / 2}) scale(${s / 24})`, class: "ikon"}, svg("path", {d: b.ikon})));
+      const t = svg("text", {"text-anchor": "middle", y: R + 20, class: "ad"}); t.textContent = b.ad; grup.append(t);
+      const t2 = svg("text", {"text-anchor": "middle", y: R + 36, class: "alt"});
+      t2.textContent = [b.unvan, modelOf(ad)].filter(Boolean).join(" · "); grup.append(t2);
+      if (yazarSay[ad]) { const rz = svg("g", {transform: `translate(${R * 0.75},${-R * 0.75})`, class: "rozet-svg"});
+        rz.append(svg("circle", {r: 10})); const tt = svg("text", {"text-anchor": "middle", y: 4}); tt.textContent = yazarSay[ad]; rz.append(tt); grup.append(rz); }
+      const sec_ = () => { secili = {tur: "ajan", deger: ad}; ajanSekme = "yazdi"; ciz(); };
+      grup.addEventListener("click", sec_);
+      grup.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sec_(); } });
       return grup;
     };
-    dugumKat.replaceChildren(
-      dugum("pano", poz.pano, "Ortak pano", sayi(gorulen.length) + " mesaj", "pano"),
-      ...dugumler.map((d) => dugum(d, poz[d], d === "orkestrator" ? "Orkestratör" : d[0].toUpperCase() + d.slice(1), (modelOf(d) || (d === "orkestrator" ? "model yok · araçlar" : "")) + (yazarSay[d] ? " · " + yazarSay[d] : ""))));
-    // kanıt hattı şeridi: lider seçtikten sonra her hipotezin kapıları, kanıt mesajı gelince yanar
+    const panoG = svg("g", {class: "akis-dugum pano", transform: `translate(${MX},${MY})`});
+    panoG.append(svg("rect", {x: -70, y: -34, width: 140, height: 68, rx: 14, class: "govde"}));
+    const pt = svg("text", {"text-anchor": "middle", y: -4, class: "ad"}); pt.textContent = "Ortak pano"; panoG.append(pt);
+    const pt2 = svg("text", {"text-anchor": "middle", y: 15, class: "alt"}); pt2.textContent = gorulen.length + " mesaj"; panoG.append(pt2);
+    dugumKat.replaceChildren(panoG, ...dugumler.map((d) => dugum(d, poz[d])));
+    // konuşma balonu: o an konuşan ajanın söylediği, sade dille
+    balonKat.replaceChildren();
+    if (son && aktif) {
+      const [x, y] = poz[aktif]; const metin = kisa(cumle(son), 40);
+      const gen = Math.min(300, 16 + metin.length * 6.4);
+      const R = aktif === "lider" || aktif === "orkestrator" ? 34 : 30;
+      const by = y < MY - 40 ? y + R + 46 : y > MY + 40 ? y - R - 40 : y - R - 34;   // üst sıra: altına; alt sıra ve yanlar: üstüne
+      const bx = Math.max(8, Math.min(W - gen - 8, x - gen / 2));
+      const bg = svg("g", {class: "balon", style: `--r:var(${ajanBilgi(aktif).renk})`});
+      bg.append(svg("rect", {x: bx, y: by, width: gen, height: 30, rx: 10}));
+      const bt = svg("text", {x: bx + 10, y: by + 20}); bt.textContent = metin; bg.append(bt);
+      balonKat.append(bg);
+    }
     const secim = gorulen.filter((i) => i.tur === "secim").pop();
-    if (!secim) seritKap.replaceChildren(el("div", {sinif: "kucuk soluk", metin: "Lider henüz kanıt hattına hipotez seçmedi."}));
+    if (!secim) seritKap.replaceChildren(el("div", {sinif: "kucuk soluk", metin: "Lider henüz sınanacak şüpheleri seçmedi. Seçince burada görünecek."}));
     else seritKap.replaceChildren(...((secim.icerik || {}).secilenler || []).map((pid) => {
       const kanit = gorulen.find((i) => i.tur === "kanit" && i.hedef === pid);
       const b = bulgular.find((x) => x.pano_id === pid) || {};
       const h = pano.find((x) => x.id === pid) || {}; const c = sonucSinifi(kanit && (kanit.icerik || {}).sonuc);
       return el("div", {sinif: "akis-serit" + (kanit && kanit === son ? " yeni" : "")},
         el("a", {href: "#", sinif: "mono", metin: pid, onclick: (e) => { e.preventDefault(); git(pid); }}),
-        el("code", {sinif: "kucuk", metin: (h.icerik || {}).islev || b.islev || ""}),
-        kanit ? kapilar(b.asamalar, true).el : el("div", {sinif: "zincir"}, el("span", {sinif: "halka yok", metin: "kanıt hattında…"})),
-        kanit ? rozet(SONUC[c][0], SONUC[c][1]) : rozet("bekliyor"));
+        el("div", {}, el("code", {sinif: "kucuk", metin: (h.icerik || {}).islev || b.islev || ""}), el("div", {sinif: "kucuk soluk", metin: TUR_YAZI[(h.icerik || {}).tur] || ""})),
+        kanit ? kapilar(b.asamalar, true).el : el("div", {sinif: "zincir"}, el("span", {sinif: "halka yok", metin: "sınanıyor…"})),
+        kanit ? rozet(SONUC[c][0], SONUC[c][1]) : rozet("sırada"));
     }));
     kaydirac.value = adim;
-    adimYazi.textContent = son ? `${adim} / ${iletiler.length} · ${son.id} ${PANO_ETIKET[son.tur][0]} · ${son.yazar}${son.hedef ? " → " + son.hedef : ""}` : "";
+    adimYazi.replaceChildren(
+      el("span", {sinif: "mono soluk", metin: `${adim}/${iletiler.length}`}), son ? amblem(son.yazar in poz ? son.yazar : "orkestrator", 24) : "", el("span", {metin: son ? cumle(son) : ""}));
     paneliCiz();
   }
 
   function git(pid) { const n = iletiler.findIndex((i) => i.id === pid); if (n < 0) return; durdur(); adim = n + 1; secili = {tur: "ileti", deger: n}; ciz(); }
+  function etkinlikEl(e) {
+    if (e.olay === "dusunce") return el("div", {sinif: "akis-olay dusunce"},
+      el("div", {sinif: "kucuk soluk", metin: "💭 " + (ALT_ROL[e.rol] ? ALT_ROL[e.rol] + " düşündü" : "Düşündü") + (e.zaman ? " · " + new Date(e.zaman * 1000).toLocaleTimeString("tr-TR") : "")}),
+      e.metin ? el("div", {metin: e.metin}) : null,
+      e.akil ? el("details", {}, el("summary", {sinif: "kucuk", metin: "Modelin iç düşünme metni"}), el("div", {sinif: "kucuk sar", metin: e.akil})) : null);
+    const f = ARAC_YAZI[e.ad]; const a = e.arg || {};
+    return el("div", {sinif: "akis-olay arac"},
+      el("div", {sinif: "kucuk soluk", metin: "🔎 " + (ALT_ROL[e.rol] ? ALT_ROL[e.rol] + " · " : "") + (e.zaman ? new Date(e.zaman * 1000).toLocaleTimeString("tr-TR") : "")}),
+      el("div", {metin: f ? f(a) : e.ad}),
+      el("details", {}, el("summary", {sinif: "kucuk", metin: "Teknik ayrıntı"}), el("code", {sinif: "kucuk", metin: e.ad + " " + JSON.stringify(a)}),
+        e.cikti ? el("pre", {sinif: "kod", stil: "max-height:220px", metin: e.cikti}) : null));
+  }
   function paneliCiz() {
+    const anZaman = (iletiler[adim - 1] || {}).zaman || Infinity;
     if (secili.tur === "ajan") {
-      const r = secili.deger; const kendi = iletiler.slice(0, adim).filter((i) => i.yazar === r);
-      const turSay = {}; kendi.forEach((i) => turSay[i.tur] = (turSay[i.tur] || 0) + 1);
-      panel.replaceChildren(el("h2", {}, r === "orkestrator" ? "Orkestratör" : r[0].toUpperCase() + r.slice(1), modelOf(r) ? rozet(modelOf(r), "bilgi") : rozet(r === "orkestrator" ? "model yok" : "model kaydı yok")),
-        el("p", {sinif: "kucuk", stil: "margin-top:0", metin: ROL_ACIKLAMA[r] || "Uzman ajan."}),
-        el("div", {sinif: "satir", stil: "margin-bottom:10px"}, ...Object.entries(turSay).map(([t, n]) => rozet(PANO_ETIKET[t][0] + " " + n, PANO_ETIKET[t][1]))),
-        el("div", {sinif: "akis-liste"}, ...kendi.slice().reverse().map((i) => el("a", {href: "#", sinif: "akis-satir", onclick: (e) => { e.preventDefault(); git(i.id); }},
-          el("span", {sinif: "mono", metin: i.id}), rozet(PANO_ETIKET[i.tur][0], PANO_ETIKET[i.tur][1]),
-          el("span", {sinif: "kucuk", metin: ((i.icerik || {}).baslik || (i.icerik || {}).islev || (i.icerik || {}).gerekce || (i.icerik || {}).sonuc || (i.icerik || {}).secilenler || "").toString().slice(0, 70)})))));
+      const r = secili.deger; const b = ajanBilgi(r);
+      const yazdi = iletiler.slice(0, adim).filter((i) => i.yazar === r);
+      const ajanEt = etkinlik.filter((e) => ajanOf(e.rol) === r && (e.zaman || 0) <= anZaman);
+      const bakti = ajanEt.filter((e) => e.olay === "arac"), dusundu = ajanEt.filter((e) => e.olay === "dusunce");
+      const sekme = (ad, m, n) => el("button", {sinif: "cip" + (ajanSekme === ad ? " aktif" : ""), onclick: () => { ajanSekme = ad; paneliCiz(); }}, m + " ", el("span", {sinif: "soluk", metin: sayi(n)}));
+      let icerik;
+      if (ajanSekme === "yazdi") icerik = yazdi.length ? yazdi.slice().reverse().map((i) => el("a", {href: "#", sinif: "akis-olay", onclick: (e) => { e.preventDefault(); git(i.id); }},
+        el("div", {sinif: "satir kucuk soluk"}, el("span", {sinif: "mono", metin: i.id}), rozet(PANO_ETIKET[i.tur][0], PANO_ETIKET[i.tur][1])), el("div", {metin: cumle(i)}),
+        (i.icerik || {}).gerekce || (i.icerik || {}).aciklama ? el("div", {sinif: "kucuk soluk", metin: "“" + kisa((i.icerik || {}).gerekce || (i.icerik || {}).aciklama, 160) + "”"}) : null))
+        : [el("div", {sinif: "kucuk soluk", metin: "Bu ana kadar panoya bir şey yazmadı."})];
+      else if (ajanSekme === "bakti") icerik = bakti.length ? bakti.slice().reverse().map(etkinlikEl) : [el("div", {sinif: "kucuk soluk", metin: "Bu koşumun kaydında bu ajanın araç kullanımı yok."})];
+      else icerik = dusundu.length ? dusundu.slice().reverse().map(etkinlikEl) : [el("div", {sinif: "kucuk soluk", metin: "Bu koşumun kaydında bu ajanın düşünce metni yok (yalnız 9 Aralık 2026 sonrası koşumlarda kaydedilir)."})];
+      panel.replaceChildren(
+        el("div", {sinif: "satir", stil: "gap:12px;margin-bottom:8px"}, amblem(r, 48), el("div", {}, el("div", {stil: "font-weight:700;font-size:16px", metin: b.ad}), el("div", {sinif: "kucuk soluk", metin: b.unvan}))),
+        el("p", {sinif: "kucuk", stil: "margin:0 0 8px", metin: b.gorev}),
+        el("div", {sinif: "satir", stil: "margin-bottom:12px"}, modelOf(r) ? rozet("model: " + modelOf(r), "bilgi") : rozet(r === "orkestrator" ? "yapay zekâ değil" : "model bilgisi yok")),
+        el("div", {sinif: "filtre", stil: "margin-bottom:8px"}, sekme("yazdi", "Yazdıkları", yazdi.length), sekme("bakti", "Baktıkları", bakti.length), sekme("dusundu", "Düşündükleri", dusundu.length)),
+        el("div", {sinif: "akis-liste"}, ...icerik));
       return;
     }
     const i = iletiler[Math.min(secili.deger, adim - 1)] || iletiler[adim - 1];
-    const ust = el("div", {sinif: "satir", stil: "justify-content:space-between;margin-bottom:8px"}, el("b", {metin: "Mesaj ayrıntısı"}),
-      el("span", {sinif: "kucuk soluk", metin: i.zaman ? new Date(i.zaman * 1000).toLocaleTimeString("tr-TR") : ""}));
-    const parcalar = [ust, panoIletiEl(i, git)];
-    const ilgili = i.tur === "kanit" || i.tur === "hipotez" ? bulgular.find((b) => (b.pano_id && b.pano_id === (i.hedef || i.id)) || (i.tur === "hipotez" && b.islev === (i.icerik || {}).islev && sonucSinifi(b.sonuc) !== "kanitlanamadi")) : null;
-    if (ilgili) parcalar.push(el("div", {stil: "margin-top:12px"}, el("div", {sinif: "kucuk soluk", metin: "Kanıt hattı (" + (ilgili.islev || "") + ")"}), kapilar(ilgili.asamalar, true).el,
-      el("a", {href: "#/kosum/" + k.id + "/bulgular", sinif: "kucuk", metin: "Tam kanıt zinciri, ASan çıktısı ve yama →"})));
-    if (i.hedef) { const h = pano.find((x) => x.id === i.hedef); if (h && PANO_ETIKET[h.tur]) parcalar.push(el("div", {stil: "margin-top:12px"}, el("div", {sinif: "kucuk soluk", metin: "Yanıt verdiği mesaj"}), panoIletiEl(h, git))); }
+    const a = i.yazar in poz ? i.yazar : "orkestrator";
+    const parcalar = [
+      el("div", {sinif: "satir", stil: "gap:10px;margin-bottom:10px"}, amblem(a, 40), el("div", {}, el("div", {stil: "font-weight:650", metin: ajanBilgi(a).ad}),
+        el("div", {sinif: "kucuk soluk", metin: (i.zaman ? new Date(i.zaman * 1000).toLocaleTimeString("tr-TR") + " · " : "") + "mesaj " + i.id}))),
+      el("div", {sinif: "akis-cumle", metin: cumle(i)}),
+      el("details", {stil: "margin-top:8px"}, el("summary", {sinif: "kucuk", metin: "Mesajın tamamı"}), panoIletiEl(i, git))];
+    const once = etkinlik.filter((e) => ajanOf(e.rol) === a && e.olay === "dusunce" && (e.zaman || 0) <= (i.zaman || 0)).pop();
+    if (once && once.metin) parcalar.push(el("div", {sinif: "akis-olay dusunce", stil: "margin-top:10px"}, el("div", {sinif: "kucuk soluk", metin: "💭 " + (ALT_ROL[once.rol] ? ALT_ROL[once.rol] + " bu sonuçtan önce ne düşünüyordu" : "Bu mesajdan önce ne düşünüyordu")}), el("div", {metin: kisa(once.metin, 400)})));
+    const ilgili = i.tur === "kanit" || i.tur === "hipotez" ? bulgular.find((b) => b.pano_id === (i.tur === "kanit" ? i.hedef : i.id)) : null;
+    if (ilgili && i.tur === "kanit") parcalar.push(el("div", {stil: "margin-top:12px"}, el("div", {sinif: "kucuk", stil: "font-weight:650;margin-bottom:4px", metin: "Kanıt kapıları"}),
+      el("div", {sinif: "yigin", stil: "gap:4px"}, ...Object.entries(KAPI_SADE).map(([kp, soru]) => { const d = kapilar(ilgili.asamalar).durum(kp);
+        return el("div", {sinif: "satir kucuk", stil: "gap:8px"}, el("span", {sinif: "halka " + d, stil: "border-radius:6px;padding:2px 8px", metin: kp}), el("span", {metin: soru}),
+          el("span", {sinif: "soluk", stil: "margin-left:auto", metin: {gecti: "evet", kaldi: "hayır", uyari: "uyarı", yok: "—"}[d]})); })),
+      el("a", {href: "#/kosum/" + k.id + "/bulgular", sinif: "kucuk", stil: "display:inline-block;margin-top:8px", metin: "Kanıtın tamamı: çökme çıktısı ve yama →"})));
+    if (i.hedef) { const h = pano.find((x) => x.id === i.hedef); if (h && PANO_ETIKET[h.tur]) parcalar.push(el("div", {stil: "margin-top:12px"}, el("div", {sinif: "kucuk soluk", metin: "Yanıt verdiği mesaj"}),
+      el("a", {href: "#", sinif: "akis-olay", onclick: (e) => { e.preventDefault(); git(h.id); }}, el("div", {sinif: "satir kucuk soluk"}, amblem(h.yazar in poz ? h.yazar : "orkestrator", 22), el("span", {sinif: "mono", metin: h.id})), el("div", {metin: cumle(h)})))); }
     panel.replaceChildren(...parcalar);
   }
   function durdur() { if (oynuyor) { clearInterval(oynuyor); oynuyor = null; oynat.textContent = "▶ Baştan oynat"; } }
@@ -541,20 +631,25 @@ function akisSekme(g, k, pano, bulgular) {
     if (oynuyor) { durdur(); oynat.textContent = "▶ Sürdür"; return; }
     if (adim >= iletiler.length) adim = 0;
     oynat.textContent = "❚❚ Duraklat";
-    oynuyor = setInterval(() => { if (!document.body.contains(cizim)) return durdur(); adim++; secili = {tur: "ileti", deger: adim - 1}; ciz(); if (adim >= iletiler.length) durdur(); }, Number(hiz.value));
+    oynuyor = setInterval(() => { if (!document.body.contains(cizim)) return durdur(); adim++; if (secili.tur !== "ajan") secili = {tur: "ileti", deger: adim - 1}; ciz(); if (adim >= iletiler.length) durdur(); }, Number(hiz.value));
   };
   hiz.onchange = () => { if (oynuyor) { durdur(); oynat.onclick(); } };
-  kaydirac.oninput = () => { durdur(); adim = Number(kaydirac.value); secili = {tur: "ileti", deger: adim - 1}; ciz(); };
-  const lejant = el("div", {sinif: "satir kucuk soluk", stil: "gap:14px;flex-wrap:wrap"}, ...Object.entries(PANO_ETIKET).map(([t, [m]]) =>
-    el("span", {sinif: "satir", stil: "gap:5px"}, el("span", {sinif: "akis-lejant", stil: `background:${renk(t)}`}), m)));
+  kaydirac.oninput = () => { durdur(); adim = Number(kaydirac.value); if (secili.tur !== "ajan") secili = {tur: "ileti", deger: adim - 1}; ciz(); };
   const ornek = meta.ornek ? el("div", {sinif: "bilgi-kutu kucuk", stil: "margin-bottom:12px", metin: "Örnek veri: " + meta.ornek}) : null;
-  g.replaceChildren(ornek || "", sayilar,
+  const anlatim = el("div", {sinif: "kart ic akis-giris"},
+    el("div", {stil: "font-weight:650;margin-bottom:4px", metin: "Bu ekran ne anlatıyor?"}),
+    el("div", {sinif: "kucuk", metin: "Yapay zekâ ajanları bir ekip gibi hata arar. Lider nereye bakılacağını söyler; uzmanlar şüphelerini ortak panoya yazar, birbirine katılır ya da itiraz eder. Lider en güçlü şüpheleri seçer. Orkestratör (yapay zekâ değil) bunları gerçekten çalıştırarak sınar: ancak bütün kapılardan geçen hata 'bulundu' sayılır. Oynat'a basın ya da bir ajana tıklayın."}));
+  g.replaceChildren(ornek || "", anlatim, sayilar,
     el("div", {sinif: "akis-izgara"},
-      el("div", {sinif: "kart ic"}, el("div", {sinif: "satir", stil: "justify-content:space-between;margin-bottom:6px"}, el("h2", {stil: "margin:0", metin: "Ajanlar nasıl birlikte çalıştı"}), lejant),
+      el("div", {sinif: "kart ic"},
+        el("div", {sinif: "akis-zaman"}, oynat, hiz, kaydirac),
+        adimYazi,
         cizim,
-        el("div", {sinif: "akis-zaman"}, oynat, hiz, kaydirac), adimYazi,
-        el("div", {sinif: "akis-hat"}, el("div", {sinif: "kucuk", stil: "font-weight:650;margin-bottom:6px", metin: "Kanıt hattı · model iddia eder, kapılar doğrular"}), seritKap),
-        el("div", {sinif: "kucuk soluk", stil: "margin-top:6px", metin: "Bir ajana tıklayınca rolünü, modelini ve mesajlarını; bir mesaja tıklayınca tam metnini ve varsa kanıt kapılarını görürsünüz."})),
+        el("div", {sinif: "akis-hat"},
+          el("div", {sinif: "satir", stil: "justify-content:space-between;margin-bottom:6px"}, el("div", {stil: "font-weight:650", metin: "Sınanan şüpheler"}),
+            el("details", {sinif: "kucuk akis-sozluk"}, el("summary", {metin: "Kapılar ne demek?"}),
+              el("div", {sinif: "yigin", stil: "gap:2px;margin-top:6px"}, ...Object.entries(KAPI_SADE).map(([kp, s]) => el("div", {}, el("b", {metin: kp + " "}), s))))),
+          seritKap)),
       panel));
   ciz();
 }

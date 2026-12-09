@@ -70,7 +70,10 @@ def test_rol_dongusu():
     print("\n[2] rol döngüsü: araç çağrısı -> sonuc_bildir")
     with tempfile.TemporaryDirectory() as d:
         kaynak_agaci(d); k = AracKutusu(d, d, os.path.join(d, "cal"))
-        avci = SahteLLM([cagri("islev_kaynagi", {"ad": "ayristir"}),
+        ilk = cagri("islev_kaynagi", {"ad": "ayristir"})
+        ilk["content"] = "Önce işlevin kaynağını okuyup memcpy uzunluğuna bakacağım."
+        ilk["_dusunce"] = "n saldırgandan geliyor olabilir; dst boyutu denetleniyor mu?"
+        avci = SahteLLM([ilk,
                          cagri("sonuc_bildir", {"hipotezler": [], "ozet": "temiz"})])
         o = Orkestrator({"avci": avci}, k, os.path.join(d, "cal"))
         s = o.rol("avci", "Hedef işlev: ayristir")
@@ -79,6 +82,12 @@ def test_rol_dongusu():
         ONAY(arac_ciktisi and "memcpy" in arac_ciktisi[0]["content"], "araç çıktısı modele iletildi")
         kayit = open(os.path.join(d, "cal", "kayit.jsonl")).read()
         ONAY('"olay": "arac"' in kayit and '"rol_bitti"' in kayit, "denetim izi yazıldı")
+        olaylar = [json.loads(x) for x in kayit.splitlines()]
+        du = [x for x in olaylar if x["olay"] == "dusunce"]
+        ONAY(du and du[0]["rol"] == "avci" and "memcpy" in du[0]["metin"] and "dst" in du[0]["akil"],
+             "ajanın açıklaması ve düşünme metni kayda yazıldı (arayüz: ne düşündü)")
+        ONAY(all(x.get("rol") == "avci" for x in olaylar if x["olay"] == "arac"), "araç olayı hangi ajanın çağırdığını taşıyor")
+        ONAY(all("_dusunce" not in m for m in avci.gorulen[-1]), "düşünme metni modele geri gönderilmedi")
 
 
 class SahteKutu(AracKutusu):
