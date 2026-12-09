@@ -11,6 +11,9 @@ Aşağıdaki parçalar ise **kendi lisanslarına** tabidir; `LICENSE` bunlar üz
 | Open5GS'e yönelik yamalar (`*.patch`) | `fivegent/hat/hedefler/open5gs_yama/`, `open5gs_varyant/`, `open5gs_tarihi_kume/`, `docs/guvenlik/bildirim/` | Open5GS kaynağı üzerinde değişiklik | AGPL-3.0 (Open5GS'in türevi) |
 | `multipart_parser.c` / `.h` (değiştirilmemiş; yalnız `#include` satırı shim'e yönlendirildi) | `fivegent/hat/hedefler/open5gs_gercek/open5gs_kaynak/` | Open5GS `lib/sbi/contrib/`; node-formidable tabanlı, Igor Afonov | MIT — [`LICENSES/MIT-multipart_parser.txt`](LICENSES/MIT-multipart_parser.txt) |
 | Open5GS ASan/UBSan çıktıları ve yığın izleri | `testlogs/`, `fivegent/**/kanit/`, `**/*.log` | Open5GS ikililerinin çalışma çıktısı | Open5GS dosya ve işlev adlarını içerir; çıktı olarak alıntılanmıştır |
+| free5gc/nas'a yönelik yerel yama (`*.patch`, kısa kod alıntısı içerir) | `fivegent/hedefler_go/free5gc/yamalar/free5gc-nas-*.patch` | [free5gc/nas](https://github.com/free5gc/nas) | Apache-2.0 (free5gc/nas'ın türevi) |
+| wmnsk/go-pfcp'ye yönelik yerel yama (`*.patch`, kısa kod alıntısı içerir) | `fivegent/hedefler_go/free5gc/yamalar/go-pfcp-*.patch` | [wmnsk/go-pfcp](https://github.com/wmnsk/go-pfcp) | MIT (go-pfcp'nin türevi) |
+| free5GC dosya/işlev adları ve kaynak yorumları içeren ölçüm notları, UPF test sınaması | `testlogs/free5gc-*.md`, `fivegent/hedefler_go/free5gc/erisim.py`, `fivegent/hedefler_go/free5gc/erisim_testleri/` | free5GC (AMF/SMF/go-upf) kaynağının okunması | free5GC bileşenleri Apache-2.0; yalnız ad ve dosya:satır alıntısı, kaynak kopyası yoktur |
 
 AGPL-3.0 parçaları değiştirilmiş biçimde de AGPL-3.0 altında kalır ve kaynakları bu depoda açıktır.
 

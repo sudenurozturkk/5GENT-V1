@@ -15,7 +15,9 @@ import os
 def satir(s, dogrulanan):
     imzalar = s.get("benzersiz_imza", [])
     cokmeler = [c for f in s.get("fuzzlar", []) for c in f.get("cokmeler", [])]
-    yanlis = {c.get("imza") or "?" for c in cokmeler if c.get("girdi_hex") is None and c.get("durum") != "hata"}
+    # girdisiz çökme yalnız imzası başka yoldan doğrulanmadıysa yanlış alarmdır (ör. tohum oynatmasında yakalanan gerçek panik değil)
+    yanlis = {c.get("imza") or "?" for c in cokmeler
+              if c.get("girdi_hex") is None and c.get("durum") != "hata" and (c.get("imza") or "?") not in dogrulanan}
     yanlis |= {i for i in imzalar if "zz_" in i or i == "?"}
     gercek = [i for i in imzalar if i not in yanlis]
     dogru = [i for i in gercek if i in dogrulanan]
