@@ -19,6 +19,7 @@ python3 fivegent/arayuz/test_sunucu.py     # 28 güvenlik/işlev testi
 | Koşum → Özet | parametreler, model kullanımı (istek, token, hata, yedeğe geçiş), operasyon tur süreleri |
 | Koşum → Bulgular | her hipotezin kanıt zinciri halkaları (K1, K2, D1, D2, Y1, Y2), bağımsız denetçi kararı ve D2'nin denetlediği alıntılar, ASan/panik özeti, harness kaynağı, renkli yama farkı |
 | Koşum → Kapsam defteri | huni (E/T/D sayıları), işlev başına triaj riski, doğrulanan alıntı oranı, aşama; "bulamadık ≠ yok" notu |
+| Koşum → Ekip akışı | kırmızı takım operasyonunun oynatılabilir haritası: lider, uzmanlar ve orkestratör ortak pano çevresinde; her ileti türüne göre renkli ok, zaman çizgisi (oynat/duraklat/sürgü), ajana tıklayınca rolü, modeli ve iletileri; iletiye tıklayınca tam metni, yanıt verdiği ileti ve kanıt kapıları; altta seçilen hipotezlerin K1–Y2 kapıları |
 | Koşum → Ekip panosu | senaryo/hipotez/itiraz/destek/zincir/seçim/kanıt iletileri; hedefe tıklayınca ilgili iletiye gider; yazara göre süzgeç |
 | Koşum → Denetim izi | her rol olayı ve araç çağrısı (argüman + çıktı) |
 | Koşum → Günlük | arayüzden başlatılan koşumun canlı çıktısı |
@@ -30,6 +31,11 @@ python3 fivegent/arayuz/test_sunucu.py     # 28 güvenlik/işlev testi
 Yeni koşum modları: geniş tarama, kırmızı takım, tekli ajan, **yamadan varyant analizi** (tarih, yama ve kanıt sayısı,
 denetçi modeli) ve **canlı lab** (odaklar, rol adım bütçesi). Arayüzden başlatılan her canlı lab koşumu kendi yerel adres
 çiftini alır; aynı anda iki UPF çakışmaz.
+
+Sunum ve çevrimdışı gösterim için örnek operasyon: `python3 fivegent/arayuz/ornek_operasyon.py KOK` ardından
+`python3 fivegent/arayuz/sunucu.py --kok KOK`. Bu veri 26 Kasım op1e kaydından özetlenmiştir ve ekranda "örnek veri" diye işaretlenir.
+
+![](ekran/ekip_akisi.png) Ekip akışı (örnek veri, 9 Aralık 2026)
 
 Ekran görüntüleri `ekran/` altında (27 Kasım 2026, gerçek koşum verileriyle):
 

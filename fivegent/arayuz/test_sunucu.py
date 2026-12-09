@@ -110,5 +110,21 @@ with tempfile.TemporaryDirectory() as kok:
     ONAY(k == 200 and (t.get("yok") or ("hucreler" in t and "ozet" in t)), "kıyas tablosu uç noktası")
     ONAY(all(x not in g for x in ('"sablon":', '"islem":', '"ham_hex"', '"dizi": [')), "kıyas tablosunda çökme dizisi (PoC) yok")
     srv.shutdown()
+# ---- örnek operasyon verisi (Ekip akışı ekranı için): tutarlılık
+import tempfile as _tf  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ornek_operasyon  # noqa: E402
+with _tf.TemporaryDirectory() as _d:
+    _o = ornek_operasyon.uret(_d)
+    _pano = [json.loads(x) for x in open(os.path.join(_o, "pano.jsonl"))]
+    _ids = {i["id"] for i in _pano}
+    ONAY(all(i["hedef"] in _ids for i in _pano if i["hedef"]), "örnek pano: her tepki var olan bir mesaja işaret ediyor")
+    _sec = [i for i in _pano if i["tur"] == "secim"][0]["icerik"]["secilenler"]
+    _kan = {i["hedef"] for i in _pano if i["tur"] == "kanit"}
+    ONAY(set(_sec) == _kan and all(next(i for i in _pano if i["id"] == p)["tur"] == "hipotez" for p in _sec),
+         "örnek pano: lider yalnız hipotez seçti, her seçilene bir kanıt sonucu var")
+    _op = json.load(open(os.path.join(_o, "operasyon.json")))
+    ONAY({b["pano_id"] for b in _op["bulgular"]} == set(_sec), "örnek bulgular seçilen hipotezlerle eşleşiyor")
+    ONAY("ornek" in json.load(open(os.path.join(_o, "arayuz_meta.json"))), "örnek veri arayüzde örnek diye işaretli")
 print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (_g, _k))
 sys.exit(0 if _k == 0 else 1)

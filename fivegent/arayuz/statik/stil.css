@@ -158,3 +158,34 @@ details[open] > summary { margin-bottom: 8px; }
   .olay { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 520px) { .izgara.k6, .izgara.k3, .izgara.k2, .mod-sec, .form-izgara, .huni { grid-template-columns: 1fr; } }
+
+/* ---------- ekip akışı ---------- */
+.akis-izgara { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .akis-izgara { grid-template-columns: 1fr; } }
+.akis-svg { width: 100%; height: auto; display: block; }
+.akis-dugum { cursor: pointer; outline: none; }
+.akis-dugum .govde { fill: var(--yuzey); stroke: var(--cizgi2); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
+.akis-dugum .govde.pano { fill: var(--yuzey2); stroke-dasharray: 4 4; }
+.akis-dugum .ad { font: 650 15px var(--font); fill: var(--metin); }
+.akis-dugum .alt { font: 500 12.5px var(--font); fill: var(--metin3); paint-order: stroke; stroke: var(--yuzey); stroke-width: 5px; stroke-linejoin: round; }
+.akis-dugum .govde.ork { fill: var(--yuzey2); stroke: var(--metin2); }
+.akis-dugum:hover .govde, .akis-dugum:focus-visible .govde { stroke: var(--vurgu); }
+.akis-dugum.aktif .govde { stroke: var(--vurgu); stroke-width: 3; fill: var(--vurgu-acik); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--vurgu) 45%, transparent)); }
+.akis-dugum.secili .govde { stroke: var(--metin); stroke-width: 2.5; }
+.akis-akan { stroke-dasharray: 8 6; animation: akis-ak .6s linear infinite; }
+@keyframes akis-ak { to { stroke-dashoffset: -14; } }
+.akis-zaman { display: flex; gap: 10px; align-items: center; margin: 10px 0 4px; }
+.akis-kaydirac { flex: 1; accent-color: var(--vurgu); }
+.akis-lejant { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.akis-panel { position: sticky; top: 84px; max-height: calc(100vh - 110px); overflow: auto; }
+.akis-panel .ileti { margin-left: 0; }
+.akis-liste { display: flex; flex-direction: column; gap: 2px; }
+.akis-satir { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; }
+.akis-satir:hover { background: var(--yuzey2); }
+@media (prefers-reduced-motion: reduce) { .akis-akan { animation: none; } .akis-dugum .govde { transition: none; } }
+.akis-hat { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); }
+.akis-serit { display: grid; grid-template-columns: 44px 160px 1fr auto; gap: 10px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.akis-serit .zincir { margin: 0; }
+.akis-serit.yeni { background: var(--vurgu-acik); }
+@media (max-width: 1300px) { .akis-serit { grid-template-columns: 44px 1fr; } }
+.akis-zaman select { background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi2); border-radius: 6px; padding: 4px 6px; }
