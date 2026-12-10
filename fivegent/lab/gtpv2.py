@@ -50,9 +50,11 @@ def tbcd(rakam):
 
 
 def plmn(mcc="001", mnc="01"):
+    """TS 24.008 §10.5.1.13 düzeni: MCC2|MCC1, MNC3|MCC3, MNC2|MNC1 (iki haneli MNC'de MNC3 = F)."""
     m = mnc if len(mnc) == 3 else mnc + "F"
-    d = [int(mcc[0]), int(mcc[1]), int(mcc[2]), int(m[0], 16), int(m[1], 16), int(m[2], 16)]
-    return bytes([(d[1] << 4) | d[0], (d[3] << 4) | d[2], (d[5] << 4) | d[4]])
+    c1, c2, c3 = int(mcc[0]), int(mcc[1]), int(mcc[2])
+    n1, n2, n3 = int(m[0], 16), int(m[1], 16), int(m[2], 16)
+    return bytes([(c2 << 4) | c1, (n3 << 4) | c3, (n2 << 4) | n1])
 
 
 def apn(ad):
@@ -241,6 +243,8 @@ def ad_bul(tip):
 
 def _oge(t):
     ad, _, ins = str(t).partition("#")
+    if ad not in IE and not ad.isdigit():
+        raise ValueError("bilinmeyen IE adı: %r (geçerli: IE adı ya da sayısal tür)" % ad)
     tip = IE[ad] if ad in IE else int(ad)
     return tip, (int(ins) if ins else None)
 

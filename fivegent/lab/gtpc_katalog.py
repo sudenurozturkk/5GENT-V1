@@ -133,7 +133,8 @@ def katalog(siniflar=None):
     return vakalar
 
 
-def calistir(lab, vakalar, cikti, en_cok=None):
+def calistir(lab, vakalar, cikti, en_cok=None, bas=0):
+    """bas: vakalar listesi katalogun bas'ıncı vakasından başlıyorsa, kayıtlardaki 'no' katalog sırasını korusun diye."""
     sayac = {}
     with open(cikti, "a") as f:
         for i, v in enumerate(vakalar[:en_cok]):
@@ -141,7 +142,7 @@ def calistir(lab, vakalar, cikti, en_cok=None):
             r = lab.dizi_calistir(v["dizi"], taze=True, **v["secenek"])
             d = r.get("durum")
             sayac[d] = sayac.get(d, 0) + 1
-            kayit = {"no": i, "ad": v["ad"], "sinif": v["sinif"], "durum": d, "sure": round(time.time() - t, 2)}
+            kayit = {"no": i + bas, "ad": v["ad"], "sinif": v["sinif"], "durum": d, "sure": round(time.time() - t, 2)}
             if d in ("cokme", "kilitlenme"):
                 kayit.update(olen=r.get("olen"), siniflandirma=r.get("siniflandirma"), ozet=r.get("ozet", "")[-4000:],
                              dizi=v["dizi"], secenek=v["secenek"])
@@ -174,7 +175,7 @@ def main():
         print(len(v), Counter(x["sinif"] for x in v))
         return
     lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin))
-    print(calistir(lab, v[o.bas:], o.cikti, o.en_cok))
+    print(calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas))
 
 
 if __name__ == "__main__":
