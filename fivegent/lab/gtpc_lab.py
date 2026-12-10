@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.abspath(_HAT))
 import siniflandirici  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guvenlik"))
 import yalitim as _yalitim  # noqa: E402
+from . import bellek as _bellek  # noqa: E402
 from . import gtpv2 as g  # noqa: E402
 
 SGWC_YAML = """logger:
@@ -218,6 +219,16 @@ class GtpcLab:
             if not hazir and not self.sgwc.yasiyor():
                 break
         return yanit
+
+    def bellek_kapisi(self, dizi, n=4, esik_tur_kb=_bellek.VARSAYILAN_ESIK_TUR_KB, rol="sgwc", **secenek):
+        """Diziyi aynı süreçte n kez koşar; rol ("sgwc" | "sgwu") sürecinin RSS'i tur başına doğrusal büyüyor mu?
+        Sanitizer'sız derlemeyle kullanın (bkz. bellek.py)."""
+        self.baslat()
+        s = self.sgwc if rol == "sgwc" else self.sgwu
+        sonuc = _bellek.tekrar_kapisi(lambda: _bellek.rss_kb(s.p.pid if s.p else None),
+                                      lambda: self.dizi_calistir(dizi, taze=False, **secenek), n=n, esik_tur_kb=esik_tur_kb)
+        self.durdur()
+        return dict(sonuc, rol=rol)
 
     def dizi_calistir(self, dizi, taze=True, pgw_mutasyon=None, mme_mutasyon=None, pgw_sessiz=None, parametre=None, bekle=1.5):
         """dizi adımları:

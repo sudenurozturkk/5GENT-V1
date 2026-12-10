@@ -121,6 +121,29 @@ def test_katalog():
     ONAY(len(gtpc_katalog.katalog(["gecersiz-durum"])) == sum(x["sinif"] == "gecersiz-durum" for x in v), "sınıf süzgeci")
 
 
+def test_bellek():
+    print("\n[G6] Bellek şişirme kapısı (sahte ölçümlerle)")
+    from fivegent.lab import bellek
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "42"))
+        open(os.path.join(d, "42", "status"), "w").write("Name:\tx\nVmRSS:\t  6104 kB\nThreads:\t3\n")
+        ONAY(bellek.rss_kb(42, proc=d) == 6104 and bellek.rss_kb(43, proc=d) is None and bellek.rss_kb(None) is None,
+             "VmRSS okunur; süreç yoksa None")
+    ONAY(bellek.tek_olcum(6000, 6000 + 20 * 1024)["karar"] == "sisme" and bellek.tek_olcum(6000, 6200)["karar"] == "normal"
+         and bellek.tek_olcum(None, 6200)["karar"] == "olculemedi", "tek ölçüm: eşik, normal, ölçülemedi")
+
+    def kapi(dizi_olcum, durumlar=None, esik=1024):
+        it = iter(dizi_olcum)
+        dr = iter(durumlar or ["temiz"] * 10)
+        return bellek.tekrar_kapisi(lambda: next(it), lambda: {"durum": next(dr)}, n=len(dizi_olcum) - 1, esik_tur_kb=esik)
+    ONAY(kapi([6000, 8000, 10000, 12000, 14000])["karar"] == "bulundu", "her tur ~2 MB büyüme: bulundu")
+    ONAY(kapi([6000, 6010, 6030, 6040, 6050])["karar"] == "yok", "tur başına birkaç kB (olağan): yok")
+    ONAY(kapi([6000, 30000, 30000, 30000, 30000])["karar"] == "yok", "tek seferlik ısınma (sonra düz): yok")
+    ONAY(kapi([6000, 8000, 7000, 9000, 11000])["karar"] == "yok", "tekdüze olmayan büyüme bulundu sayılmaz")
+    r = kapi([6000, 8000, 10000], ["temiz", "cokme"])
+    ONAY(r["karar"] == "durdu" and r["durum"] == "cokme", "süreç ölürse kapı durur, bellek kararı vermez")
+
+
 def _adres_bos(ip, port=2123):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
@@ -164,6 +187,6 @@ def test_canli():
 
 
 if __name__ == "__main__":
-    test_kodlayici(); test_sablonlar(); test_mutasyonlar(); test_katalog(); test_canli()
+    test_kodlayici(); test_sablonlar(); test_mutasyonlar(); test_katalog(); test_bellek(); test_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (test_ajan._g, test_ajan._k))
     sys.exit(0 if test_ajan._k == 0 else 1)

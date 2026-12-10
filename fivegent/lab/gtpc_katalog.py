@@ -157,6 +157,23 @@ def calistir(lab, vakalar, cikti, en_cok=None, bas=0):
     return sayac
 
 
+def bellek_calistir(lab, vakalar, cikti, en_cok=None, bas=0, tur=4):
+    """Her vaka için SGW-C ve SGW-U'da bellek şişirme kapısı (aynı süreçte `tur` tekrar)."""
+    sayac = {}
+    with open(cikti, "a") as f:
+        for i, v in enumerate(vakalar[:en_cok]):
+            for rol in ("sgwc", "sgwu"):
+                r = lab.bellek_kapisi(v["dizi"], n=tur, rol=rol, **v["secenek"])
+                sayac[r["karar"]] = sayac.get(r["karar"], 0) + 1
+                kayit = {"no": i + bas, "ad": v["ad"], "sinif": v["sinif"], **r}
+                if r["karar"] == "bulundu":
+                    kayit.update(dizi=v["dizi"], secenek=v["secenek"])
+                    print("!! bellek", rol, v["ad"], r.get("tur_basina_kb"), "kB/tur", flush=True)
+                f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+                f.flush()
+    return sayac
+
+
 def main():
     from .gtpc_lab import GtpcLab
     a = argparse.ArgumentParser()
@@ -168,6 +185,9 @@ def main():
     a.add_argument("--bas", type=int, default=0)
     a.add_argument("--en-cok", type=int)
     a.add_argument("--listele", action="store_true")
+    a.add_argument("--bellek", action="store_true",
+                   help="her vakayı bellek şişirme kapısından geçir (sanitizer'sız derleme gerekir; bkz. lab/bellek.py)")
+    a.add_argument("--bellek-tur", type=int, default=4)
     o = a.parse_args()
     v = katalog(o.sinif)
     if o.listele:
@@ -175,6 +195,9 @@ def main():
         print(len(v), Counter(x["sinif"] for x in v))
         return
     lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin))
+    if o.bellek:
+        print(bellek_calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas, o.bellek_tur))
+        return
     print(calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas))
 
 
