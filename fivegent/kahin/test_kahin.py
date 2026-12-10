@@ -262,6 +262,26 @@ def test_pfcp_kurallari():
                                                                govde_ozeti="g2"), modr]),
          "K-PFCP-07 olumsuz: arada kabul edilmiş başka bir istek (meşru durum değişikliği) var")
     ONAY("K-PFCP-07" not in kurallar_(kh, [est, mod, modr]), "K-PFCP-07 olumsuz: arada reddedilen kurulum yok")
+    # K-PFCP-08
+    e8 = pf("Session Establishment Request", A, seid=0, olusturulan_pdr=[1, 2], yanit_up_seid=100)
+    ONAY("K-PFCP-08" in kurallar_(kh, [pf("Association Setup Request", A),
+                                       pf("Session Establishment Request", A, seid=0, olusturulan_pdr=[1, 1], yanit_up_seid=100)]),
+         "K-PFCP-08 olumlu: aynı kurulumda iki kez PDR ID 1, kabul")
+    ONAY("K-PFCP-08" in kurallar_(kh, [e8, pf("Session Modification Request", A, seid=100, olusturulan_pdr=[2])]),
+         "K-PFCP-08 olumlu: oturumda var olan PDR ID ile Create PDR, kabul")
+    ONAY("K-PFCP-08" not in kurallar_(kh, [e8, pf("Session Modification Request", A, sonuc="red", seid=100, olusturulan_pdr=[2])]),
+         "K-PFCP-08 olumsuz: yinelenen kimlik reddedildi")
+    ONAY("K-PFCP-08" not in kurallar_(kh, [e8, pf("Session Modification Request", A, seid=100, olusturulan_pdr=[3])]),
+         "K-PFCP-08 olumsuz: yeni ve benzersiz PDR ID")
+    ONAY("K-PFCP-08" not in kurallar_(kh, [e8, pf("Session Modification Request", A, seid=100, kaldirilan_pdr=[2],
+                                                  olusturulan_pdr=[2])]),
+         "K-PFCP-08 olumsuz: aynı istekte önce kaldırılıp yeniden oluşturulan kimlik")
+    ONAY("K-PFCP-08" not in kurallar_(kh, [e8, pf("Session Deletion Request", A, seid=100),
+                                           pf("Session Establishment Request", A, seid=0, olusturulan_pdr=[1, 2], yanit_up_seid=100)]),
+         "K-PFCP-08 olumsuz: silinen oturumun SEID'i yeni kurulumda yeniden verildi (yeni bağlam)")
+    ONAY("K-PFCP-08" not in kurallar_(kh, [pf("Session Modification Request", A, seid=55, olusturulan_pdr=[1])]) and
+         kh.degerlendir([pf("Session Modification Request", A, seid=55, olusturulan_pdr=[1])]).degerlendirilemedi["K-PFCP-08"] == 1,
+         "K-PFCP-08: kurulumu görülmemiş oturum 'değerlendirilemedi' sayılır, ihlal sayılmaz")
 
 
 def _ornek(ad):
@@ -294,7 +314,11 @@ def test_pfcp_adaptor():
             a.pop("istek", None)
         o1 = pfcp_adaptor.olaylar(k["dizi"], k["sonuc"], "x")[0]
         o2 = pfcp_adaptor.olaylar(k["dizi"], r2, "x")[0]
-        ONAY([o.sozluk() for o in o1] == [o.sozluk() for o in o2], "istek alanı olmayan kayıt yeniden kodlanır, aynı olaylar: %s" % ad)
+        # PDR kimlik alanları (K-PFCP-08) kayıtlardan sonra eklendi: kayıttaki 'istek' özetinde yoklar, yeniden kodlamada var
+        yeni_alan = ("olusturulan_pdr", "kaldirilan_pdr")
+        d1 = [o.sozluk() for o in o1]
+        d2 = [dict(x, ie={k2: v for k2, v in x.get("ie", {}).items() if k2 not in yeni_alan}) for x in (o.sozluk() for o in o2)]
+        ONAY(d1 == d2, "istek alanı olmayan kayıt yeniden kodlanır, aynı olaylar: %s" % ad)
     silme = _ornek("pfcp_es_arasi_silme_57a8050.json")
     ol = pfcp_adaptor.olaylar(silme["dizi"], silme["sonuc"], "x")[0]
     ONAY(ol[3].es == "127.0.0.49" and ol[3].sonuc == "red" and ol[3].ie.get("seid") == ol[1].ie.get("yanit_up_seid"),
@@ -325,6 +349,11 @@ def test_pfcp_adaptor():
     ol, bilgi = pfcp_adaptor.olaylar([{}, {"sablon": "gtpu"}, {"sablon": "heartbeat"}], r)
     ONAY(len(ol) == 1 and ol[0].sonuc == "yanitsiz" and bilgi["atlanan"] == {"gtpu": 1, "gonderilmedi": 1, "cozulemedi": 0},
          "GTP-U ve gönderilmeyen adım atlanır ve sayılır; yanıtsız istek 'yanitsiz'")
+    v = _pfcp.adim_kodla({"sablon": "sess_est", "parametre": {"cp_seid": 7, "pdr_idler": [1, 1]}}, 1, {}, "127.0.0.8")
+    v2 = _pfcp.adim_kodla({"sablon": "sess_mod", "parametre": {"kaldir_pdr": [3], "yeni_pdr": [4, 5]}}, 2, {"up_seid": 9}, "127.0.0.8")
+    ONAY(pfcp_adaptor.istek_ozet(v).get("olusturulan_pdr") == [1, 1] and
+         pfcp_adaptor.istek_ozet(v2).get("olusturulan_pdr") == [4, 5] and pfcp_adaptor.istek_ozet(v2).get("kaldirilan_pdr") == [3],
+         "Create PDR / Remove PDR kimlikleri istekten okunur (pdr_idler şablon parametresi dahil)")
     ONAY(pfcp_adaptor.cozumle_seid({"sablon": "sess_mod", "seid": "es:127.0.0.8"}, {"127.0.0.8": {"up_seid": 42}})["seid"] == 42 and
          pfcp_adaptor.cozumle_seid({"sablon": "sess_mod", "seid": "es:127.0.0.9"}, {})["seid"] == 0,
          "'seid': 'es:<adres>' o eşin son UP SEID'ine çözülür (yoksa 0)")

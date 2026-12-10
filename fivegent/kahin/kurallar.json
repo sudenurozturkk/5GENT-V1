@@ -682,6 +682,53 @@
    "notlar": "Aradaki kabul edilmiş her istek işareti siler; yine de UPF'in kendi zamanlayıcıları gibi gözlenmeyen durum değişiklikleri yanlış alarm verebilir."
   },
   {
+   "id": "K-PFCP-08",
+   "ad": "Yinelenen PDR kimliğiyle kural kabulü",
+   "protokol": "PFCP",
+   "tur": "benzersiz_kimlik",
+   "onem": "orta",
+   "aciklama": "Bir PFCP oturumunda PDR ID benzersizdir. Aynı istekte iki kez gelen ya da oturumda zaten var olan PDR ID ile Create PDR taşıyan Establishment/Modification kabul edilmemeli; kabul edilirse hangi kuralın geçerli olduğu UP işlevinin iç durumuna kalır.",
+   "parametre": {
+    "kurucu": {
+     "mesaj": "Session Establishment Request",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "kurucu_anahtar": "ie:yanit_up_seid",
+    "erisim": {
+     "mesaj": "Session Modification Request",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "erisim_anahtar": "ie:seid",
+    "liste_alani": "olusturulan_pdr",
+    "kaldir_alani": "kaldirilan_pdr",
+    "birakan": {
+     "mesaj": "Session Deletion Request",
+     "yon": "hedefe",
+     "sonuc": "kabul"
+    },
+    "birakan_anahtar": "ie:seid"
+   },
+   "atiflar": [
+    {
+     "belge": "3GPP TS 29.244",
+     "madde": "7.5.2.2 (Tablo 7.5.2.2-1, PDR ID)",
+     "surum": "V19.6.0",
+     "dogrulama": "dogrulanmadi",
+     "ozet": "PDR ID, PDR'ı o PFCP oturumunda yapılandırılmış tüm PDR'lar arasında tek başına tanımlar. Madde metni bu turda okunamadı (ETSI sunucusuna erişim yok)."
+    },
+    {
+     "belge": "3GPP TS 29.244",
+     "madde": "6.3.2.3",
+     "surum": "V19.6.0",
+     "dogrulama": "beklenti",
+     "ozet": "En az bir kural saklanamaz ya da uygulanamazsa UP işlevi hata döner. Yinelenen kimliğin reddedilmesi gerektiğini açıkça yazmaz; kural bir güvenlik beklentisidir."
+    }
+   ],
+   "notlar": "Rakip analizinde (9 Aralık) başka bir UPF ürününde bu sınıftan bir CVE görüldü."
+  },
+  {
    "id": "K-SBI-01",
    "ad": "Keşifte yetkisiz NF türüne profil döndürülmesi",
    "protokol": "SBI",

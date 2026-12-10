@@ -50,9 +50,11 @@ def tbcd(rakam):
 
 
 def plmn(mcc="001", mnc="01"):
+    """TS 24.008 §10.5.1.13 düzeni: MCC2|MCC1, MNC3|MCC3, MNC2|MNC1 (iki haneli MNC'de MNC3 = F)."""
     m = mnc if len(mnc) == 3 else mnc + "F"
-    d = [int(mcc[0]), int(mcc[1]), int(mcc[2]), int(m[0], 16), int(m[1], 16), int(m[2], 16)]
-    return bytes([(d[1] << 4) | d[0], (d[3] << 4) | d[2], (d[5] << 4) | d[4]])
+    c1, c2, c3 = int(mcc[0]), int(mcc[1]), int(mcc[2])
+    n1, n2, n3 = int(m[0], 16), int(m[1], 16), int(m[2], 16)
+    return bytes([(c2 << 4) | c1, (n3 << 4) | c3, (n2 << 4) | n1])
 
 
 def apn(ad):
@@ -142,7 +144,7 @@ def mesaj_coz(veri):
 VARSAYILAN = {"imsi": "001010000000001", "msisdn": "821012345678", "mei": "3584311111111111", "apn": "internet",
               "mme_ip": "127.0.0.10", "pgw_ip": "127.0.0.11", "enb_ip": "127.0.0.12", "mme_teid": 0x1001, "enb_teid": 0x2001,
               "pgw_teid": 0x3001, "pgw_u_teid": 0x4001, "ebi": 5, "ue_ip": "10.45.0.2", "sgw_teid": 0, "sgw_s5u_teid": 0,
-              "pti": 1}
+              "pti": 1, "sgw_ip": "127.0.0.63", "sgw_c_teid": 0x5001, "sgw_u_teid": 0x6001, "pgwc_teid": 0}
 
 
 def sablon(ad, p=None):
@@ -217,6 +219,33 @@ def sablon(ad, p=None):
         return MESAJ[ad], [ie("ebi", bytes([p["ebi"]]), ins=0), ie("cause", b"\x10\x00")]
     if ad == "downlink_data_notification":
         return MESAJ[ad], [ie("ebi", bytes([p["ebi"]]))]
+    # ---- sahte SGW-C'nin S5/S8-C üzerinden PGW-C'ye (SMF) gönderdikleri
+    if ad == "s5_create_session_request":
+        return MESAJ["create_session_request"], [
+            ie("imsi", tbcd(p["imsi"])), ie("msisdn", tbcd(p["msisdn"])), ie("mei", tbcd(p["mei"])),
+            ie("uli", b"\x18" + plmn() + b"\x00\x01" + plmn() + b"\x00\x00\x01\x01"),
+            ie("serving_network", plmn()), ie("rat_type", b"\x06"), ie("indication", b"\x00\x00\x00\x00\x00\x00"),
+            f_teid("s5c_sgw", p["sgw_c_teid"], p["sgw_ip"]),
+            ie("apn", apn(p["apn"])), ie("selection_mode", b"\x00"), ie("pdn_type", b"\x01"),
+            ie("paa", b"\x01" + _ip("0.0.0.0")), ie("apn_restriction", b"\x00"),
+            ie("ambr", struct.pack("!II", 100000, 100000)),
+            ie("pco", bytes.fromhex("8080211001000010810600000000830600000000000d00000a00")),
+            ie("bearer_context", alt=[ebi, f_teid("s5u_sgw", p["sgw_u_teid"], p["sgw_ip"], ins=2), bearer_qos()]),
+            ie("recovery", b"\x01"), ie("ue_time_zone", b"\x00\x00")]
+    if ad == "s5_modify_bearer_request":
+        return MESAJ["modify_bearer_request"], [
+            f_teid("s5c_sgw", p["sgw_c_teid"] + 1, p["sgw_ip"]),
+            ie("bearer_context", alt=[ebi, f_teid("s5u_sgw", p["sgw_u_teid"] + 1, p["sgw_ip"], ins=1)])]
+    if ad == "s5_delete_session_request":
+        return MESAJ["delete_session_request"], [ie("ebi", bytes([p["ebi"]])), ie("indication", b"\x08\x00\x00\x00\x00\x00")]
+    if ad == "s5_create_bearer_response":
+        return MESAJ["create_bearer_response"], [ie("cause", b"\x10\x00"), ie("bearer_context", alt=[
+            ie("ebi", bytes([p.get("yeni_ebi", 6)])), ie("cause", b"\x10\x00"),
+            f_teid("s5u_sgw", p["sgw_u_teid"] + 2, p["sgw_ip"], ins=2), f_teid("s5u_pgw", p.get("pgw_s5u_teid", 0), p.get("pgw_s5u_ip", "127.0.0.64"), ins=3)])]
+    if ad == "s5_update_bearer_response":
+        return MESAJ["update_bearer_response"], [ie("cause", b"\x10\x00"), ie("bearer_context", alt=[ebi, ie("cause", b"\x10\x00")])]
+    if ad == "s5_delete_bearer_response":
+        return MESAJ["delete_bearer_response"], [ie("cause", b"\x10\x00"), ie("ebi", bytes([p["ebi"]]))]
     raise ValueError("bilinmeyen şablon: " + ad)
 
 
@@ -226,6 +255,9 @@ S11_ISTEK = ["create_session_request", "modify_bearer_request", "delete_session_
 S11_YANIT = ["create_bearer_response", "update_bearer_response", "delete_bearer_response", "downlink_data_notification_ack"]
 S5_YANIT = ["create_session_response", "modify_bearer_response", "delete_session_response"]
 S5_ISTEK = ["create_bearer_request", "update_bearer_request", "delete_bearer_request"]
+# PGW-C (SMF) labı: sahte SGW-C'nin istekleri ve PGW-C'nin isteklerine yanıtları
+S5C_ISTEK = ["s5_create_session_request", "s5_modify_bearer_request", "s5_delete_session_request", "echo_request"]
+S5C_YANIT = ["s5_create_bearer_response", "s5_update_bearer_response", "s5_delete_bearer_response"]
 
 
 # ----------------------------------------------------------------------------- yollar ve mutasyon
@@ -241,6 +273,8 @@ def ad_bul(tip):
 
 def _oge(t):
     ad, _, ins = str(t).partition("#")
+    if ad not in IE and not ad.isdigit():
+        raise ValueError("bilinmeyen IE adı: %r (geçerli: IE adı ya da sayısal tür)" % ad)
     tip = IE[ad] if ad in IE else int(ad)
     return tip, (int(ins) if ins else None)
 

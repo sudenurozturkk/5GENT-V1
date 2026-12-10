@@ -18,7 +18,9 @@ sys.path.insert(0, os.path.abspath(_HAT))
 import siniflandirici  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "guvenlik"))
 import yalitim as _yalitim  # noqa: E402
+from . import bellek as _bellek  # noqa: E402
 from . import gtpv2 as g  # noqa: E402
+from . import pfcp_up as _pfcp_up  # noqa: E402
 
 SGWC_YAML = """logger:
   file:
@@ -105,14 +107,40 @@ class Surec:
         return siniflandirici.siniflandir(metin), metin
 
 
+class _SahteSurec:
+    """Sahte SGW-U (pfcp_up.SahteUP) için Surec arayüzü: lab kodu gerçek ve sahte UP'yi aynı biçimde ele alır."""
+
+    def __init__(self, ad, up, dizin):
+        self.ad, self.up, self.dizin, self.p = ad, up, dizin, None
+
+    def baslat(self, yaml_metin=None, kapsam=None):
+        self.up.baslat()
+
+    def durdur(self):
+        self.up.durdur()
+
+    def yasiyor(self):
+        return True
+
+    def gunluk(self):
+        return ""
+
+    def rapor(self):
+        return {}, ""
+
+
 class GtpcLab:
     def __init__(self, sgwc_ikili, sgwu_ikili, dizin, sgwc="127.0.0.3", sgwu="127.0.0.6",
-                 mme="127.0.0.10", pgw="127.0.0.11"):
+                 mme="127.0.0.10", pgw="127.0.0.11", sahte_sgwu=False):
+        """sahte_sgwu=True: SGW-U süreci başlatılmaz; 5GENT sahte UP olarak SGW-C'nin PFCP eşi olur
+        (kontrol tarafı PFCP labı; bkz. pfcp_up.py). sgwu_ikili bu durumda kullanılmaz."""
         self.adres = {"sgwc": sgwc, "sgwu": sgwu, "mme": mme, "pgw": pgw}
         os.makedirs(dizin, exist_ok=True)
         self.dizin = dizin
         self.sgwc = Surec("sgwc", sgwc_ikili, os.path.join(dizin, "sgwc"))
-        self.sgwu = Surec("sgwu", sgwu_ikili, os.path.join(dizin, "sgwu"))
+        self.up = _pfcp_up.SahteUP(sgwu) if sahte_sgwu else None
+        self.sgwu = _SahteSurec("sgwu", self.up, os.path.join(dizin, "sgwu")) if sahte_sgwu else \
+            Surec("sgwu", sgwu_ikili, os.path.join(dizin, "sgwu"))
         for s in (self.sgwc, self.sgwu):
             os.makedirs(s.dizin, exist_ok=True)
         self.kapsam_dizini = None
@@ -219,13 +247,28 @@ class GtpcLab:
                 break
         return yanit
 
-    def dizi_calistir(self, dizi, taze=True, pgw_mutasyon=None, mme_mutasyon=None, pgw_sessiz=None, parametre=None, bekle=1.5):
+    def bellek_kapisi(self, dizi, n=4, esik_tur_kb=_bellek.VARSAYILAN_ESIK_TUR_KB, rol="sgwc", **secenek):
+        """Diziyi aynı süreçte n kez koşar; rol ("sgwc" | "sgwu") sürecinin RSS'i tur başına doğrusal büyüyor mu?
+        Sanitizer'sız derlemeyle kullanın (bkz. bellek.py)."""
+        self.baslat()
+        s = self.sgwc if rol == "sgwc" else self.sgwu
+        sonuc = _bellek.tekrar_kapisi(lambda: _bellek.rss_kb(s.p.pid if s.p else None),
+                                      lambda: self.dizi_calistir(dizi, taze=False, **secenek), n=n, esik_tur_kb=esik_tur_kb)
+        self.durdur()
+        return dict(sonuc, rol=rol)
+
+    def dizi_calistir(self, dizi, taze=True, pgw_mutasyon=None, mme_mutasyon=None, pgw_sessiz=None, parametre=None, bekle=1.5,
+                      up_mutasyon=None, up_sessiz=None):
         """dizi adımları:
           {"yon": "s11", "sablon": ad, "mutasyon": [...], "parametre": {...}, "teid": "sgw"|int, "kes": n}
           {"yon": "s5", "sablon": create_bearer_request|update_bearer_request|delete_bearer_request|..., ...}
           {"yon": "s11"|"s5", "ham_hex": "..."}   {"bekle": sn}
+          {"yon": "up", "rapor": true, "mutasyon": [...]}   (yalnız sahte_sgwu: UP'den Session Report Request)
+        up_mutasyon / up_sessiz (yalnız sahte_sgwu): {pfcp yanıt adı: [mutasyon]} / {yanıt adı: True}
         pgw_mutasyon / mme_mutasyon: {yanıt_şablonu: [mutasyon]} — otomatik yanıtlara uygulanır.
         Sonuç: {durum: temiz|cokme|kilitlenme|baslatilamadi, olen?, adimlar, siniflandirma?, ozet?}"""
+        if self.up is not None:      # dernek yanıtı da mutasyona açık: baslat()'tan önce kurulur
+            self.up.mutasyon, self.up.sessiz = dict(up_mutasyon or {}), dict(up_sessiz or {})
         if taze or not self.sgwc.yasiyor():
             if not self.baslat():
                 return {"durum": "baslatilamadi", "sgwc": self.sgwc.gunluk()[-1500:], "sgwu": self.sgwu.gunluk()[-800:]}
@@ -233,6 +276,14 @@ class GtpcLab:
                  "parametre": parametre or {}}
         adimlar = []
         for adim in dizi[:40]:
+            if adim.get("yon") == "up":
+                ok = self.up is not None and self.up.rapor_gonder(mutasyon=adim.get("mutasyon"))
+                kayit = []
+                self._pompala(durum, float(adim.get("bekle_yanit", bekle)), kayit)
+                adimlar.append({"yon": "up", "rapor": ok, "trafik": kayit})
+                if not self.sgwc.yasiyor():
+                    break
+                continue
             if "bekle" in adim:
                 kayit = []
                 self._pompala(durum, min(float(adim["bekle"]), 10.0), kayit)
@@ -283,6 +334,15 @@ class GtpcLab:
                 self.durdur()
                 return sonuc
         if not self.saglik(2.0):
+            son = time.time() + 5.0          # yavaş ölüm (ör. UBSan'ın döngü sayacı taşmasını yakalaması) kilitlenme sayılmaz
+            while time.time() < son and self.sgwc.yasiyor() and self.sgwu.yasiyor():
+                time.sleep(0.2)
+            for s in (self.sgwc, self.sgwu):
+                if not s.yasiyor():
+                    b, metin = s.rapor()
+                    sonuc.update(durum="cokme", olen=s.ad, siniflandirma=b, ozet=metin[-6000:], gec_olum=True)
+                    self.durdur()
+                    return sonuc
             sonuc.update(durum="kilitlenme", olen="sgwc", ozet=self.sgwc.gunluk()[-3000:])
             self.durdur()
             return sonuc

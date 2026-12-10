@@ -8,3 +8,4 @@ crash-*
 korpus/
 .venv/
 *.egg-info/
+*.profraw
