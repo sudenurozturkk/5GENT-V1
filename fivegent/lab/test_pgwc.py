@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(_KOK, "fivegent", "ajan", "testler"))
 from test_ajan import ONAY              # noqa: E402
 import test_ajan                        # noqa: E402
 from fivegent.lab import diameter as d  # noqa: E402
+from fivegent.lab import gtpv1 as g1    # noqa: E402
 from fivegent.lab import gtpv2 as g     # noqa: E402
 from fivegent.lab import pgwc_katalog   # noqa: E402
 
@@ -135,9 +136,33 @@ def test_katalog():
     for x in v:
         for adim in x["dizi"]:
             if adim.get("sablon"):
-                g.mesaj_uret(adim["sablon"], adim.get("parametre"), adim.get("mutasyon"), 1, 1)
-    ONAY(True, "her vakadaki her GTPv2-C adımı kodlanabiliyor")
+                (g1 if adim.get("yon") == "gn" else g).mesaj_uret(adim["sablon"], adim.get("parametre"), adim.get("mutasyon"), 1, 1)
+    ONAY(True, "her vakadaki her GTPv1-C/GTPv2-C adımı kodlanabiliyor")
+    ONAY(sum(1 for x in v if x["ad"].startswith("Gn ")) > 150, "Gn/Gp (GTPv1-C) vakaları var")
     ONAY(len(pgwc_katalog.katalog(["gecersiz-durum"])) < len(v), "sınıf süzgeci")
+
+
+def test_gtpv1():
+    print("\n[P7] GTPv1-C (Gn/Gp) kodlayıcısı ve mutasyonları")
+    v = g1.mesaj_uret("create_pdp_context_request", seq=0x1234, teid=0)
+    ONAY(v[0] == 0x32 and v[1] == 16, "başlık: sürüm 1, PT, S bayrağı; Create PDP Context Request")
+    ONAY(struct.unpack("!H", v[2:4])[0] == len(v) - 8, "uzunluk alanı = ilk 8 bayttan sonrası")
+    c = g1.mesaj_coz(v)
+    ONAY(c["ad"] == "create_pdp_context_request" and c["seq"] == 0x1234, "çözüm: ad ve sıra no")
+    tipler = [x["tip"] for x in c["ies"]]
+    ONAY(tipler == sorted(tipler), "IE'ler TS 29.060'taki gibi artan tür sırasında")
+    ONAY(tipler.count(g1.IE["gsn_address"]) == 2, "iki GSN adresi (sinyalleşme ve kullanıcı trafiği)")
+    ONAY(c["teid_c"] == g1.VARSAYILAN["teid_c"], "TEID (kontrol düzlemi) çözüldü")
+    s = g1.mesaj_coz(g1.mesaj_uret("create_pdp_context_request", mutasyon=[{"islem": "sil", "ie": "gsn_address", "sira": 1}]))
+    ONAY([x["tip"] for x in s["ies"]].count(g1.IE["gsn_address"]) == 1, "sil: aynı türün ikincisi kaldırıldı")
+    u = g1.mesaj_uret("create_pdp_context_request", mutasyon=[{"islem": "uzunluk_boz", "ie": "apn", "uzunluk": 400}])
+    ONAY(struct.pack("!BH", g1.IE["apn"], 400) in u, "uzunluk_boz: TLV uzunluk alanı bozuldu")
+    try:
+        g1.mutasyon_uygula(g1.sablon("delete_pdp_context_request")[1], {"islem": "uzunluk_boz", "ie": "nsapi", "uzunluk": 9})
+        ONAY(False, "TV IE'ye uzunluk_boz hata vermeli")
+    except ValueError:
+        ONAY(True, "TV IE'nin uzunluk alanı yok: ValueError")
+    ONAY(g1.mesaj_coz(b"\x48\x20" + b"\x00" * 10)["ad"] is None, "GTPv2 başlığı GTPv1 olarak çözülmez")
 
 
 def _adres_bos(ip, port=2123):
@@ -177,11 +202,17 @@ def test_canli():
             ONAY("create_bearer_request" in [t["gelen"] for t in r["adimlar"][1]["trafik"]],
                  "RAR kural kurulumu SMF'ye Create Bearer Request gönderttirdi")
             ONAY(yan[2][1] == "Request accepted" and yan[3][1] == "Request accepted", "MBR ve DSR kabul edildi")
+            P = {"sgsn_ip": "127.0.0.73"}
+            r = lab.dizi_calistir([{"yon": "gn", "sablon": "create_pdp_context_request", "parametre": P},
+                                   {"yon": "gn", "sablon": "update_pdp_context_request", "parametre": P},
+                                   {"yon": "gn", "sablon": "delete_pdp_context_request", "parametre": P}])
+            yan = [(a.get("yanit") or {}).get("cause_ad") for a in r["adimlar"]]
+            ONAY(r["durum"] == "temiz" and yan == ["Request accepted"] * 3, "Gn: Create/Update/Delete PDP Context kabul edildi")
         finally:
             lab.durdur()
 
 
 if __name__ == "__main__":
-    test_diameter_kodlayici(); test_diameter_mutasyon(); test_sahte_pcrf(); test_sablonlar(); test_katalog(); test_canli()
+    test_diameter_kodlayici(); test_diameter_mutasyon(); test_sahte_pcrf(); test_sablonlar(); test_katalog(); test_gtpv1(); test_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (test_ajan._g, test_ajan._k))
     sys.exit(0 if test_ajan._k == 0 else 1)

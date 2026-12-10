@@ -16,6 +16,7 @@ import time
 
 from . import bellek as _bellek
 from . import diameter as _diam
+from . import gtpv1 as g1
 from . import gtpv2 as g
 from . import pfcp_up as _pfcp_up
 from .gtpc_lab import Surec
@@ -176,6 +177,16 @@ class PgwcLab:
                 if not self.smf.yasiyor():
                     break
                 continue
+            if d and d[0] >> 5 == 1:                 # GTPv1-C (Gn/Gp)
+                c = g1.mesaj_coz(d)
+                kayit.append({"gelen": c.get("ad"), "cause": c.get("cause_ad"), "teid": c.get("teid"), "surum": 1})
+                if c.get("ad") == "echo_request":
+                    self.sk.sendto(g1.mesaj_kodla(g1.MESAJ["echo_response"], [g1.ie("recovery", b"\x01")], c["seq"] or 0), kim)
+                elif beklenen_seq is not None and c.get("seq") == (beklenen_seq & 0xFFFF):
+                    if c.get("ad") == "create_pdp_context_response" and c.get("teid_c"):
+                        durum["ggsn_teid_c"] = c["teid_c"]
+                    return c
+                continue
             c = g.mesaj_coz(d)
             ad = c.get("ad")
             kayit.append({"gelen": ad, "cause": c.get("cause_ad"), "teid": c.get("teid")})
@@ -232,6 +243,16 @@ class PgwcLab:
                 p = dict(durum["parametre"], **(adim.get("parametre") or {}))
                 if adim.get("ham_hex"):
                     veri, ad = bytes.fromhex(adim["ham_hex"]), "ham"
+                elif adim.get("yon") == "gn":
+                    ad = adim["sablon"]
+                    t = adim.get("teid", "ggsn")
+                    teid = (0 if ad in ("create_pdp_context_request", "echo_request") else durum.get("ggsn_teid_c", 0)) \
+                        if t == "ggsn" else int(t)
+                    try:
+                        veri = g1.mesaj_uret(ad, p, adim.get("mutasyon"), seq & 0xFFFF, teid)
+                    except ValueError as e:
+                        adimlar.append({"sablon": ad, "hata": str(e)[:600]})
+                        continue
                 else:
                     ad = adim["sablon"]
                     t = adim.get("teid", "pgw")
@@ -247,7 +268,7 @@ class PgwcLab:
                     veri = veri[:int(adim["kes"])]
                 self.sk.sendto(veri, (self.adres["smf"], g.PORT))
                 y = self._pompala(durum, float(adim.get("bekle_yanit", bekle)), kayit, beklenen_seq=seq)
-                adimlar.append({"yon": "s5", "sablon": ad, "bayt": len(veri),
+                adimlar.append({"yon": adim.get("yon", "s5"), "sablon": ad, "bayt": len(veri),
                                 "yanit": y and {k: y.get(k) for k in ("ad", "cause_ad")}, "trafik": kayit})
             if not self.smf.yasiyor():
                 break

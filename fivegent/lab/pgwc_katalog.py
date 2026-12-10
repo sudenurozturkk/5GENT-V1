@@ -9,6 +9,7 @@ import argparse
 import os
 
 from . import diameter as d
+from . import gtpv1 as g1
 from .gtpc_katalog import calistir, mutasyonlar
 
 CSR = {"yon": "s5", "sablon": "s5_create_session_request"}
@@ -89,6 +90,39 @@ def _rar_kurallari():
         d.FLOW_INFO, [d.avp(d.FLOW_DESC, "permit out 17 from 10.9.9.9 to assigned", vendor=d.VENDOR_3GPP), d.avp(d.FLOW_DIR, 3)])])])]
 
 
+CPC = {"yon": "gn", "sablon": "create_pdp_context_request"}
+GN_HEDEF = {"create_pdp_context_request": [], "update_pdp_context_request": [CPC], "delete_pdp_context_request": [CPC]}
+GN_DEGER = {"imsi": ["", "ff" * 8, "00"], "nsapi": ["00", "0f", "ff"], "selection_mode": ["ff"], "end_user_address": [
+    "", "f1", "f157", "f18d", "0121", "f12100000000", "f18d" + "00" * 20], "apn": ["", "00", "ff696e7465726e6574", "08696e74"],
+    "gsn_address": ["", "7f", "7f000001ff", "20010db8000000000000000000000001", "00" * 40], "msisdn": ["", "91", "91" + "ff" * 20],
+    "qos_profile": ["", "08", "081b921f", "08" + "00" * 11, "08" + "ff" * 11, "08" + "ff" * 20, "08" + "00" * 12],
+    "uli": ["", "00", "ff00f110000100", "0200f11000010001", "01" + "00" * 7, "0000f1100001"], "pco": ["", "80", "80ffff"],
+    "rat_type": ["", "ff"], "charging_characteristics": ["ffff"], "imei": ["", "ff" * 8], "ms_time_zone": ["", "ffff"],
+    "rai": ["ffffffffffff"], "teid_c": ["00000000"], "teid_data_i": ["00000000"], "teardown_ind": ["00", "ff"],
+    "common_flags": ["ff"], "apn_ambr": ["", "00"]}
+
+
+def gn_mutasyonlari(sablon_ad):
+    for ad, sira in g1.ie_adlari(sablon_ad):
+        y = ad + ("#%d" % sira if sira else "")
+        tlv = g1.IE[ad] >= 128
+        yield "eksik-alan", "sil " + y, [{"islem": "sil", "ie": ad, "sira": sira}]
+        if tlv:
+            yield "bozuk-alan", "boş " + y, [{"islem": "deger", "ie": ad, "sira": sira, "hex": ""}]
+            yield "bozuk-alan", "uzunluk fazla " + y, [{"islem": "uzunluk_boz", "ie": ad, "sira": sira, "uzunluk": 400}]
+        else:
+            yield "bozuk-alan", "kısa TV " + y, [{"islem": "deger", "ie": ad, "sira": sira, "hex": ""}]
+        for h in GN_DEGER.get(ad, []):
+            if h == "" and tlv:
+                continue
+            et = h if len(h) <= 16 else "%s…(%d bayt)" % (h[:12], len(h) // 2)
+            yield "gecersiz-deger", "%s=%s" % (y, et or "boş"), [{"islem": "deger", "ie": ad, "sira": sira, "hex": h}]
+        yield "kaynak-tuketimi", "2x " + y, [{"islem": "cogalt", "ie": ad, "sira": sira, "tekrar": 2}]
+        if tlv:
+            yield "kaynak-tuketimi", "20x " + y, [{"islem": "cogalt", "ie": ad, "sira": sira, "tekrar": 20}]
+    yield "bozuk-alan", "bilinmeyen TLV IE", [{"islem": "ekle", "tip": "250", "hex": "00" * 4}]
+
+
 def katalog(siniflar=None):
     vakalar = []
 
@@ -131,6 +165,28 @@ def katalog(siniflar=None):
     ekle("S5 40 farklı IMSI ile CSR", "kaynak-tuketimi",
          [{"yon": "s5", "sablon": "s5_create_session_request", "parametre": {"imsi": "0010100000%05d" % i, "sgw_c_teid": 0x5000 + i}}
           for i in range(40)], bekle=0.4)
+    # Gn/Gp (GTPv1-C, SGSN -> GGSN)
+    for hedef, on in GN_HEDEF.items():
+        for sinif, et, m in gn_mutasyonlari(hedef):
+            ekle("Gn %s: %s" % (hedef, et), sinif, on + [{"yon": "gn", "sablon": hedef, "mutasyon": m}, {"bekle": 0.5}])
+        if on:
+            ekle("Gn %s: bilinmeyen TEID" % hedef, "gecersiz-basvuru", on + [{"yon": "gn", "sablon": hedef, "teid": 0x7abcdef}])
+            ekle("Gn %s: olmayan NSAPI" % hedef, "gecersiz-basvuru", on + [{"yon": "gn", "sablon": hedef, "parametre": {"nsapi": 9}}])
+            ekle("Gn %s: oturum kurulmadan" % hedef, "gecersiz-durum", [{"yon": "gn", "sablon": hedef, "teid": 1}])
+    ekle("Gn Delete PDP iki kez", "gecersiz-durum", [CPC, {"yon": "gn", "sablon": "delete_pdp_context_request"},
+                                                       {"yon": "gn", "sablon": "delete_pdp_context_request"}])
+    ekle("Gn Create PDP aynı IMSI iki kez", "gecersiz-durum", [CPC, CPC, {"yon": "gn", "sablon": "update_pdp_context_request"}])
+    ekle("Gn Create PDP, ardından aynı IMSI ile S5 CSR", "gecersiz-durum",
+         [CPC, {"yon": "s5", "sablon": "s5_create_session_request", "parametre": {"imsi": g1.VARSAYILAN["imsi"]}},
+          {"yon": "gn", "sablon": "update_pdp_context_request"}])
+    ekle("S5 CSR, ardından aynı IMSI ile Gn Create PDP", "gecersiz-durum",
+         [{"yon": "s5", "sablon": "s5_create_session_request", "parametre": {"imsi": g1.VARSAYILAN["imsi"]}}, CPC,
+          {"yon": "s5", "sablon": "s5_modify_bearer_request"}])
+    ekle("Gn Create PDP, PCRF yanıtsız, ardından Delete", "gecersiz-durum",
+         [CPC, {"yon": "gn", "sablon": "delete_pdp_context_request"}, {"bekle": 1}], pcrf_sessiz=True)
+    ekle("Gn Create PDP, ardından RAR kural kurulumu", "gecersiz-durum", [CPC, RAR_KUR])
+    for n in (8, 11, 12, 20):
+        ekle("Gn başlık %d bayt" % n, "bozuk-alan", [CPC, {"yon": "gn", "sablon": "update_pdp_context_request", "kes": n}])
     for n in (4, 7, 8, 11):
         ekle("S5 başlık %d bayt" % n, "bozuk-alan", [CSR, {"yon": "s5", "sablon": "s5_modify_bearer_request", "kes": n}])
     return vakalar
@@ -159,7 +215,7 @@ def main():
     smf, sgw, upf, pcrf = o.adres
     if sgw != "127.0.0.63":
         for x in v:
-            x["secenek"] = dict(x["secenek"], parametre=dict({"sgw_ip": sgw}, **(x["secenek"].get("parametre") or {})))
+            x["secenek"] = dict(x["secenek"], parametre=dict({"sgw_ip": sgw, "sgsn_ip": sgw}, **(x["secenek"].get("parametre") or {})))
     lab = PgwcLab(o.smf, os.path.abspath(o.dizin), smf=smf, sgw=sgw, upf=upf, pcrf=pcrf)
     if o.bellek:
         print(bellek_calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas, o.bellek_tur))
