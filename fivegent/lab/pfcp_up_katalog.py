@@ -5,7 +5,6 @@ Her vaka: {"ad", "sinif", "dizi", "secenek"}; secenek GtpcLab.dizi_calistir'e ge
 Kullanım: python3 -m fivegent.lab.pfcp_up_katalog --sgwc .../open5gs-sgwcd --cikti sonuc.jsonl
 """
 import argparse
-import json
 import os
 
 from . import gtpc_katalog as gk
