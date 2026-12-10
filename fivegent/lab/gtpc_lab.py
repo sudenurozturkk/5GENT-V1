@@ -334,6 +334,15 @@ class GtpcLab:
                 self.durdur()
                 return sonuc
         if not self.saglik(2.0):
+            son = time.time() + 5.0          # yavaş ölüm (ör. UBSan'ın döngü sayacı taşmasını yakalaması) kilitlenme sayılmaz
+            while time.time() < son and self.sgwc.yasiyor() and self.sgwu.yasiyor():
+                time.sleep(0.2)
+            for s in (self.sgwc, self.sgwu):
+                if not s.yasiyor():
+                    b, metin = s.rapor()
+                    sonuc.update(durum="cokme", olen=s.ad, siniflandirma=b, ozet=metin[-6000:], gec_olum=True)
+                    self.durdur()
+                    return sonuc
             sonuc.update(durum="kilitlenme", olen="sgwc", ozet=self.sgwc.gunluk()[-3000:])
             self.durdur()
             return sonuc

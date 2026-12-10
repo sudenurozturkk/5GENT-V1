@@ -133,6 +133,13 @@ def katalog(siniflar=None):
     return vakalar
 
 
+def _json(o):
+    """Kayıtta bayt dizileri (ör. Diameter AVP'leri) onaltılık metin olarak saklanır."""
+    if isinstance(o, (bytes, bytearray)):
+        return o.hex()
+    raise TypeError(type(o).__name__)
+
+
 def calistir(lab, vakalar, cikti, en_cok=None, bas=0):
     """bas: vakalar listesi katalogun bas'ıncı vakasından başlıyorsa, kayıtlardaki 'no' katalog sırasını korusun diye."""
     sayac = {}
@@ -149,7 +156,7 @@ def calistir(lab, vakalar, cikti, en_cok=None, bas=0):
                 print("!!", d, v["ad"], (r.get("siniflandirma") or {}).get("imza") if isinstance(r.get("siniflandirma"), dict) else "", flush=True)
             elif d == "baslatilamadi":
                 kayit["ayrinti"] = r
-            f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+            f.write(json.dumps(kayit, ensure_ascii=False, default=_json) + "\n")
             f.flush()
             if i % 25 == 0:
                 print(i, len(vakalar), sayac, flush=True)
@@ -169,7 +176,7 @@ def bellek_calistir(lab, vakalar, cikti, en_cok=None, bas=0, tur=4):
                 if r["karar"] == "bulundu":
                     kayit.update(dizi=v["dizi"], secenek=v["secenek"])
                     print("!! bellek", rol, v["ad"], r.get("tur_basina_kb"), "kB/tur", flush=True)
-                f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+                f.write(json.dumps(kayit, ensure_ascii=False, default=_json) + "\n")
                 f.flush()
     return sayac
 

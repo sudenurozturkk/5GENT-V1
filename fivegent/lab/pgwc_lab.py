@@ -252,6 +252,14 @@ class PgwcLab:
             self.durdur()
             return sonuc
         if not self.saglik(2.0):
+            son = time.time() + 5.0          # yavaş ölüm (ör. UBSan'ın döngü sayacı taşmasını yakalaması) kilitlenme sayılmaz
+            while time.time() < son and self.smf.yasiyor():
+                time.sleep(0.2)
+            if not self.smf.yasiyor():
+                b, metin = self.smf.rapor()
+                sonuc.update(durum="cokme", olen="smf", siniflandirma=b, ozet=metin[-6000:], gec_olum=True)
+                self.durdur()
+                return sonuc
             sonuc.update(durum="kilitlenme", olen="smf", ozet=self.smf.gunluk()[-3000:])
             self.durdur()
             return sonuc
