@@ -726,7 +726,7 @@
      "ozet": "En az bir kural saklanamaz ya da uygulanamazsa UP işlevi hata döner. Yinelenen kimliğin reddedilmesi gerektiğini açıkça yazmaz; kural bir güvenlik beklentisidir."
     }
    ],
-   "notlar": "Rakip analizinde (9 Aralık) başka bir UPF ürününde bu sınıftan bir CVE görüldü. Open5GS'te davranış henüz canlı ölçülmedi."
+   "notlar": "Rakip analizinde (9 Aralık) başka bir UPF ürününde bu sınıftan bir CVE görüldü."
   },
   {
    "id": "K-SBI-01",
