@@ -146,6 +146,8 @@ def main():
     a.add_argument("--bas", type=int, default=0)
     a.add_argument("--en-cok", type=int)
     a.add_argument("--listele", action="store_true")
+    a.add_argument("--bellek", action="store_true", help="bellek şişirme kapısı (sanitizer'sız derleme gerekir)")
+    a.add_argument("--bellek-tur", type=int, default=4)
     a.add_argument("--adres", nargs=4, metavar=("SMF", "SGW", "UPF", "PCRF"),
                    default=["127.0.0.64", "127.0.0.63", "127.0.0.67", "127.0.0.69"])
     o = a.parse_args()
@@ -159,7 +161,31 @@ def main():
         for x in v:
             x["secenek"] = dict(x["secenek"], parametre=dict({"sgw_ip": sgw}, **(x["secenek"].get("parametre") or {})))
     lab = PgwcLab(o.smf, os.path.abspath(o.dizin), smf=smf, sgw=sgw, upf=upf, pcrf=pcrf)
+    if o.bellek:
+        print(bellek_calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas, o.bellek_tur))
+        return
     print(calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas))
+
+
+def bellek_calistir(lab, vakalar, cikti, en_cok=None, bas=0, tur=4):
+    """Her vaka için SMF'de bellek şişirme kapısı (aynı süreçte `tur` tekrar)."""
+    import json
+
+    from .gtpc_katalog import _json
+    sayac = {}
+    with open(cikti, "a") as f:
+        for i, v in enumerate(vakalar[:en_cok]):
+            r = lab.bellek_kapisi(v["dizi"], n=tur, **dict(v["secenek"]))
+            sayac[r["karar"]] = sayac.get(r["karar"], 0) + 1
+            kayit = {"no": i + bas, "ad": v["ad"], "sinif": v["sinif"], **r}
+            if r["karar"] == "bulundu":
+                kayit.update(dizi=v["dizi"], secenek=v["secenek"])
+                print("!! bellek", v["ad"], r.get("tur_basina_kb"), "kB/tur", flush=True)
+            f.write(json.dumps(kayit, ensure_ascii=False, default=_json) + "\n")
+            f.flush()
+            if i % 25 == 0:
+                print(i, len(vakalar), sayac, flush=True)
+    return sayac
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ import socket
 import subprocess
 import time
 
+from . import bellek as _bellek
 from . import diameter as _diam
 from . import gtpv2 as g
 from . import pfcp_up as _pfcp_up
@@ -154,6 +155,15 @@ class PgwcLab:
             if tip == g.MESAJ["echo_response"] and rseq == seq:
                 return True
         return False
+
+    def bellek_kapisi(self, dizi, n=4, esik_tur_kb=_bellek.VARSAYILAN_ESIK_TUR_KB, **secenek):
+        """Diziyi aynı SMF sürecinde n kez koşar; RSS tur başına doğrusal büyüyor mu? Sanitizer'sız derlemeyle kullanın."""
+        anahtar = ("cca_mutasyon", "cca_ek", "pcrf_sessiz", "up_mutasyon", "up_sessiz")
+        self.baslat(**{k: secenek.pop(k) for k in anahtar if k in secenek})
+        sonuc = _bellek.tekrar_kapisi(lambda: _bellek.rss_kb(self.smf.p.pid if self.smf.p else None),
+                                      lambda: self.dizi_calistir(dizi, taze=False, **secenek), n=n, esik_tur_kb=esik_tur_kb)
+        self.durdur()
+        return dict(sonuc, rol="smf")
 
     # ------------------------------------------------------------ G/Ç
     def _pompala(self, durum, bekle, kayit, beklenen_seq=None):
