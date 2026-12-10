@@ -6,7 +6,7 @@
 | Dosya | Ne yapar |
 |---|---|
 | `olay.py` | Protokolden bağımsız olay modeli ve JSON satırı biçimi (protokol, mesaj, yön, UE, eş, zaman, IE'ler, sonuç) |
-| `kurallar.py`, `kurallar.json` | Bildirimsel kurallar: sekiz genel denetleyici türü ve 17 kural; her kural 3GPP atıflıdır |
+| `kurallar.py`, `kurallar.json` | Bildirimsel kurallar: dokuz genel denetleyici türü ve 18 kural; her kural 3GPP atıflıdır |
 | `motor.py` | `Kahin.degerlendir(olaylar)`: ihlaller, değerlendirilemeyen olaylar ve yapılandırma yüzünden atlanan kurallar |
 | `pfcp_adaptor.py` | Canlı lab dizi kaydını (`lab/nf.py`) olaylara çevirir |
 | `kapi.py` | K1m mantık kapısı: ihlal taze süreçte 2/2 yeniden üretilirse "bulundu" (PFCP ve protokolden bağımsız `olay_kapisi`) |
@@ -33,6 +33,7 @@
 | K-PFCP-05 | Başka eşin UE IP adresiyle oturum kurulması | sahiplik |
 | K-PFCP-06 | Hiç kurulmamış oturuma erişimin kabulü | once_gerekli |
 | K-PFCP-07 | Reddedilen tekrar kurulumun var olan oturumu değiştirmesi | red_sonrasi_tutarlilik |
+| K-PFCP-08 | Yinelenen PDR kimliğiyle kural kabulü (aynı istekte ya da oturumda var olan) | benzersiz_kimlik |
 | K-SBI-01 | Keşifte yetkisiz NF türüne profil döndürülmesi (allowedNfTypes) | izin_listesi |
 | K-SBI-02 | Başka NF'in NRF profilini değiştirme/silme (yalnız mTLS yapılandırmasında) | sahiplik |
 | K-SBI-03 | Belirteç zorunluyken belirteçsiz servis isteği kabulü (yalnız OAuth2 yapılandırmasında) | yasak_deger |
