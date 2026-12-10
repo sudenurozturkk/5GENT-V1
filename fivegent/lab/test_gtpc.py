@@ -144,6 +144,56 @@ def test_bellek():
     ONAY(r["karar"] == "durdu" and r["durum"] == "cokme", "süreç ölürse kapı durur, bellek kararı vermez")
 
 
+def test_sahte_up():
+    print("\n[G7] Sahte UP (kontrol tarafı PFCP labı)")
+    from fivegent.lab import pfcp, pfcp_up, pfcp_up_katalog
+    st = {}
+    v = pfcp.adim_kodla({"sablon": "sess_est", "parametre": {"cp_seid": 9, "kural_sayisi": 2}}, 7, st, "127.0.0.3")
+    ist = pfcp_up.istek_coz(v)
+    ONAY(ist["tip"] == pfcp.SESS_EST_REQ and ist["seq"] == 7 and ist["cp_seid"] == 9 and ist["ch_pdr"] == [1, 2],
+         "Session Establishment Request çözümü: sıra no, CP SEID, CH bayraklı PDR'lar")
+    ies = pfcp_up.yanit_ies("sess_est_response", ist, "127.0.0.6", 0x5000)
+    c = pfcp.mesaj_coz(pfcp.mesaj_kodla(pfcp.SESS_EST_RESP, ies, 7, 9))
+    ONAY(c["cause"] == 1 and c["up_seid"] == 0x5000 and [t["pdr_id"] for t in c["teidler"]] == [1, 2],
+         "Session Establishment Response: Cause 1, UP F-SEID, her CH PDR için Created PDR")
+    a = pfcp.mesaj_coz(pfcp.mesaj_kodla(pfcp.ASSOC_SETUP_RESP, pfcp_up.yanit_ies("assoc_setup_response", {}, "127.0.0.6", 0), 1))
+    ONAY(pfcp.IE["up_function_features"] in a["ie_turleri"], "Association Setup Response FTUP bildiriyor")
+    k = pfcp_up_katalog.katalog()
+    ONAY(len(k) == len({x["ad"] for x in k}) and {x["sinif"] for x in k} >= {"eksik-alan", "bozuk-alan", "gecersiz-deger",
+                                                                               "gecersiz-durum"},
+         "kontrol tarafı kataloğu: %d vaka, adlar benzersiz, dört sınıf" % len(k))
+    kotu = []
+    for x in k:
+        for ad, ms in (x["secenek"].get("up_mutasyon") or {}).items():
+            try:
+                pfcp.mesaj_kodla(51, [pfcp.mutasyon_uygula(i, m) for i in [pfcp_up_katalog._ornek_ies(ad)] for m in ms][-1], 1)
+            except ValueError as e:
+                kotu.append("%s: %s" % (x["ad"], e))
+    ONAY(not kotu, "her yanıt mutasyonu uygulanabiliyor%s" % ((": " + kotu[0]) if kotu else ""))
+    if not os.path.exists(SGWC):
+        print("  [ATLANDI] SGW-C ikilisi yok (%s)" % SGWC)
+        return
+    if not all(_adres_bos(ip) for ip in ("127.0.0.43", "127.0.0.50", "127.0.0.51")) or not _adres_bos("127.0.0.46", 8805):
+        print("  [ATLANDI] 127.0.0.43/46/50/51 meşgul")
+        return
+    from fivegent.lab.gtpc_lab import GtpcLab
+    from fivegent.lab import gtpc_katalog as gk
+    with tempfile.TemporaryDirectory() as d:
+        lab = GtpcLab(SGWC, None, d, sgwc="127.0.0.43", sgwu="127.0.0.46", mme="127.0.0.50", pgw="127.0.0.51", sahte_sgwu=True)
+        try:
+            r = lab.dizi_calistir([gk.CSR, gk.MBR, {"yon": "up", "rapor": True},
+                                   {"yon": "s11", "sablon": "delete_session_request"}],
+                                  parametre={"mme_ip": "127.0.0.50", "pgw_ip": "127.0.0.51"})
+            yan = [(a.get("yanit") or {}).get("ad") for a in r["adimlar"] if a.get("yon") == "s11"]
+            ONAY(r["durum"] == "temiz" and yan == ["create_session_response", "modify_bearer_response", "delete_session_response"],
+                 "sahte UP ile yaşam döngüsü temiz")
+            up = next(a for a in r["adimlar"] if a.get("yon") == "up")
+            ONAY(up["rapor"] and any(t["gelen"] == "downlink_data_notification" for t in up["trafik"]),
+                 "UP'nin Downlink Data Report'u MME'ye Downlink Data Notification olarak ulaştı")
+        finally:
+            lab.durdur()
+
+
 def _adres_bos(ip, port=2123):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
@@ -187,6 +237,6 @@ def test_canli():
 
 
 if __name__ == "__main__":
-    test_kodlayici(); test_sablonlar(); test_mutasyonlar(); test_katalog(); test_bellek(); test_canli()
+    test_kodlayici(); test_sablonlar(); test_mutasyonlar(); test_katalog(); test_bellek(); test_sahte_up(); test_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (test_ajan._g, test_ajan._k))
     sys.exit(0 if test_ajan._k == 0 else 1)

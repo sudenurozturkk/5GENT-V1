@@ -188,13 +188,21 @@ def main():
     a.add_argument("--bellek", action="store_true",
                    help="her vakayı bellek şişirme kapısından geçir (sanitizer'sız derleme gerekir; bkz. lab/bellek.py)")
     a.add_argument("--bellek-tur", type=int, default=4)
+    a.add_argument("--adres", nargs=4, metavar=("SGWC", "SGWU", "MME", "PGW"),
+                   default=["127.0.0.3", "127.0.0.6", "127.0.0.10", "127.0.0.11"],
+                   help="paralel koşumlar için farklı 127.0.0.x adresleri")
     o = a.parse_args()
     v = katalog(o.sinif)
     if o.listele:
         from collections import Counter
         print(len(v), Counter(x["sinif"] for x in v))
         return
-    lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin))
+    sgwc, sgwu, mme, pgw = o.adres
+    if o.adres[2:] != ["127.0.0.10", "127.0.0.11"]:
+        for x in v:
+            x["secenek"] = dict(x["secenek"], parametre=dict({"mme_ip": mme, "pgw_ip": pgw},
+                                                             **(x["secenek"].get("parametre") or {})))
+    lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin), sgwc=sgwc, sgwu=sgwu, mme=mme, pgw=pgw)
     if o.bellek:
         print(bellek_calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas, o.bellek_tur))
         return
