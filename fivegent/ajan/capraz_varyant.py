@@ -28,7 +28,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
-DIL_GLOB = {"go": ["*.go", "!*_test.go", "!**/mock*/**"], "c": ["*.c", "*.h"], "cpp": ["*.cpp", "*.hpp", "*.cc", "*.h"]}
+DIL_GLOB = {"go": ["*.go", "!*_test.go", "!**/mock*/**", "!**/testtools/**"], "c": ["*.c", "*.h"], "cpp": ["*.cpp", "*.hpp", "*.cc", "*.h"]}
 SORGU_SINIRI = 40
 BAGLAM = 2
 
@@ -131,8 +131,12 @@ def baglam(dosya, satir, n=BAGLAM):
     return "\n".join(satirlar[bas:son])
 
 
-def ele(kart, adaylar, llm):
-    for a in adaylar:
+def ele(kart, adaylar, llm, en_cok=None):
+    """en_cok: modele sorulacak aday sayısı üst sınırı (kalanlar karar='sorulmadi' kalır; maliyeti sınırlar)."""
+    for i, a in enumerate(adaylar):
+        if en_cok is not None and i >= en_cok:
+            a.update(karar="sorulmadi", gerekce="")
+            continue
         b = baglam(a["dosya"], a["satir"], 6)
         d = _json_ayikla(llm(ELEME_ISTEMI.format(aciklama=kart["aciklama"], kok_neden=kart["kok_neden"],
                                                   dosya=a["dosya"], satir=a["satir"], baglam=b))) or {}
@@ -156,7 +160,7 @@ def llm_olustur(model=None):
     return cagir, istemci
 
 
-def kos(kartlar, kokler, dil, cikti, model_kullan=True, model=None):
+def kos(kartlar, kokler, dil, cikti, model_kullan=True, model=None, eleme_siniri=None):
     os.makedirs(cikti, exist_ok=True)
     llm, istemci = llm_olustur(model) if model_kullan else (None, None)
     t0 = time.time()
@@ -165,8 +169,10 @@ def kos(kartlar, kokler, dil, cikti, model_kullan=True, model=None):
         aramalar, kaynak = plan_uret(kart, dil, llm)
         adaylar = ara(aramalar, kokler, dil)
         if llm:
-            adaylar = ele(kart, adaylar, llm)
+            adaylar = ele(kart, adaylar, llm, eleme_siniri)
         sonuc.append({"kart": kart["id"], "plan_kaynagi": kaynak, "aramalar": aramalar, "adaylar": adaylar})
+        json.dump(sonuc, open(os.path.join(cikti, "adaylar_kismi.json"), "w"), ensure_ascii=False)    # kesilen koşuda kaybolmasın
+        print(kart["id"], kaynak, "aday=%d" % len(adaylar), flush=True)
     sure = round(time.time() - t0, 1)
     json.dump(sonuc, open(os.path.join(cikti, "adaylar.json"), "w"), ensure_ascii=False, indent=1)
     k = istemci.kullanim if istemci else {}
@@ -176,6 +182,7 @@ def kos(kartlar, kokler, dil, cikti, model_kullan=True, model=None):
              "girdi_token": k.get("girdi"), "cikti_token": k.get("cikti"), "kredi_cr": None,
              "duvar_suresi_sn": sure, "vaka": len(kartlar), "aday": sum(len(s["adaylar"]) for s in sonuc),
              "aday_model_onayli": sum(1 for s in sonuc for a in s["adaylar"] if a.get("karar") == "aday"),
+             "eleme_siniri": eleme_siniri,
              "dogrulanan_k1": None, "bulgular": [], "sonuc": "aday-uretildi", "not": ""}
     open(os.path.join(cikti, "kosu.json"), "w").write(json.dumps(kayit, ensure_ascii=False))
     return sonuc, kayit
@@ -188,10 +195,11 @@ def main():
     ap.add_argument("--dil", default="go", choices=sorted(DIL_GLOB))
     ap.add_argument("--cikti", required=True)
     ap.add_argument("--modelsiz", action="store_true")
+    ap.add_argument("--eleme-siniri", type=int, help="kart başına modele sorulacak en çok aday (maliyet sınırı)")
     ap.add_argument("--model", help="FIVEGENT_MODEL_AD yerine (iki modeli kıyaslamak için)")
     a = ap.parse_args()
     kartlar = json.load(open(a.kartlar))["kartlar"]
-    sonuc, kayit = kos(kartlar, a.hedef, a.dil, a.cikti, model_kullan=not a.modelsiz, model=a.model)
+    sonuc, kayit = kos(kartlar, a.hedef, a.dil, a.cikti, model_kullan=not a.modelsiz, model=a.model, eleme_siniri=a.eleme_siniri)
     for s in sonuc:
         print("%-6s %-6s aday=%d" % (s["kart"], s["plan_kaynagi"], len(s["adaylar"])))
     print(json.dumps(kayit, ensure_ascii=False))
