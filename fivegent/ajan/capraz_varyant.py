@@ -17,9 +17,11 @@ Doğrulama (K1) bu modülün işi değildir: adaylar hipotezdir, lab ya da birim
       --hedef /tmp/hedefler/free5gc-smf --hedef /tmp/hedefler/free5gc-upf --dil go --cikti /tmp/cv1
 """
 import argparse
+import fnmatch
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -74,14 +76,43 @@ def plan_uret(kart, dil, llm=None):
     return gecerli, "model"
 
 
+def _dosya_uygun(yol, dil):
+    ad = os.path.basename(yol)
+    dahil = [g for g in DIL_GLOB[dil] if not g.startswith("!")]
+    haric = [g[1:] for g in DIL_GLOB[dil] if g.startswith("!")]
+    return any(fnmatch.fnmatch(ad, g) for g in dahil) and not any(
+        fnmatch.fnmatch(ad, g) or fnmatch.fnmatch(yol, g.replace("**/", "*/")) for g in haric)
+
+
+def _python_ara(regex, kok, dil):
+    """rg yoksa (ör. CI) aynı sonucu veren yavaş yol."""
+    r, cikti = re.compile(regex), []
+    for dizin, _, dosyalar in sorted(os.walk(kok)):
+        for ad in sorted(dosyalar):
+            yol = os.path.join(dizin, ad)
+            if not _dosya_uygun(yol, dil):
+                continue
+            try:
+                for i, satir in enumerate(open(yol, errors="replace"), 1):
+                    if r.search(satir):
+                        cikti.append("%s:%d:%s" % (yol, i, satir.rstrip("\n")))
+            except OSError:
+                continue
+    return cikti
+
+
 def ara(aramalar, kokler, dil):
     adaylar, gorulen = [], set()
     glob = sum((["-g", g] for g in DIL_GLOB[dil]), [])
+    rg = shutil.which("rg")
     for a in aramalar:
         for kok in kokler:
-            p = subprocess.run(["rg", "-n", "--no-heading", "-e", a["regex"], *glob, kok],
-                               capture_output=True, text=True, timeout=60)
-            for satir in p.stdout.splitlines()[:SORGU_SINIRI]:
+            if rg:
+                satirlar = subprocess.run([rg, "-n", "--no-heading", "-e", a["regex"], *glob, kok],
+                                          capture_output=True, text=True, timeout=60).stdout.splitlines()
+            else:
+                satirlar = _python_ara(a["regex"], kok, dil)
+            for satir in satirlar[:SORGU_SINIRI]:
                 m = re.match(r"(.+?):(\d+):(.*)", satir)
                 if not m or (m.group(1), m.group(2)) in gorulen:
                     continue
