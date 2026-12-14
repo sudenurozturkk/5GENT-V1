@@ -39,3 +39,11 @@ PDUSessionResourceModifyRequest'e kadar ilerledi.
 | src/smf/gsm-build.c | 206/611 | 348/611 |
 | src/smf/n4-handler.c | 166/1349 | 263/1349 |
 | lib/nas/5gs/types.c (QoS kuralı/akış çözücüsü) | — | 553/940 |
+
+## Prosedürler arası geçişler (14 Aralık gece)
+Kayıt, kimlik doğrulama, güvenlik kipi, bağlam bırakma, hizmet isteği, NG Reset, SCTP kopması ve ikinci gNB adımlarını
+kurulmuş ya da kurulmakta olan PDU oturumuyla karıştıran 22 dizi (`pdu|gecis`): hepsi temiz.
+
+AMF kapsamı, yalnız PDU taramaları (gecis + pdu + kurulu + n4 + qos, birleşik): `src/amf` 8730/25128 satır (%34),
+`gmm_handle_*` 9/10, `gmm_state_*` 7/9, AMF'nin SMF/AUSF/UDM/PCF istemcileri 23/28. 8 Aralık tam taramasında
+`gmm_handle_*` 8/10 idi; PDU yolu tek başına buna yakın bir AMF kapsamı veriyor.

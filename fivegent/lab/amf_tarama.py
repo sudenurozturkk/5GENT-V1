@@ -447,6 +447,43 @@ def pdu_dizileri():
         else:
             d = copy.deepcopy(on_k + orta + son_k)
         out.append(("pdu|kurulu-durum:" + ad, d))
+    # Prosedürler arası geçişler: kayıt / kimlik doğrulama / güvenlik / bağlam / hizmet isteği adımları kurulmuş ya da
+    # kurulmakta olan PDU oturumuyla iç içe (durumlu uçtan uca).
+    I, Y = taban[_PDU_ISTEK], taban[_PDU_YANIT]
+    ng, iue, kd, gm, ics, kt, ks, bt = (copy.deepcopy(YASAM[i]) for i in range(8))
+    gsm_b = {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": {"gsm": "birakma_istegi", "pti": 2}, "bekle": 2}
+    bosta = [{"ileti": "baglam_birak_iste"}, bt]
+    hizmet = {"ileti": "initial_ue", "nas": "hizmet_istegi", "parametre": {"ran_ue_id": 1500}, "bekle": 3}
+    for ad, d in (
+            ("pdu-istegi-kd-sirasinda", [ng, iue, I, kd, gm, ics, kt]),
+            ("pdu-istegi-gm-oncesi", [ng, iue, kd, I, gm, ics, kt]),
+            ("pdu-istegi-ics-oncesi", [ng, iue, kd, gm, I, ics, kt]),
+            ("pdu-sirasinda-yeniden-kayit", taban[:7] + [dict(iue, parametre={"ran_ue_id": 1001}), kd, gm, ics, Y]),
+            ("kurulu-oturumda-yeniden-kayit", taban[:8] + [dict(iue, parametre={"ran_ue_id": 1001}), kd, gm, ics, kt, gsm_b]),
+            ("kurulu-oturumda-guti-kayit", taban[:8] + [{"ileti": "ul_nas", "nas": "kayit_istegi_guti",
+                                                         "parametre": {"kayit_turu": 3}, "bekle": 3}]),
+            ("pdu-sirasinda-baglam-birak", taban[:7] + bosta + [Y]),
+            ("bosta-hizmet-istegi", taban[:8] + bosta + [hizmet]),
+            ("bosta-hizmet-sonra-birak", taban[:8] + bosta + [hizmet, gsm_b]),
+            ("bosta-hizmet-iki-kez", taban[:8] + bosta + [hizmet, dict(hizmet, parametre={"ran_ue_id": 1501})]),
+            ("kurulu-oturumda-kd-yaniti-tekrar", taban[:8] + [{"ileti": "ul_nas", "tekrar": 2}, gsm_b]),
+            ("kurulu-oturumda-gm-tamam-tekrar", taban[:8] + [{"ileti": "ul_nas", "tekrar": 3}, gsm_b]),
+            ("kurulu-oturumda-ics-yanit-tekrar", taban[:8] + [ics, gsm_b]),
+            ("kurulu-oturumda-ng-reset", taban[:8] + [{"ileti": "ng_reset"}, {"ileti": "bekle", "bekle": 2}, gsm_b]),
+            ("kurulu-oturumda-sctp-abort-sonra-ng", taban[:8] + [{"ileti": "sctp_abort"}, {"ileti": "bekle", "bekle": 1}, ng,
+                                                                  hizmet]),
+            ("kurulu-oturumda-ikinci-gnb-kayit", taban[:8] + [dict(ng, gnb=1), dict(iue, gnb=1), dict(kd, gnb=1),
+                                                               dict(gm, gnb=1)]),
+            ("kayit-silme-sonra-pdu", taban[:8] + [ks, I]),
+            ("kayit-silme-sonra-kurulum-yaniti", taban[:7] + [ks, Y]),
+            ("kd-hatasi-kurulu-oturumda", taban[:8] + [{"ileti": "ul_nas", "nas": "kd_hatasi", "parametre": {"neden": 21,
+                                                                                                       "auts": "00" * 14}}]),
+            ("iki-ue-ayni-psi", taban[:6] + [dict(iue, ue=1), dict(kd, ue=1), dict(gm, ue=1), dict(ics, ue=1), dict(kt, ue=1),
+                                             I, dict(I, ue=1), Y, dict(Y, ue=1)]),
+            ("pdu-iki-psi", taban[:8] + [dict(I, parametre={"psi": 2}), dict(Y, parametre={"psi": 2}), gsm_b]),
+            ("pdu-15-psi", taban[:6] + [dict(I, parametre={"psi": p}, bekle=1) for p in range(1, 16)] + [{"ileti": "bekle", "bekle": 3}])):
+        out.append(("pdu|gecis:" + ad, copy.deepcopy(list(d) + son)))
+
     # UE'nin istediği QoS değiştirmesi: SMF'nin QoS kuralı / paket filtresi / QoS akış tanımı çözücüsü (UE denetiminde).
     out += qos_dizileri(on_k, son_k)
 
