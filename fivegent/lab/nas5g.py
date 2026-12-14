@@ -180,7 +180,7 @@ GSM_TUR = {"kurma_istegi": 0xC1, "kimlik_dogrulama_tamam": 0xC6, "degistirme_ist
            "degistirme_komutu_red": 0xCD, "birakma_istegi": 0xD1, "birakma_tamam": 0xD4, "gsm_durum": 0xD6}
 
 
-def gsm_ileti(tur="birakma_istegi", psi=1, pti=2, neden=None):
+def gsm_ileti(tur="birakma_istegi", psi=1, pti=2, neden=None, ek_ies=None):
     """Var olan PDU oturumu için asgari 5GSM iletisi. neden verilirse (ya da tür nedeni zorunlu kılıyorsa) 5GSM cause eklenir."""
     ies = []
     if tur in ("gsm_durum", "degistirme_komutu_red"):
@@ -189,6 +189,8 @@ def gsm_ileti(tur="birakma_istegi", psi=1, pti=2, neden=None):
         return pdu_session_establishment_request(psi, pti)
     elif neden is not None:
         ies.append(ie("neden", "TV", [neden], 0x59))
+    for iei, bicim, hexdeger in (ek_ies or []):     # isteğe bağlı 5GSM IE'leri (ör. 0x7A Requested QoS rules, TLV-E)
+        ies.append(ie("ek_%02x" % iei, bicim, bytes.fromhex(hexdeger), iei))
     return {"epd": EPD_5GSM, "tur": GSM_TUR[tur], "sm_baslik": bytes([psi & 0xFF, pti & 0xFF]), "ies": ies}
 
 

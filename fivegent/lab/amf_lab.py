@@ -281,7 +281,7 @@ class Istemci:
                                           dnn=p.get("dnn", "internet"), sst=p.get("sst", 1), kap_turu=p.get("kap_turu", 1))
         if ad == "ul_nas_gsm":      # var olan oturum üzerindeki 5GSM iletisi (bırakma, değiştirme, durum...)
             gsm = nas5g.gsm_ileti(p.get("gsm_tur", "birakma_istegi"), p.get("gsm_psi", p.get("psi", 1)), p.get("pti", 2),
-                                  p.get("neden"))
+                                  p.get("neden"), p.get("gsm_ies"))
             return nas5g.ul_nas_transport(nas5g.kodla(gsm), psi=p.get("psi", 1), istek_turu=p.get("istek_turu"),
                                           dnn=p.get("dnn"), sst=p.get("sst"), kap_turu=p.get("kap_turu", 1))
         if ad == "bildirim_yaniti":

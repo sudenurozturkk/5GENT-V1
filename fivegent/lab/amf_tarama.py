@@ -395,6 +395,9 @@ def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0, bell
                     olay.update(ad=onceki[0], dizi=onceki[1], k1=True, atif="onceki-dizi", gorulen_dizi=ad)
             olay["konum"] = s1.get("kaynak_konum")
             bulgular.append(olay)
+            if r["durum"] == "altyapi_cokme":       # ölen komşu NF (ör. SMF) ancak altyapı yeniden kurulunca geri gelir
+                lab.durdur(hepsi=True)
+                lab.altyapi_baslat()
             lab.baslat()
             onceki = None
         elif r["durum"] in ("baslatilamadi", "ortam_oldurme"):
@@ -425,6 +428,7 @@ def main():
     ap.add_argument("--kapsam-dizini", default=None)
     ap.add_argument("--yenile", type=int, default=None, help="her N dizide AMF temiz yeniden başlatılır (kapsam profili)")
     ap.add_argument("--listele", action="store_true")
+    ap.add_argument("--dizi-dosyasi", default=None, help="JSON: [[ad, [adım, ...]], ...]; sınıf üreteçleri yerine bu diziler koşulur")
     ap.add_argument("--devam", action="store_true", help="kayit.jsonl'deki son diziden sürdür")
     ap.add_argument("--bellek-siniri-mb", type=int, default=900, help="AMF RSS bu değeri aşınca temiz yeniden başlat (0: kapalı)")
     ap.add_argument("--asan-ek", default=None, help="ek ASAN_OPTIONS, ör. quarantine_size_mb=16")
@@ -432,7 +436,10 @@ def main():
     ap.add_argument("--ileti-suresi-ms", type=int, default=None, help="AMF SBI istemci bekleme süresi; gecis-gecikme için 3000")
     ap.add_argument("--parca", default=None, help="k/N: dizilerin her N'incisinden k'inciyi koş (paralel ağ ad alanları için)")
     a = ap.parse_args()
-    liste = diziler(a.kaynak, tuple(int(x) for x in a.adim.split(",")), tuple(a.siniflar.split(",")))
+    if a.dizi_dosyasi:
+        liste = [(ad, dz) for ad, dz in json.load(open(a.dizi_dosyasi))]
+    else:
+        liste = diziler(a.kaynak, tuple(int(x) for x in a.adim.split(",")), tuple(a.siniflar.split(",")))
     if a.suzgec:
         liste = [x for x in liste if a.suzgec in x[0]]
     if a.parca:
@@ -444,7 +451,7 @@ def main():
         return
     os.makedirs(a.calisma, exist_ok=True)
     lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod,
-                         pdu=any(x == "pdu" or x.startswith("gecis-") for x in a.siniflar.split(",")))
+                         pdu=bool(a.dizi_dosyasi) or any(x == "pdu" or x.startswith("gecis-") for x in a.siniflar.split(",")))
     lab.yanit_zaman = a.yanit_zaman
     lab.asan_ek = a.asan_ek
     if a.zamanlayici or "gecis-zaman" in a.siniflar.split(","):
