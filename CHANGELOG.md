@@ -1,5 +1,18 @@
 # Değişiklik günlüğü
 
+## Yayımlanmamış
+### Eklendi
+- `fivegent/lab/prosedur.py`: durumlu prosedür üreteci (durum × ileti, yarış, PFCP, SBI, zamanlayıcı, NF geciktirme; 1538 dizi)
+  ve geçiş haritası; `test_prosedur.py`
+- `fivegent/lab/paralel_tarama.sh`; `amf_tarama`: `--parca`, `--devam`, `--bellek-siniri-mb`, `--dizi-dosyasi`
+- AMF labı: sahte UPF ayar/rapor adımları, komşu NF rolünde SBI adımı, NF dondur/çöz, kısaltılabilir NAS zamanlayıcıları,
+  5GSM ek IE'leri, dizi başına bellek ölçümü
+- `testlogs/durumlu-tarama-2026-12-14.md`
+
+### Düzeltildi
+- Ortamın bellek sınırıyla öldürdüğü süreç artık çökme bulgusu sayılmıyor (`ortam_oldurme`)
+- AMF labında gNB havuzu küçültüldü (ASan altında 1,9 GB'a varan bellek → ~475 MB)
+
 ## 0.1.0 — 8 Aralık 2026
 İlk sürümlenmiş vitrin sürümü.
 
