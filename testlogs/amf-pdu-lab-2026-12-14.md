@@ -26,3 +26,16 @@ Ortam: bulut Linux kum havuzu (çekirdek SCTP yok, NGAP gömülü usrsctp ile UD
 UE bağlıyken ve AN bağlamı bırakılmışken (CM-IDLE) sahte UPF'den Downlink Data Report gönderildi: SMF raporu işledi,
 AMF gNB'ye Paging gönderdi (uçtan uca doğrulandı). Tarama: kurma yanıtına 40, değiştirme yanıtına 6, rapora 16
 mutasyon ve 5 durum dizisi (yanıtsız UPF, boşta art arda 20 rapor dahil). 67 dizinin hepsi temiz.
+
+## QoS değiştirme (UE -> SMF) ve kapsam
+Kapsam ölçümü (llvm-cov, SMF) iki boşluk gösterdi: N4 raporları SMF'nin rapor işleyicisine ulaşmıyordu (lab, silinmemiş
+eski oturuma gönderiyordu; düzeltildi, Paging yolu doğrulandı) ve UE'nin QoS değiştirme isteği hiç işlenmiyordu (QoS kuralı
+olmayan istek erken reddediliyor). QoS kuralı ve akış tanımı taşıyan 198 dizi koşuldu: hepsi temiz; 30'u
+PDUSessionResourceModifyRequest'e kadar ilerledi.
+
+| SMF dosyası | önce (satır) | sonra (satır) |
+|---|---|---|
+| src/smf/gsm-handler.c | 40/542 | 314/542 |
+| src/smf/gsm-build.c | 206/611 | 348/611 |
+| src/smf/n4-handler.c | 166/1349 | 263/1349 |
+| lib/nas/5gs/types.c (QoS kuralı/akış çözücüsü) | — | 553/940 |
