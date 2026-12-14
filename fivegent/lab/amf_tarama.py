@@ -316,6 +316,9 @@ def pdu_dizileri():
 
 def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek-ie", "kes", "ngap-ek")):
     out = []
+    if any(x.startswith("gecis-") for x in siniflar):
+        from fivegent.lab import prosedur
+        out += prosedur.diziler(siniflar)
     if "pdu" in siniflar:
         out += pdu_dizileri()
     if "ngap-ek" in siniflar:
@@ -365,16 +368,19 @@ def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek
 
 
 # ---------------------------------------------------------------------------- tarama döngüsü
-def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0):
-    bulgular, n, onceki = [], 0, None
+def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0, bellek_siniri=None):
+    bulgular, n, onceki, bellek = [], baslangic, None, None
     for ad, dizi in liste[baslangic:en_cok]:
         n += 1
-        if yenile and n % yenile == 0:
-            lab.baslat()
+        if (yenile and n % yenile == 0) or (bellek_siniri and bellek and bellek > bellek_siniri):
+            lab.baslat()            # ASan altında AMF belleği dizi başına büyür; sınır aşılınca temiz yeniden başlat
         izk = (lambda o, _ad=ad, _n=n: iz(dict(o, dizi=_ad, n=_n))) if iz else None
         t = time.time()
         r = lab.dizi_calistir(dizi, taze=False, kayit=izk)
-        olay = {"n": n, "ad": ad, "durum": r["durum"], "sure": round(time.time() - t, 2),
+        if r["durum"] == "ortam_oldurme":       # ortam (bellek sınırı) öldürdü: taze süreçte bir kez yeniden dene
+            r = lab.dizi_calistir(dizi, taze=True, kayit=izk)
+        bellek = r.get("bellek_mb")
+        olay = {"n": n, "bellek_mb": bellek, "ad": ad, "durum": r["durum"], "sure": round(time.time() - t, 2),
                 "yanitlar": [[y.get("nas") or y.get("islem") for y in (a.get("yanit") or [])] or a.get("hata")
                              for a in r.get("adimlar", [])]}
         if r["durum"] in ("cokme", "kilitlenme", "altyapi_cokme"):
@@ -391,8 +397,8 @@ def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0):
             bulgular.append(olay)
             lab.baslat()
             onceki = None
-        elif r["durum"] == "baslatilamadi":
-            olay["nf_cikti"] = r.get("nf_cikti", "")[-800:]
+        elif r["durum"] in ("baslatilamadi", "ortam_oldurme"):
+            olay["nf_cikti"] = (r.get("nf_cikti") or r.get("ozet") or "")[-800:]
             lab.durdur(hepsi=True)
             lab.altyapi_baslat()
             lab.baslat()
@@ -419,17 +425,32 @@ def main():
     ap.add_argument("--kapsam-dizini", default=None)
     ap.add_argument("--yenile", type=int, default=None, help="her N dizide AMF temiz yeniden başlatılır (kapsam profili)")
     ap.add_argument("--listele", action="store_true")
+    ap.add_argument("--devam", action="store_true", help="kayit.jsonl'deki son diziden sürdür")
+    ap.add_argument("--bellek-siniri-mb", type=int, default=900, help="AMF RSS bu değeri aşınca temiz yeniden başlat (0: kapalı)")
+    ap.add_argument("--asan-ek", default=None, help="ek ASAN_OPTIONS, ör. quarantine_size_mb=16")
+    ap.add_argument("--zamanlayici", type=int, default=None, help="AMF NAS zamanlayıcıları (sn); gecis-zaman için 1")
+    ap.add_argument("--ileti-suresi-ms", type=int, default=None, help="AMF SBI istemci bekleme süresi; gecis-gecikme için 3000")
+    ap.add_argument("--parca", default=None, help="k/N: dizilerin her N'incisinden k'inciyi koş (paralel ağ ad alanları için)")
     a = ap.parse_args()
     liste = diziler(a.kaynak, tuple(int(x) for x in a.adim.split(",")), tuple(a.siniflar.split(",")))
     if a.suzgec:
         liste = [x for x in liste if a.suzgec in x[0]]
+    if a.parca:
+        k, n = (int(x) for x in a.parca.split("/"))
+        liste = liste[k::n]
     if a.listele:
         from collections import Counter
         print(len(liste), dict(Counter(ad.split("|")[0] for ad, _ in liste)))
         return
     os.makedirs(a.calisma, exist_ok=True)
-    lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod, pdu="pdu" in a.siniflar.split(","))
+    lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod,
+                         pdu=any(x == "pdu" or x.startswith("gecis-") for x in a.siniflar.split(",")))
     lab.yanit_zaman = a.yanit_zaman
+    lab.asan_ek = a.asan_ek
+    if a.zamanlayici or "gecis-zaman" in a.siniflar.split(","):
+        lab.zamanlayici = a.zamanlayici or 1
+    if a.ileti_suresi_ms or "gecis-gecikme" in a.siniflar.split(","):
+        lab.ileti_suresi_ms = a.ileti_suresi_ms or 3000
     if a.kapsam_dizini:
         os.makedirs(a.kapsam_dizini, exist_ok=True)
         lab.kapsam_dizini = a.kapsam_dizini
@@ -450,7 +471,14 @@ def main():
         izf.write(json.dumps(o, ensure_ascii=False, default=str) + "\n")
 
     t = time.time()
-    bulgular, n = tara(lab, liste, kayit, iz, a.en_cok, yenile=a.yenile, baslangic=a.baslangic)
+    bas = a.baslangic
+    if a.devam:     # yarıda kalan koşu: kayit.jsonl'deki son dizi numarasından sürdür
+        try:
+            bas = max(bas, max(json.loads(x).get("n", 0) for x in open(os.path.join(a.calisma, "kayit.jsonl")) if x.strip()))
+        except (OSError, ValueError):
+            pass
+        print("[L] devam: %d. diziden" % bas, flush=True)
+    bulgular, n = tara(lab, liste, kayit, iz, a.en_cok, yenile=a.yenile, baslangic=bas, bellek_siniri=a.bellek_siniri_mb)
     lab.durdur(hepsi=True)
     ozet = {"dizi": n, "sure_sn": round(time.time() - t), "bulgu": len(bulgular),
             "bulgular": [{k: b.get(k) for k in ("ad", "durum", "nf", "konum", "k1")} for b in bulgular]}

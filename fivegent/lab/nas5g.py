@@ -175,9 +175,32 @@ def pdu_session_establishment_request(psi=1, pti=1):
         ie("pdu_oturum_turu", "TV1", [1], 0x9)]}
 
 
+# 5GSM ileti türleri (TS 24.501 Tablo 9.7.2) — var olan oturum üzerindeki UE kaynaklı iletiler
+GSM_TUR = {"kurma_istegi": 0xC1, "kimlik_dogrulama_tamam": 0xC6, "degistirme_istegi": 0xC9, "degistirme_tamam": 0xCC,
+           "degistirme_komutu_red": 0xCD, "birakma_istegi": 0xD1, "birakma_tamam": 0xD4, "gsm_durum": 0xD6}
+
+
+def gsm_ileti(tur="birakma_istegi", psi=1, pti=2, neden=None):
+    """Var olan PDU oturumu için asgari 5GSM iletisi. neden verilirse (ya da tür nedeni zorunlu kılıyorsa) 5GSM cause eklenir."""
+    ies = []
+    if tur in ("gsm_durum", "degistirme_komutu_red"):
+        ies.append(ie("neden", "V", [36 if neden is None else neden]))
+    elif tur == "kurma_istegi":
+        return pdu_session_establishment_request(psi, pti)
+    elif neden is not None:
+        ies.append(ie("neden", "TV", [neden], 0x59))
+    return {"epd": EPD_5GSM, "tur": GSM_TUR[tur], "sm_baslik": bytes([psi & 0xFF, pti & 0xFF]), "ies": ies}
+
+
+def notification_response():
+    return {"tur": "notification_response", "ies": []}
+
+
 def ul_nas_transport(yuk, psi=1, istek_turu=1, dnn="internet", sst=1, kap_turu=1):
     ies = [ie("yuk_kabi_turu", "V", [kap_turu & 0xF]), ie("yuk_kabi", "LV-E", yuk),
-           ie("pdu_oturum_kimligi", "TV", [psi], 0x12), ie("istek_turu", "TV1", [istek_turu], 0x8)]
+           ie("pdu_oturum_kimligi", "TV", [psi], 0x12)]
+    if istek_turu is not None:
+        ies.append(ie("istek_turu", "TV1", [istek_turu], 0x8))
     if sst is not None:
         ies.append(ie("s_nssai", "TLV", [sst], 0x22))
     if dnn is not None:

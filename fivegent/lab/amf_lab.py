@@ -56,7 +56,7 @@ YAML = {
     "pcf": "db_uri: mongodb://127.0.0.1/open5gs\n" + _LOG + "pcf:\n" + _SBI + _NRF_ISTEMCI,
     "nssf": _LOG + "nssf:\n" + _SBI + _NRF_ISTEMCI + "      nsi:\n        - uri: http://127.0.0.10:7777\n"
             "          s_nssai:\n            sst: 1\n",
-    "amf": _LOG + "global:\n  max:\n    ue: 64\namf:\n" + _SBI + _NRF_ISTEMCI +
+    "amf": _LOG + "global:\n  max:\n    ue: 64\n    peer: 16\namf:\n" + _SBI + _NRF_ISTEMCI +
     "  ngap:\n    server:\n      - address: {ngap}\n"
     "  guami:\n    - plmn_id: {{ mcc: 001, mnc: 01 }}\n      amf_id: {{ region: 2, set: 1 }}\n"
     "  tai:\n    - plmn_id: {{ mcc: 001, mnc: 01 }}\n      tac: 1\n"
@@ -200,6 +200,7 @@ class Istemci:
         self.ueler = {}
         self.gonderilen = {}
         self.kayit = kayit          # kâhin için JSON satır yazıcı (sözlük alır)
+        self.dondurulan = set()
         self.t0 = time.time()
 
     def gnb(self, i):
@@ -224,6 +225,11 @@ class Istemci:
         return self.ueler[i]
 
     def kapat(self):
+        for nf in list(self.dondurulan):        # dondurulmuş NF dizi sonunda mutlaka çözülür
+            p = self.lab.surecler.get(nf)
+            if p is not None and p.poll() is None:
+                os.kill(p.pid, signal.SIGCONT)
+        self.dondurulan.clear()
         for g in self.gnbler.values():
             try:
                 g.kapat(abort=False)
@@ -273,6 +279,13 @@ class Istemci:
                 yuk = yuk[:p["gsm_kes"]]
             return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu", 1),
                                           dnn=p.get("dnn", "internet"), sst=p.get("sst", 1), kap_turu=p.get("kap_turu", 1))
+        if ad == "ul_nas_gsm":      # var olan oturum üzerindeki 5GSM iletisi (bırakma, değiştirme, durum...)
+            gsm = nas5g.gsm_ileti(p.get("gsm_tur", "birakma_istegi"), p.get("gsm_psi", p.get("psi", 1)), p.get("pti", 2),
+                                  p.get("neden"))
+            return nas5g.ul_nas_transport(nas5g.kodla(gsm), psi=p.get("psi", 1), istek_turu=p.get("istek_turu"),
+                                          dnn=p.get("dnn"), sst=p.get("sst"), kap_turu=p.get("kap_turu", 1))
+        if ad == "bildirim_yaniti":
+            return nas5g.notification_response()
         raise ValueError("bilinmeyen NAS iletisi: %s" % ad)
 
     def nas_bayt(self, u, adim):
@@ -420,6 +433,29 @@ class Istemci:
             if g is not None:
                 g.kapat(abort=(ad == "sctp_abort"))
             return {"adim": i, "ileti": ad}
+        if ad == "up_ayar":         # sahte UPF'in sonraki PFCP yanıtlarını boz / sustur (SMF'in N4 yüzeyi)
+            if self.lab.up is None:
+                return {"adim": i, "hata": "up_ayar: sahte UPF yok (AmfLab(pdu=True) gerekir)"}
+            self.lab.up.mutasyon = dict(adim.get("mutasyon") or {})
+            self.lab.up.sessiz = dict(adim.get("sessiz") or {})
+            return {"adim": i, "ileti": ad}
+        if ad == "up_rapor":        # sahte UPF'ten SMF'e Session Report Request
+            if self.lab.up is None:
+                return {"adim": i, "hata": "up_rapor: sahte UPF yok"}
+            ok = self.lab.up.rapor_gonder(mutasyon=adim.get("mutasyon") or ())
+            time.sleep(float(adim.get("bekle", 0.3)))
+            return {"adim": i, "ileti": ad, "gonderildi": ok}
+        if ad in ("nf_dondur", "nf_coz"):   # altyapı NF'sini SIGSTOP/SIGCONT ile geciktir (NF'ler arası geç yanıt)
+            p = self.lab.surecler.get(adim.get("nf"))
+            if p is None or p.poll() is not None or adim.get("nf") == "amf":
+                return {"adim": i, "hata": "%s: NF yok ya da izinli değil: %s" % (ad, adim.get("nf"))}
+            os.kill(p.pid, signal.SIGSTOP if ad == "nf_dondur" else signal.SIGCONT)
+            (self.dondurulan.add if ad == "nf_dondur" else self.dondurulan.discard)(adim["nf"])
+            time.sleep(float(adim.get("bekle", 0.0)))
+            return {"adim": i, "ileti": ad, "nf": adim["nf"],
+                    "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
+        if ad == "sbi":             # çekirdek içi eş (komşu NF) rolünde SBI isteği; tehdit modeli: SBI ağına erişim
+            return self._sbi(i, adim)
         g = self.gnb(gi)
         u = self.ue(adim.get("ue", 0)) if ad not in ("ng_setup", "ng_reset", "ran_yapilandirma", "amf_yapilandirma_onay",
                                                      "ran_yapilandirma_aktar") or adim.get("ue") is not None else None
@@ -451,6 +487,43 @@ class Istemci:
         return r
 
 
+    def _sbi(self, i, adim):
+        """{"ileti": "sbi", "nf": "amf"|"smf"|..., "yontem": "POST", "yol": "/namf-callback/v1/{supi}/dereg-notify",
+        "govde": {...}|"ham dizge", "icerik": "application/json"}. Yol/gövdede {supi} {psi} {amf_ue_id} {guti} doldurulur.
+        curl ile HTTP/2 (prior knowledge) düz metin; yalnız lab'ın 127.0.0.x adreslerine."""
+        u = self.ue(adim.get("ue", 0))
+        nf = adim.get("nf", "amf")
+        if nf not in ADRES:
+            return {"adim": i, "hata": "sbi: bilinmeyen NF %s" % nf}
+        deg = {"supi": "imsi-" + u.supi, "psi": str((adim.get("parametre") or {}).get("psi", 1)),
+               "amf_ue_id": str(u.amf_ue_id or 0), "guti": "5g-guti-" + (u.guti.hex() if u.guti else "00f110020040c0000001")}
+
+        def doldur(m):
+            for k, v in deg.items():
+                m = m.replace("{" + k + "}", v)
+            return m
+        govde = adim.get("govde")
+        if isinstance(govde, (dict, list)):
+            govde = json.dumps(govde)
+        govde = doldur(govde or "")
+        url = "http://%s:7777%s" % (ADRES[nf], doldur(adim.get("yol", "/")))
+        komut = ["curl", "-s", "--http2-prior-knowledge", "-m", "3", "-o", "/dev/null", "-w", "%{http_code}",
+                 "-X", adim.get("yontem", "POST"), url]
+        if govde or adim.get("yontem", "POST") in ("POST", "PUT", "PATCH"):
+            komut += ["-H", "content-type: " + adim.get("icerik", "application/json"), "--data-binary", govde]
+        try:
+            r = subprocess.run(komut, capture_output=True, text=True, timeout=6, env={"PATH": "/usr/bin:/bin"})
+            kod = r.stdout.strip() or "000"
+        except subprocess.TimeoutExpired:
+            kod = "zaman-asimi"
+        if self.kayit:
+            self.kayit({"protokol": "SBI", "yon": "ic", "mesaj": adim.get("ad") or adim.get("yol"), "hedef": nf, "durum": kod,
+                        "zaman": round(time.time() - self.t0, 4)})
+        time.sleep(float(adim.get("bekle", 0.2)))
+        yanit = [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]
+        return {"adim": i, "ileti": "sbi", "hedef": nf, "http": kod, "yanit": yanit}
+
+
 # ====================================================================== lab yöneticisi
 class AmfLab:
     def __init__(self, insa, calisma, mongod=None, tasiyici="udp", ngap_adres=NGAP_ADRES, pdu=False):
@@ -463,6 +536,9 @@ class AmfLab:
         self.tasiyici = tasiyici
         self.ngap_adres = ngap_adres
         self.yanit_zaman = 1.5
+        self.asan_ek = None             # ek ASAN_OPTIONS (ör. "quarantine_size_mb=16": bellek ölçümünde karantina payını küçültür)
+        self.zamanlayici = None         # sn; verilirse AMF NAS zamanlayıcıları bu değere kısaltılır
+        self.ileti_suresi_ms = None     # ms; verilirse AMF'nin SBI istemci bekleme süresi
         self.kapsam_dizini = None
         self.surecler = {}
         self.ciktilar = {}
@@ -483,7 +559,14 @@ class AmfLab:
         for f in glob.glob(os.path.join(d, "asan.*")):
             os.remove(f)
         yaml = os.path.join(d, "nf.yaml")
-        open(yaml, "w").write(YAML[nf].format(dizin=d, nf=nf, adres=ADRES[nf], ngap=self.ngap_adres))
+        metin = YAML[nf].format(dizin=d, nf=nf, adres=ADRES[nf], ngap=self.ngap_adres)
+        if nf == "amf":             # YAML["amf"] "  time:" bölümüyle biter; kısaltılmış süreler oraya eklenir
+            if self.zamanlayici:    # NAS zamanlayıcıları (varsayılan 6 sn x 4 yeniden iletim) -> süre dolumu yolları sınanabilir
+                for t in ("t3513", "t3522", "t3550", "t3555", "t3560", "t3570"):
+                    metin += "    %s:\n      value: %d\n" % (t, int(self.zamanlayici))
+            if self.ileti_suresi_ms:    # SBI istemci bekleme süresi (varsayılan 10 sn): geç/gelmeyen NF yanıtı yolları
+                metin += "    message:\n      duration: %d\n" % int(self.ileti_suresi_ms)
+        open(yaml, "w").write(metin)
         profil = (os.path.join(self.kapsam_dizini, "%p-%m.profraw") if (nf == "amf" and self.kapsam_dizini)
                   else os.path.join(d, "profil-%p-%m.profraw"))
         ubsan = "print_stacktrace=1:halt_on_error=1"
@@ -491,8 +574,10 @@ class AmfLab:
             bf = os.path.join(d, "ubsan.bastir")
             open(bf, "w").write("\n".join(self.ubsan_bastir) + "\n")
             ubsan += ":suppressions=" + bf
-        env = _yalitim.temiz_ortam({"ASAN_OPTIONS": "detect_leaks=0:handle_abort=1:abort_on_error=0:log_path=%s/asan" % d,
-                                    "UBSAN_OPTIONS": ubsan, "LLVM_PROFILE_FILE": profil})
+        asan = "detect_leaks=0:handle_abort=1:abort_on_error=0:log_path=%s/asan" % d
+        if self.asan_ek:
+            asan += ":" + self.asan_ek
+        env = _yalitim.temiz_ortam({"ASAN_OPTIONS": asan, "UBSAN_OPTIONS": ubsan, "LLVM_PROFILE_FILE": profil})
         out = open(os.path.join(d, "nf.out"), "w")
         self.ciktilar[nf] = out
         p = subprocess.Popen([self.ikili(nf), "-c", yaml], stdout=out, stderr=subprocess.STDOUT, env=env,
@@ -636,11 +721,36 @@ class AmfLab:
         return siniflandirici.siniflandir(metin), metin
 
     # ------------------------------------------------------------ dizi
+    def bellek_mb(self, nf="amf"):
+        """NF sürecinin yerleşik belleği (VmRSS, MB); süreç yoksa None. Kaynak tüketimi kâhini bunu dizi başına izler."""
+        p = self.surecler.get(nf)
+        if p is None or p.poll() is not None:
+            return None
+        try:
+            for satir in open("/proc/%d/status" % p.pid):
+                if satir.startswith("VmRSS:"):
+                    return int(satir.split()[1]) // 1024
+        except OSError:
+            pass
+        return None
+
+    def _olum(self, adimlar):
+        """AMF öldü: sanitizer/iddia izi yoksa ve süreç SIGKILL ile gittiyse bu hedefin hatası değil, ortamın (bellek sınırı)
+        öldürmesidir -> bulgu sayılmaz."""
+        b, metin = self.rapor("amf")
+        p = self.surecler.get("amf")
+        rc = p.poll() if p is not None else None
+        if rc == -signal.SIGKILL and not b.get("kaynak_konum") and not b.get("hata_sinifi"):
+            return {"durum": "ortam_oldurme", "nf": "amf", "adimlar": adimlar, "ozet": "SIGKILL (bellek sınırı?), sanitizer izi yok"}
+        return {"durum": "cokme", "nf": "amf", "adimlar": adimlar, "siniflandirma": _sec(b), "ozet": _ozet(metin), "cikis": rc}
+
     def dizi_calistir(self, dizi, taze=True, kayit=None):
         """dizi: adım listesi. Sonuç: {durum: temiz|cokme|kilitlenme|altyapi_cokme|baslatilamadi, adimlar, ...}"""
         if taze or not self.yasiyor():
             if not self.baslat():
                 return {"durum": "baslatilamadi", "nf_cikti": self._son("amf")}
+        if self.up is not None:
+            self.up.sifirla()           # önceki dizinin PFCP bozma/susturma ayarı taşmasın
         ist = Istemci(self, kayit)
         adimlar = []
         for i, adim in enumerate(dizi[:40]):
@@ -662,18 +772,15 @@ class AmfLab:
         time.sleep(0.5)
         olu = [nf for nf, y in self.altyapi_yasiyor().items() if not y]
         if not self.yasiyor():
-            b, metin = self.rapor("amf")
-            return {"durum": "cokme", "nf": "amf", "adimlar": adimlar, "siniflandirma": _sec(b),
-                    "ozet": _ozet(metin)}
+            return self._olum(adimlar)
         if olu:
             b, metin = self.rapor(olu[0])
             return {"durum": "altyapi_cokme", "nf": olu[0], "adimlar": adimlar, "siniflandirma": _sec(b), "ozet": _ozet(metin)}
         if not self.saglik(3.0):
             if not self.yasiyor():
-                b, metin = self.rapor("amf")
-                return {"durum": "cokme", "nf": "amf", "adimlar": adimlar, "siniflandirma": _sec(b), "ozet": _ozet(metin)}
+                return self._olum(adimlar)
             return {"durum": "kilitlenme", "adimlar": adimlar, "ozet": "süreç yaşıyor ama yeni dernekte NG Setup'a yanıt yok"}
-        return {"durum": "temiz", "adimlar": adimlar}
+        return {"durum": "temiz", "adimlar": adimlar, "bellek_mb": self.bellek_mb()}
 
 
 def _sec(b):
