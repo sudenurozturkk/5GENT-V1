@@ -268,7 +268,36 @@ def test_canli():
         lab.durdur(hepsi=True)
 
 
+def test_pdu():
+    print("\n[A6] PDU oturum yüzeyi (çevrimdışı)")
+    from fivegent.lab import amf_lab, amf_tarama
+    k = amf_lab.mongo_komutu("/x/ferretdb", tempfile.mkdtemp(prefix="db-"))
+    ONAY("--handler=sqlite" in k and "--listen-addr=127.0.0.1:27017" in k, "FerretDB: SQLite arka ucu, yalnız 127.0.0.1")
+    k = amf_lab.mongo_komutu("/x/mongod", tempfile.mkdtemp(prefix="db-"))
+    ONAY(k[1:3] == ["--dbpath", k[2]] and "127.0.0.1" in k, "mongod komutu değişmedi")
+    ONAY(amf_lab.ALTYAPI_PDU[-1] == "smf" and "smf" not in amf_lab.ALTYAPI, "SMF yalnız PDU kipinde başlar")
+    ONAY("address: 127.0.0.7" in amf_lab.YAML["smf"] and "freeDiameter" not in amf_lab.YAML["smf"],
+         "SMF yapılandırması: PFCP eşi sahte UPF, Diameter yok")
+    adlar = [(a["ileti"], a.get("nas")) for a in amf_lab.YASAM_PDU]
+    ONAY(adlar[6] == ("ul_nas", "ul_nas_pdu") and adlar[7] == ("pdu_kurulum_yanit", None) and
+         adlar[-2:] == [("ul_nas", "kayit_silme"), ("baglam_birak_tamam", None)], "akış: kayıt -> PDU -> kayıt silme")
+    if not ngap.PYCRATE:
+        print("  [ATLANDI] pycrate kurulu değil"); return
+    t = ngap.kurulum_yanit_aktarimi("127.0.0.50", 1, 1)
+    ONAY(t.hex() == "0003e07f000032000000010001", "PDUSessionResourceSetupResponseTransfer APER kodlaması")
+    d = amf_tarama.pdu_dizileri()
+    turler = {ad.split(":")[0] for ad, _ in d}
+    ONAY(len(d) >= 90 and turler == {"pdu|5gsm", "pdu|deger", "pdu|kurulum-yanit", "pdu|kurulum-aktarim", "pdu|durum"},
+         "PDU taraması: %d dizi, 5 sınıf" % len(d))
+    ONAY(all(any(a.get("nas") == "kayit_tamam" for a in x) for _, x in d), "her PDU dizisi kayıttan sonra başlar")
+    if NAS_VAR:
+        ist = amf_lab.Istemci.__new__(amf_lab.Istemci)
+        u = amf_lab.UE(0)
+        b = nas5g.kodla(amf_lab.Istemci.nas_uret(ist, u, "ul_nas_pdu", {"gsm_hex": "2e0101c1ffff91"}))
+        ONAY(bytes.fromhex("2e0101c1ffff91") in b, "gsm_hex iç 5GSM kabını olduğu gibi taşır")
+
+
 if __name__ == "__main__":
-    test_sctp(); test_nas(); test_ngap(); test_tarama(); test_kahin_adaptoru(); test_canli()
+    test_sctp(); test_nas(); test_ngap(); test_tarama(); test_kahin_adaptoru(); test_pdu(); test_canli()
     print("\n==== SONUÇ: %d geçti, %d kaldı ====" % (test_ajan._g, test_ajan._k))
     sys.exit(0 if test_ajan._k == 0 else 1)

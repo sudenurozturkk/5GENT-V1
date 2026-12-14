@@ -81,6 +81,20 @@ python3 scripts/model_kullanim.py            # varsayılan kayıt
 python3 scripts/model_kullanim.py yol/kayit.jsonl
 ```
 
+## AMF labı (NGAP/NAS-5GS ve PDU oturumu)
+
+Çekirdekte SCTP olmayan ortamlarda AMF, gömülü usrsctp ile UDP üstünden NGAP konuşur (`fivegent/lab/amf_derle.sh`).
+Abone verisi için MongoDB ya da MongoDB uyumlu FerretDB gerekir. FerretDB, Go modül deposundan kurulabilir
+(SQLite arka ucu, yalnız `127.0.0.1:27017`):
+
+```
+go install github.com/FerretDB/FerretDB/cmd/ferretdb@v1.24.0   # sürüm dosyası için kaynaktan da derlenebilir
+pip install -e .[amf-lab]
+python3 -m fivegent.lab.amf_lab --insa <open5gs>/build-lab --mongod <yol>/ferretdb          # kayıt akışı
+python3 -m fivegent.lab.amf_lab --insa <open5gs>/build-lab --mongod <yol>/ferretdb --pdu    # + SMF, sahte UPF, PDU oturumu
+python3 -m fivegent.lab.amf_tarama --insa <open5gs>/build-lab --mongod <yol>/ferretdb --siniflar pdu
+```
+
 ## Desteklenen platformlar
 
 5GENT Linux'a özgü çekirdek özelliklerine dayanır: yalıtım için kullanıcı/ağ/süreç ad alanları (bubblewrap, `unshare`),

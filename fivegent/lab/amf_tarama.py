@@ -256,8 +256,68 @@ def ngap_ek_dizileri():
     return out
 
 
+YASAM_PDU = amf_lab.YASAM_PDU
+_PDU_ISTEK, _PDU_YANIT = 6, 7          # YASAM_PDU içindeki adım sıraları
+
+
+def pdu_dizileri():
+    """PDU oturum kurma yüzeyi (AmfLab(pdu=True) ister: SMF + sahte UPF). Kayıttan SONRA:
+    iç 5GSM iletisine IE mutasyonları + kesme, UL NAS Transport sarmalayıcısına PDU'ya özgü değerler,
+    PDUSessionResourceSetupResponse'a NGAP IE mutasyonları ve bozuk aktarım kabı, sıra/tekrar durumları."""
+    out = []
+    taban = YASAM_PDU
+
+    def kopya(i, **ek):
+        d = copy.deepcopy(taban)
+        d[i].update(ek)
+        return d
+
+    def param(**p):
+        d = copy.deepcopy(taban)
+        d[_PDU_ISTEK]["parametre"] = dict(d[_PDU_ISTEK].get("parametre") or {}, **p)
+        return d
+
+    gsm = nas5g.pdu_session_establishment_request(1, 1)
+    for tur, ie_ad, mut in nas_mutasyonlari(gsm):
+        out.append(("pdu|5gsm:%s:%s" % (ie_ad, tur), param(gsm_mutasyon=mut)))
+    duz = nas5g.kodla(gsm)
+    for k in sorted({1, 2, 3, 4, len(duz) // 2, len(duz) - 1}):
+        if 0 < k < len(duz):
+            out.append(("pdu|5gsm:kes@%d" % k, param(gsm_kes=k)))
+    for ad, p in (("psi-0", {"psi": 0}), ("psi-15", {"psi": 15}), ("psi-16", {"psi": 16}), ("psi-255", {"psi": 255}),
+                  ("psi-ic-dis-farkli", {"psi": 1, "gsm_psi": 5}), ("pti-0", {"pti": 0}), ("pti-255", {"pti": 255}),
+                  ("istek-turu-0", {"istek_turu": 0}), ("istek-turu-7", {"istek_turu": 7}),
+                  ("istek-turu-mevcut-oturum", {"istek_turu": 2}), ("istek-turu-acil", {"istek_turu": 3}),
+                  ("dnn-bilinmeyen", {"dnn": "yok.dnn"}), ("dnn-bos", {"dnn": ""}), ("dnn-uzun", {"dnn": "a" * 100}),
+                  ("dnn-yok", {"dnn": None}), ("snssai-yok", {"sst": None}), ("snssai-desteklenmeyen", {"sst": 200}),
+                  ("kap-turu-0", {"kap_turu": 0}), ("kap-turu-sms", {"kap_turu": 2}), ("kap-turu-15", {"kap_turu": 15}),
+                  ("gsm-bos", {"gsm_hex": ""}), ("gsm-yalniz-epd", {"gsm_hex": "2e"}),
+                  ("gsm-yanlis-epd", {"gsm_hex": "7e0101c1ffff91"}), ("gsm-bilinmeyen-tur", {"gsm_hex": "2e0101ffffff91"})):
+        out.append(("pdu|deger:" + ad, param(**p)))
+    ist = amf_lab.Istemci.__new__(amf_lab.Istemci)
+    u = amf_lab.UE(0)
+    u.amf_ue_id = 1
+    kap = ngap.kap_coz(amf_lab.Istemci.ngap_bayt(ist, taban[_PDU_YANIT], u, None))
+    for tur, ie_ad, mut in ngap_mutasyonlari(kap):
+        out.append(("pdu|kurulum-yanit:%s:%s" % (ie_ad, tur), kopya(_PDU_YANIT, mutasyon=mut)))
+    for ad, p in (("aktarim-bos", {"aktarim_hex": ""}), ("aktarim-tek-bayt", {"aktarim_hex": "00"}),
+                  ("aktarim-ff", {"aktarim_hex": "ff" * 16}), ("teid-0", {"teid": 0}), ("qfi-63", {"qfi": 63}),
+                  ("qfi-baska", {"qfi": 9}), ("psi-baska", {"psi": 7}), ("gnb-ip-0", {"gnb_ip": "0.0.0.0"})):
+        out.append(("pdu|kurulum-aktarim:" + ad, kopya(_PDU_YANIT, parametre=p)))
+    I, Y = taban[_PDU_ISTEK], taban[_PDU_YANIT]
+    on, son = taban[:_PDU_ISTEK], taban[_PDU_YANIT + 1:]
+    for ad, orta in (("istek-iki-kez", [I, I, Y]), ("yanit-iki-kez", [I, Y, Y]), ("yanit-istek-oncesi", [Y, I, Y]),
+                     ("yanitsiz-kayit-silme", [I]), ("istek-tekrar-yanit-sonrasi", [I, Y, I]),
+                     ("yanit-sonra-baglam-birak", [I, Y, {"ileti": "baglam_birak_iste"}]),
+                     ("istek-sonra-sctp-abort", [I, {"ileti": "sctp_abort"}, {"ileti": "bekle", "bekle": 1}])):
+        out.append(("pdu|durum:" + ad, copy.deepcopy(on + orta + son)))
+    return out
+
+
 def diziler(kaynak=None, adimlar=range(8), siniflar=("durum", "ngap", "nas", "ek-ie", "kes", "ngap-ek")):
     out = []
+    if "pdu" in siniflar:
+        out += pdu_dizileri()
     if "ngap-ek" in siniflar:
         out += ngap_ek_dizileri()
     if "durum" in siniflar:
@@ -349,7 +409,8 @@ def main():
     ap.add_argument("--kaynak", default=None, help="aynı sürümün kaynak ağacı (ek-ie sınıfı message.h'den okur)")
     ap.add_argument("--mongod", default=None)
     ap.add_argument("--calisma", default="/tmp/amf-tarama")
-    ap.add_argument("--siniflar", default="durum,ngap,nas,ek-ie,kes,ngap-ek")
+    ap.add_argument("--siniflar", default="durum,ngap,nas,ek-ie,kes,ngap-ek",
+                    help="virgüllü; 'pdu' SMF + sahte UPF ile PDU oturum yüzeyini ekler")
     ap.add_argument("--adim", default="0,1,2,3,4,5,6,7")
     ap.add_argument("--en-cok", type=int, default=None)
     ap.add_argument("--baslangic", type=int, default=0)
@@ -367,7 +428,7 @@ def main():
         print(len(liste), dict(Counter(ad.split("|")[0] for ad, _ in liste)))
         return
     os.makedirs(a.calisma, exist_ok=True)
-    lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod)
+    lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod, pdu="pdu" in a.siniflar.split(","))
     lab.yanit_zaman = a.yanit_zaman
     if a.kapsam_dizini:
         os.makedirs(a.kapsam_dizini, exist_ok=True)

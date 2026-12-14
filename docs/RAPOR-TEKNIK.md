@@ -56,7 +56,7 @@
 ### 2.2 Kapsam dışı
 - Canlı operatör ağı ya da üçüncü taraf sistem: hiçbir deney yalnız `127.0.0.x` dışına çıkmadı.
 - RAN, SCTP/NGAP uçtan uca: ortamda çekirdek SCTP yok.
-- MongoDB'li tam çekirdek koşumu.
+- Resmî MongoDB ile koşum. AMF labı abone verisi için MongoDB uyumlu FerretDB'yi (SQLite arka ucu) kullanır; kayıt ve PDU oturum kurma akışı bununla koşar.
 - Silahlandırılmış exploit yazımı.
 
 ### 2.3 Kâhin
