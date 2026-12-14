@@ -345,6 +345,28 @@ def pdu_dizileri():
         else:
             d = copy.deepcopy(on_k + orta + son_k)
         out.append(("pdu|kurulu-durum:" + ad, d))
+    # N4 (sahte UPF -> SMF): 5GC kipindeki SMF'ye UP yanıt mutasyonları ve Session Report Request (iFinder sınıfları;
+    # pfcp_up_katalog ile aynı mutasyon üreticisi). Rapor, UE AN bağlamı bırakılmışken (CM-IDLE) de gönderilir.
+    from . import pfcp_up_katalog as puk
+    kur = copy.deepcopy(taban[:_PDU_YANIT + 1])
+    for yanit, ad_k in (("sess_est_response", "kurma"), ("sess_mod_response", "degistirme")):
+        for sinif, et, m in puk.mutasyonlar(yanit):
+            out.append(("pdu|n4-%s:%s:%s" % (ad_k, sinif, et), copy.deepcopy(
+                taban[:_PDU_ISTEK] + [{"ileti": "upf_ayar", "mutasyon": {yanit: m}}] + taban[_PDU_ISTEK:])))
+    for sinif, et, m in puk.mutasyonlar("sess_report_request"):
+        out.append(("pdu|n4-rapor:%s:%s" % (sinif, et), kur + [{"ileti": "upf_rapor", "pfcp_mutasyon": m, "bekle": 1.5}] + son))
+    bosta = [{"ileti": "baglam_birak_iste"}, copy.deepcopy(YASAM[7])]
+    for ad, orta in (("rapor-bagli", [{"ileti": "upf_rapor"}]),
+                     ("rapor-bosta", bosta + [{"ileti": "upf_rapor", "bekle": 2}]),
+                     ("rapor-bosta-iki-kez", bosta + [{"ileti": "upf_rapor"}, {"ileti": "upf_rapor", "bekle": 2}]),
+                     ("rapor-bosta-20-kez", bosta + [{"ileti": "upf_rapor", "bekle": 0.05}] * 20 + [{"ileti": "bekle", "bekle": 2}]),
+                     ("kurma-yaniti-yok", None)):
+        if orta is None:
+            d = copy.deepcopy(taban[:_PDU_ISTEK] + [{"ileti": "upf_ayar", "sessiz": {"sess_est_response": True}},
+                                                     dict(taban[_PDU_ISTEK], bekle=8)] + son)
+        else:
+            d = copy.deepcopy(kur + orta + son)
+        out.append(("pdu|n4-durum:" + ad, d))
     return out
 
 

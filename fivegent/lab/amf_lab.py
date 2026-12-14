@@ -422,6 +422,18 @@ class Istemci:
         if ad == "bekle":
             time.sleep(min(5.0, float(adim.get("bekle", 1.0))))
             return {"adim": i, "ileti": ad, "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
+        if ad in ("upf_ayar", "upf_rapor"):
+            # Sahte UPF (N4): yanıt mutasyonu/susma ayarı ya da SMF'ye Session Report Request (AmfLab(pdu=True)).
+            up = self.lab.up
+            if up is None:
+                return {"adim": i, "ileti": ad, "hata": "sahte UPF yok (pdu kipi değil)"}
+            if ad == "upf_ayar":
+                up.mutasyon, up.sessiz = dict(adim.get("mutasyon") or {}), dict(adim.get("sessiz") or {})
+                return {"adim": i, "ileti": ad}
+            ok = up.rapor_gonder(mutasyon=adim.get("pfcp_mutasyon"))
+            time.sleep(float(adim.get("bekle", self.lab.yanit_zaman)))
+            return {"adim": i, "ileti": ad, "gonderildi": ok,
+                    "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
         if ad in ("sctp_kapat", "sctp_abort"):
             g = self.gnbler.pop(gi, None)
             if g is not None:
@@ -648,6 +660,8 @@ class AmfLab:
         if taze or not self.yasiyor():
             if not self.baslat():
                 return {"durum": "baslatilamadi", "nf_cikti": self._son("amf")}
+        if self.up is not None:
+            self.up.mutasyon, self.up.sessiz = {}, {}
         ist = Istemci(self, kayit)
         adimlar = []
         for i, adim in enumerate(dizi[:40]):
