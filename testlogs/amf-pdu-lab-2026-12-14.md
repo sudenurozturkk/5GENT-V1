@@ -21,3 +21,8 @@ Ortam: bulut Linux kum havuzu (çekirdek SCTP yok, NGAP gömülü usrsctp ile UD
 ## Go çözücü taraması
 `go_cozucu_tarama.py`, go-pfcp'nin alan erişim yöntemlerinde bilinen ve upstream'de düzeltilmiş panikleri (go-pfcp #142,
 #145) bağımsız olarak yeniden buldu. Yeni bulgu yok.
+
+## N4 yüzeyi (5GC kipinde SMF, sahte UPF)
+UE bağlıyken ve AN bağlamı bırakılmışken (CM-IDLE) sahte UPF'den Downlink Data Report gönderildi: SMF raporu işledi,
+AMF gNB'ye Paging gönderdi (uçtan uca doğrulandı). Tarama: kurma yanıtına 40, değiştirme yanıtına 6, rapora 16
+mutasyon ve 5 durum dizisi (yanıtsız UPF, boşta art arda 20 rapor dahil). 67 dizinin hepsi temiz.
