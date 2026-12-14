@@ -438,6 +438,7 @@ class Istemci:
                 return {"adim": i, "hata": "up_ayar: sahte UPF yok (AmfLab(pdu=True) gerekir)"}
             self.lab.up.mutasyon = dict(adim.get("mutasyon") or {})
             self.lab.up.sessiz = dict(adim.get("sessiz") or {})
+            self.lab.up.gecikme = float(adim.get("gecikme_ms", 0)) / 1000.0     # oturum yanıtlarına sabit gecikme
             return {"adim": i, "ileti": ad}
         if ad == "up_rapor":        # sahte UPF'ten SMF'e Session Report Request
             if self.lab.up is None:

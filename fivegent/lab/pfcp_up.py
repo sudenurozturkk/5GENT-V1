@@ -156,7 +156,12 @@ class SahteUP:
         seid = None
         if rtip >= 50:
             seid = ist.get("cp_seid", 0) if ist["tip"] == pfcp.SESS_EST_REQ else self.oturum.get(up_seid, 0)
-        self.sk.sendto(pfcp.mesaj_kodla(rtip, ies, ist["seq"], seid), kim)
+        veri_y = pfcp.mesaj_kodla(rtip, ies, ist["seq"], seid)
+        gecikme = getattr(self, "gecikme", 0.0)      # sn; gerçek UPF'in N4 gidiş-dönüşünü taklit eder
+        if gecikme and rtip >= 50:
+            threading.Timer(gecikme, lambda: self.sk and self.sk.sendto(veri_y, kim)).start()
+        else:
+            self.sk.sendto(veri_y, kim)
         if ist["tip"] == pfcp.SESS_DEL_REQ:
             self.oturum.pop(up_seid, None)
 
