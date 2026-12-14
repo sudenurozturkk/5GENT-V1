@@ -260,6 +260,108 @@ YASAM_PDU = amf_lab.YASAM_PDU
 _PDU_ISTEK, _PDU_YANIT = 6, 7          # YASAM_PDU içindeki adım sıraları
 
 
+_BILESEN = {"hepsi": (0x01, b""), "ipv4-uzak": (0x10, b"\x0a\x00\x00\x01\xff\xff\xff\x00"),
+            "ipv4-yerel": (0x11, b"\x0a\x2d\x00\x02\xff\xff\xff\xff"),
+            "ipv6-uzak": (0x21, bytes(16) + b"\x40"), "ipv6-yerel": (0x23, bytes(16) + b"\x40"),
+            "protokol": (0x30, b"\x11"), "yerel-port": (0x40, b"\x00\x35"), "yerel-port-aralik": (0x41, b"\x00\x01\xff\xff"),
+            "uzak-port": (0x50, b"\x01\xbb"), "uzak-port-aralik": (0x51, b"\xff\xff\x00\x01"),
+            "spi": (0x60, b"\x00\x00\x00\x01"), "tos": (0x70, b"\x10\xfc"), "akis-etiketi": (0x80, b"\x0f\xff\xff"),
+            "hedef-mac": (0x81, b"\x00\x11\x22\x33\x44\x55"), "ctag": (0x83, b"\x0f\xff"), "ethertype": (0x85, b"\x08\x00"),
+            "bilinmeyen": (0xFF, b"\x00")}
+
+
+def qos_dizileri(on_k, son_k):
+    """UE'nin PDU Session Modification Request'i ile SMF'nin QoS kuralı (TS 24.501 9.11.4.13) ve QoS akış tanımı
+    (9.11.4.12) çözücüleri. Geçerli taban: yeni kural, tek 'hepsi eşleşir' filtresi, QFI 1 (varsayılan akış)."""
+    K, A = nas5g.qos_kurali, nas5g.qos_akis_tanimi
+
+    def deg(kural=None, akis=None, pti=3):
+        p = {"gsm": "degistirme_istegi", "pti": pti}
+        if kural is not None:
+            p["qos_kural_hex"] = kural.hex()
+        if akis is not None:
+            p["qos_akis_hex"] = akis.hex()
+        return {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": p, "bekle": 2}
+
+    yanit = {"ileti": "pdu_degistir_yanit", "bekle": 1}
+    out = []
+
+    def ekle(ad, adimlar):
+        out.append(("pdu|qos:" + ad, copy.deepcopy(on_k + adimlar + son_k)))
+
+    def kural(ad, k):
+        ekle("kural:" + ad, [deg(kural=k), yanit])
+
+    def akis(ad, a, k=None):
+        ekle("akis:" + ad, [deg(kural=k, akis=a), yanit])
+
+    for op in range(8):
+        kural("islem-%d" % op, K(qri=2, islem=op))
+    kural("filtre-sayisi-15-bir-filtre", K(qri=2, filtre_sayisi=15))
+    kural("filtre-sayisi-0-olustur", K(qri=2, filtreler=()))
+    kural("filtre-16", K(qri=2, filtreler=tuple((3, i & 0xF, b"\x01") for i in range(16)), filtre_sayisi=0))
+    kural("filtre-15-ayni-kimlik", K(qri=2, filtreler=tuple((3, 1, b"\x01") for _ in range(15))))
+    kural("uzunluk-0", K(qri=2, uzunluk=0))
+    kural("uzunluk-1", K(qri=2, uzunluk=1))
+    kural("uzunluk-eksik", K(qri=2, uzunluk=4))
+    kural("uzunluk-ffff", K(qri=2, uzunluk=0xFFFF))
+    kural("filtre-icerik-0", K(qri=2, filtreler=((3, 1, b""),)))
+    kural("filtre-icerik-uzunlugu-fazla", K(qri=2)[:5] + b"\x31\xff\x01" + b"\x20\x01")
+    for ad, (tur, deger) in _BILESEN.items():
+        kural("bilesen-" + ad, K(qri=2, qfi=1, filtreler=((3, 1, bytes([tur]) + deger),)))
+        if deger:
+            kural("bilesen-kisa-" + ad, K(qri=2, filtreler=((3, 1, bytes([tur]) + deger[:1]),)))
+    # Varsayılan kural (QRI 1 = QFI 1) üzerinde filtre değiştirme: işleyiciyi geçip paket filtresi yeniden kurulumuna ve
+    # PFCP güncellemesine ulaşır (QRI 2 kuralları 'QoS akışı yok' diye erken reddedilir).
+    for op in (1, 3, 4, 5):
+        for ad, (tur, deger) in _BILESEN.items():
+            kural("varsayilan-%d-%s" % (op, ad), K(qri=1, islem=op, filtreler=((3 if op != 5 else 0, 2, bytes([tur]) + deger),)))
+    kural("varsayilan-4-filtre-15", K(qri=1, islem=4, filtreler=tuple((i % 4, i, b"\x30\x11") for i in range(15))))
+    kural("varsayilan-3-filtre-15-iki-kez", K(qri=1, islem=3, filtreler=tuple((3, i, b"\x01") for i in range(15))) * 2)
+    kural("bilesen-hepsi-zinciri", K(qri=2, filtreler=((3, 1, b"".join(bytes([t]) + d for t, d in _BILESEN.values()
+                                                                        if t != 0xFF)),)))
+    kural("bilesen-200-tekrar", K(qri=2, filtreler=((3, 1, b"\x01" * 200),)))
+    kural("bilesen-yarim-zincir", K(qri=2, filtreler=((3, 1, b"\x30\x11\x10\x0a"),)))
+    kural("qri-0", K(qri=0))
+    kural("qri-255", K(qri=255))
+    kural("qfi-0", K(qri=2, qfi=0))
+    kural("qfi-63", K(qri=2, qfi=63))
+    kural("dqr-1", K(qri=2, dqr=1))
+    kural("varsayilan-kurali-sil", K(qri=1, islem=2, filtreler=()))
+    kural("sil-filtreli", K(qri=1, islem=2))
+    kural("filtre-sil-olmayan", K(qri=1, islem=5, filtreler=((0, 9, b""),)))
+    kural("filtre-ekle-varsayilan", K(qri=1, islem=3))
+    kural("iki-kural-ayni-qri", K(qri=2) + K(qri=2))
+    kural("40-kural", b"".join(K(qri=i) for i in range(2, 42)))
+    kural("kural-sonunda-artik", K(qri=2) + b"\x05")
+    for op in range(8):
+        akis("islem-%d" % op, A(qfi=1, islem=op))
+    akis("e0-parametreli", A(qfi=1, e=0))
+    akis("parametre-sayisi-63", A(qfi=1, sayi=63))
+    akis("parametre-uzunlugu-fazla", A(qfi=1)[:3] + b"\x01\xff\x09")
+    for pid in range(1, 9):
+        for icerik in (b"", b"\x01", b"\xff" * 3, b"\xff" * 255):
+            akis("param-%d-uzunluk-%d" % (pid, len(icerik)), A(qfi=1, parametreler=((pid, icerik),)))
+    for birim in (0, 1, 6, 11, 21, 25, 26, 0xFF):
+        akis("gbr-birim-%d" % birim, A(qfi=2, parametreler=((1, b"\x01"), (2, bytes([birim, 0xFF, 0xFF])),
+                                                            (3, bytes([birim, 0xFF, 0xFF])), (4, bytes([birim, 0xFF, 0xFF])),
+                                                            (5, bytes([birim, 0xFF, 0xFF])))), K(qri=2, qfi=2))
+    akis("varsayilan-akisi-sil", A(qfi=1, islem=2, parametreler=(), e=0))
+    akis("qfi-0", A(qfi=0))
+    akis("qfi-63", A(qfi=63), K(qri=2, qfi=63))
+    akis("iki-akis-ayni-qfi", A(qfi=2) + A(qfi=2), K(qri=2, qfi=2))
+    akis("akis-sonunda-artik", A(qfi=1) + b"\x01")
+    # durum: art arda yeni akış + kural (havuz tükenmesi), değiştirme yanıtı gelmeden ikinci istek, aynı PTI
+    ekle("durum:28-yeni-akis", [deg(kural=K(qri=q, qfi=q), akis=A(qfi=q), pti=3 + q % 200) for q in range(2, 30)] + [yanit])
+    ekle("durum:yanitsiz-ikinci-istek", [deg(kural=K(qri=2, qfi=1)), deg(kural=K(qri=3, qfi=1), pti=4), yanit])
+    ekle("durum:ayni-pti-iki-istek", [deg(kural=K(qri=2)), deg(kural=K(qri=3)), yanit, yanit])
+    ekle("durum:olustur-sonra-sil-sonra-sil", [deg(kural=K(qri=2)), yanit, deg(kural=K(qri=2, islem=2, filtreler=()), pti=4),
+                                               yanit, deg(kural=K(qri=2, islem=2, filtreler=()), pti=5), yanit])
+    ekle("durum:degistir-sonra-birak", [deg(kural=K(qri=2)), {"ileti": "ul_nas", "nas": "ul_nas_gsm",
+                                                              "parametre": {"gsm": "birakma_istegi", "pti": 9}, "bekle": 2}])
+    return out
+
+
 def pdu_dizileri():
     """PDU oturum kurma yüzeyi (AmfLab(pdu=True) ister: SMF + sahte UPF). Kayıttan SONRA:
     iç 5GSM iletisine IE mutasyonları + kesme, UL NAS Transport sarmalayıcısına PDU'ya özgü değerler,
@@ -345,6 +447,9 @@ def pdu_dizileri():
         else:
             d = copy.deepcopy(on_k + orta + son_k)
         out.append(("pdu|kurulu-durum:" + ad, d))
+    # UE'nin istediği QoS değiştirmesi: SMF'nin QoS kuralı / paket filtresi / QoS akış tanımı çözücüsü (UE denetiminde).
+    out += qos_dizileri(on_k, son_k)
+
     # N4 (sahte UPF -> SMF): 5GC kipindeki SMF'ye UP yanıt mutasyonları ve Session Report Request (iFinder sınıfları;
     # pfcp_up_katalog ile aynı mutasyon üreticisi). Rapor, UE AN bağlamı bırakılmışken (CM-IDLE) de gönderilir.
     from . import pfcp_up_katalog as puk

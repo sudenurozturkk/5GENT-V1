@@ -288,9 +288,11 @@ def test_pdu():
     d = amf_tarama.pdu_dizileri()
     turler = {ad.split(":")[0] for ad, _ in d}
     ONAY(len(d) >= 190 and turler == {"pdu|5gsm", "pdu|deger", "pdu|kurulum-yanit", "pdu|kurulum-aktarim", "pdu|durum",
-                                       "pdu|kurulu", "pdu|kurulu-durum", "pdu|n4-kurma", "pdu|n4-degistirme",
+                                       "pdu|kurulu", "pdu|kurulu-durum", "pdu|qos", "pdu|n4-kurma", "pdu|n4-degistirme",
                                        "pdu|n4-rapor", "pdu|n4-durum"},
          "PDU taraması: %d dizi, 11 sınıf (N4 sahte UPF dahil)" % len(d))
+    ONAY(nas5g.qos_kurali().hex() == "010006213101012001" and nas5g.qos_akis_tanimi().hex() == "012041010109",
+         "QoS kuralı ve QoS akış tanımı kodlaması (TS 24.501 9.11.4.13 / 9.11.4.12)")
     ONAY(any(a.get("ileti") == "upf_rapor" for a in dict(d)["pdu|n4-durum:rapor-bosta"]), "N4 raporu UE boştayken gönderilir")
     ONAY(nas5g.kodla(nas5g.gsm_iletisi("birakma_istegi", 1, 2, 36)).hex() == "2e0102d15924" and
          nas5g.kodla(nas5g.gsm_iletisi("gsm_durum")).hex() == "2e0100d66f", "5GSM bırakma isteği ve durum kodlaması")

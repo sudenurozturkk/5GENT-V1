@@ -275,8 +275,10 @@ class Istemci:
                                           dnn=p.get("dnn", "internet"), sst=p.get("sst", 1), kap_turu=p.get("kap_turu", 1))
         if ad == "ul_nas_gsm":
             # Kurulmuş oturumda 5GSM iletisi (bırakma/değiştirme/durum); istek türü, DNN ve S-NSSAI taşınmaz.
+            hx = (lambda k: bytes.fromhex(p[k]) if p.get(k) is not None else None)
             gsm = nas_mutasyon(nas5g.gsm_iletisi(p.get("gsm", "birakma_istegi"), p.get("gsm_psi", p.get("psi", 1)),
-                                                 p.get("pti", 2), p.get("neden")), p.get("gsm_mutasyon"))
+                                                 p.get("pti", 2), p.get("neden"), hx("qos_kural_hex"), hx("qos_akis_hex")),
+                               p.get("gsm_mutasyon"))
             yuk = bytes.fromhex(p["gsm_hex"]) if p.get("gsm_hex") is not None else nas5g.kodla(gsm)
             return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu"), dnn=p.get("dnn"),
                                           sst=p.get("sst"), kap_turu=p.get("kap_turu", 1))
@@ -430,7 +432,9 @@ class Istemci:
             if ad == "upf_ayar":
                 up.mutasyon, up.sessiz = dict(adim.get("mutasyon") or {}), dict(adim.get("sessiz") or {})
                 return {"adim": i, "ileti": ad}
-            ok = up.rapor_gonder(mutasyon=adim.get("pfcp_mutasyon"))
+            # En son kurulan oturuma gönder: önceki dizilerden silinmemiş (bozuk yanıtlı) oturumlar sözlükte kalabilir.
+            son_seid = list(up.oturum)[-1] if up.oturum else None
+            ok = up.rapor_gonder(up_seid=son_seid, mutasyon=adim.get("pfcp_mutasyon"))
             time.sleep(float(adim.get("bekle", self.lab.yanit_zaman)))
             return {"adim": i, "ileti": ad, "gonderildi": ok,
                     "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
