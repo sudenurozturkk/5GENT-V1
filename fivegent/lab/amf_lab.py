@@ -273,6 +273,13 @@ class Istemci:
                 yuk = yuk[:p["gsm_kes"]]
             return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu", 1),
                                           dnn=p.get("dnn", "internet"), sst=p.get("sst", 1), kap_turu=p.get("kap_turu", 1))
+        if ad == "ul_nas_gsm":
+            # Kurulmuş oturumda 5GSM iletisi (bırakma/değiştirme/durum); istek türü, DNN ve S-NSSAI taşınmaz.
+            gsm = nas_mutasyon(nas5g.gsm_iletisi(p.get("gsm", "birakma_istegi"), p.get("gsm_psi", p.get("psi", 1)),
+                                                 p.get("pti", 2), p.get("neden")), p.get("gsm_mutasyon"))
+            yuk = bytes.fromhex(p["gsm_hex"]) if p.get("gsm_hex") is not None else nas5g.kodla(gsm)
+            return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu"), dnn=p.get("dnn"),
+                                          sst=p.get("sst"), kap_turu=p.get("kap_turu", 1))
         raise ValueError("bilinmeyen NAS iletisi: %s" % ad)
 
     def nas_bayt(self, u, adim):
@@ -703,6 +710,13 @@ YASAM_PDU = YASAM[:6] + [
     {"ileti": "pdu_kurulum_yanit", "bekle": 2},
 ] + YASAM[6:]
 
+# Kurulmuş oturumu UE tarafından bırakma: Release Request -> (NGAP Release Command) -> Release Response -> Release Complete.
+YASAM_PDU_BIRAK = YASAM_PDU[:8] + [
+    {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": {"gsm": "birakma_istegi", "pti": 2}, "bekle": 4},
+    {"ileti": "pdu_birak_yanit", "bekle": 2},
+    {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": {"gsm": "birakma_tamam", "pti": 2}, "bekle": 2},
+] + YASAM[6:]
+
 
 def main():
     import argparse
@@ -712,10 +726,11 @@ def main():
     ap.add_argument("--mongod", default=None, help="mongod ya da ferretdb ikilisi")
     ap.add_argument("--dizi", default=None, help="JSON dizi dosyası (yoksa geçerli kayıt akışı)")
     ap.add_argument("--pdu", action="store_true", help="SMF + sahte UPF ile PDU oturum kurma adımını da koş")
+    ap.add_argument("--birak", action="store_true", help="--pdu ile: kurulan oturumu UE tarafından bırak")
     a = ap.parse_args()
     lab = AmfLab(a.insa, a.calisma, a.mongod, pdu=a.pdu)
     lab.altyapi_baslat()
-    dizi = json.load(open(a.dizi)) if a.dizi else (YASAM_PDU if a.pdu else YASAM)
+    dizi = json.load(open(a.dizi)) if a.dizi else ((YASAM_PDU_BIRAK if a.birak else YASAM_PDU) if a.pdu else YASAM)
     kf = open(os.path.join(a.calisma, "iz.jsonl"), "w")
     r = lab.dizi_calistir(dizi, taze=True, kayit=lambda o: kf.write(json.dumps(o, ensure_ascii=False) + "\n"))
     print(json.dumps(r, ensure_ascii=False, indent=1, default=str))

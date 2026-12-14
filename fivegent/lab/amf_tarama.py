@@ -311,6 +311,40 @@ def pdu_dizileri():
                      ("yanit-sonra-baglam-birak", [I, Y, {"ileti": "baglam_birak_iste"}]),
                      ("istek-sonra-sctp-abort", [I, {"ileti": "sctp_abort"}, {"ileti": "bekle", "bekle": 1}])):
         out.append(("pdu|durum:" + ad, copy.deepcopy(on + orta + son)))
+    # Kurulmuş oturum üzerindeki 5GSM iletileri (YASAM_PDU_BIRAK): SMF'nin oturum bağlamı varken çözücü ve durum makinesi.
+    tb = amf_lab.YASAM_PDU_BIRAK
+    BI, BY, BT = 8, 9, 10                     # bırakma isteği, NGAP bırakma yanıtı, bırakma tamam
+    on_k, son_k = tb[:BI], tb[BT + 1:]
+
+    def gsm_adim(gsm, **p):
+        return {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": dict({"gsm": gsm, "pti": 2}, **p), "bekle": 3}
+
+    for gad in ("birakma_istegi", "degistirme_istegi", "gsm_durum"):
+        for tur, ie_ad, mut in nas_mutasyonlari(nas5g.gsm_iletisi(gad, 1, 2, 36 if gad != "gsm_durum" else None)):
+            out.append(("pdu|kurulu:%s:%s:%s" % (gad, ie_ad, tur), copy.deepcopy(on_k + [gsm_adim(gad, gsm_mutasyon=mut)] + son_k)))
+    for ad, orta in (
+            ("birakma-iki-kez", [tb[BI], tb[BI], tb[BY], tb[BT]]),
+            ("birakma-tamam-komutsuz", [tb[BT]]),
+            ("birakma-yanit-istenmemis", [tb[BY]]),
+            ("birakma-yanit-iki-kez", [tb[BI], tb[BY], tb[BY], tb[BT]]),
+            ("birakma-tamam-iki-kez", [tb[BI], tb[BY], tb[BT], tb[BT]]),
+            ("birakma-bilinmeyen-psi", [gsm_adim("birakma_istegi", psi=9)]),
+            ("birakma-psi-ic-dis-farkli", [gsm_adim("birakma_istegi", psi=1, gsm_psi=9)]),
+            ("birakma-pti-0", [gsm_adim("birakma_istegi", pti=0)]),
+            ("birakma-tamam-yanlis-pti", [tb[BI], tb[BY], gsm_adim("birakma_tamam", pti=7)]),
+            ("birakma-sonra-yeniden-kur", [tb[BI], tb[BY], tb[BT]] + copy.deepcopy(tb[6:8])),
+            ("birakma-ardindan-kayit-silme", [tb[BI]]),
+            ("degistirme-istegi-bos", [gsm_adim("degistirme_istegi")]),
+            ("degistirme-tamam-istenmemis", [gsm_adim("degistirme_tamam")]),
+            ("gsm-durum-her-neden", [gsm_adim("gsm_durum", neden=n) for n in (0, 81, 97, 98, 111, 255)]),
+            ("pdu-degistir-yanit-istenmemis", [{"ileti": "pdu_degistir_yanit"}]),
+            ("birakma-istek-sonra-sctp-abort", [tb[BI], {"ileti": "sctp_abort"}, {"ileti": "bekle", "bekle": 1}]),
+            ("kurulum-yaniti-oncesi-birakma", None)):
+        if orta is None:
+            d = copy.deepcopy(tb[:7] + [tb[BI], tb[7], tb[BY], tb[BT]] + son_k)
+        else:
+            d = copy.deepcopy(on_k + orta + son_k)
+        out.append(("pdu|kurulu-durum:" + ad, d))
     return out
 
 

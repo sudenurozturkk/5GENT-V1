@@ -175,9 +175,25 @@ def pdu_session_establishment_request(psi=1, pti=1):
         ie("pdu_oturum_turu", "TV1", [1], 0x9)]}
 
 
+# Kurulmuş oturum üzerindeki 5GSM iletileri (TS 24.501 8.3). Yalnız zorunlu alanlar; isteğe bağlı 5GSM nedeni IEI 0x59.
+GSM_TUR = {"degistirme_istegi": 0xC9, "degistirme_tamam": 0xCC, "birakma_istegi": 0xD1, "birakma_tamam": 0xD4,
+           "gsm_durum": 0xD6}
+
+
+def gsm_iletisi(ad, psi=1, pti=0, neden=None):
+    ies = []
+    if ad == "gsm_durum":
+        ies.append(ie("gsm_neden", "V", [neden if neden is not None else 111]))
+    elif neden is not None:
+        ies.append(ie("gsm_neden", "TV", [neden], 0x59))
+    return {"epd": EPD_5GSM, "tur": GSM_TUR[ad], "sm_baslik": bytes([psi, pti]), "ies": ies}
+
+
 def ul_nas_transport(yuk, psi=1, istek_turu=1, dnn="internet", sst=1, kap_turu=1):
     ies = [ie("yuk_kabi_turu", "V", [kap_turu & 0xF]), ie("yuk_kabi", "LV-E", yuk),
-           ie("pdu_oturum_kimligi", "TV", [psi], 0x12), ie("istek_turu", "TV1", [istek_turu], 0x8)]
+           ie("pdu_oturum_kimligi", "TV", [psi], 0x12)]
+    if istek_turu is not None:
+        ies.append(ie("istek_turu", "TV1", [istek_turu], 0x8))
     if sst is not None:
         ies.append(ie("s_nssai", "TLV", [sst], 0x22))
     if dnn is not None:
