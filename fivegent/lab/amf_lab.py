@@ -538,6 +538,8 @@ class AmfLab:
         self.yanit_zaman = 1.5
         self.asan_ek = None             # ek ASAN_OPTIONS (ör. "quarantine_size_mb=16": bellek ölçümünde karantina payını küçültür)
         self.zamanlayici = None         # sn; verilirse AMF NAS zamanlayıcıları bu değere kısaltılır
+        self.vekil = {}                 # {nf: ms}: NF'nin SBI bağlantısına yön başına sabit gecikme (gecikme_vekili)
+        self._vekiller = {}
         self.ileti_suresi_ms = None     # ms; verilirse AMF'nin SBI istemci bekleme süresi
         self.kapsam_dizini = None
         self.surecler = {}
@@ -566,6 +568,16 @@ class AmfLab:
                     metin += "    %s:\n      value: %d\n" % (t, int(self.zamanlayici))
             if self.ileti_suresi_ms:    # SBI istemci bekleme süresi (varsayılan 10 sn): geç/gelmeyen NF yanıtı yolları
                 metin += "    message:\n      duration: %d\n" % int(self.ileti_suresi_ms)
+        if self.vekil.get(nf) and nf not in ("amf", "nrf"):
+            # NF gerçek adreste (127.0.1.x) dinler, NRF'ye lab adresini duyurur; lab adresinde gecikme vekili durur
+            gercek = ADRES[nf].replace("127.0.0.", "127.0.1.")
+            metin = metin.replace("      - address: %s\n        port: 7777\n" % ADRES[nf],
+                                  "      - address: %s\n        advertise: %s\n        port: 7777\n" % (gercek, ADRES[nf]), 1)
+            if nf not in self._vekiller:
+                from .gecikme_vekili import GecikmeVekili
+                v = GecikmeVekili((ADRES[nf], 7777), (gercek, 7777), float(self.vekil[nf]))
+                v.baslat()
+                self._vekiller[nf] = v
         open(yaml, "w").write(metin)
         profil = (os.path.join(self.kapsam_dizini, "%p-%m.profraw") if (nf == "amf" and self.kapsam_dizini)
                   else os.path.join(d, "profil-%p-%m.profraw"))
