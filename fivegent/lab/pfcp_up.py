@@ -69,8 +69,8 @@ def yanit_ies(ad: str, ist: dict, up_ip: str, up_seid: int, teid_tabani: int = 0
         return [pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", ZAMAN))]
     if ad == "assoc_setup_response":
         ies = [node, neden, pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", ZAMAN))]
-        if ftup:   # UP Function Features: FTUP (ilk sekizlinin 0x01 biti) -> CP, TEID'i UP'ye bıraksın (CH)
-            ies.append(pfcp.ie(pfcp.IE["up_function_features"], b"\x01\x00"))
+        if ftup:   # UP Function Features: FTUP (TS 29.244 8.2.25: 5. sekizlinin 5. biti, 0x10) -> CP, TEID'i UP'ye bıraksın (CH)
+            ies.append(pfcp.ie(pfcp.IE["up_function_features"], b"\x10\x00"))
         return ies
     if ad == "sess_est_response":
         ies = [node, neden, pfcp.ie(pfcp.IE["f_seid"], b"\x02" + struct.pack("!Q", up_seid) + pfcp._ip(up_ip))]
