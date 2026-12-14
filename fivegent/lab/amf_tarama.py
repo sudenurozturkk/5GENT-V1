@@ -433,6 +433,7 @@ def main():
     ap.add_argument("--bellek-siniri-mb", type=int, default=900, help="AMF RSS bu değeri aşınca temiz yeniden başlat (0: kapalı)")
     ap.add_argument("--asan-ek", default=None, help="ek ASAN_OPTIONS, ör. quarantine_size_mb=16")
     ap.add_argument("--zamanlayici", type=int, default=None, help="AMF NAS zamanlayıcıları (sn); gecis-zaman için 1")
+    ap.add_argument("--vekil", default=None, help="NF başına SBI gecikmesi, ör. smf=50,udm=30 (ms, yön başına; gecikme_vekili)")
     ap.add_argument("--ileti-suresi-ms", type=int, default=None, help="AMF SBI istemci bekleme süresi; gecis-gecikme için 3000")
     ap.add_argument("--parca", default=None, help="k/N: dizilerin her N'incisinden k'inciyi koş (paralel ağ ad alanları için)")
     a = ap.parse_args()
@@ -456,6 +457,8 @@ def main():
     lab.asan_ek = a.asan_ek
     if a.zamanlayici or "gecis-zaman" in a.siniflar.split(","):
         lab.zamanlayici = a.zamanlayici or 1
+    if a.vekil:
+        lab.vekil = {k: float(v) for k, v in (x.split("=") for x in a.vekil.split(","))}
     if a.ileti_suresi_ms or "gecis-gecikme" in a.siniflar.split(","):
         lab.ileti_suresi_ms = a.ileti_suresi_ms or 3000
     if a.kapsam_dizini:
