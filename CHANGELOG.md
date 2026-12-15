@@ -4,6 +4,7 @@
 - lab: seçici gecikme vekili (`fivegent/lab/gecikme_vekili.py`): tek bir NF'nin SBI bağlantısını sabit süre geciktirir (NF dondurmanın ince ayarlı karşılığı).
 - lab: sahte UPF'in FTUP özellik biti düzeltildi (0x10).
 - lab: sahte UPF oturum yanıtlarına sabit gecikme (`up_ayar` adımında `gecikme_ms`); tarayıcıda `--vekil` ile NF başına SBI gecikmesi.
+- lab: gerçek UPF kipi (`AmfLab(gercek_upf=True)`, tarayıcıda `--gercek-upf`): sahte UPF yerine `open5gs-upfd`; yalıtılmış ağ ad alanında `ogstun` kurulur. Sahte UPF'nin "her şeyi kabul et" davranışına bağlı sonuçları ayıklamak ve UPF N4 işleyicilerine UE konumundan ulaşmak için.
 - lab: NGAP PDU oturum listelerinde öğe yineleme (`parametre.liste_kopya`); SBI adımında `{oturum}` yer tutucusu.
 ### Eklendi
 - `fivegent/lab/prosedur.py`: durumlu prosedür üreteci (durum × ileti, yarış, PFCP, SBI, zamanlayıcı, NF geciktirme; 1538 dizi)

@@ -433,6 +433,7 @@ def main():
     ap.add_argument("--bellek-siniri-mb", type=int, default=900, help="AMF RSS bu değeri aşınca temiz yeniden başlat (0: kapalı)")
     ap.add_argument("--asan-ek", default=None, help="ek ASAN_OPTIONS, ör. quarantine_size_mb=16")
     ap.add_argument("--zamanlayici", type=int, default=None, help="AMF NAS zamanlayıcıları (sn); gecis-zaman için 1")
+    ap.add_argument("--gercek-upf", action="store_true", help="sahte UPF yerine gerçek open5gs-upfd (ağ ad alanında; ogstun kurulur)")
     ap.add_argument("--vekil", default=None, help="NF başına SBI gecikmesi, ör. smf=50,udm=30 (ms, yön başına; gecikme_vekili)")
     ap.add_argument("--ileti-suresi-ms", type=int, default=None, help="AMF SBI istemci bekleme süresi; gecis-gecikme için 3000")
     ap.add_argument("--parca", default=None, help="k/N: dizilerin her N'incisinden k'inciyi koş (paralel ağ ad alanları için)")
@@ -452,7 +453,8 @@ def main():
         return
     os.makedirs(a.calisma, exist_ok=True)
     lab = amf_lab.AmfLab(a.insa, a.calisma, a.mongod,
-                         pdu=bool(a.dizi_dosyasi) or any(x == "pdu" or x.startswith("gecis-") for x in a.siniflar.split(",")))
+                         pdu=bool(a.dizi_dosyasi) or any(x == "pdu" or x.startswith("gecis-") for x in a.siniflar.split(",")),
+                         gercek_upf=a.gercek_upf)
     lab.yanit_zaman = a.yanit_zaman
     lab.asan_ek = a.asan_ek
     if a.zamanlayici or "gecis-zaman" in a.siniflar.split(","):

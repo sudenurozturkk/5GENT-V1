@@ -71,6 +71,32 @@ YAML["smf"] = (_LOG + "global:\n  max:\n    ue: 64\nsmf:\n" + _SBI + _NRF_ISTEMC
                "  session:\n    - subnet: 10.45.0.0/16\n      gateway: 10.45.0.1\n"
                "  dns:\n    - 8.8.8.8\n  mtu: 1400\n" % ADRES["upf"])
 ALTYAPI = ("nrf", "udr", "udm", "ausf", "pcf", "nssf")
+YAML["upf"] = (_LOG + "global:\n  max:\n    ue: 64\nupf:\n  pfcp:\n    server:\n      - address: {adres}\n    client:\n"
+               "  gtpu:\n    server:\n      - address: {adres}\n"
+               "  session:\n    - subnet: 10.45.0.0/16\n      gateway: 10.45.0.1\n")
+ALTYAPI_GERCEK_UPF = ALTYAPI + ("upf", "smf")   # sahte UPF yerine gerçek open5gs-upfd (ogstun gerekir; ağ ad alanında koşun)
+
+
+class _BosUP:
+    """Gerçek UPF kipinde sahte UPF'nin arayüzünü tutan boş nesne (bozma/susturma/gecikme ayarları etkisizdir)."""
+    mutasyon = {}
+    sessiz = {}
+    gecikme = 0.0
+    kurulus_sayisi = 0
+
+    def baslat(self):
+        pass
+
+    def durdur(self):
+        pass
+
+    def sifirla(self, *a, **k):
+        pass
+
+    def rapor_gonder(self, *a, **k):
+        return False
+
+
 ALTYAPI_PDU = ALTYAPI + ("smf",)   # PDU oturumu için SMF; PFCP eşi olarak sahte UPF (pfcp_up.SahteUP)
 # UBSan bastırmaları (yalnız kurtarılabilir derlenmiş denetimlerde etkilidir; bkz. amf_derle.sh). Bulgu kaydı:
 # vendored asn1c aper_opentype.c:43 — sıfır uzunluklu açık türde NULL+0 işaretçi aritmetiği (bellek erişimi yok).
@@ -545,11 +571,12 @@ class Istemci:
 
 # ====================================================================== lab yöneticisi
 class AmfLab:
-    def __init__(self, insa, calisma, mongod=None, tasiyici="udp", ngap_adres=NGAP_ADRES, pdu=False):
+    def __init__(self, insa, calisma, mongod=None, tasiyici="udp", ngap_adres=NGAP_ADRES, pdu=False, gercek_upf=False):
         self.insa = os.path.abspath(insa)
         self.pdu = pdu
-        self.altyapi = ALTYAPI_PDU if pdu else ALTYAPI
-        self.up = None
+        self.gercek_upf = bool(pdu and gercek_upf)
+        self.altyapi = (ALTYAPI_GERCEK_UPF if self.gercek_upf else ALTYAPI_PDU) if pdu else ALTYAPI
+        self.up = _BosUP() if self.gercek_upf else None
         self.calisma = os.path.abspath(calisma)
         self.mongod = mongod
         self.tasiyici = tasiyici
@@ -672,6 +699,12 @@ class AmfLab:
     def altyapi_baslat(self):
         if not self.mongo_baslat():
             raise RuntimeError("mongod başlamadı")
+        if self.gercek_upf and not os.path.exists("/sys/class/net/ogstun"):
+            # UPF oturum alt ağı için TUN aygıtı; yalnız yalıtılmış ağ ad alanında (unshare -n) kurun
+            subprocess.run("ip tuntap add name ogstun mode tun && ip addr add 10.45.0.1/16 dev ogstun && ip link set ogstun up",
+                           shell=True, check=False, capture_output=True)
+        if self.gercek_upf and self.up is None:
+            self.up = _BosUP()
         if self.pdu and self.up is None:
             from . import pfcp_up
             self.up = pfcp_up.SahteUP(ADRES["upf"])
