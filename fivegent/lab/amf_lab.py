@@ -552,6 +552,8 @@ class Istemci:
         if "{oturum}" in adim.get("yol", "") + govde:
             k = getattr(self.lab, "_oturum_kayma", 0)          # sayaç ile gerçek dizin arasında son görülen fark
             adaylar = [n + k] + [n + k + d for d in range(1, 13)] + [n + k - d for d in range(1, 6)]
+            # SMF çöküp yeniden başladıysa dizin 1'e döner ama sayaç dönmez: yakın adaylar tutmazsa tüm aralık denenir
+            adaylar += [x for x in range(1, 65) if x not in adaylar]
         else:
             adaylar = [n]
         kod = "000"

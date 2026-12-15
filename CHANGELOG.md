@@ -1,6 +1,7 @@
 # Değişiklik günlüğü
 
 ## Yayımlanmamış
+- lab (düzeltme): SBI adımındaki `{oturum}` tahmini, hedef çekirdek fonksiyonu tarama sırasında yeniden başladıktan sonra tutmuyordu; aday aralığı genişletildi. Tarama kaydına hazırlık SBI kodları (`sbi`) ve `hazirlik_gecersiz` alanı eklendi: hazırlığı tutmayan dizi artık "temiz" içinde görünür biçimde işaretlenir.
 - lab: sahte UPF tam sessizlik (`sessiz={"*": True}`; kalp atışı kaybı / eş kaybı yolu), EPC lablarında `{"yon": "up", "sessiz": {...}}` adımı; AMF labında `bekle` adımı üst sınırı 30 sn.
 - lab: Bearer Resource Command şablonunda `tad_hex` ve `hedef_ebi` parametreleri; PGW-C labında `komut_seq` (Command iletilerinde sıra numarasının en yüksek biti, TS 29.274 §7.6); sahte UPF'te isteğe bağlı ham ileti kaydı (`SahteUP.ham_kayit`).
 - lab: sahte UPF "yeniden başladı" davranışı (`SahteUP.yeniden_basla`, adım `up_yeniden_basla`; EPC lablarında `{"yon": "up", "yeniden_basla": true}`): yeni Recovery Time Stamp ile geri yükleme (restoration) yolu.

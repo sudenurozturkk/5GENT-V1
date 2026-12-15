@@ -383,6 +383,11 @@ def tara(lab, liste, kayit, iz=None, en_cok=None, yenile=None, baslangic=0, bell
         olay = {"n": n, "bellek_mb": bellek, "ad": ad, "durum": r["durum"], "sure": round(time.time() - t, 2),
                 "yanitlar": [[y.get("nas") or y.get("islem") for y in (a.get("yanit") or [])] or a.get("hata")
                              for a in r.get("adimlar", [])]}
+        sbi = [x.get("http") for x in r.get("adimlar", []) if x.get("ileti") == "sbi"]
+        if sbi:                                 # hazırlık SBI adımı tutmadıysa (404/000) dizi amaçlandığı durumu kurmamıştır
+            olay["sbi"] = sbi
+            if any(k in ("404", "000", "zaman-asimi") for k in sbi):
+                olay["hazirlik_gecersiz"] = True
         if r["durum"] in ("cokme", "kilitlenme", "altyapi_cokme"):
             olay.update(nf=r.get("nf"), siniflandirma=r.get("siniflandirma"), ozet=(r.get("ozet") or "")[:2000], dizi=dizi)
             r2 = lab.dizi_calistir(dizi, taze=True)
