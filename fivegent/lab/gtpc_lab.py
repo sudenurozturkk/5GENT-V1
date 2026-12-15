@@ -133,6 +133,7 @@ class GtpcLab:
     def __init__(self, sgwc_ikili, sgwu_ikili, dizin, sgwc="127.0.0.3", sgwu="127.0.0.6",
                  mme="127.0.0.10", pgw="127.0.0.11", sahte_sgwu=False):
         self.mme_gecikme = 0.0      # sahte MME'nin otomatik S11 yanıtlarına sabit gecikme (sn)
+        self.pgw_gecikme = 0.0      # sahte PGW'nin otomatik S5 yanıtlarına sabit gecikme (sn)
         """sahte_sgwu=True: SGW-U süreci başlatılmaz; 5GENT sahte UP olarak SGW-C'nin PFCP eşi olur
         (kontrol tarafı PFCP labı; bkz. pfcp_up.py). sgwu_ikili bu durumda kullanılmaz."""
         self.adres = {"sgwc": sgwc, "sgwu": sgwu, "mme": mme, "pgw": pgw}
@@ -228,7 +229,12 @@ class GtpcLab:
                     hedef = durum.get("sgw_s5c_teid", 0)
                     m = (durum.get("pgw_mutasyon") or {}).get(S5_YANIT_ESLE[ad], [])
                     if not durum.get("pgw_sessiz", {}).get(ad):
-                        k.sendto(g.mesaj_uret(S5_YANIT_ESLE[ad], durum.get("parametre"), m, c["seq"], hedef), kim)
+                        veri_y = g.mesaj_uret(S5_YANIT_ESLE[ad], durum.get("parametre"), m, c["seq"], hedef)
+                        if self.pgw_gecikme:     # sn; yavaş PGW taklidi
+                            import threading
+                            threading.Timer(self.pgw_gecikme, lambda v=veri_y, s_=k, h=kim: s_.sendto(v, h)).start()
+                        else:
+                            k.sendto(veri_y, kim)
                 elif rol == "mme" and ad in S11_YANIT_ESLE:
                     m = (durum.get("mme_mutasyon") or {}).get(S11_YANIT_ESLE[ad], [])
                     p = dict(durum.get("parametre") or {})
