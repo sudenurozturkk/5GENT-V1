@@ -241,6 +241,8 @@ class PgwcLab:
                 adimlar.append({"bekle": adim["bekle"], "trafik": kayit})
             else:
                 seq = self._yeni_seq()
+                if adim.get("komut_seq"):       # TS 29.274 §7.6: Command iletilerinde sıra numarasının en yüksek biti 1
+                    seq |= 0x800000
                 p = dict(durum["parametre"], **(adim.get("parametre") or {}))
                 if adim.get("ham_hex"):
                     veri, ad = bytes.fromhex(adim["ham_hex"]), "ham"

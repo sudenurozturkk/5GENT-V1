@@ -186,8 +186,10 @@ def sablon(ad, p=None):
     if ad == "delete_bearer_command":
         return MESAJ[ad], [ie("bearer_context", alt=[ebi])]
     if ad == "bearer_resource_command":
+        # isteğe bağlı: "tad_hex" (TFT gövdesi), "hedef_ebi" (EPS Bearer ID, instance 1: adanmış taşıyıcı)
         return MESAJ[ad], [ie("ebi", bytes([p["ebi"]])), ie("pti", bytes([p["pti"]])),
-                           ie("tad", bytes.fromhex("2110111012100a2d0001ff"))]
+                           ie("tad", bytes.fromhex(p.get("tad_hex") or "2110111012100a2d0001ff"))] + \
+            ([ie("ebi", bytes([p["hedef_ebi"]]), ins=1)] if p.get("hedef_ebi") else [])
     if ad == "create_indirect_forwarding_request":
         return MESAJ[ad], [ie("bearer_context", alt=[ebi, f_teid("s1u_enb", p["enb_teid"] + 9, p["enb_ip"], ins=0)])]
     if ad == "delete_indirect_forwarding_request":

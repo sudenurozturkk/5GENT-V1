@@ -103,6 +103,7 @@ class SahteUP:
         self.kurulus_sayisi = 0
         self._seq = 1
         self.zaman = ZAMAN                   # Recovery Time Stamp; yeniden_basla() artırır
+        self.ham_kayit = False
 
     def baslat(self) -> None:
         self.durdur()
@@ -143,6 +144,8 @@ class SahteUP:
             return
         self.cp_adres = kim
         self.kayit.append({"gelen": pfcp.MESAJ_ADI.get(ist["tip"], str(ist["tip"])), "seid": ist.get("seid")})
+        if self.ham_kayit:                      # isteğe bağlı: gelen iletinin ham baytları (içerik karşılaştırması için)
+            self.kayit[-1]["ham"] = veri.hex()
         if ist["tip"] not in YANIT:
             return
         ad, rtip = YANIT[ist["tip"]]
