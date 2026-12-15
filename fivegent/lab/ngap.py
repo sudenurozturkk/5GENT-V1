@@ -124,7 +124,13 @@ def _pdu():
     return _NGAP.NGAP_PDU_Descriptions.NGAP_PDU
 
 
+LISTE_KOPYA = 0      # >0: "pDUSessionID" taşıyan liste öğeleri bu kadar kez yinelenir (yinelenen öğe mutasyonu)
+
+
 def _ileti(secim, ad, kod, kritiklik, ies):
+    if LISTE_KOPYA:
+        ies = [(t, kr, tip, (v + v[:1] * LISTE_KOPYA if isinstance(v, list) and v and isinstance(v[0], dict)
+                              and "pDUSessionID" in v[0] else v)) for t, kr, tip, v in ies]
     p = _pdu()
     p.set_val((secim, {"procedureCode": kod, "criticality": kritiklik, "value": (ad, {"protocolIEs": [
         {"id": ID[t] if isinstance(t, str) and t in ID else t, "criticality": kr, "value": (tip, v)}

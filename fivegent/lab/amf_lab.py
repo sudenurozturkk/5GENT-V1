@@ -312,6 +312,7 @@ class Istemci:
     # ------------------------------------------------------------ NGAP üretimi
     def ngap_bayt(self, adim, u, nas):
         ad, p = adim["ileti"], adim.get("parametre") or {}
+        ngap.LISTE_KOPYA = int(p.get("liste_kopya", 0))      # PDU oturum listesi öğelerini yinele
         amf = p.get("amf_ue_id", u.amf_ue_id if u and u.amf_ue_id is not None else 0x7FFFFF)
         ran = p.get("ran_ue_id", u.ran_ue_id if u else 1)
         if ad == "ng_setup":
