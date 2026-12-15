@@ -453,7 +453,7 @@ class Istemci:
         gi = adim.get("gnb", 0)
         ad = adim.get("ileti")
         if ad == "bekle":
-            time.sleep(min(5.0, float(adim.get("bekle", 1.0))))
+            time.sleep(min(30.0, float(adim.get("bekle", 1.0))))
             return {"adim": i, "ileti": ad, "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
         if ad in ("sctp_kapat", "sctp_abort"):
             g = self.gnbler.pop(gi, None)

@@ -289,8 +289,12 @@ class GtpcLab:
         adimlar = []
         for adim in dizi[:40]:
             if adim.get("yon") == "up":
-                ok = self.up is not None and (self.up.yeniden_basla() if adim.get("yeniden_basla")
-                                              else self.up.rapor_gonder(mutasyon=adim.get("mutasyon")))
+                if "sessiz" in adim and self.up is not None:    # UP bundan sonra yanıt vermez ("*": tümü)
+                    self.up.sessiz = dict(adim["sessiz"] or {})
+                    ok = True
+                else:
+                    ok = self.up is not None and (self.up.yeniden_basla() if adim.get("yeniden_basla")
+                                                  else self.up.rapor_gonder(mutasyon=adim.get("mutasyon")))
                 kayit = []
                 self._pompala(durum, float(adim.get("bekle_yanit", bekle)), kayit)
                 adimlar.append({"yon": "up", "rapor": ok, "trafik": kayit})

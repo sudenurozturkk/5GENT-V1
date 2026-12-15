@@ -227,8 +227,12 @@ class PgwcLab:
         for adim in dizi[:40]:
             kayit = []
             if adim.get("yon") == "up":
-                ok = (self.up.yeniden_basla() if adim.get("yeniden_basla")
-                      else self.up.rapor_gonder(mutasyon=adim.get("mutasyon")))
+                if "sessiz" in adim:            # {"yon": "up", "sessiz": {"*": True}}: UP bundan sonra yanıt vermez
+                    self.up.sessiz = dict(adim["sessiz"] or {})
+                    ok = True
+                else:
+                    ok = (self.up.yeniden_basla() if adim.get("yeniden_basla")
+                          else self.up.rapor_gonder(mutasyon=adim.get("mutasyon")))
                 self._pompala(durum, float(adim.get("bekle_yanit", bekle)), kayit)
                 adimlar.append({"yon": "up", "rapor": ok, "trafik": kayit})
             elif adim.get("yon") == "pcrf":

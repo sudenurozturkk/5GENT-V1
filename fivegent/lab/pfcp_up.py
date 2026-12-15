@@ -157,7 +157,7 @@ class SahteUP:
         elif ist["tip"] == pfcp.SESS_EST_REQ and ist.get("cp_seid") not in self._gorulen_cp:
             self._gorulen_cp.add(ist.get("cp_seid"))
             self.kurulus_sayisi += 1          # SMF oturum havuzu sırayla ayırır: n'inci oturumun dizini n
-        if self.sessiz.get(ad):
+        if self.sessiz.get(ad) or self.sessiz.get("*"):   # "*": UP tümüyle sessiz (bağlantı kaybı)
             return
         if ist["tip"] == pfcp.SESS_EST_REQ:
             up_seid = self._sonraki_seid
