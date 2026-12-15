@@ -510,7 +510,11 @@ class Istemci:
         # {oturum}: SMF'in güncel oturum dizini (sm-policy-notify başvurusu). Sahte UPF'in saydığı kuruluş sayısından
         # tahmin edilir; 404 gelirse komşu değerler denenir (var olmayan başvuruya istek SMF'te yalnız uyarı üretir).
         n = getattr(getattr(self.lab, "up", None), "kurulus_sayisi", 0) or 1
-        adaylar = [n, n + 1, n + 2, n - 1, n + 3] if "{oturum}" in adim.get("yol", "") + govde else [n]
+        if "{oturum}" in adim.get("yol", "") + govde:
+            k = getattr(self.lab, "_oturum_kayma", 0)          # sayaç ile gerçek dizin arasında son görülen fark
+            adaylar = [n + k] + [n + k + d for d in range(1, 13)] + [n + k - d for d in range(1, 6)]
+        else:
+            adaylar = [n]
         kod = "000"
         for aday in adaylar:
             if aday < 1:
@@ -527,6 +531,8 @@ class Istemci:
             except subprocess.TimeoutExpired:
                 kod = "zaman-asimi"
             if kod != "404":
+                if len(adaylar) > 1:
+                    self.lab._oturum_kayma = aday - n
                 break
         if self.kayit:
             self.kayit({"protokol": "SBI", "yon": "ic", "mesaj": adim.get("ad") or adim.get("yol"), "hedef": nf, "durum": kod,
