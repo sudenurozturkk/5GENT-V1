@@ -118,7 +118,8 @@ def test_anahtar_kayda_girmez():
         c = C.ClaudeLLM(anahtar="GIZLI-ANAHTAR-123", istemci=ist, butce_usd=_butce())
         c.sohbet([{"role": "user", "content": "x"}])
         metin = open(kayit).read()
-        assert "GIZLI-ANAHTAR-123" not in metin and '"usd"' in metin and "api.anthropic.com" in metin
+        satir = json.loads(metin.splitlines()[-1])
+        assert "GIZLI-ANAHTAR-123" not in metin and "usd" in satir and satir["ana_makine"] == C.UC.split("//")[1]
     finally:
         os.environ["FIVEGENT_DENETIM_KAYDI"] = "kapali"
 
