@@ -1,6 +1,7 @@
 # Plan: Claude'u EVREN'in yanına ikinci model sağlayıcı olarak eklemek (15 Aralık 2026)
 
-Durum: yalnız plan. Kod değişikliği yok.
+Durum: uygulandı (15 Aralık 2026, `fivegent/ajan/llm_claude.py`, testler `test_llm_claude.py`). Seçilen model: Opus 5.5.
+Varsayılan toplam sınır 20 USD (`FIVEGENT_CLAUDE_TOPLAM_USD` ile değişir).
 
 ## Bugünkü katman
 - `fivegent/ajan/llm.py` → `LLM`: OpenAI uyumlu `/chat/completions` istemcisi. Uç, anahtar ve model ortamdan okunuyor
@@ -35,7 +36,7 @@ Sonuç: Claude'u eklemek için ikinci bir uç ve ikinci bir istek biçimi gereki
   ve bunun için bir öz denetim testi eklenir.
 - **Anahtar:** yalnız ortamdan (`FIVEGENT_CLAUDE_ANAHTAR`, SDK'ya `api_key=` ile verilir). Dosyaya, günlüğe, hata iletisine
   yazılmaz. Commit öncesi `git grep -cF` denetimine bu değişken de eklenir.
-- **Uç:** `api.anthropic.com`, `FIVEGENT_MODEL_IZINLI_UCLAR` listesine eklenmeden çağrı yapılmaz. SDK `model_uc.post_json`'u
+- **Uç:** istemcinin adresi `https://api.anthropic.com` olarak sabit (`ANTHROPIC_BASE_URL` ile yönlendirilemez). `FIVEGENT_MODEL_IZINLI_UCLAR` doluysa `api.anthropic.com` bu listede olmalı; liste boşken bugünkü politika gibi yalnız https denetlenir. SDK `model_uc.post_json`'u
   kullanmadığı için `ClaudeLLM` her çağrıda `model_uc.denetim_yaz` ile aynı içeriksiz kaydı (ana makine, model, token, süre)
   kendisi yazar.
 - Model çıktısındaki kod yine yalnız `guvenlik/yalitim.py` üzerinden çalışır.
@@ -54,7 +55,9 @@ Sonuç: Claude'u eklemek için ikinci bir uç ve ikinci bir istek biçimi gereki
   Seçim hesap sahibinindir.
 - Opus 5.5'te düşünme kapatılamıyor; derinlik `output_config.effort` ile ayarlanır (varsayılanı `medium`).
 - Güvenlik sınıflandırıcıları isteği reddedebilir (`stop_reason: "refusal"`, kategori `cyber` olabilir). `ClaudeLLM` önce
-  `stop_reason`'a bakar; reddi `ModelHatasi` olarak bildirir, zincir EVREN'e geçer ve ret kategorisi kaydedilir.
+  `stop_reason`'a bakar; reddi `ModelHatasi` olarak bildirir, zincir EVREN'e geçer ve ret kategorisi kaydedilir. API'nin sunucu
+  tarafı yedek model seçeneği kullanılmadı: yedek zaten EVREN zinciri ve başka bir Claude modeline geçiş bütçe hesabını değiştirirdi.
+- Düşünme blokları geçmişte geri gönderilmez (orkestratör geçmişi sıkıştırdığı için); yalnız metin ve araç çağrıları taşınır.
 - Uzun yanıtlarda akışlı istek (`stream` + son ileti) kullanılır.
 
 ## Uygulama sırası

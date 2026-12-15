@@ -96,12 +96,23 @@ class Butce:
         return bool(self.sinir) and self.harcanan >= self.sinir
 
 
+def _istemci_olustur(model, **kw):
+    """'claude:<model>' adı Messages API istemcisini (llm_claude.ClaudeLLM), diğerleri EVREN uyumlu LLM'i seçer."""
+    if isinstance(model, str) and model.startswith("claude:"):
+        try:
+            from .llm_claude import ClaudeLLM
+        except ImportError:
+            from llm_claude import ClaudeLLM  # type: ignore
+        return ClaudeLLM(model=model, **kw)
+    return LLM(model=model, **kw)
+
+
 class YedekliLLM:
     """Sıralı model listesi: birincil hata verirse sıradakine geçer (bağlantı kesintisi, kalıcı hata).
     Bir model art arda `esik` kez düşerse o koşum boyunca sona alınır."""
     def __init__(self, modeller, butce=None, esik=2, **kw):
         kw.setdefault("deneme", 2)            # yedek varken uzun bekleme yerine hızlı geçiş
-        self.zincir = [LLM(model=m, **kw) for m in modeller]
+        self.zincir = [_istemci_olustur(m, **kw) for m in modeller]
         self.butce = butce
         self.esik = esik
         self.dusus = {m.model: 0 for m in self.zincir}

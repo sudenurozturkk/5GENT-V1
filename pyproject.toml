@@ -21,6 +21,8 @@ gelistirme = ["ruff==0.17.6", "mypy==2.4.1"]
 # Canlı AMF NGAP/NAS labı (fivegent/lab/amf_*.py): ASN.1 APER (pycrate, LGPL-2.1), NAS güvenliği (AES), abone kaydı.
 # Yoksa ilgili testler kendini "ATLANDI" diye yazar.
 amf-lab = ["pycrate==0.8.1", "cryptography==51.0.1", "pymongo==4.20.2"]
+# İkinci model sağlayıcı (fivegent/ajan/llm_claude.py, Messages API). Yoksa yalnız EVREN zinciri kullanılır.
+claude = ["anthropic==2.21.0"]
 
 [tool.setuptools.packages.find]
 include = ["fivegent*"]
