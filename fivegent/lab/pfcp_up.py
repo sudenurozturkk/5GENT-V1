@@ -144,6 +144,9 @@ class SahteUP:
         if ist["tip"] not in YANIT:
             return
         ad, rtip = YANIT[ist["tip"]]
+        if rtip >= 50 and getattr(self, "dusur", 0) > 0:      # paket kaybı benzetimi: sıradaki N oturum isteği yanıtsız kalır
+            self.dusur -= 1
+            return
         if ad.startswith("assoc"):            # CP yeniden başladı: oturum sayacı sıfırlanır
             self._gorulen_cp, self.kurulus_sayisi = set(), 0
         elif ist["tip"] == pfcp.SESS_EST_REQ and ist.get("cp_seid") not in self._gorulen_cp:
