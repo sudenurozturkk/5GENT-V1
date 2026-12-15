@@ -3,6 +3,7 @@
 ## Yayımlanmamış
 - lab: seçici gecikme vekili (`fivegent/lab/gecikme_vekili.py`): tek bir NF'nin SBI bağlantısını sabit süre geciktirir (NF dondurmanın ince ayarlı karşılığı).
 - lab: sahte UPF'in FTUP özellik biti düzeltildi (0x10).
+- lab: sahte UPF oturum yanıtlarına sabit gecikme (`up_ayar` adımında `gecikme_ms`); tarayıcıda `--vekil` ile NF başına SBI gecikmesi.
 ### Eklendi
 - `fivegent/lab/prosedur.py`: durumlu prosedür üreteci (durum × ileti, yarış, PFCP, SBI, zamanlayıcı, NF geciktirme; 1538 dizi)
   ve geçiş haritası; `test_prosedur.py`
