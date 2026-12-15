@@ -23,6 +23,8 @@ class GecikmeVekili:
         self.sk = None
         self._dur = threading.Event()
         self.baglanti = 0
+        self.kes = 0.0          # sn; > 0 ise: istek iletildikten sonra bu süre içinde yanıt gelmezse bağlantı kapatılır
+        self.kesilen = 0        # (yanıtı beklemeden kapanan istemci benzetimi; çalışırken değiştirilebilir)
 
     def baslat(self):
         self.sk = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -49,18 +51,37 @@ class GecikmeVekili:
                 c.close()
                 continue
             self.baglanti += 1
+            iz = {"istek": 0.0, "yanit": 0.0}
+            threading.Thread(target=self._kesici, args=(c, s, iz), daemon=True).start()
             for a, b in ((c, s), (s, c)):
                 a.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
                 kuyruk = collections.deque()
-                threading.Thread(target=self._oku, args=(a, kuyruk), daemon=True).start()
+                threading.Thread(target=self._oku, args=(a, kuyruk, iz, "istek" if a is c else "yanit"), daemon=True).start()
                 threading.Thread(target=self._yaz, args=(b, kuyruk), daemon=True).start()
 
-    def _oku(self, kaynak, kuyruk):
+    def _kesici(self, c, s, iz):
+        while not self._dur.is_set():
+            time.sleep(0.005)
+            if c.fileno() < 0 or s.fileno() < 0:
+                return
+            if self.kes > 0 and iz["istek"] > iz["yanit"] and time.monotonic() - iz["istek"] > self.kes:
+                self.kesilen += 1
+                for x in (c, s):
+                    try:
+                        x.shutdown(socket.SHUT_RDWR)
+                        x.close()
+                    except OSError:
+                        pass
+                return
+
+    def _oku(self, kaynak, kuyruk, iz=None, yon=""):
         while not self._dur.is_set():
             try:
                 veri = kaynak.recv(65536)
             except OSError:
                 veri = b""
+            if iz is not None and (yon == "yanit" or len(veri) > 40):      # 40 bayt altı: HTTP/2 denetim çerçeveleri
+                iz[yon] = time.monotonic()
             kuyruk.append((time.monotonic() + self.gecikme, veri))
             if not veri:
                 return

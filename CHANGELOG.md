@@ -1,6 +1,7 @@
 # Değişiklik günlüğü
 
 ## Yayımlanmamış
+- lab: gecikme vekilinde "yanıt gelmeden kes" (`GecikmeVekili.kes`, adım `vekil_ayar`): yanıtı beklemeden kapanan SBI istemcisi benzetimi.
 - lab: sahte UPF paket kaybı benzetimi (`SahteUP.dusur`): sıradaki N oturum isteği yanıtsız kalır, çekirdek yeniden gönderir.
 - lab: seçici gecikme vekili (`fivegent/lab/gecikme_vekili.py`): tek bir NF'nin SBI bağlantısını sabit süre geciktirir (NF dondurmanın ince ayarlı karşılığı).
 - lab: sahte UPF'in FTUP özellik biti düzeltildi (0x10).

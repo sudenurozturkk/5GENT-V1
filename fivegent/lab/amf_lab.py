@@ -467,6 +467,12 @@ class Istemci:
             self.lab.up.sessiz = dict(adim.get("sessiz") or {})
             self.lab.up.gecikme = float(adim.get("gecikme_ms", 0)) / 1000.0     # oturum yanıtlarına sabit gecikme
             return {"adim": i, "ileti": ad}
+        if ad == "vekil_ayar":      # gecikme vekilinin "yanıt gelmeden kes" süresi (AmfLab.vekil ile vekil kurulmuş NF için)
+            v = getattr(self.lab, "_vekiller", {}).get(adim.get("nf"))
+            if v is None:
+                return {"adim": i, "hata": "vekil_ayar: %s için vekil yok" % adim.get("nf")}
+            v.kes = float(adim.get("kes_ms", 0)) / 1000.0
+            return {"adim": i, "ileti": ad, "kesilen": v.kesilen}
         if ad == "up_rapor":        # sahte UPF'ten SMF'e Session Report Request
             if self.lab.up is None:
                 return {"adim": i, "hata": "up_rapor: sahte UPF yok"}
