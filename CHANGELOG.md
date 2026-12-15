@@ -1,6 +1,7 @@
 # Değişiklik günlüğü
 
 ## Yayımlanmamış
+- lab: sahte UPF "yeniden başladı" davranışı (`SahteUP.yeniden_basla`, adım `up_yeniden_basla`; EPC lablarında `{"yon": "up", "yeniden_basla": true}`): yeni Recovery Time Stamp ile geri yükleme (restoration) yolu.
 - lab: SBI adımında çok parçalı gövde (`parcalar`: ikili N1/N2 parçaları) ve istemci süresi (`zaman`).
 - lab: gecikme vekilinde "yanıt gelmeden kes" (`GecikmeVekili.kes`, adım `vekil_ayar`): yanıtı beklemeden kapanan SBI istemcisi benzetimi.
 - lab: sahte UPF paket kaybı benzetimi (`SahteUP.dusur`): sıradaki N oturum isteği yanıtsız kalır, çekirdek yeniden gönderir.

@@ -62,13 +62,14 @@ def istek_coz(veri: bytes) -> dict[str, Any]:
     return d
 
 
-def yanit_ies(ad: str, ist: dict, up_ip: str, up_seid: int, teid_tabani: int = 0x1000, ftup: bool = True) -> list:
+def yanit_ies(ad: str, ist: dict, up_ip: str, up_seid: int, teid_tabani: int = 0x1000, ftup: bool = True,
+              zaman: int = ZAMAN) -> list:
     node = pfcp.ie(pfcp.IE["node_id"], b"\x00" + pfcp._ip(up_ip))
     neden = pfcp.ie(pfcp.IE["cause"], b"\x01")
     if ad == "heartbeat_response":
-        return [pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", ZAMAN))]
+        return [pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", zaman))]
     if ad == "assoc_setup_response":
-        ies = [node, neden, pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", ZAMAN))]
+        ies = [node, neden, pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", zaman))]
         if ftup:   # UP Function Features: FTUP (TS 29.244 8.2.25: 5. sekizlinin 5. biti, 0x10) -> CP, TEID'i UP'ye bıraksın (CH)
             ies.append(pfcp.ie(pfcp.IE["up_function_features"], b"\x10\x00"))
         return ies
@@ -101,6 +102,7 @@ class SahteUP:
         self._gorulen_cp: set = set()
         self.kurulus_sayisi = 0
         self._seq = 1
+        self.zaman = ZAMAN                   # Recovery Time Stamp; yeniden_basla() artırır
 
     def baslat(self) -> None:
         self.durdur()
@@ -160,7 +162,7 @@ class SahteUP:
             self.oturum[up_seid] = ist.get("cp_seid", 0)
         else:
             up_seid = ist.get("seid") or 0
-        ies = yanit_ies(ad, ist, self.adres, up_seid, ftup=self.ftup)
+        ies = yanit_ies(ad, ist, self.adres, up_seid, ftup=self.ftup, zaman=self.zaman)
         for m in self.mutasyon.get(ad, []):
             ies = pfcp.mutasyon_uygula(ies, m)
         seid = None
@@ -174,6 +176,19 @@ class SahteUP:
             self.sk.sendto(veri_y, kim)
         if ist["tip"] == pfcp.SESS_DEL_REQ:
             self.oturum.pop(up_seid, None)
+
+    def yeniden_basla(self, oturumlari_unut: bool = True) -> bool:
+        """UP yeniden başlamış gibi davranır: Recovery Time Stamp artar, oturumlar unutulur, CP'ye yeni damgalı Heartbeat Request
+        gider (TS 29.244 19A: CP eşin yeniden başladığını damga değişiminden anlar ve oturumları geri yükler)."""
+        if not self.cp_adres:
+            return False
+        self.zaman += 1
+        if oturumlari_unut:
+            self.oturum.clear()
+        self._seq += 1
+        ies = [pfcp.ie(pfcp.IE["recovery_time_stamp"], struct.pack("!I", self.zaman))]
+        self.sk.sendto(pfcp.mesaj_kodla(pfcp.HEARTBEAT_REQ, ies, self._seq), self.cp_adres)
+        return True
 
     def rapor_gonder(self, up_seid: int | None = None, ies: list | None = None, mutasyon=()) -> bool:
         """UP'den CP'ye Session Report Request (varsayılan: Downlink Data Report, PDR ID 1)."""

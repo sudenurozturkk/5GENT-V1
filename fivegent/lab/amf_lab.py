@@ -473,6 +473,12 @@ class Istemci:
                 return {"adim": i, "hata": "vekil_ayar: %s için vekil yok" % adim.get("nf")}
             v.kes = float(adim.get("kes_ms", 0)) / 1000.0
             return {"adim": i, "ileti": ad, "kesilen": v.kesilen}
+        if ad == "up_yeniden_basla":    # sahte UPF yeniden başlamış gibi: yeni Recovery Time Stamp'li Heartbeat Request
+            if self.lab.up is None:
+                return {"adim": i, "hata": "up_yeniden_basla: sahte UPF yok"}
+            ok = self.lab.up.yeniden_basla()
+            time.sleep(float(adim.get("bekle", 0.5)))
+            return {"adim": i, "ileti": ad, "gonderildi": ok}
         if ad == "up_rapor":        # sahte UPF'ten SMF'e Session Report Request
             if self.lab.up is None:
                 return {"adim": i, "hata": "up_rapor: sahte UPF yok"}
