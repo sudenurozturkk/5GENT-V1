@@ -132,6 +132,7 @@ class _SahteSurec:
 class GtpcLab:
     def __init__(self, sgwc_ikili, sgwu_ikili, dizin, sgwc="127.0.0.3", sgwu="127.0.0.6",
                  mme="127.0.0.10", pgw="127.0.0.11", sahte_sgwu=False):
+        self.mme_gecikme = 0.0      # sahte MME'nin otomatik S11 yanıtlarına sabit gecikme (sn)
         """sahte_sgwu=True: SGW-U süreci başlatılmaz; 5GENT sahte UP olarak SGW-C'nin PFCP eşi olur
         (kontrol tarafı PFCP labı; bkz. pfcp_up.py). sgwu_ikili bu durumda kullanılmaz."""
         self.adres = {"sgwc": sgwc, "sgwu": sgwu, "mme": mme, "pgw": pgw}
@@ -233,7 +234,12 @@ class GtpcLab:
                     p = dict(durum.get("parametre") or {})
                     if c["ebi"]:
                         p.setdefault("yeni_ebi", 6)
-                    k.sendto(g.mesaj_uret(S11_YANIT_ESLE[ad], p, m, c["seq"], durum.get("sgw_s11_teid", 0)), kim)
+                    veri_y = g.mesaj_uret(S11_YANIT_ESLE[ad], p, m, c["seq"], durum.get("sgw_s11_teid", 0))
+                    if self.mme_gecikme:     # sn; yavaş MME/UE taklidi (yanıt, isteğin işlem süresinden sonra gelebilir)
+                        import threading
+                        threading.Timer(self.mme_gecikme, lambda v=veri_y, s_=k, h=kim: s_.sendto(v, h)).start()
+                    else:
+                        k.sendto(veri_y, kim)
                 elif rol == "mme" and beklenen_seq is not None and c.get("seq") == beklenen_seq:
                     if ad == "create_session_response":
                         for f in c["f_teid"]:

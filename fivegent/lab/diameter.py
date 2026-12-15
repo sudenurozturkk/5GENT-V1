@@ -166,6 +166,7 @@ class SahtePCRF:
         self.cca_mutasyon = []          # [{"tur": 1|2|3|None, ...mutasyon}]
         self.cca_ek = []                # tüm CCA-I'lara eklenecek AVP'ler
         self.sessiz = False             # CCR'lara yanıt verme
+        self.gecikme = 0.0              # sn; CCA'lara sabit gecikme (yavaş PCRF taklidi)
         self.kayit = []                 # (zaman, yön, cmd, özet)
         self.bagli = threading.Event()
         self._baglanti = None
@@ -261,7 +262,11 @@ class SahtePCRF:
             for mu in self.cca_mutasyon:
                 if mu.get("tur") in (None, tur):
                     liste = mutasyon_uygula(liste, mu)
-            self._gonder(c, mesaj(cmd, F_PROXY, GX_APP, m["hbh"], m["e2e"], liste))
+            veri = mesaj(cmd, F_PROXY, GX_APP, m["hbh"], m["e2e"], liste)
+            if self.gecikme:
+                threading.Timer(self.gecikme, self._gonder, (c, veri)).start()
+            else:
+                self._gonder(c, veri)
         else:
             self._gonder(c, mesaj(cmd, 0x20, m["app"], m["hbh"], m["e2e"], [avp(RESULT_CODE, 3001)] + temel))
 
