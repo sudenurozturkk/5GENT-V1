@@ -507,16 +507,27 @@ class Istemci:
         if isinstance(govde, (dict, list)):
             govde = json.dumps(govde)
         govde = doldur(govde or "")
-        url = "http://%s:7777%s" % (ADRES[nf], doldur(adim.get("yol", "/")))
-        komut = ["curl", "-s", "--http2-prior-knowledge", "-m", "3", "-o", "/dev/null", "-w", "%{http_code}",
-                 "-X", adim.get("yontem", "POST"), url]
-        if govde or adim.get("yontem", "POST") in ("POST", "PUT", "PATCH"):
-            komut += ["-H", "content-type: " + adim.get("icerik", "application/json"), "--data-binary", govde]
-        try:
-            r = subprocess.run(komut, capture_output=True, text=True, timeout=6, env={"PATH": "/usr/bin:/bin"})
-            kod = r.stdout.strip() or "000"
-        except subprocess.TimeoutExpired:
-            kod = "zaman-asimi"
+        # {oturum}: SMF'in güncel oturum dizini (sm-policy-notify başvurusu). Sahte UPF'in saydığı kuruluş sayısından
+        # tahmin edilir; 404 gelirse komşu değerler denenir (var olmayan başvuruya istek SMF'te yalnız uyarı üretir).
+        n = getattr(getattr(self.lab, "up", None), "kurulus_sayisi", 0) or 1
+        adaylar = [n, n + 1, n + 2, n - 1, n + 3] if "{oturum}" in adim.get("yol", "") + govde else [n]
+        kod = "000"
+        for aday in adaylar:
+            if aday < 1:
+                continue
+            url = "http://%s:7777%s" % (ADRES[nf], doldur(adim.get("yol", "/")).replace("{oturum}", str(aday)))
+            komut = ["curl", "-s", "--http2-prior-knowledge", "-m", "3", "-o", "/dev/null", "-w", "%{http_code}",
+                     "-X", adim.get("yontem", "POST"), url]
+            if govde or adim.get("yontem", "POST") in ("POST", "PUT", "PATCH"):
+                komut += ["-H", "content-type: " + adim.get("icerik", "application/json"),
+                          "--data-binary", govde.replace("{oturum}", str(aday))]
+            try:
+                r = subprocess.run(komut, capture_output=True, text=True, timeout=6, env={"PATH": "/usr/bin:/bin"})
+                kod = r.stdout.strip() or "000"
+            except subprocess.TimeoutExpired:
+                kod = "zaman-asimi"
+            if kod != "404":
+                break
         if self.kayit:
             self.kayit({"protokol": "SBI", "yon": "ic", "mesaj": adim.get("ad") or adim.get("yol"), "hedef": nf, "durum": kod,
                         "zaman": round(time.time() - self.t0, 4)})

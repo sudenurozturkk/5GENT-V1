@@ -98,6 +98,8 @@ class SahteUP:
         self._t: threading.Thread | None = None
         self.sk: socket.socket | None = None
         self._sonraki_seid = 0x5000
+        self._gorulen_cp: set = set()
+        self.kurulus_sayisi = 0
         self._seq = 1
 
     def baslat(self) -> None:
@@ -142,6 +144,11 @@ class SahteUP:
         if ist["tip"] not in YANIT:
             return
         ad, rtip = YANIT[ist["tip"]]
+        if ad.startswith("assoc"):            # CP yeniden başladı: oturum sayacı sıfırlanır
+            self._gorulen_cp, self.kurulus_sayisi = set(), 0
+        elif ist["tip"] == pfcp.SESS_EST_REQ and ist.get("cp_seid") not in self._gorulen_cp:
+            self._gorulen_cp.add(ist.get("cp_seid"))
+            self.kurulus_sayisi += 1          # SMF oturum havuzu sırayla ayırır: n'inci oturumun dizini n
         if self.sessiz.get(ad):
             return
         if ist["tip"] == pfcp.SESS_EST_REQ:
