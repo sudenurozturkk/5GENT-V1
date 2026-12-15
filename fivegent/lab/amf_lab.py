@@ -553,9 +553,23 @@ class Istemci:
             if aday < 1:
                 continue
             url = "http://%s:7777%s" % (ADRES[nf], doldur(adim.get("yol", "/")).replace("{oturum}", str(aday)))
-            komut = ["curl", "-s", "--http2-prior-knowledge", "-m", "3", "-o", "/dev/null", "-w", "%{http_code}",
+            komut = ["curl", "-s", "--http2-prior-knowledge", "-m", str(adim.get("zaman", 3)), "-o", "/dev/null", "-w", "%{http_code}",
                      "-X", adim.get("yontem", "POST"), url]
-            if govde or adim.get("yontem", "POST") in ("POST", "PUT", "PATCH"):
+            if adim.get("parcalar"):
+                # çok parçalı (multipart/related): JSON gövde + ikili parçalar [{"kimlik": "5gsm", "tur": "application/vnd.3gpp.5gnas",
+                # "hex": "..."}]; gerçek N1/N2 yükleriyle SBI eşi konumundan istek. İkili gövde dosyadan verilir.
+                sinir = "5gent-sinir"
+                ham = ("--%s\r\nContent-Type: application/json\r\n\r\n%s\r\n" % (sinir, govde.replace("{oturum}", str(aday)))).encode()
+                for pr in adim["parcalar"]:
+                    ham += ("--%s\r\nContent-Type: %s\r\nContent-Id: %s\r\n\r\n" % (sinir, pr.get("tur", "application/vnd.3gpp.ngap"),
+                                                                                   pr["kimlik"])).encode()
+                    ham += bytes.fromhex(pr.get("hex", "")) + b"\r\n"
+                ham += ("--%s--\r\n" % sinir).encode()
+                dosya = os.path.join(self.lab.calisma, "sbi-govde.bin")
+                with open(dosya, "wb") as f:
+                    f.write(ham)
+                komut += ["-H", "content-type: multipart/related; boundary=" + sinir, "--data-binary", "@" + dosya]
+            elif govde or adim.get("yontem", "POST") in ("POST", "PUT", "PATCH"):
                 komut += ["-H", "content-type: " + adim.get("icerik", "application/json"),
                           "--data-binary", govde.replace("{oturum}", str(aday))]
             try:

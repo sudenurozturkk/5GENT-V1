@@ -1,6 +1,7 @@
 # Değişiklik günlüğü
 
 ## Yayımlanmamış
+- lab: SBI adımında çok parçalı gövde (`parcalar`: ikili N1/N2 parçaları) ve istemci süresi (`zaman`).
 - lab: gecikme vekilinde "yanıt gelmeden kes" (`GecikmeVekili.kes`, adım `vekil_ayar`): yanıtı beklemeden kapanan SBI istemcisi benzetimi.
 - lab: sahte UPF paket kaybı benzetimi (`SahteUP.dusur`): sıradaki N oturum isteği yanıtsız kalır, çekirdek yeniden gönderir.
 - lab: seçici gecikme vekili (`fivegent/lab/gecikme_vekili.py`): tek bir NF'nin SBI bağlantısını sabit süre geciktirir (NF dondurmanın ince ayarlı karşılığı).
