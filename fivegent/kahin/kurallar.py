@@ -1,6 +1,6 @@
 """Bildirimsel kural tanımları: her kural bir TÜR (genel denetleyici) + parametreler + 3GPP atıfı.
 
-Kural kümesi `kurallar.json` dosyasındadır; kod yalnız altı genel denetleyici türünü bilir. Yeni bir kural çoğunlukla
+Kural kümesi `kurallar.json` dosyasındadır; kod yalnız genel denetleyici türlerini (TURLER) bilir. Yeni bir kural çoğunlukla
 yalnız JSON ekleyerek yazılır. Her atıf {belge, madde, surum, dogrulama} taşır: dogrulama "dogrulandi" ise madde metni
 belirtilen sürümde okunmuştur; "dogrulanmadi" ise madde numarası ya da içerik teyit edilmemiştir; "beklenti" ise
 3GPP metni bu davranışı açıkça yasaklamaz, kural bir güvenlik beklentisidir (rapor bunu ayrıca söyler).
@@ -22,7 +22,7 @@ from typing import Any
 from .olay import Olay, ad_normal
 
 TURLER = ("once_gerekli", "yasak_deger", "korumasiz_kabul", "artan_sayac", "sonra_yasak", "sahiplik",
-          "red_sonrasi_tutarlilik", "izin_listesi")
+          "red_sonrasi_tutarlilik", "izin_listesi", "benzersiz_kimlik")
 DOGRULAMA = ("dogrulandi", "dogrulanmadi", "beklenti")
 _KURAL_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kurallar.json")
 
@@ -72,7 +72,8 @@ class Kural:
                    "artan_sayac": ("hedef", "sayac"), "sonra_yasak": ("tetik", "yasak"),
                    "sahiplik": ("kurucu", "kurucu_anahtar", "erisim", "erisim_anahtar"),
                    "red_sonrasi_tutarlilik": ("hedef", "bozucu", "imza_alani"),
-                   "izin_listesi": ("kurucu", "kurucu_anahtar", "izin_alani", "hedef", "istek_alani", "sonuc_listesi_alani")}[self.tur]
+                   "izin_listesi": ("kurucu", "kurucu_anahtar", "izin_alani", "hedef", "istek_alani", "sonuc_listesi_alani"),
+                   "benzersiz_kimlik": ("kurucu", "kurucu_anahtar", "erisim", "erisim_anahtar", "liste_alani")}[self.tur]
         eksik = [k for k in gerekli if k not in self.parametre]
         if eksik:
             raise KuralHatasi("%s (%s): parametre eksik: %s" % (self.id, self.tur, ", ".join(eksik)))

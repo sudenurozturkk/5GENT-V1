@@ -133,7 +133,15 @@ def katalog(siniflar=None):
     return vakalar
 
 
-def calistir(lab, vakalar, cikti, en_cok=None):
+def _json(o):
+    """Kayıtta bayt dizileri (ör. Diameter AVP'leri) onaltılık metin olarak saklanır."""
+    if isinstance(o, (bytes, bytearray)):
+        return o.hex()
+    raise TypeError(type(o).__name__)
+
+
+def calistir(lab, vakalar, cikti, en_cok=None, bas=0):
+    """bas: vakalar listesi katalogun bas'ıncı vakasından başlıyorsa, kayıtlardaki 'no' katalog sırasını korusun diye."""
     sayac = {}
     with open(cikti, "a") as f:
         for i, v in enumerate(vakalar[:en_cok]):
@@ -141,18 +149,35 @@ def calistir(lab, vakalar, cikti, en_cok=None):
             r = lab.dizi_calistir(v["dizi"], taze=True, **v["secenek"])
             d = r.get("durum")
             sayac[d] = sayac.get(d, 0) + 1
-            kayit = {"no": i, "ad": v["ad"], "sinif": v["sinif"], "durum": d, "sure": round(time.time() - t, 2)}
+            kayit = {"no": i + bas, "ad": v["ad"], "sinif": v["sinif"], "durum": d, "sure": round(time.time() - t, 2)}
             if d in ("cokme", "kilitlenme"):
                 kayit.update(olen=r.get("olen"), siniflandirma=r.get("siniflandirma"), ozet=r.get("ozet", "")[-4000:],
                              dizi=v["dizi"], secenek=v["secenek"])
                 print("!!", d, v["ad"], (r.get("siniflandirma") or {}).get("imza") if isinstance(r.get("siniflandirma"), dict) else "", flush=True)
             elif d == "baslatilamadi":
                 kayit["ayrinti"] = r
-            f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+            f.write(json.dumps(kayit, ensure_ascii=False, default=_json) + "\n")
             f.flush()
             if i % 25 == 0:
                 print(i, len(vakalar), sayac, flush=True)
     lab.durdur()
+    return sayac
+
+
+def bellek_calistir(lab, vakalar, cikti, en_cok=None, bas=0, tur=4):
+    """Her vaka için SGW-C ve SGW-U'da bellek şişirme kapısı (aynı süreçte `tur` tekrar)."""
+    sayac = {}
+    with open(cikti, "a") as f:
+        for i, v in enumerate(vakalar[:en_cok]):
+            for rol in ("sgwc", "sgwu"):
+                r = lab.bellek_kapisi(v["dizi"], n=tur, rol=rol, **v["secenek"])
+                sayac[r["karar"]] = sayac.get(r["karar"], 0) + 1
+                kayit = {"no": i + bas, "ad": v["ad"], "sinif": v["sinif"], **r}
+                if r["karar"] == "bulundu":
+                    kayit.update(dizi=v["dizi"], secenek=v["secenek"])
+                    print("!! bellek", rol, v["ad"], r.get("tur_basina_kb"), "kB/tur", flush=True)
+                f.write(json.dumps(kayit, ensure_ascii=False, default=_json) + "\n")
+                f.flush()
     return sayac
 
 
@@ -167,14 +192,28 @@ def main():
     a.add_argument("--bas", type=int, default=0)
     a.add_argument("--en-cok", type=int)
     a.add_argument("--listele", action="store_true")
+    a.add_argument("--bellek", action="store_true",
+                   help="her vakayı bellek şişirme kapısından geçir (sanitizer'sız derleme gerekir; bkz. lab/bellek.py)")
+    a.add_argument("--bellek-tur", type=int, default=4)
+    a.add_argument("--adres", nargs=4, metavar=("SGWC", "SGWU", "MME", "PGW"),
+                   default=["127.0.0.3", "127.0.0.6", "127.0.0.10", "127.0.0.11"],
+                   help="paralel koşumlar için farklı 127.0.0.x adresleri")
     o = a.parse_args()
     v = katalog(o.sinif)
     if o.listele:
         from collections import Counter
         print(len(v), Counter(x["sinif"] for x in v))
         return
-    lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin))
-    print(calistir(lab, v[o.bas:], o.cikti, o.en_cok))
+    sgwc, sgwu, mme, pgw = o.adres
+    if o.adres[2:] != ["127.0.0.10", "127.0.0.11"]:
+        for x in v:
+            x["secenek"] = dict(x["secenek"], parametre=dict({"mme_ip": mme, "pgw_ip": pgw},
+                                                             **(x["secenek"].get("parametre") or {})))
+    lab = GtpcLab(o.sgwc, o.sgwu, os.path.abspath(o.dizin), sgwc=sgwc, sgwu=sgwu, mme=mme, pgw=pgw)
+    if o.bellek:
+        print(bellek_calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas, o.bellek_tur))
+        return
+    print(calistir(lab, v[o.bas:], o.cikti, o.en_cok, o.bas))
 
 
 if __name__ == "__main__":

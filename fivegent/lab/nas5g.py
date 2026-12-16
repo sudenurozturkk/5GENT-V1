@@ -175,9 +175,45 @@ def pdu_session_establishment_request(psi=1, pti=1):
         ie("pdu_oturum_turu", "TV1", [1], 0x9)]}
 
 
+# Kurulmuş oturum üzerindeki 5GSM iletileri (TS 24.501 8.3). Yalnız zorunlu alanlar; isteğe bağlı 5GSM nedeni IEI 0x59.
+GSM_TUR = {"degistirme_istegi": 0xC9, "degistirme_tamam": 0xCC, "birakma_istegi": 0xD1, "birakma_tamam": 0xD4,
+           "gsm_durum": 0xD6}
+
+
+def qos_kurali(qri=1, islem=1, filtreler=((3, 1, b"\x01"),), oncelik=0x20, qfi=1, dqr=0, filtre_sayisi=None, uzunluk=None):
+    """TS 24.501 9.11.4.13 QoS kuralı. filtreler: (yön, kimlik, içerik) — içerik bileşen türü+değer (0x01: hepsi eşleşir)."""
+    fl = b"".join(bytes([((y & 3) << 4) | (k & 0xF), len(c)]) + c for y, k, c in filtreler)
+    n = len(filtreler) if filtre_sayisi is None else filtre_sayisi
+    govde = bytes([((islem & 7) << 5) | ((dqr & 1) << 4) | (n & 0xF)]) + fl + bytes([oncelik & 0xFF, qfi & 0x3F])
+    return bytes([qri & 0xFF]) + struct.pack("!H", (len(govde) if uzunluk is None else uzunluk) & 0xFFFF) + govde
+
+
+def qos_akis_tanimi(qfi=1, islem=1, parametreler=((1, b"\x09"),), e=1, sayi=None):
+    """TS 24.501 9.11.4.12 QoS akış tanımı. parametreler: (kimlik, içerik); 1 = 5QI."""
+    n = len(parametreler) if sayi is None else sayi
+    return (bytes([qfi & 0x3F, (islem & 7) << 5, ((e & 1) << 6) | (n & 0x3F)]) +
+            b"".join(bytes([k & 0xFF, len(c)]) + c for k, c in parametreler))
+
+
+def gsm_iletisi(ad, psi=1, pti=0, neden=None, qos_kurallari=None, qos_akislari=None):
+    ies = []
+    if ad == "degistirme_istegi":
+        if qos_kurallari is not None:
+            ies.append(ie("istenen_qos_kurallari", "TLV-E", qos_kurallari, 0x7A))
+        if qos_akislari is not None:
+            ies.append(ie("istenen_qos_akislari", "TLV-E", qos_akislari, 0x79))
+    if ad == "gsm_durum":
+        ies.append(ie("gsm_neden", "V", [neden if neden is not None else 111]))
+    elif neden is not None:
+        ies.append(ie("gsm_neden", "TV", [neden], 0x59))
+    return {"epd": EPD_5GSM, "tur": GSM_TUR[ad], "sm_baslik": bytes([psi, pti]), "ies": ies}
+
+
 def ul_nas_transport(yuk, psi=1, istek_turu=1, dnn="internet", sst=1, kap_turu=1):
     ies = [ie("yuk_kabi_turu", "V", [kap_turu & 0xF]), ie("yuk_kabi", "LV-E", yuk),
-           ie("pdu_oturum_kimligi", "TV", [psi], 0x12), ie("istek_turu", "TV1", [istek_turu], 0x8)]
+           ie("pdu_oturum_kimligi", "TV", [psi], 0x12)]
+    if istek_turu is not None:
+        ies.append(ie("istek_turu", "TV1", [istek_turu], 0x8))
     if sst is not None:
         ies.append(ie("s_nssai", "TLV", [sst], 0x22))
     if dnn is not None:

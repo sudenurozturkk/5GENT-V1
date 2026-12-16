@@ -1,0 +1,47 @@
+{
+ "aciklama": "5G çekirdeğine özgü, dilden bağımsız hata desenleri. Kaynak: open5gs'in herkese açık CVE'leri ve issue'ları (OpenCVE listesi, 14 Aralık 2026) ve OAI CVE-2026-30080. kural_aramalari modelsiz taban çizgisidir; aday hipotezdir, doğrulama ayrıca yapılır.",
+ "kartlar": [
+  {"id": "G1-gec-yanit", "kaynak": "open5gs CVE-2026-150007/150008/150128",
+   "aciklama": "Bir NF'ye istek gönderilir; yanıt gelmeden oturum/UE bağlamı silinir; geç gelen yanıt silinmiş bağlamı kullanır (use-after-free).",
+   "kok_neden": "Eşzamansız yanıt işleyicisi, bağlamın hâlâ var olduğunu denetlemeden kayıtlı işaretçiyi ya da kimliği kullanıyor.",
+   "kural_aramalari": {
+     "go": [{"regex": "func .*(Callback|Notify|Handle\\w*Response)\\(", "neden": "yanıt/geri çağrı işleyicileri"}],
+     "cpp": [{"regex": "(handle|on)_\\w*(response|rsp|callback)\\s*\\(", "neden": "yanıt işleyicileri"}]}},
+  {"id": "G2-bitrate", "kaynak": "open5gs#5327",
+   "aciklama": "PCF'den gelen AMBR/bit hızı metni denetlenmeden sayıya çevrilir; NaN/negatif değer NGAP kodlamasını bozar, assert süreci durdurur.",
+   "kok_neden": "Eşten gelen bit hızı metni ayrıştırılıp üst sınır/negatiflik denetimi olmadan kodlayıcıya veriliyor.",
+   "kural_aramalari": {
+     "go": [{"regex": "(?i)(bitrate|bitRate).*(Parse|Convert|Atoi|ParseFloat|Sscanf)|ParseFloat\\(.*(Mbps|Kbps|Gbps)", "neden": "bit hızı ayrıştırma"}],
+     "cpp": [{"regex": "(?i)(bitrate|bit_rate|ambr).*(stoul|stoull|stod|stof|atoi|strtoul|sscanf)", "neden": "bit hızı ayrıştırma"}]}},
+  {"id": "G3-kimlik-indeks", "kaynak": "open5gs CVE-2026-138037 (URR ID), CVE-2026-138364 (pduSessionId)",
+   "aciklama": "Mesajdaki kimlik (URR ID, PDU Session ID) aralık denetimi olmadan havuz/dizi anahtarı ya da indeksi olarak kullanılır; assert ya da taşma.",
+   "kok_neden": "Eşin verdiği küçük tamsayı kimlik doğrudan indeks/havuz anahtarı.",
+   "kural_aramalari": {
+     "go": [{"regex": "\\[(pduSessionId|pduSessionID|PduSessionId|psi|urrId|UrrId|qfi|Qfi)\\w*\\]", "neden": "kimlikle indeksleme"}],
+     "cpp": [{"regex": "\\[(pdu_session_id|psi|urr_id|qfi)\\w*\\]", "neden": "kimlikle indeksleme"}]}},
+  {"id": "G4-ie-uzunluk", "kaynak": "open5gs CVE-2026-108102/108103 (PFCP IE okuma taşması), CVE-2026-116544",
+   "aciklama": "IE ayrıştırmada uzunluk denetimi eksik; tamponun sonundan okunur (C'de OOB okuma, Go'da dilim sınırı paniği).",
+   "kok_neden": "Bayraklara göre değişen alanlar okunurken kalan uzunluk her alandan önce denetlenmiyor.",
+   "kural_aramalari": {
+     "go": [{"regex": "b\\[(offset|off|idx|n)\\s*:\\s*(offset|off|idx|n)\\s*\\+", "neden": "ofsetli dilimleme"}],
+     "cpp": [{"regex": "memcpy\\(.*(len|length|size)\\)", "neden": "uzunluklu kopya"}]}},
+  {"id": "G5-ngap-kimlik-yetki", "kaynak": "open5gs CVE-2026-8743 (ran_ue_find_by_amf_ue_ngap_id)",
+   "aciklama": "NGAP iletisindeki AMF UE NGAP ID ile UE bağlamı bulunur, ama bağlamın iletiyi gönderen gNB derneğine ait olup olmadığı denetlenmez; bir gNB başka gNB'deki UE'nin bağlamını değiştirebilir.",
+   "kok_neden": "Eşin verdiği kimlikle küresel arama; sahiplik (gNB) denetimi yok.",
+   "kural_aramalari": {
+     "go": [{"regex": "(FindByAmfUeNgapID|AmfUeNgapIdGetRanUe|RanUeFindByAmfUeNgapID)\\(", "neden": "AMF UE NGAP ID ile arama"}],
+     "cpp": [{"regex": "(amf_ue_ngap_id_2_ue_ngap_context|find_ue_ngap_context|ue_ngap_context_with_amf_ue_ngap_id)\\w*\\(", "neden": "AMF UE NGAP ID ile arama"}]}},
+  {"id": "G6-null-butunluk", "kaynak": "OAI CVE-2026-30080",
+   "aciklama": "UE yalnız boş bütünlük algoritmasını (NIA0/IA0) önerdiğinde AMF NIA1/NIA2 yapılandırılmış olsa bile kabul eder; güvenlik bağlamı düşürülür.",
+   "kok_neden": "Algoritma seçiminde boş bütünlük, acil durum dışı kayıtta reddedilmiyor.",
+   "kural_aramalari": {
+     "go": [{"regex": "(?i)(ALG_INTEGRITY_128_NIA0|AlgIntegrity128NIA0|IntegrityAlg.*NIA0|NIA0)", "neden": "NIA0 seçimi"}],
+     "cpp": [{"regex": "(?i)(NIA0|IA0_5G|integrity.*0)\\b", "neden": "NIA0 seçimi"}]}},
+  {"id": "G7-havuz-tukenme", "kaynak": "open5gs CVE-2026-133703, CVE-2026-106807",
+   "aciklama": "Doğrulaması başarısız olan istek, ayırdığı bağlamı/işlemi geri bırakmadan döner; tekrarlanınca havuz tükenir.",
+   "kok_neden": "Hata dönüş yolunda ayrılmış kaynak serbest bırakılmıyor.",
+   "kural_aramalari": {
+     "go": [{"regex": "(?i)(NewSmContext|NewAmfUe|AllocateId|Allocate\\()", "neden": "kaynak ayırma noktaları"}],
+     "cpp": [{"regex": "(?i)(std::make_shared<\\w*context>|create_\\w*context)\\(", "neden": "bağlam ayırma noktaları"}]}}
+ ]
+}

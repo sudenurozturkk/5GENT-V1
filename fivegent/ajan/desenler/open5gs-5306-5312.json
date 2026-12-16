@@ -1,0 +1,43 @@
+{
+ "aciklama": "open5gs'te bildirilen (herkese açık) 7 hatanın dilden bağımsız desenleri. kural_aramalari modelsiz taban çizgisidir.",
+ "kartlar": [
+  {"id": "5306", "kaynak": "open5gs#5306",
+   "aciklama": "Eşin verdiği adrese bağlantı/soket kurulamayınca hata dönmek yerine assert ile tüm süreç duruyor.",
+   "kok_neden": "Ağdan gelen bir değere bağlı, başarısız olabilen bir işlem (bağlantı, soket, adres çözümü) ölümcül hata ile karşılanıyor.",
+   "kural_aramalari": {"go": [
+     {"regex": "\\.(Fatal|Fatalf|Fatalln)\\(", "neden": "süreci bitiren günlük çağrısı"},
+     {"regex": "os\\.Exit\\(", "neden": "süreç çıkışı"}]}},
+  {"id": "5307", "kaynak": "open5gs#5307",
+   "aciklama": "Eşin yanıtında beklenen alt nesne (tünel uç noktası) yokken kural kuruluyor, sonra assert ile süreç duruyor.",
+   "kok_neden": "İsteğe bağlı bir IE'nin varlığı denetlenmeden ona dayanan durum kuruluyor; eksiklik ölümcül yolda fark ediliyor.",
+   "kural_aramalari": {"go": [
+     {"regex": "panic\\(", "neden": "işleyicide panik"}]}},
+  {"id": "5308", "kaynak": "open5gs#5308",
+   "aciklama": "Mesajdaki tekrarlı IE sayısı sabit boyutlu dizinin sınırını aşınca döngü dizinin sonundan okuyor.",
+   "kok_neden": "Sayı/indeks ağdan geliyor, sabit boyutlu diziye sınır denetimi olmadan uygulanıyor.",
+   "kural_aramalari": {"go": [
+     {"regex": "\\[(i|j|idx|index|n|cnt|count|num)\\]\\s*=", "neden": "sabit dizi/slice'a indeksle yazma"},
+     {"regex": "\\w+\\s+\\[[0-9]+\\][A-Za-z*]", "neden": "sabit boyutlu dizi alanı"}]}},
+  {"id": "5309", "kaynak": "open5gs#5309",
+   "aciklama": "Aynı kimlikli öğe bağlı listeye iki kez eklenince liste kendine dönüyor, sayma döngüsü bitmiyor.",
+   "kok_neden": "Ağdan gelen tekrar eden kimlikler, yinelenme denetimi olmadan intrusive bağlı listeye ekleniyor.",
+   "kural_aramalari": {"go": [
+     {"regex": "PushBack\\(|PushFront\\(|InsertAfter\\(", "neden": "container/list ekleme"},
+     {"regex": "\\.next\\s*=|\\.Next\\s*=", "neden": "elle bağlı liste"}]}},
+  {"id": "5310", "kaynak": "open5gs#5310",
+   "aciklama": "#5309'un SMF (PGW-C) karşılığı: aynı EBI iki kez, değiştirilecekler listesi kendine dönüyor.",
+   "kok_neden": "Tekrar eden kimlikler yinelenme denetimi olmadan listeye ekleniyor; sonraki dolaşma sonsuz.",
+   "kural_aramalari": {"go": [
+     {"regex": "for\\s+\\w+\\s*:?=\\s*\\w+;\\s*\\w+\\s*!=\\s*nil;", "neden": "işaretçiyle dolaşılan liste döngüsü"}]}},
+  {"id": "5311", "kaynak": "open5gs#5311",
+   "aciklama": "Politika sunucusundan gelen bilinmeyen yön (enum) değeri 'erişilemez' assert'ine düşüyor, süreç duruyor.",
+   "kok_neden": "Ağdan gelen enum değeri switch'te karşılanmıyor; varsayılan dal ölümcül.",
+   "kural_aramalari": {"go": [
+     {"regex": "default:\\s*panic|default:\\s*log", "neden": "varsayılan dalda panik/günlük (tek satır)"}]}},
+  {"id": "5312", "kaynak": "open5gs#5312",
+   "aciklama": "Desteklenmeyen erişim türü (RAT Type) değeri ölümcül 'erişilemez' yoluna düşüyor; işlem düzeyinde ret yok.",
+   "kok_neden": "Ağdan gelen tür alanı, bilinmeyen değer için hata dönmek yerine süreci durduran yola gidiyor.",
+   "kural_aramalari": {"go": [
+     {"regex": "(?i)rattype|rat_type|accesstype", "neden": "erişim türü işleyen yerler"}]}}
+ ]
+}

@@ -8,6 +8,7 @@ Her gönderilen PFCP adımı TEK bir "hedefe" olayıdır; UPF'in yanıtı aynı 
   ie.cp_seid, ie.f_seid_ip : Session Establishment'taki CP F-SEID
   ie.ue_ip : istekteki ilk UE IP Address (IPv4); Modification/Deletion'da, o SEID'i döndüren kabul edilmiş kurulumun UE IP'si
   ie.node_id, ie.yanit_cause, ie.yanit_up_seid (yanıttaki UP F-SEID)
+  ie.olusturulan_pdr, ie.kaldirilan_pdr : istekteki Create PDR / Remove PDR kimlikleri (liste, mesajdaki sırayla)
 GTP-U adımları ve kodlanamayan (gönderilmeyen) adımlar olay üretmez; sayıları `atlanan` ile döner.
 
 İstek ayrıntısı önce adım kaydındaki `istek` alanından (nf.py bunu yazar) okunur; eski kayıtlarda yoksa adım, nf.py'nin
@@ -72,6 +73,16 @@ def istek_ozet(veri: bytes) -> dict[str, Any]:
         out["cp_seid"] = struct.unpack("!Q", f["deger"][1:9])[0]
         if f["deger"][0] & 0x02 and len(f["deger"]) >= 13:
             out["f_seid_ip"] = _ipv4(f["deger"][9:13])
+    # oturumun PDR kimlikleri (K-PFCP-08): üst düzey Create PDR / Remove PDR IE'lerinin içindeki PDR ID'ler, mesajdaki sırayla
+    for alan, tur in (("olusturulan_pdr", "create_pdr"), ("kaldirilan_pdr", "remove_pdr")):
+        idler = []
+        for x in ies:
+            if x["tip"] == pfcp.IE[tur]:
+                p_ = next((y for y in x.get("alt") or [] if y["tip"] == pfcp.IE["pdr_id"] and len(y["deger"]) >= 2), None)
+                if p_ is not None:
+                    idler.append(struct.unpack("!H", p_["deger"][:2])[0])
+        if idler:
+            out[alan] = idler
     u = _ilk(ies, pfcp.IE["ue_ip_address"])
     if u and len(u["deger"]) >= 5 and u["deger"][0] & 0x02:
         out["ue_ip"] = _ipv4(u["deger"][1:5])
@@ -140,7 +151,8 @@ def olaylar(dizi: list[dict], sonuc: dict, dizi_id: str = "d", varsayilan_cp: st
             durum = "kabul"
         else:
             durum = "kabul" if y.get("cause") == 1 else "red"
-        ie: dict[str, Any] = {k: ist[k] for k in ("seid", "cp_seid", "f_seid_ip", "ue_ip", "node_id", "govde_ozeti")
+        ie: dict[str, Any] = {k: ist[k] for k in ("seid", "cp_seid", "f_seid_ip", "ue_ip", "node_id", "govde_ozeti",
+                                                    "olusturulan_pdr", "kaldirilan_pdr")
                               if ist.get(k) is not None}
         if y.get("cause") is not None:
             ie["yanit_cause"] = y["cause"]

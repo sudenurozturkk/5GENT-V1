@@ -239,6 +239,18 @@ def ran_configuration_update(ad="5gent-gnb-g"):
             {"pLMNIdentity": PLMN, "tAISliceSupportList": [{"s-NSSAI": {"sST": b"\x01"}}]}]}])])
 
 
+def kurulum_yanit_aktarimi(gnb_ip="127.0.0.50", teid=1, qfi=1):
+    """Geçerli PDUSessionResourceSetupResponseTransfer: gNB'nin indirme yönü GTP-U tüneli ve kabul edilen QoS akışı."""
+    if not PYCRATE:
+        raise RuntimeError("pycrate yok: pip install -e .[amf-lab]")
+    t = _NGAP.NGAP_IEs.PDUSessionResourceSetupResponseTransfer
+    ip = int.from_bytes(bytes(int(x) for x in gnb_ip.split(".")), "big")
+    t.set_val({"dLQosFlowPerTNLInformation": {
+        "uPTransportLayerInformation": ("gTPTunnel", {"transportLayerAddress": (ip, 32), "gTP-TEID": struct.pack("!I", teid)}),
+        "associatedQosFlowList": [{"qosFlowIdentifier": qfi}]}})
+    return t.to_aper()
+
+
 def pdu_session_resource_setup_response(amf_ue_id, ran_ue_id, psi=1, aktarim=b"\x00"):
     return _ileti("successfulOutcome", "PDUSessionResourceSetupResponse", 29, "reject", [
         ("AMF-UE-NGAP-ID", "ignore", "AMF-UE-NGAP-ID", amf_ue_id),

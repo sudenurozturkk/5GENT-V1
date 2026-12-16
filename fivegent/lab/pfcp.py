@@ -174,8 +174,10 @@ def sablon(ad, p, cp_ip="127.0.0.8", zaman=3900000000):
     if ad == "sess_est":
         f_seid = ie(IE["f_seid"], b"\x02" + struct.pack("!Q", int(p.get("cp_seid", 1))) + _ip(cp_ip))
         n = max(1, min(int(p.get("kural_sayisi", 1)), 400))     # sayı sınırı denemeleri için N PDR + N FAR
-        kurallar = [_pdr("create_pdr", pdr_id + k, far_id + k, ni=ni) for k in range(n)] + \
-                   [_far("create_far", far_id + k, ohc=p.get("ohc_ip")) for k in range(n)]
+        # pdr_idler: PDR kimliklerini açıkça verir (ör. [1, 1] yinelenen kimlik sondajı, K-PFCP-08); FAR kimlikleri benzersiz kalır
+        idler = [int(x) for x in (p.get("pdr_idler") or [])][:400] or [pdr_id + k for k in range(n)]
+        kurallar = [_pdr("create_pdr", pid, far_id + k, ni=ni) for k, pid in enumerate(idler)] + \
+                   [_far("create_far", far_id + k, ohc=p.get("ohc_ip")) for k in range(len(idler))]
         nq = max(0, min(int(p.get("qer_sayisi", 0)), 400))
         nu = max(0, min(int(p.get("urr_sayisi", 0)), 400))
         for k in range(nq):          # Create QER: QER ID, Gate Status (açık), MBR (UL/DL 5'er bayt)

@@ -53,6 +53,9 @@ def sondaj_dizileri(a="127.0.0.8", b="127.0.0.49"):
             asA, estA, {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}},
             dict(estA, mutasyon=[{"islem": "ie_sil", "yol": ["create_pdr", "pdi"]}]),
             {"sablon": "sess_mod", "parametre": {"guncelle_pdr": [1]}}]),
+        ("kontrol-yeni-pdr-benzersiz", ["kontrol"], [asA, estA, {"sablon": "sess_mod", "parametre": {"yeni_pdr": [2]}}]),
+        ("yinelenen-pdr-kurulumda", ["K-PFCP-08"], [asA, dict(estA, parametre=dict(estA["parametre"], pdr_idler=[1, 1]))]),
+        ("yinelenen-pdr-degisiklikte", ["K-PFCP-08"], [asA, estA, {"sablon": "sess_mod", "parametre": {"yeni_pdr": [1]}}]),
         # UP SEID'ler Open5GS'te rastgele havuzdan gelir (8 Aralık ölçümü: 237, 13, 101): tahmin dizisi deterministik değildir;
         # bu dizi yalnız "kurulmamış SEID'e erişim reddediliyor mu" sorusunun en basit halidir.
         ("tahmin-seid-bos", ["K-PFCP-06"], [asA, {"sablon": "sess_mod", "seid": 1}, {"sablon": "sess_del", "seid": 2}]),

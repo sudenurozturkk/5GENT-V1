@@ -42,7 +42,7 @@ def imsi(ue):
 
 
 ADRES = {"nrf": "127.0.0.10", "ausf": "127.0.0.11", "udm": "127.0.0.12", "pcf": "127.0.0.13", "nssf": "127.0.0.14",
-         "udr": "127.0.0.20", "amf": "127.0.0.5"}
+         "udr": "127.0.0.20", "amf": "127.0.0.5", "smf": "127.0.0.4", "upf": "127.0.0.7"}
 NGAP_ADRES = "127.0.0.1"      # usrsctp bağlanacağı adresin arayüze atanmış olmasını ister; kum havuzunda lo'da yalnız .1 var
 
 _LOG = "logger:\n  file:\n    path: {dizin}/{nf}.log\n  level: info\n"
@@ -65,10 +65,26 @@ YAML = {
     "  network_name:\n    full: Open5GS\n  amf_name: open5gs-amf0\n"
     "  time:\n    t3512:\n      value: 540\n",
 }
+YAML["smf"] = (_LOG + "global:\n  max:\n    ue: 64\nsmf:\n" + _SBI + _NRF_ISTEMCI +
+               "  pfcp:\n    server:\n      - address: {adres}\n    client:\n      upf:\n        - address: %s\n"
+               "  gtpu:\n    server:\n      - address: {adres}\n"
+               "  session:\n    - subnet: 10.45.0.0/16\n      gateway: 10.45.0.1\n"
+               "  dns:\n    - 8.8.8.8\n  mtu: 1400\n" % ADRES["upf"])
 ALTYAPI = ("nrf", "udr", "udm", "ausf", "pcf", "nssf")
+ALTYAPI_PDU = ALTYAPI + ("smf",)   # PDU oturumu için SMF; PFCP eşi olarak sahte UPF (pfcp_up.SahteUP)
 # UBSan bastırmaları (yalnız kurtarılabilir derlenmiş denetimlerde etkilidir; bkz. amf_derle.sh). Bulgu kaydı:
 # vendored asn1c aper_opentype.c:43 — sıfır uzunluklu açık türde NULL+0 işaretçi aritmetiği (bellek erişimi yok).
 UBSAN_BASTIR = ("pointer-overflow:aper_opentype.c",)
+
+
+def mongo_komutu(ikili, dizin):
+    """MongoDB uyumlu veritabanı başlatma komutu. ikili adı 'ferretdb' içeriyorsa FerretDB (SQLite arka ucu) kullanılır:
+    resmi MongoDB indirme sunucusuna erişilemeyen kum havuzlarında açık kaynak bir yedek."""
+    os.makedirs(os.path.join(dizin, "db"), exist_ok=True)
+    if "ferretdb" in os.path.basename(ikili).lower():
+        return [ikili, "--handler=sqlite", "--sqlite-url=file:" + os.path.join(dizin, "db") + "/",
+                "--listen-addr=127.0.0.1:27017", "--state-dir=" + dizin, "--telemetry=disable", "--log-level=WARN"]
+    return [ikili, "--dbpath", os.path.join(dizin, "db"), "--bind_ip", "127.0.0.1", "--port", "27017", "--quiet"]
 
 
 def abone_belgesi(i):
@@ -250,9 +266,22 @@ class Istemci:
         if ad == "gmm_durum":
             return nas5g.gmm_status(p.get("neden", 111))
         if ad == "ul_nas_pdu":
-            yuk = nas5g.kodla(nas5g.pdu_session_establishment_request(p.get("psi", 1), p.get("pti", 1)))
+            gsm = nas5g.pdu_session_establishment_request(p.get("gsm_psi", p.get("psi", 1)), p.get("pti", 1))
+            gsm = nas_mutasyon(gsm, p.get("gsm_mutasyon"))      # iç 5GSM iletisine IE mutasyonu (pdu sınıfı)
+            yuk = bytes.fromhex(p["gsm_hex"]) if p.get("gsm_hex") is not None else nas5g.kodla(gsm)
+            if p.get("gsm_kes"):
+                yuk = yuk[:p["gsm_kes"]]
             return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu", 1),
                                           dnn=p.get("dnn", "internet"), sst=p.get("sst", 1), kap_turu=p.get("kap_turu", 1))
+        if ad == "ul_nas_gsm":
+            # Kurulmuş oturumda 5GSM iletisi (bırakma/değiştirme/durum); istek türü, DNN ve S-NSSAI taşınmaz.
+            hx = (lambda k: bytes.fromhex(p[k]) if p.get(k) is not None else None)
+            gsm = nas_mutasyon(nas5g.gsm_iletisi(p.get("gsm", "birakma_istegi"), p.get("gsm_psi", p.get("psi", 1)),
+                                                 p.get("pti", 2), p.get("neden"), hx("qos_kural_hex"), hx("qos_akis_hex")),
+                               p.get("gsm_mutasyon"))
+            yuk = bytes.fromhex(p["gsm_hex"]) if p.get("gsm_hex") is not None else nas5g.kodla(gsm)
+            return nas5g.ul_nas_transport(yuk, psi=p.get("psi", 1), istek_turu=p.get("istek_turu"), dnn=p.get("dnn"),
+                                          sst=p.get("sst"), kap_turu=p.get("kap_turu", 1))
         raise ValueError("bilinmeyen NAS iletisi: %s" % ad)
 
     def nas_bayt(self, u, adim):
@@ -296,7 +325,9 @@ class Istemci:
         if ad == "baglam_birak_iste":
             return ngap.ue_context_release_request(amf, ran)
         if ad == "pdu_kurulum_yanit":
-            return ngap.pdu_session_resource_setup_response(amf, ran, p.get("psi", 1))
+            aktarim = (bytes.fromhex(p["aktarim_hex"]) if p.get("aktarim_hex") is not None
+                       else ngap.kurulum_yanit_aktarimi(p.get("gnb_ip", "127.0.0.50"), p.get("teid", 1), p.get("qfi", 1)))
+            return ngap.pdu_session_resource_setup_response(amf, ran, p.get("psi", 1), aktarim)
         if ad == "ng_reset":
             if p.get("kismi"):
                 return ngap.ng_reset(False, amf_ue_id=amf, ran_ue_id=ran)
@@ -393,6 +424,20 @@ class Istemci:
         if ad == "bekle":
             time.sleep(min(5.0, float(adim.get("bekle", 1.0))))
             return {"adim": i, "ileti": ad, "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
+        if ad in ("upf_ayar", "upf_rapor"):
+            # Sahte UPF (N4): yanıt mutasyonu/susma ayarı ya da SMF'ye Session Report Request (AmfLab(pdu=True)).
+            up = self.lab.up
+            if up is None:
+                return {"adim": i, "ileti": ad, "hata": "sahte UPF yok (pdu kipi değil)"}
+            if ad == "upf_ayar":
+                up.mutasyon, up.sessiz = dict(adim.get("mutasyon") or {}), dict(adim.get("sessiz") or {})
+                return {"adim": i, "ileti": ad}
+            # En son kurulan oturuma gönder: önceki dizilerden silinmemiş (bozuk yanıtlı) oturumlar sözlükte kalabilir.
+            son_seid = list(up.oturum)[-1] if up.oturum else None
+            ok = up.rapor_gonder(up_seid=son_seid, mutasyon=adim.get("pfcp_mutasyon"))
+            time.sleep(float(adim.get("bekle", self.lab.yanit_zaman)))
+            return {"adim": i, "ileti": ad, "gonderildi": ok,
+                    "yanit": [y for k in list(self.gnbler) for y in self.al(k, 0.05, 99)]}
         if ad in ("sctp_kapat", "sctp_abort"):
             g = self.gnbler.pop(gi, None)
             if g is not None:
@@ -431,8 +476,11 @@ class Istemci:
 
 # ====================================================================== lab yöneticisi
 class AmfLab:
-    def __init__(self, insa, calisma, mongod=None, tasiyici="udp", ngap_adres=NGAP_ADRES):
+    def __init__(self, insa, calisma, mongod=None, tasiyici="udp", ngap_adres=NGAP_ADRES, pdu=False):
         self.insa = os.path.abspath(insa)
+        self.pdu = pdu
+        self.altyapi = ALTYAPI_PDU if pdu else ALTYAPI
+        self.up = None
         self.calisma = os.path.abspath(calisma)
         self.mongod = mongod
         self.tasiyici = tasiyici
@@ -448,7 +496,7 @@ class AmfLab:
         return os.path.join(self.insa, "src", nf, "open5gs-%sd" % nf)
 
     def hazir_mi(self):
-        return all(os.path.exists(self.ikili(nf)) for nf in ALTYAPI + ("amf",))
+        return all(os.path.exists(self.ikili(nf)) for nf in self.altyapi + ("amf",))
 
     # ------------------------------------------------------------ süreçler
     def _nf_baslat(self, nf, bekle=15.0):
@@ -511,8 +559,7 @@ class AmfLab:
         os.makedirs(os.path.join(d, "db"), exist_ok=True)
         out = open(os.path.join(d, "mongod.out"), "w")
         self.surecler["mongo"] = subprocess.Popen(
-            [self.mongod, "--dbpath", os.path.join(d, "db"), "--bind_ip", "127.0.0.1", "--port", "27017", "--quiet"],
-            stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+            mongo_komutu(self.mongod, d), cwd=d, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
         t = time.time()
         while time.time() - t < 30:
             if _port_acik("127.0.0.1", 27017):
@@ -532,7 +579,11 @@ class AmfLab:
     def altyapi_baslat(self):
         if not self.mongo_baslat():
             raise RuntimeError("mongod başlamadı")
-        for nf in ALTYAPI:
+        if self.pdu and self.up is None:
+            from . import pfcp_up
+            self.up = pfcp_up.SahteUP(ADRES["upf"])
+            self.up.baslat()
+        for nf in self.altyapi:
             if not self._nf_baslat(nf):
                 raise RuntimeError("%s başlamadı: %s" % (nf, self._son(nf)))
             if nf == "nrf":
@@ -540,7 +591,7 @@ class AmfLab:
         time.sleep(1.0)
 
     def altyapi_yasiyor(self):
-        return {nf: (self.surecler.get(nf) is not None and self.surecler[nf].poll() is None) for nf in ALTYAPI}
+        return {nf: (self.surecler.get(nf) is not None and self.surecler[nf].poll() is None) for nf in self.altyapi}
 
     def _son(self, nf, n=1500):
         try:
@@ -570,9 +621,12 @@ class AmfLab:
     def durdur(self, hepsi=False):
         self._nf_durdur("amf")
         if hepsi:
-            for nf in reversed(ALTYAPI):
+            for nf in reversed(self.altyapi):
                 self._nf_durdur(nf)
             self._nf_durdur("mongo")
+            if self.up:
+                self.up.durdur()
+                self.up = None
 
     def saglik(self, zaman=2.0):
         """Yeni SCTP derneği + NG Setup -> NGSetupResponse."""
@@ -610,6 +664,8 @@ class AmfLab:
         if taze or not self.yasiyor():
             if not self.baslat():
                 return {"durum": "baslatilamadi", "nf_cikti": self._son("amf")}
+        if self.up is not None:
+            self.up.mutasyon, self.up.sessiz = {}, {}
         ist = Istemci(self, kayit)
         adimlar = []
         for i, adim in enumerate(dizi[:40]):
@@ -666,18 +722,33 @@ YASAM = [
     {"ileti": "baglam_birak_tamam"},
 ]
 
+# Kayıt + PDU oturum kurma (5GSM, SMF ve sahte UPF ile) + kayıt silme. AmfLab(pdu=True) ister.
+YASAM_PDU = YASAM[:6] + [
+    {"ileti": "ul_nas", "nas": "ul_nas_pdu", "bekle": 4},
+    {"ileti": "pdu_kurulum_yanit", "bekle": 2},
+] + YASAM[6:]
+
+# Kurulmuş oturumu UE tarafından bırakma: Release Request -> (NGAP Release Command) -> Release Response -> Release Complete.
+YASAM_PDU_BIRAK = YASAM_PDU[:8] + [
+    {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": {"gsm": "birakma_istegi", "pti": 2}, "bekle": 4},
+    {"ileti": "pdu_birak_yanit", "bekle": 2},
+    {"ileti": "ul_nas", "nas": "ul_nas_gsm", "parametre": {"gsm": "birakma_tamam", "pti": 2}, "bekle": 2},
+] + YASAM[6:]
+
 
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="Canlı AMF labı: geçerli kayıt akışını bir kez koşar")
     ap.add_argument("--insa", required=True, help="Open5GS derleme dizini (build-lab)")
     ap.add_argument("--calisma", default="/tmp/amf-lab")
-    ap.add_argument("--mongod", default=None)
+    ap.add_argument("--mongod", default=None, help="mongod ya da ferretdb ikilisi")
     ap.add_argument("--dizi", default=None, help="JSON dizi dosyası (yoksa geçerli kayıt akışı)")
+    ap.add_argument("--pdu", action="store_true", help="SMF + sahte UPF ile PDU oturum kurma adımını da koş")
+    ap.add_argument("--birak", action="store_true", help="--pdu ile: kurulan oturumu UE tarafından bırak")
     a = ap.parse_args()
-    lab = AmfLab(a.insa, a.calisma, a.mongod)
+    lab = AmfLab(a.insa, a.calisma, a.mongod, pdu=a.pdu)
     lab.altyapi_baslat()
-    dizi = json.load(open(a.dizi)) if a.dizi else YASAM
+    dizi = json.load(open(a.dizi)) if a.dizi else ((YASAM_PDU_BIRAK if a.birak else YASAM_PDU) if a.pdu else YASAM)
     kf = open(os.path.join(a.calisma, "iz.jsonl"), "w")
     r = lab.dizi_calistir(dizi, taze=True, kayit=lambda o: kf.write(json.dumps(o, ensure_ascii=False) + "\n"))
     print(json.dumps(r, ensure_ascii=False, indent=1, default=str))

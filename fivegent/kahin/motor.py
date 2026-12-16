@@ -3,7 +3,7 @@
 Çökme kâhini (ASan/UBSan/assert) "süreç öldü mü?" diye sorar; bu kâhin "ağ fonksiyonu kuralın yasakladığı bir şeyi
 KABUL ETTİ mi?" diye sorar. Karar deterministiktir: aynı olay dizisi her zaman aynı ihlalleri verir. Model çağrısı yoktur.
 
-Altı genel denetleyici (kurallar.py TURLER):
+Genel denetleyiciler (kurallar.py TURLER):
   once_gerekli    hedef olaydan ÖNCE aynı bağlamda gerekli olay(lar) görülmüş olmalı (ör. kimlik doğrulamadan önce
                   Registration Accept; dernek kurulmadan oturum kabulü)
   yasak_deger     hedef olayda bir IE yasak bir değer taşımamalı (ör. SMC'de NIA0), yapılandırma izin vermiyorsa
@@ -13,6 +13,7 @@ Altı genel denetleyici (kurallar.py TURLER):
   sonra_yasak     bir bağlamı bitiren olaydan sonra o bağlama başvuran olay kabul edilmemeli (silinmiş oturum,
                   deregistration sonrası bağlam)
   sahiplik        bir eşin kurduğu bağlama (SEID, UE IP) başka bir eşin erişimi kabul edilmemeli
+  benzersiz_kimlik bir bağlamdaki kural kimlikleri (PDR ID) benzersiz olmalı; yinelenen kimlikli kural kabul edilmemeli
 
 Değerlendirilemeyen olay (kuralın baktığı alan eksik) 'degerlendirilemedi' sayacına yazılır; "ihlal yok" ile
 "bakılamadı" ayrılır.
@@ -324,10 +325,49 @@ def _izin_listesi(k: Kural, olaylar: list[Olay], yap: dict[str, Any]) -> tuple[l
     return out, eksik
 
 
+def _benzersiz_kimlik(k: Kural, olaylar: list[Olay], yap: dict[str, Any]) -> tuple[list[Ihlal], int]:
+    """Bir bağlamdaki (ör. PFCP oturumu) kural kimlikleri (ör. PDR ID) benzersiz olmalı. Kurucu olay (Establishment)
+    bağlamı açar, erişim olayı (Modification) aynı bağlama kimlik ekler; ikisi de KABUL edildiyse eklenen kimlikler
+    hem kendi içinde hem bağlamda zaten var olanlarla çakışmamalı. Aynı istekteki kaldırılanlar (kaldir_alani) önce
+    düşülür. Birakan olay (Deletion kabul) bağlamı kapatır. Bağlamı bilinmeyen erişim (kurulumu görülmemiş SEID)
+    değerlendirilemedi sayılır: o oturumda hangi kimliklerin olduğu bilinmez."""
+    liste_alani, kaldir_alani = k.parametre["liste_alani"], _p(k, "kaldir_alani")
+    bag: dict[Any, dict[Any, int]] = {}
+    out, eksik = [], 0
+    for o in olaylar:
+        kurucu = filtre_uyar(k.parametre["kurucu"], o)
+        erisim = not kurucu and filtre_uyar(k.parametre["erisim"], o)
+        if kurucu or erisim:
+            a = kapsam_anahtari(k.parametre["kurucu_anahtar" if kurucu else "erisim_anahtar"], o)
+            yeni = list(o.ie.get(liste_alani) or [])
+            if a is None or (erisim and a not in bag):
+                if yeni:
+                    eksik += 1
+            else:
+                mevcut = {} if kurucu else bag[a]
+                for x in o.ie.get(kaldir_alani) or [] if kaldir_alani else []:
+                    mevcut.pop(x, None)
+                ilk: dict[Any, int] = {}
+                for x in yeni:
+                    if x in ilk:
+                        out.append(_ihlal(k, o, "%s: aynı istekte %s=%s iki kez geldi ve istek kabul edildi" % (
+                            o.mesaj, liste_alani, x), a))
+                    elif x in mevcut:
+                        out.append(_ihlal(k, o, "%s: %s=%s bağlamda (%s) olay %d'den beri var; aynı kimlikle yeni kural kabul "
+                                                "edildi" % (o.mesaj, liste_alani, x, a, mevcut[x]), a))
+                    ilk.setdefault(x, o.sira)
+                mevcut.update({x: s for x, s in ilk.items() if x not in mevcut})
+                bag[a] = mevcut
+        if _varsa_uyar(_p(k, "birakan"), o):
+            a = kapsam_anahtari(_p(k, "birakan_anahtar", k.parametre["erisim_anahtar"]), o)
+            bag.pop(a, None)
+    return out, eksik
+
+
 DENETLEYICI: dict[str, Callable[[Kural, list[Olay], dict[str, Any]], tuple[list[Ihlal], int]]] = {
     "once_gerekli": _once_gerekli, "yasak_deger": _yasak_deger, "korumasiz_kabul": _korumasiz_kabul,
     "artan_sayac": _artan_sayac, "sonra_yasak": _sonra_yasak, "sahiplik": _sahiplik,
-    "red_sonrasi_tutarlilik": _red_sonrasi_tutarlilik, "izin_listesi": _izin_listesi}
+    "red_sonrasi_tutarlilik": _red_sonrasi_tutarlilik, "izin_listesi": _izin_listesi, "benzersiz_kimlik": _benzersiz_kimlik}
 
 
 class Kahin:
